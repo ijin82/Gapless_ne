@@ -5,7 +5,7 @@ namespace G4 {
         private PeakBar _peak = new PeakBar ();
         private Gtk.Label _positive = new Gtk.Label ("0:00");
         private Gtk.Label _negative = new Gtk.Label ("0:00");
-        private Gtk.ToggleButton _repeat = new Gtk.ToggleButton ();
+        private Gtk.Button _repeat = new Gtk.Button ();
         private Gtk.Button _prev = new Gtk.Button ();
         private Gtk.Button _play = new Gtk.Button ();
         private Gtk.Button _next = new Gtk.Button ();
@@ -66,15 +66,13 @@ namespace G4 {
             buttons.append (_volume);
             append (buttons);
 
-            _repeat.icon_name = "media-playlist-repeat-symbolic";
             _repeat.valign = Gtk.Align.CENTER;
-            /* Translators: single loop the current music */
-            _repeat.tooltip_text = _("Single Loop");
             _repeat.add_css_class ("flat");
-            _repeat.toggled.connect (() => {
-                _repeat.icon_name = _repeat.active ? "media-playlist-repeat-song-symbolic" : "media-playlist-repeat-symbolic";
-                app.single_loop = ! app.single_loop;
+            _repeat.clicked.connect (() => {
+                app.playback_mode = (app.playback_mode + 1) % (PlaybackMode.MAX + 1);
             });
+            app.notify["playback-mode"].connect (() => update_playback_mode_button (app.playback_mode));
+            update_playback_mode_button (app.playback_mode);
 
             _prev.valign = Gtk.Align.CENTER;
             _prev.action_name = ACTION_APP + ACTION_PREV;
@@ -134,6 +132,42 @@ namespace G4 {
             var text_width = int.max (_positive.get_width (), _negative.get_width ());
             _peak.width_request = bar_width - (text_width + _positive.margin_start + _negative.margin_end) * 2;
             get_last_child ()?.set_margin_top (bar_spacing);
+        }
+
+        private void update_playback_mode_button (uint mode) {
+            switch (mode) {
+                case PlaybackMode.REPEAT_ALL:
+                    _repeat.icon_name = "media-playlist-repeat-symbolic";
+                    _repeat.tooltip_text = _("Repeat Playlist");
+                    _repeat.remove_css_class ("dim-label");
+                    _repeat.add_css_class ("accent");
+                    _repeat.opacity = 1.0;
+                    break;
+
+                case PlaybackMode.SHUFFLE:
+                    _repeat.icon_name = "media-playlist-shuffle-symbolic";
+                    _repeat.tooltip_text = _("Shuffle Playlist");
+                    _repeat.remove_css_class ("dim-label");
+                    _repeat.add_css_class ("accent");
+                    _repeat.opacity = 1.0;
+                    break;
+
+                case PlaybackMode.REPEAT_ONE:
+                    _repeat.icon_name = "media-playlist-repeat-song-symbolic";
+                    _repeat.tooltip_text = _("Repeat Single Track");
+                    _repeat.remove_css_class ("dim-label");
+                    _repeat.add_css_class ("accent");
+                    _repeat.opacity = 1.0;
+                    break;
+
+                default: // PlaybackMode.NORMAL
+                    _repeat.icon_name = "media-playlist-repeat-symbolic";
+                    _repeat.tooltip_text = _("Normal Playback");
+                    _repeat.remove_css_class ("accent");
+                    _repeat.add_css_class ("dim-label");
+                    _repeat.opacity = 0.5;
+                    break;
+            }
         }
 
         private void on_duration_changed (Gst.ClockTime duration) {

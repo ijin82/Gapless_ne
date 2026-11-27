@@ -15,6 +15,9 @@ namespace G4 {
         private Gtk.FilterListModel _current_list = new Gtk.FilterListModel (null, null);
         private ListStore _music_queue = new ListStore (typeof (Music));
         private StringBuilder _next_uri = new StringBuilder ();
+        private uint _playback_mode = PlaybackMode.NORMAL;
+        private PlaybackOrder _playback_order = new PlaybackOrder ();
+        private bool _advancing_playback = false;
         private GstPlayer _player = new GstPlayer ();
         private Settings _settings;
         private uint _sort_mode = SortMode.TITLE;
@@ -72,6 +75,7 @@ namespace G4 {
             settings.bind ("color-scheme", this, "color-scheme", SettingsBindFlags.DEFAULT);
             settings.bind ("music-dir", this, "music-folder", SettingsBindFlags.DEFAULT);
             settings.bind ("sort-mode", this, "sort-mode", SettingsBindFlags.DEFAULT);
+            settings.bind ("playback-mode", this, "playback-mode", SettingsBindFlags.DEFAULT);
             settings.bind ("monitor-changes", _loader, "monitor-changes", SettingsBindFlags.DEFAULT);
             settings.bind ("remote-thumbnail", _thumbnailer, "remote-thumbnail", SettingsBindFlags.DEFAULT);
             settings.bind ("gapless-playback", _player, "gapless", SettingsBindFlags.DEFAULT);
@@ -167,12 +171,20 @@ namespace G4 {
                 return _current_index;
             }
             set {
-                if (value >= (int) _current_list.get_n_items ()) {
-                    value = Window.get_default ()?.open_next_playable_page () ?? value;
+                var count = _current_list.get_n_items ();
+                if (value >= (int) count) {
+                    if (_playback_mode == PlaybackMode.NORMAL) {
+                        value = Window.get_default ()?.open_next_playable_page () ?? value;
+                    } else if (count > 0) {
+                        value = 0;
+                    }
                 }
                 current_music = _current_list.get_item (value) as Music;
                 _current_index = value;
                 _current_list_size = _current_list.get_n_items ();
+                if (!_advancing_playback) {
+                    _playback_order.sync_manual_index (_current_index, _current_list_size);
+                }
                 index_changed (value, _current_list_size);
                 update_next_item ();
             }
@@ -289,7 +301,31 @@ namespace G4 {
             }
         }
 
-        public bool single_loop { get; set; }
+        public uint playback_mode {
+            get {
+                return _playback_mode;
+            }
+            set {
+                var clamped = value <= PlaybackMode.MAX ? value : PlaybackMode.NORMAL;
+                if (_playback_mode != clamped) {
+                    _playback_mode = clamped;
+                    if (clamped == PlaybackMode.SHUFFLE) {
+                        _playback_order.sync_manual_index (_current_index, _current_list.get_n_items ());
+                    }
+                    update_next_item ();
+                    index_changed (_current_index, _current_list.get_n_items ());
+                }
+            }
+        }
+
+        public bool single_loop {
+            get {
+                return _playback_mode == PlaybackMode.REPEAT_ONE;
+            }
+            set {
+                playback_mode = value ? PlaybackMode.REPEAT_ONE : PlaybackMode.NORMAL;
+            }
+        }
 
         public uint sort_mode {
             get {
@@ -493,8 +529,17 @@ namespace G4 {
         }
 
         public void play_next () {
-            current_item++;
-            _player.play ();
+            var count = _current_list.get_n_items ();
+            if (count == 0)
+                return;
+            var mode = _playback_mode == PlaybackMode.REPEAT_ONE ? PlaybackMode.REPEAT_ALL : _playback_mode;
+            var next_idx = _playback_order.advance_next (_current_index, count, mode);
+            if (next_idx >= 0) {
+                _advancing_playback = true;
+                current_item = next_idx;
+                _advancing_playback = false;
+                _player.play ();
+            }
         }
 
         public void play_pause() {
@@ -502,8 +547,17 @@ namespace G4 {
         }
 
         public void play_previous () {
-            current_item--;
-            _player.play ();
+            var count = _current_list.get_n_items ();
+            if (count == 0)
+                return;
+            var mode = _playback_mode == PlaybackMode.REPEAT_ONE ? PlaybackMode.REPEAT_ALL : _playback_mode;
+            var prev_idx = _playback_order.advance_prev (_current_index, count, mode);
+            if (prev_idx >= 0) {
+                _advancing_playback = true;
+                current_item = prev_idx;
+                _advancing_playback = false;
+                _player.play ();
+            }
         }
 
         private bool _reloading = false;
@@ -758,11 +812,22 @@ namespace G4 {
         }
 
         private void on_player_end () {
-            if (_single_loop) {
+            if (_playback_mode == PlaybackMode.REPEAT_ONE) {
                 _player.seek (0);
                 _player.play ();
             } else {
-                current_item++;
+                var count = _current_list.get_n_items ();
+                var next_idx = _playback_order.advance_next (_current_index, count, _playback_mode);
+                if (next_idx >= 0) {
+                    _advancing_playback = true;
+                    current_item = next_idx;
+                    _advancing_playback = false;
+                    _player.play ();
+                } else {
+                    // Normal mode reached the end of the list: stop cleanly
+                    _player.state = Gst.State.PAUSED;
+                    _player.seek (0);
+                }
             }
         }
 
@@ -776,8 +841,13 @@ namespace G4 {
         private string? on_player_next_uri_request () {
             //  This is NOT called in main UI thread
             lock (_next_uri) {
-                if (!_single_loop)
-                    _current_uri = _next_uri.str;
+                if (_playback_mode == PlaybackMode.REPEAT_ONE) {
+                    return _current_uri;
+                }
+                if (_next_uri.len == 0) {
+                    return null;
+                }
+                _current_uri = _next_uri.str;
                 //  next_uri_start will be received soon later
                 return _current_uri;
             }
@@ -889,7 +959,9 @@ namespace G4 {
         }
 
         private void update_next_item () {
-            var next_music = (Music?) _current_list.get_item (_current_index + 1);
+            var count = _current_list.get_n_items ();
+            var next_idx = _playback_order.peek_next (_current_index, count, _playback_mode);
+            var next_music = next_idx >= 0 ? (Music?) _current_list.get_item (next_idx) : null;
             lock (_next_uri) {
                 _next_uri.assign (next_music?.uri ?? "");
             }

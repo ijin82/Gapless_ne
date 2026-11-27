@@ -11,7 +11,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - **Display Name / Launcher Name:** `Gapless Neuro` (`Gapless NE` in application menu launcher)
 - **Executable / Project Name:** `gapless_ne` (installed to `~/.local/bin/gapless_ne`, keeping upstream `g4music` untouched for side-by-side comparison)
 - **Application ID (`app_id`):** `com.github.gapless_ne.GaplessNeuro` (isolated GSettings, D-Bus, MPRIS, and cache directories)
-- **Version:** `4.8.5-ne` (forked from upstream `4.6.2`; patch fix: show folder/filename subtitle in Playlists tab only for duplicate names)
+- **Version:** `4.9.0-ne` (forked from upstream `4.6.2`; minor bump for Iteration 9 4-state playback modes and non-repeating shuffle)
 - **App Icon:** Original green vinyl disc with a clean `ne` badge placed to the right of the center spindle on the green vinyl background (`x=76`, `y=47`) for instant visual distinction.
 - **Hamburger → `Playlists` Click Behavior:** Opens the selected playlist as a library/browse view **without** interrupting or starting playback; if something is already playing, it continues playing. Must also provide a clear way to return to the main library (`Main Library`).
 - **Default Save Location for New Playlists:** Save new `.m3u` playlists in the user's `Music` folder (`UserDirectory.MUSIC`); if unavailable or non-existent, fall back to the user's home directory (`Environment.get_home_dir ()`).
@@ -29,6 +29,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 6** — Remove Selected Tracks from Playlist (Req 3) (+ unit tests)
 - [x] **Iteration 7** — Add Selected Tracks to a Known Playlist (Req 4) (+ unit tests)
 - [x] **Iteration 8** — Smart Multi-File Open, Canonical URI Dedup & Duplicate Name Disambiguation (+ unit tests)
+- [x] **Iteration 9** — 4-State Playback Modes (Normal, Repeat Playlist, Non-Repeating Shuffle, Repeat One) & Sort Menu Cleanup (+ unit tests)
 
 ---
 
@@ -170,6 +171,19 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] `src/utils/music-loader.vala` & `src/application.vala`: when opening mixed audio + playlist files, skip playlists for the playback list while still registering & remembering them in `known-playlists`; when opening only playlist file(s), merge them into one deduplicated playback list with a summary toast for 2+ playlists.
 - [x] `src/ui/store-panel.vala` & `src/ui/music-list.vala`: display disambiguated labels in Hamburger → `Playlists` and `Add to Known Playlist` submenus.
 - [x] Add unit tests `/iter8/canonical_uri_and_symlink_dedup`, `/iter8/disambiguate_playlist_names`, `/iter8/mixed_vs_playlists_only_open` and update `MANUAL_TESTS.md`, `README.md`, `app.metainfo.xml.in` (`4.8.0-ne`).
+
+---
+
+## Iteration 9 — 4-State Playback Modes & Non-Repeating Shuffle (Completed)
+**Goal:** Replace the single-loop toggle with a 4-state playback mode cycle (Normal, Repeat Playlist, Shuffle without repeats, Repeat Single Track) and remove Shuffle from the Sort By menu.
+
+**Changes:**
+- [x] `src/utils/playback-mode.vala`: add `PlaybackMode` (`NORMAL`, `REPEAT_ALL`, `SHUFFLE`, `REPEAT_ONE`) and `PlaybackOrder` Fisher-Yates shuffle deck (plays every track once per cycle with zero repeats, reshuffles forever avoiding back-to-back repeats across cycle boundaries, and supports `Previous` history).
+- [x] `data/app.gschema.xml`: add persistent `playback-mode` key (`0..3`), narrow `sort-mode` range to `0..4`.
+- [x] `src/application.vala` & `src/utils/mpris.vala`: integrate `playback_mode` and `PlaybackOrder` into gapless `next_uri_request`, `on_player_end` (stops cleanly at end in `NORMAL`), `play_next`, `play_previous`, and MPRIS `Shuffle` / `CanGoNext` / `CanGoPrevious`.
+- [x] `src/ui/play-bar.vala`: convert repeat toggle into a 4-state cycling button (dimmed repeat icon for Normal, active repeat icon for Repeat Playlist, active shuffle icon for Shuffle, active repeat-song icon for Repeat Single Track).
+- [x] `src/gtk/store-panel.ui` & `src/utils/music-library.vala`: remove Shuffle from the Sort By menu and `toggle_sort` cycle (`SortMode.MAX = 4`).
+- [x] Add unit test `/iter9/playback_modes_and_shuffle_cycle` in `tests/test-gapless-ne.vala`, bump version to `4.9.0-ne`, and update `MANUAL_TESTS.md`, `README.md`, `po/ru.po`.
 
 ---
 

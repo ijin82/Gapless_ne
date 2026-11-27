@@ -29,12 +29,22 @@ namespace G4 {
 
         public bool can_go_next {
             get {
-                return _app.current_item < (int) _app.current_list.get_n_items () - 1;
+                var count = (int) _app.current_list.get_n_items ();
+                if (count == 0)
+                    return false;
+                if (_app.playback_mode == PlaybackMode.REPEAT_ALL || _app.playback_mode == PlaybackMode.SHUFFLE)
+                    return true;
+                return _app.current_item < count - 1;
             }
         }
 
         public bool can_go_previous {
             get {
+                var count = (int) _app.current_list.get_n_items ();
+                if (count == 0)
+                    return false;
+                if (_app.playback_mode == PlaybackMode.REPEAT_ALL || _app.playback_mode == PlaybackMode.SHUFFLE)
+                    return true;
                 return _app.current_item > 0;
             }
         }
@@ -77,13 +87,13 @@ namespace G4 {
 
         public bool shuffle {
             get {
-                return _app.sort_mode == SortMode.SHUFFLE;
+                return _app.playback_mode == PlaybackMode.SHUFFLE;
             }
             set {
-                if (value && (_app.sort_mode != SortMode.SHUFFLE)) {
-                    _app.sort_mode = SortMode.SHUFFLE;
-                } else {
-                    _app.sort_mode = SortMode.TITLE;
+                if (value) {
+                    _app.playback_mode = PlaybackMode.SHUFFLE;
+                } else if (_app.playback_mode == PlaybackMode.SHUFFLE) {
+                    _app.playback_mode = PlaybackMode.NORMAL;
                 }
             }
         }
@@ -133,8 +143,9 @@ namespace G4 {
 
         private void on_index_changed (int index, uint size) {
             var builder = new VariantBuilder (new VariantType ("a{sv}"));
-            builder.add ("{sv}", "CanGoNext", new Variant.boolean (index < (int) size - 1));
-            builder.add ("{sv}", "CanGoPrevious", new Variant.boolean (index > 0));
+            var loop_nav = size > 0 && (_app.playback_mode == PlaybackMode.REPEAT_ALL || _app.playback_mode == PlaybackMode.SHUFFLE);
+            builder.add ("{sv}", "CanGoNext", new Variant.boolean (loop_nav || index < (int) size - 1));
+            builder.add ("{sv}", "CanGoPrevious", new Variant.boolean (loop_nav || index > 0));
             builder.add ("{sv}", "CanPlay", new Variant.boolean (_app.current_music != null));
             builder.add ("{sv}", "CanPause", new Variant.boolean (_app.current_music != null));
             send_properties (builder);

@@ -6,8 +6,8 @@ namespace G4 {
         public const uint ARTIST_ALBUM = 2;
         public const uint TITLE = 3;
         public const uint RECENT = 4;
+        public const uint MAX = 4;
         public const uint SHUFFLE = 5;
-        public const uint MAX = 5;
     }
 
     public class Album : Music {

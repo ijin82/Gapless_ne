@@ -771,3 +771,19 @@ msgstr "Неизвестный исполнитель"
 #: src/application.vala
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Файл плейлиста «%s» уже существует. Перезаписать его?"
+
+#: src/ui/play-bar.vala
+msgid "Normal Playback"
+msgstr "Обычное воспроизведение"
+
+#: src/ui/play-bar.vala
+msgid "Repeat Playlist"
+msgstr "Повтор плейлиста"
+
+#: src/ui/play-bar.vala
+msgid "Shuffle Playlist"
+msgstr "Случайный порядок"
+
+#: src/ui/play-bar.vala
+msgid "Repeat Single Track"
+msgstr "Повтор одной композиции"

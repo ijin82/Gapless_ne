@@ -39,7 +39,7 @@ namespace G4 {
     private void test_iter1_identity () {
         assert_cmpstr (Config.APP_ID, CompareOperator.EQ, "com.github.gapless_ne.GaplessNeuro");
         assert_cmpstr (Config.CODE_NAME, CompareOperator.EQ, "gapless_ne");
-        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "4.8.5-ne");
+        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "4.9.0-ne");
     }
 
     private void test_iter1_gschema () {
@@ -48,10 +48,12 @@ namespace G4 {
         var schema = ((!)source).lookup (Config.APP_ID, true);
         assert_nonnull (schema);
         assert_true (((!)schema).has_key ("known-playlists"));
+        assert_true (((!)schema).has_key ("playback-mode"));
 
         var settings = new Settings (Config.APP_ID);
         var known = get_known_playlist_uris (settings);
         assert_cmpuint (known.length, CompareOperator.EQ, 0);
+        assert_cmpuint (settings.get_uint ("playback-mode"), CompareOperator.EQ, PlaybackMode.NORMAL);
     }
 
     private void test_iter1_icon_badge () {
@@ -688,6 +690,61 @@ namespace G4 {
         remove_dir_recursive (dir);
     }
 
+    // --- Iteration 9: 4-State Playback Modes & Non-Repeating Shuffle ---
+
+    private void test_iter9_playback_modes_and_shuffle_cycle () {
+        var order = new PlaybackOrder ();
+
+        // NORMAL: 0 -> 1 -> 2 -> -1 (stop at end)
+        assert_cmpint (order.peek_next (0, 3, PlaybackMode.NORMAL), CompareOperator.EQ, 1);
+        assert_cmpint (order.advance_next (0, 3, PlaybackMode.NORMAL), CompareOperator.EQ, 1);
+        assert_cmpint (order.advance_next (1, 3, PlaybackMode.NORMAL), CompareOperator.EQ, 2);
+        assert_cmpint (order.peek_next (2, 3, PlaybackMode.NORMAL), CompareOperator.EQ, -1);
+        assert_cmpint (order.advance_next (2, 3, PlaybackMode.NORMAL), CompareOperator.EQ, -1);
+
+        // REPEAT_ALL: loops 0 -> 1 -> 2 -> 0 forever, prev wraps 0 -> 2
+        assert_cmpint (order.advance_next (2, 3, PlaybackMode.REPEAT_ALL), CompareOperator.EQ, 0);
+        assert_cmpint (order.advance_prev (0, 3, PlaybackMode.REPEAT_ALL), CompareOperator.EQ, 2);
+
+        // REPEAT_ONE: always stays on current track
+        assert_cmpint (order.peek_next (1, 3, PlaybackMode.REPEAT_ONE), CompareOperator.EQ, 1);
+        assert_cmpint (order.advance_next (1, 3, PlaybackMode.REPEAT_ONE), CompareOperator.EQ, 1);
+
+        // SHUFFLE: 10 tracks across 3 full cycles -> zero repeats within each cycle, no back-to-back repeat across cycles
+        uint n = 10;
+        order.reset ();
+        int cur = 3;
+        order.sync_manual_index (cur, n);
+
+        for (int cycle = 0; cycle < 3; cycle++) {
+            var seen = new GenericSet<int> (direct_hash, direct_equal);
+            seen.add (cur);
+            for (uint step = 1; step < n; step++) {
+                var peeked = order.peek_next (cur, n, PlaybackMode.SHUFFLE);
+                var next = order.advance_next (cur, n, PlaybackMode.SHUFFLE);
+                assert_cmpint (next, CompareOperator.EQ, peeked);
+                assert_true (next >= 0 && next < (int) n);
+                assert_false (seen.contains (next));
+                seen.add (next);
+                cur = next;
+            }
+            assert_cmpuint (seen.length, CompareOperator.EQ, n);
+
+            // Previous goes back to the track right before the end of the cycle
+            var prev = order.advance_prev (cur, n, PlaybackMode.SHUFFLE);
+            assert_true (prev >= 0 && prev < (int) n && prev != cur);
+            // Step forward again to return to end of cycle
+            var restored = order.advance_next (prev, n, PlaybackMode.SHUFFLE);
+            assert_cmpint (restored, CompareOperator.EQ, cur);
+
+            // Transition into the next reshuffled cycle must not repeat `cur` immediately
+            var next_cycle_first = order.advance_next (cur, n, PlaybackMode.SHUFFLE);
+            assert_true (next_cycle_first >= 0 && next_cycle_first < (int) n);
+            assert_cmpint (next_cycle_first, CompareOperator.NE, cur);
+            cur = next_cycle_first;
+        }
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -715,6 +772,8 @@ namespace G4 {
         Test.add_func ("/iter8/canonical_uri_and_symlink_dedup", test_iter8_canonical_uri_and_symlink_dedup);
         Test.add_func ("/iter8/disambiguate_playlist_names", test_iter8_disambiguate_playlist_names);
         Test.add_func ("/iter8/mixed_vs_playlists_only_open", test_iter8_mixed_vs_playlists_only_open);
+
+        Test.add_func ("/iter9/playback_modes_and_shuffle_cycle", test_iter9_playback_modes_and_shuffle_cycle);
 
         return Test.run ();
     }

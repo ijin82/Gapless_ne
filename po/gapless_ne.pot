@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gapless_ne\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 20:14+0200\n"
+"POT-Creation-Date: 2026-11-27 20:29+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -34,7 +34,7 @@ msgstr ""
 msgid "music;sound;player;media;audio;playlist;"
 msgstr ""
 
-#: data/app.metainfo.xml.in:4 src/application.vala:276 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:288 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr ""
 
@@ -199,7 +199,7 @@ msgid "Save List"
 msgstr ""
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:775
-#: src/ui/store-panel.vala:435
+#: src/ui/store-panel.vala:453
 msgid "Back"
 msgstr ""
 
@@ -223,7 +223,7 @@ msgstr ""
 msgid "Single click to activate item"
 msgstr ""
 
-#: src/gtk/preferences.ui:56 src/application.vala:531
+#: src/gtk/preferences.ui:56 src/application.vala:585
 msgid "Keep playing after window closed"
 msgstr ""
 
@@ -347,10 +347,6 @@ msgstr ""
 msgid "Recent"
 msgstr ""
 
-#: src/gtk/store-panel.ui:146
-msgid "Shuffle"
-msgstr ""
-
 #: src/action-handles.vala:127
 msgid "Image Files"
 msgstr ""
@@ -378,52 +374,52 @@ msgstr ""
 msgid "Removed from known playlists"
 msgstr ""
 
-#: src/application.vala:351 src/application.vala:660
+#: src/application.vala:387 src/application.vala:714
 msgid "Save playlist failed"
 msgstr ""
 
-#: src/application.vala:419
+#: src/application.vala:455
 msgid "Playlist file not found"
 msgstr ""
 
-#: src/application.vala:488
+#: src/application.vala:524
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/application.vala:570 src/ui/dialogs.vala:229
+#: src/application.vala:624 src/ui/dialogs.vala:229
 msgid "Playlist Files"
 msgstr ""
 
-#: src/application.vala:585
+#: src/application.vala:639
 msgid "Save playlist successfully"
 msgstr ""
 
-#: src/application.vala:601
+#: src/application.vala:655
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr ""
 
-#: src/application.vala:614
+#: src/application.vala:668
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr ""
 
-#: src/application.vala:652
+#: src/application.vala:706
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/application.vala:656
+#: src/application.vala:710
 #, c-format
 msgid "Already in \"%s\""
 msgstr ""
 
-#: src/application.vala:795
+#: src/application.vala:865
 msgid "Keep playing"
 msgstr ""
 
@@ -559,7 +555,7 @@ msgid "Remove from Queue"
 msgstr ""
 
 #: src/ui/music-widgets.vala:274 src/ui/music-widgets.vala:297
-#: src/ui/store-panel.vala:443
+#: src/ui/store-panel.vala:461
 msgid "Play"
 msgstr ""
 
@@ -607,25 +603,37 @@ msgstr ""
 msgid "Show Music _File"
 msgstr ""
 
-#. Translators: single loop the current music
-#: src/ui/play-bar.vala:72
-msgid "Single Loop"
-msgstr ""
-
-#: src/ui/play-bar.vala:82
+#: src/ui/play-bar.vala:80
 msgid "Play Previous"
 msgstr ""
 
 #. media-playback-pause-symbolic
-#: src/ui/play-bar.vala:88
+#: src/ui/play-bar.vala:86
 msgid "Play/Pause"
 msgstr ""
 
-#: src/ui/play-bar.vala:95
+#: src/ui/play-bar.vala:93
 msgid "Play Next"
 msgstr ""
 
-#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:88
+#: src/ui/play-bar.vala:141
+msgid "Repeat Playlist"
+msgstr ""
+
+#: src/ui/play-bar.vala:149
+msgid "Shuffle Playlist"
+msgstr ""
+
+#: src/ui/play-bar.vala:157
+msgid "Repeat Single Track"
+msgstr ""
+
+#. PlaybackMode.NORMAL
+#: src/ui/play-bar.vala:165
+msgid "Normal Playback"
+msgstr ""
+
+#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:89
 msgid "Playing"
 msgstr ""
 
@@ -635,8 +643,8 @@ msgid ""
 "or change music location: "
 msgstr ""
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:645
-#: src/ui/store-panel.vala:799
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:663
+#: src/ui/store-panel.vala:819
 #, c-format
 msgid "No playlist found in %s"
 msgstr ""
@@ -657,31 +665,31 @@ msgstr ""
 msgid "Track"
 msgstr ""
 
-#: src/ui/store-panel.vala:93
+#: src/ui/store-panel.vala:94
 msgid "Artists"
 msgstr ""
 
-#: src/ui/store-panel.vala:98
+#: src/ui/store-panel.vala:99
 msgid "Albums"
 msgstr ""
 
-#: src/ui/store-panel.vala:103
+#: src/ui/store-panel.vala:104
 msgid "Playlists"
 msgstr ""
 
-#: src/ui/store-panel.vala:143
+#: src/ui/store-panel.vala:144
 msgid "_Playlists"
 msgstr ""
 
-#: src/ui/store-panel.vala:655
+#: src/ui/store-panel.vala:674
 msgid "Main _Library"
 msgstr ""
 
-#: src/ui/store-panel.vala:675
+#: src/ui/store-panel.vala:694
 msgid "_Open Playlist File…"
 msgstr ""
 
-#: src/ui/store-panel.vala:676
+#: src/ui/store-panel.vala:695
 msgid "_Manage Known Playlists…"
 msgstr ""
 

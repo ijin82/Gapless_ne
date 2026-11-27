@@ -65,6 +65,14 @@
     </screenshots>
 
     <releases>
+        <release version="4.9.0-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Reorganized playback modes into a 4-state cycle: Normal (stop at end), Repeat Playlist (loop forever), Shuffle Playlist (non-repeating random cycle, reshuffled forever), and Repeat Single Track.</li>
+                <li>Moved Shuffle out of the Sort By menu into the playback mode button and synced MPRIS shuffle/navigation state.</li>
+                </ul>
+            </description>
+        </release>
         <release version="4.8.5-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

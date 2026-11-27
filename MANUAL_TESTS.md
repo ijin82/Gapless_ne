@@ -8,7 +8,7 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [x] **Application menu launcher:** `Gapless NE` appears in the desktop application menu with the green vinyl icon carrying the **`ne`** badge to the right of the center spindle.
 - [x] **No Desktop shortcut:** Installing via `./build.sh install` does NOT create a `.desktop` file on `~/Desktop`.
 - [x] **Side-by-side coexistence:** Original `Gapless` (`g4music`) and `Gapless NE` (`gapless_ne`) can be installed and launched independently without overwriting each other's settings or playback state.
-- [x] **About dialog:** Main Menu → *About* displays **Gapless Neuro**, version **`4.8.5-ne`**, website `https://gitea.wired-mind.ru/ijin82/Gapless_ne`, and the `ne` icon.
+- [x] **About dialog:** Main Menu → *About* displays **Gapless Neuro**, version **`4.9.0-ne`**, website `https://gitea.wired-mind.ru/ijin82/Gapless_ne`, and the `ne` icon.
 - [x] **Styling & shortcuts:** Dark/Light color scheme switching and *Keyboard Shortcuts* overlay work properly (verifying the updated GResource prefix).
 
 ---
@@ -93,3 +93,14 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Symlink / alternate path deduplication:** Open the same `.m3u` file directly and via a symlink in another directory → it appears only once in Hamburger → *Playlists* and *Manage Known Playlists…*.
 - [ ] **Duplicate playlist names disambiguation:** Remember two different `.m3u` files with the same title (e.g. `Rock/fav.m3u` and `Jazz/fav.m3u` both titled `Favorites`) → Hamburger → *Playlists* and *Add to Known Playlist* display `Favorites (Rock)` and `Favorites (Jazz)`, while uniquely named playlists show no path suffix.
 - [ ] **Playlists switcher icon always opens playlists list:** Open a specific playlist (either via the *Playlists* tab or Hamburger → *Playlists*), then click the **Playlists** icon in the top (or bottom) navigation bar (both while inside the playlist and after visiting another tab) → it always returns to the root list of all playlists.
+
+---
+
+## Iteration 9 — 4-State Playback Modes & Non-Repeating Shuffle
+- [ ] **Sort By menu cleaned:** Open the *Sort By* menu in the top bar — *Shuffle* is no longer listed (only Album, Artist, Artist/Album, Title, Recent).
+- [ ] **4-state button cycle (left of Play Previous):** Clicking the playback mode button cycles through:
+  1. **Normal Playback** — dimmed/inactive repeat icon (no dot). Playing to the end of the playlist stops playback cleanly.
+  2. **Repeat Playlist** — active repeat icon (no dot). Playing past the last track loops back to the first track forever.
+  3. **Shuffle Playlist** — active shuffle icon. Plays tracks in random order without repeating any track until all tracks in the list have been played, then reshuffles and continues forever; *Play Previous* goes back through the shuffle history.
+  4. **Repeat Single Track** — active repeat-song icon (with dot/1). Loops the current track forever.
+- [ ] **Persistence:** Selected playback mode is remembered across app restarts.

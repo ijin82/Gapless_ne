@@ -69,9 +69,14 @@
       <summary>Single click to activate item</summary>
     </key>
     <key name="sort-mode" type="u">
-      <range min="0" max="5"/>
+      <range min="0" max="4"/>
       <default>3</default>
       <summary>Sort Mode</summary>
+    </key>
+    <key name="playback-mode" type="u">
+      <range min="0" max="3"/>
+      <default>0</default>
+      <summary>Playback Mode (0=Normal, 1=Repeat All, 2=Shuffle, 3=Repeat One)</summary>
     </key>
     <key name="leaflet-mode" type="i">
       <default>0</default>
