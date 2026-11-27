@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="5.0.7-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Removed the pointless Remove item from the Main Library track context menu, renamed Remove to "Remove from Playlist" in playlists, and renamed "Move to Trash" to "Remove File to Trash" in both.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.0.6-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

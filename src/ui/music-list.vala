@@ -541,8 +541,9 @@ namespace G4 {
                 var menu = create_menu_for_music (music, _app.thumbnailer.find (music) is Gdk.Texture);
                 if (_editable) {
                     var section = new Menu ();
-                    section.append_item (create_menu_item_for_uri (uri, _("_Remove"), ACTION_WIN + ACTION_REMOVE));
-                    section.append_item (create_menu_item_for_uri (uri, _("_Move to Trash"), ACTION_APP + ACTION_TRASH_FILE));
+                    if (_music_node is Playlist)
+                        section.append_item (create_menu_item_for_uri (uri, _("_Remove from Playlist"), ACTION_WIN + ACTION_REMOVE));
+                    section.append_item (create_menu_item_for_uri (uri, _("Remove File to _Trash"), ACTION_APP + ACTION_TRASH_FILE));
                     menu.append_section (null, section);
                 }
                 return menu;
