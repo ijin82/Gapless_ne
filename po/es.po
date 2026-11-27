@@ -320,8 +320,8 @@ msgid "_Reload Library"
 msgstr "_Recargar Biblioteca"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "Selección _múltiple (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "Selección _múltiple"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"

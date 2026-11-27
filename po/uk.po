@@ -330,8 +330,8 @@ msgid "_Reload Library"
 msgstr "П_ерезавантажити бібліотеку"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "_Множинний вибір (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "_Множинний вибір"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -727,9 +727,6 @@ msgstr "Невідомий виконавець"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "Таблиця для виконавців/альбомів"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "Вибрати д_екілька"
 
 #~ msgid "_Remove"
 #~ msgstr "В_илучити"

@@ -327,8 +327,8 @@ msgid "_Reload Library"
 msgstr "Znova naloži _knjižnico"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "_Večkratni izbor (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "_Večkratni izbor"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -724,9 +724,6 @@ msgstr "Neznani izvajalec"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "Mrežni pogled za izvajalce/albume"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "_Večdelni izbor"
 
 #~ msgid "_Remove"
 #~ msgstr "_Odstrani"

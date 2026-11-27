@@ -323,8 +323,8 @@ msgid "_Reload Library"
 msgstr "_Genindlæs bibliotek"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "_Flere valg (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "_Flere valg"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -721,9 +721,6 @@ msgstr "Ukendt kunstner"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "Gittervisning af kunstnere/album"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "_Vælg flere"
 
 #~ msgid "_Remove"
 #~ msgstr "F_jern"

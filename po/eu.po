@@ -318,8 +318,8 @@ msgid "_Reload Library"
 msgstr "Birkargatu _liburutegia"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "Hautapen _anizkoitza (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "Hautapen _anizkoitza"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"

@@ -323,8 +323,8 @@ msgid "_Reload Library"
 msgstr "_Znova načítať knižnicu"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "_Viacnásobný výber (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "_Viacnásobný výber"
 
 #: src/gtk/store-panel.ui:98
 #, fuzzy
@@ -721,9 +721,6 @@ msgstr "Neznámy umelec"
 #~ msgstr "Zobrazenie interpretov/albumov v mriežke"
 
 #, fuzzy
-#~ msgid "_Multiple Select"
-#~ msgstr "_Vybrať"
-
 #~ msgid "_Remove"
 #~ msgstr "_Odstrániť"
 

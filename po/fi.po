@@ -322,8 +322,8 @@ msgid "_Reload Library"
 msgstr "_Lataa kirjasto uudelleen"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "_Monivalinta (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "_Monivalinta"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -715,9 +715,6 @@ msgstr "Tuntematon esittäjä"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "Ruudukkonäkymä esittäjille/albumeille"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "_Monivalinta"
 
 #~ msgid "_Remove"
 #~ msgstr "_Poista"

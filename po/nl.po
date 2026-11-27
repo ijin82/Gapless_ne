@@ -327,8 +327,8 @@ msgid "_Reload Library"
 msgstr "Bibliotheek he_rladen"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "_Meervoudige selectie (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "_Meervoudige selectie"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -723,9 +723,6 @@ msgstr "Onbekende artiest"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "Rasterweergave voor artiesten/albums"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "_Meerdere selecteren"
 
 #~ msgid "_Remove"
 #~ msgstr "Ve_rwijderen"

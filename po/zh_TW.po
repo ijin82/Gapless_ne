@@ -318,8 +318,8 @@ msgid "_Reload Library"
 msgstr "更新音樂庫(_R)"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "多選(_M) (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "多選(_M)"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -711,9 +711,6 @@ msgstr "未知藝術家"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "藝術家/專輯使用網格檢視"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "多重選擇(_M)"
 
 #~ msgid "_Remove"
 #~ msgstr "移除(_R)"

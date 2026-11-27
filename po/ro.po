@@ -328,8 +328,8 @@ msgid "_Reload Library"
 msgstr "_Reîncarcă biblioteca"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "Selecție _multiplă (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "Selecție _multiplă"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -725,9 +725,6 @@ msgstr "Artist necunoscut"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "Afișare tip grilă pentru artiști/albume"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "Selecție _multiplă"
 
 #~ msgid "_Remove"
 #~ msgstr "_Elimină"

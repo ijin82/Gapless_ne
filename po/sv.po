@@ -326,8 +326,8 @@ msgid "_Reload Library"
 msgstr "_Uppdatera bibliotek"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "_Flerval (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "_Flerval"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -719,9 +719,6 @@ msgstr "Okänd artist"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "Rutnätsvy för artister/album"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "_Välj flera"
 
 #~ msgid "_Remove"
 #~ msgstr "_Ta bort"

@@ -1,4 +1,10 @@
 
+.menu-item-btn {
+    font-weight: normal;
+    padding: 4px 12px;
+    min-height: 28px;
+}
+
 .title-large {
     font-size: 115%;
     font-weight: 550;

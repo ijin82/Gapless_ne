@@ -327,8 +327,8 @@ msgid "_Reload Library"
 msgstr "_Поново учитај библиотеку"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "_Вишеструки избор (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "_Вишеструки избор"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -726,9 +726,6 @@ msgstr "Непознат извођач"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "Преглед мреже за извођаче/албуме"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "_Вишеструки избор"
 
 #~ msgid "_Remove"
 #~ msgstr "_Уклони"

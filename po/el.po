@@ -329,8 +329,8 @@ msgid "_Reload Library"
 msgstr "_Επαναφόρτωση βιβλιοθήκης"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "_Πολλαπλή επιλογή (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "_Πολλαπλή επιλογή"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -725,9 +725,6 @@ msgstr "Άγνωστος καλλιτέχνης"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "Προβολή πλέγματος για καλλιτέχνες/άλμπουμ"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "_Πολλαπλή επιλογή"
 
 #~ msgid "_Remove"
 #~ msgstr "_Αφαίρεση"

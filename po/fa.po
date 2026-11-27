@@ -322,8 +322,8 @@ msgid "_Reload Library"
 msgstr "_بازخوانی کتابخانه"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "انتخاب _چندگانه (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "انتخاب _چندگانه"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -717,9 +717,6 @@ msgstr "هنرمند ناشناس"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "نمای شبکه‌ای برای هنرمند‌ها و آلبوم‌ها"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "گزینش _چندگانه"
 
 #~ msgid "_Remove"
 #~ msgstr "_برداشتن"

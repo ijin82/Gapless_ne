@@ -323,8 +323,8 @@ msgid "_Reload Library"
 msgstr "ბიბლიოთეკის თავიდან ჩატვი_რთვა"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "_მრავალჯერადი მონიშვნა (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "_მრავალჯერადი მონიშვნა"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -716,9 +716,6 @@ msgstr "უცნობი შემსრულებელი"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "ბადის ხედი შემსრულებლებისთვის/ალბომებისთვის"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "_ერთზე მეტის არჩევა"
 
 #~ msgid "_Remove"
 #~ msgstr "_წაშლა"

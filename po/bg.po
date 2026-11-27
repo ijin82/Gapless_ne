@@ -327,8 +327,8 @@ msgid "_Reload Library"
 msgstr "_Презареждане на фонотеката"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "_Множествен избор (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "_Множествен избор"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -730,9 +730,6 @@ msgstr "Неизвестен автор"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "Мрежов изглед за изпълнители/албуми"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "_Множествен избор"
 
 #~ msgid "_Remove"
 #~ msgstr "_Премахване"

@@ -322,8 +322,8 @@ msgid "_Reload Library"
 msgstr "_טעינה מחדש של הספרייה"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "בחירה _מרובה (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "בחירה _מרובה"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -738,9 +738,6 @@ msgstr "אומן לא ידוע"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "תצוגת רשת לאלבומים/אומנים"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "רב _בחירה"
 
 #~ msgid "_Remove"
 #~ msgstr "ה_סרה"

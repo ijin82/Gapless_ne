@@ -327,8 +327,8 @@ msgid "_Reload Library"
 msgstr "Kitaplığı _Yeniden Yükle"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "_Çoklu Seçim (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "_Çoklu Seçim"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -718,9 +718,6 @@ msgstr "Bilinmeyen Sanatçı"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "Sanatçılar/albümler için ızgara görünümü"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "Ç_oklu Seçim"
 
 #~ msgid "_Remove"
 #~ msgstr "_Kaldır"

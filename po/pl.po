@@ -330,8 +330,8 @@ msgid "_Reload Library"
 msgstr "_Przeładuj bibliotekę"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "Zaznaczenie _wielokrotne (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "Zaznaczenie _wielokrotne"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -727,9 +727,6 @@ msgstr "Nieznany wykonawca"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "Widok siatki dla wykonawców/albumów"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "_Zaznacz wiele"
 
 #~ msgid "_Remove"
 #~ msgstr "_Usuń"

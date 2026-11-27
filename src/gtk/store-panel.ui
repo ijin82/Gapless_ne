@@ -91,8 +91,7 @@
         <attribute name="action">app.reload</attribute>
       </item>
       <item>
-        <attribute name="label" translatable="yes">_Multiple Select (Ctrl+Click)</attribute>
-        <attribute name="action">win.select</attribute>
+        <attribute name="custom">multiple_select</attribute>
       </item>
       <item>
         <attribute name="label" translatable="yes">_Save List</attribute>

@@ -121,6 +121,28 @@ namespace G4 {
             primary?.prepend_submenu (_("_Playlists"), _playlists_menu);
             rebuild_playlists_menu ();
 
+            var popover = menu_btn.popover as Gtk.PopoverMenu;
+            if (popover != null) {
+                var row = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 16);
+                var title_lbl = new Gtk.Label.with_mnemonic (_("_Multiple Select"));
+                title_lbl.halign = Gtk.Align.START;
+                title_lbl.hexpand = true;
+                var accel_lbl = new Gtk.Label ("Ctrl+Click");
+                accel_lbl.halign = Gtk.Align.END;
+                accel_lbl.add_css_class ("dim-label");
+                accel_lbl.add_css_class ("accelerator");
+                row.append (title_lbl);
+                row.append (accel_lbl);
+
+                var select_btn = new Gtk.Button ();
+                select_btn.add_css_class ("flat");
+                select_btn.add_css_class ("menu-item-btn");
+                select_btn.child = row;
+                select_btn.action_name = ACTION_WIN + ACTION_SELECT;
+                select_btn.clicked.connect (() => ((!)popover).popdown ());
+                ((!)popover).add_child (select_btn, "multiple_select");
+            }
+
             var settings = app.settings;
             settings.bind ("sort-mode", this, "sort-mode", SettingsBindFlags.DEFAULT);
             _library_uri = settings.get_string ("library-uri");

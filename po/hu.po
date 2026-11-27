@@ -326,8 +326,8 @@ msgid "_Reload Library"
 msgstr "Gyűjtemény újra_töltése"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "_Többszörös kijelölés (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "_Többszörös kijelölés"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -719,9 +719,6 @@ msgstr "Ismeretlen előadó"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "Előadók vagy albumok rácsnézete"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "_Több kiválasztása"
 
 #~ msgid "_Remove"
 #~ msgstr "_Eltávolítás"

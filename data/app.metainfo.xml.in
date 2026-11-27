@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="5.0.16-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Styled the "Ctrl+Click" hint on Multiple Select in the hamburger menu as a right-aligned dimmed accelerator label matching other menu shortcuts.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.0.15-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

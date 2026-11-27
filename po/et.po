@@ -326,8 +326,8 @@ msgid "_Reload Library"
 msgstr "_Loetelu värskendamine"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "_Mitmikvalik (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "_Mitmikvalik"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"

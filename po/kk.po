@@ -323,8 +323,8 @@ msgid "_Reload Library"
 msgstr "_Кітапхананы қайта жүктеу"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "_Бірнешеуін таңдау (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "_Бірнешеуін таңдау"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -716,9 +716,6 @@ msgstr "Белгісіз орындаушы"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "Орындаушылар/альбомдар үшін тор көрінісі"
-
-#~ msgid "_Multiple Select"
-#~ msgstr "_Бірнеше таңдау"
 
 #~ msgid "_Remove"
 #~ msgstr "_Жою"

@@ -323,8 +323,8 @@ msgid "_Reload Library"
 msgstr "ライブラリを再読み込み(_R)"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select (Ctrl+Click)"
-msgstr "複数選択(_M) (Ctrl+Click)"
+msgid "_Multiple Select"
+msgstr "複数選択(_M)"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
