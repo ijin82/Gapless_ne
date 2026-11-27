@@ -39,7 +39,7 @@ namespace G4 {
     private void test_iter1_identity () {
         assert_cmpstr (Config.APP_ID, CompareOperator.EQ, "com.github.gapless_ne.GaplessNeuro");
         assert_cmpstr (Config.CODE_NAME, CompareOperator.EQ, "gapless_ne");
-        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "4.8.4-ne");
+        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "4.8.5-ne");
     }
 
     private void test_iter1_gschema () {
@@ -609,9 +609,13 @@ namespace G4 {
         assert_cmpstr (labels[uris[7]], CompareOperator.EQ, "SKWLKR");
         assert_cmpstr (labels[uris[8]], CompareOperator.EQ, "SKWLKR (2)");
 
-        // Location subtitle for Playlists tab
-        assert_cmpstr (format_playlist_location_subtitle (uris[1]), CompareOperator.EQ, "Rock/fav.m3u");
-        assert_cmpstr (format_playlist_location_subtitle (uris[7]), CompareOperator.EQ, "Music/SKWLKR.m3u");
+        // Location subtitle only for duplicate playlist names on Playlists tab
+        var dup_subs = build_duplicate_playlist_subtitles (uris, titles);
+        assert_null ((string?) dup_subs.lookup (uris[0])); // Unique "Chill" -> no subtitle
+        assert_cmpstr ((string?) dup_subs.lookup (uris[1]), CompareOperator.EQ, "Rock/fav.m3u");
+        assert_cmpstr ((string?) dup_subs.lookup (uris[2]), CompareOperator.EQ, "Jazz/fav.m3u");
+        assert_cmpstr ((string?) dup_subs.lookup (uris[7]), CompareOperator.EQ, "Music/SKWLKR.m3u");
+        assert_cmpstr ((string?) dup_subs.lookup (uris[8]), CompareOperator.EQ, "Music/SKWLKR (2).m3u");
     }
 
     private void test_iter8_mixed_vs_playlists_only_open () {

@@ -8,7 +8,7 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [x] **Application menu launcher:** `Gapless NE` appears in the desktop application menu with the green vinyl icon carrying the **`ne`** badge to the right of the center spindle.
 - [x] **No Desktop shortcut:** Installing via `./build.sh install` does NOT create a `.desktop` file on `~/Desktop`.
 - [x] **Side-by-side coexistence:** Original `Gapless` (`g4music`) and `Gapless NE` (`gapless_ne`) can be installed and launched independently without overwriting each other's settings or playback state.
-- [x] **About dialog:** Main Menu → *About* displays **Gapless Neuro**, version **`4.8.4-ne`**, website `https://gitea.wired-mind.ru/ijin82/Gapless_ne`, and the `ne` icon.
+- [x] **About dialog:** Main Menu → *About* displays **Gapless Neuro**, version **`4.8.5-ne`**, website `https://gitea.wired-mind.ru/ijin82/Gapless_ne`, and the `ne` icon.
 - [x] **Styling & shortcuts:** Dark/Light color scheme switching and *Keyboard Shortcuts* overlay work properly (verifying the updated GResource prefix).
 
 ---

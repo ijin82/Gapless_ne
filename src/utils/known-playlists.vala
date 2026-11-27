@@ -181,6 +181,34 @@ namespace G4 {
         return bname;
     }
 
+    public HashTable<string, string> build_duplicate_playlist_subtitles (string[] uris, HashTable<string, string> raw_titles) {
+        var result = new HashTable<string, string> (str_hash, str_equal);
+        var groups = new HashTable<string, GenericArray<string>> (str_hash, str_equal);
+
+        foreach (var uri in uris) {
+            var title = ((string?) raw_titles.lookup (uri)) ?? get_file_display_name (File.new_for_uri (uri));
+            var key = title.casefold ();
+            var group = (GenericArray<string>?) groups.lookup (key);
+            if (group == null) {
+                var new_group = new GenericArray<string> (2);
+                new_group.add (uri);
+                groups[key] = new_group;
+            } else {
+                ((!)group).add (uri);
+            }
+        }
+
+        groups.foreach ((key, group) => {
+            if (group.length > 1) {
+                foreach (var uri in group) {
+                    result[uri] = format_playlist_location_subtitle (uri);
+                }
+            }
+        });
+
+        return result;
+    }
+
     public HashTable<string, string> build_disambiguated_playlist_labels (string[] uris, HashTable<string, string> raw_titles) {
         var result = new HashTable<string, string> (str_hash, str_equal);
         var groups = new HashTable<string, GenericArray<string>> (str_hash, str_equal);

@@ -44,6 +44,7 @@ namespace G4 {
         private unowned Gtk.Stack stack_view;
 
         private Menu _playlists_menu = new Menu ();
+        private HashTable<string, string> _playlist_subtitles = new HashTable<string, string> (str_hash, str_equal);
 
         private Stack _album_stack = new Stack ();
         private Stack _artist_stack = new Stack ();
@@ -353,10 +354,27 @@ namespace G4 {
                 cell.music = playlist;
                 cell.paintable = _loading_paintable;
                 cell.title = playlist.title;
-                cell.subtitle = format_playlist_location_subtitle (playlist.list_uri);
+                cell.subtitle = ((string?) _playlist_subtitles.lookup (playlist.list_uri)) ?? "";
             });
             bind_music_list_properties (list);
             return list;
+        }
+
+        private void refresh_playlist_subtitles () {
+            var store = _playlist_list.data_store;
+            var count = store.get_n_items ();
+            var uris = new string[count];
+            var titles = new HashTable<string, string> (str_hash, str_equal);
+            for (uint i = 0; i < count; i++) {
+                var p = (Playlist) store.get_item (i);
+                uris[i] = p.list_uri;
+                titles[p.list_uri] = p.title;
+            }
+            var had_dups = _playlist_subtitles.length > 0;
+            _playlist_subtitles = build_duplicate_playlist_subtitles (uris, titles);
+            if (had_dups || _playlist_subtitles.length > 0) {
+                _playlist_list.create_factory ();
+            }
         }
 
         private Gtk.Box create_title_bar (string title, string? icon_name = null, Playlist? plist = null) {
@@ -644,6 +662,7 @@ namespace G4 {
             update_stack_pages (_playlist_stack);
             var text = _("No playlist found in %s").printf (get_display_name (_app.music_folder));
             _library.overwrite_playlists_to (_playlist_list.data_store);
+            refresh_playlist_subtitles ();
             _playlist_list.set_empty_text (text);
             _updating_store = false;
         }
@@ -689,6 +708,7 @@ namespace G4 {
             uint position = -1;
             merge_items_to_store (_playlist_list.data_store, arr, ref position);
             sort_music_store (_playlist_list.data_store, SortMode.TITLE);
+            refresh_playlist_subtitles ();
             rebuild_playlists_menu ();
         }
 
@@ -798,6 +818,7 @@ namespace G4 {
                 update_stack_pages (_playlist_stack);
                 var text = _("No playlist found in %s").printf (get_display_name (_app.music_folder));
                 _library.overwrite_playlists_to (_playlist_list.data_store);
+                refresh_playlist_subtitles ();
                 _playlist_list.set_empty_text (text);
             }
             _updating_store = false;
