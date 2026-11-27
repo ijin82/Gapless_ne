@@ -71,7 +71,9 @@ namespace G4 {
             }
 
             if (editable && node is Playlist) {
-                setup_empty_area_menu ();
+                setup_empty_area_menu (_("Add _Files…"), ACTION_WIN + ACTION_ADD_FILES);
+            } else if (item_type == typeof (Playlist)) {
+                setup_empty_area_menu (_("_New Playlist"), ACTION_APP + ACTION_NEW_PLAYLIST);
             }
 
             if (selectable) {
@@ -819,7 +821,7 @@ namespace G4 {
             base.dispose ();
         }
 
-        private void setup_empty_area_menu () {
+        private void setup_empty_area_menu (string label, string action) {
             var gesture = new Gtk.GestureClick ();
             gesture.button = Gdk.BUTTON_SECONDARY;
             gesture.pressed.connect ((n_press, x, y) => {
@@ -839,7 +841,7 @@ namespace G4 {
 
                 _empty_popover?.unparent ();
                 var menu = new Menu ();
-                menu.append (_("Add _Files…"), ACTION_WIN + ACTION_ADD_FILES);
+                menu.append (label, action);
                 var popover = create_popover_menu (menu, px, py);
                 popover.set_parent (this);
                 _empty_popover = popover;

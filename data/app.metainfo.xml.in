@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="5.0.22-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Added a right-click context menu with "New Playlist" on empty space in the Playlists overview.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.0.21-ne" date="2026-11-27">
             <description translate="no">
                 <ul>
