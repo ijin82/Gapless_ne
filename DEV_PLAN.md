@@ -47,20 +47,14 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 ---
 
-## Iteration 2 — Known Playlists Storage & Empty Playlist Support
+## Iteration 2 — Known Playlists Storage & Empty Playlist Support (Completed)
 **Goal:** Persist a list of known playlists in GSettings, load them reliably (even if stored outside `music-dir`), and support empty playlists without dropping them.
 
 **Changes:**
-1. `data/app.gschema.xml`: add `known-playlists` key (`type="as"`, default `[]`, summary `"Known playlist file URIs"`).
-2. `src/utils/music-loader.vala` & `src/utils/music-library.vala`:
-   - Allow loading valid empty playlist files (remove `uris.length > 0` rejection when the file is a valid playlist).
-   - Add helper to load/register external playlists listed in `known-playlists` at startup so they appear in `MusicLibrary` even if outside `music-dir`.
-   - Gracefully handle missing/moved playlist files (do not crash; allow removing stale entries).
-3. `src/ui/store-panel.vala`:
-   - Do not auto-pop an open `Playlist` stack page when its item count reaches 0 (`update_stack_pages`), so users can clear or create empty playlists safely.
-4. `src/application.vala`:
-   - Add `known_playlists` management methods: `remember_playlist (string uri)`, `forget_playlist (string uri)`, `get_known_playlists ()`, `delete_playlist_file_async (string uri)`.
-   - Automatically remember any playlist when opened, created, saved, or loaded from CLI/drag-and-drop (**req 0.1**).
+- [x] `data/app.gschema.xml`: add `known-playlists` key (`type="as"`, default `[]`, summary `"Known playlist file URIs"`).
+- [x] `src/utils/music-loader.vala`: allow loading valid empty playlists (`name != null`), add `load_known_playlists_async` to load known playlists stored outside `music-dir` and gracefully skip missing files.
+- [x] `src/ui/store-panel.vala`: keep open `Playlist` stack pages even when track count is 0 (only pop if removed from library), and auto-remember playlists on open.
+- [x] `src/application.vala`: add `known_playlists_changed` signal, `get_known_playlists`, `is_known_playlist`, `remember_playlist`, `forget_playlist`, `delete_playlist_file_async`, `get_default_playlist_dir`, and auto-remember on save/rename/open (**req 0.1**).
 
 **Verification:**
 - `./build.sh test` passes (especially `Validate schema file`).

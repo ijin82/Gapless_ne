@@ -94,6 +94,10 @@
     <key name="recent-playlist" type="s">
       <default>''</default>
     </key>
+    <key name="known-playlists" type="as">
+      <default>[]</default>
+      <summary>Known playlist file URIs</summary>
+    </key>
     <key name="volume" type="d">
       <default>1</default>
     </key>

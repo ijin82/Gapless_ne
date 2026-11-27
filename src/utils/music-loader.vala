@@ -285,7 +285,7 @@ namespace G4 {
                 if (file.is_native ()) {
                     var uris = new GenericArray<string> (1024);
                     var name = load_playlist_file (file, uris);
-                    if (name != null && uris.length > 0) {
+                    if (name != null) {
                         var playlist = new Playlist ((!)name, file.get_uri ());
                         uris.foreach ((uri) => add_music_file (File.new_for_uri (uri), playlist.items));
                         playlists.add (playlist);
@@ -294,6 +294,42 @@ namespace G4 {
                     }
                 }
             }
+        }
+
+        public async uint load_known_playlists_async (owned string[] uris) {
+            if (uris.length == 0)
+                return 0;
+
+            return yield run_async<uint> (() => {
+                var list_files = new GenericArray<File> (uris.length);
+                foreach (var uri in uris) {
+                    if (uri.length == 0 || _library.get_playlist (uri) != null)
+                        continue;
+                    var file = File.new_for_uri (uri);
+                    if (file.is_native () && file.query_exists ()) {
+                        list_files.add (file);
+                    }
+                }
+                if (list_files.length == 0)
+                    return 0;
+
+                var musics = new GenericArray<Music> (256);
+                var playlists = new GenericArray<Playlist> (list_files.length);
+                load_playlists (musics, list_files, playlists, true);
+                if (musics.length > 0)
+                    load_tags_in_threads (musics);
+
+                foreach (var playlist in playlists) {
+                    unowned var items = playlist.items;
+                    for (var i = items.length - 1; i >= 0; i--) {
+                        var music = items[i];
+                        items[i] = _tag_cache[music.uri] ?? music;
+                    }
+                    playlist.set_cover_uri ();
+                    _library.add_playlist (playlist);
+                }
+                return playlists.length;
+            });
         }
 
         private void load_tags_in_threads (GenericArray<Music> musics) {

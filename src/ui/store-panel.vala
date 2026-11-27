@@ -407,6 +407,9 @@ namespace G4 {
             var album_mode = album != null;
             var artist_mode = artist != null;
             var playlist_mode = album is Playlist;
+            if (playlist_mode && (((Playlist) album).list_uri.length > 0)) {
+                _app.remember_playlist (((Playlist) album).list_uri);
+            }
             var mlist = album_mode ? create_music_list ((!)album, artist_mode) : create_album_list (artist);
             mlist.update_store ();
 
@@ -505,6 +508,8 @@ namespace G4 {
                         album = _library.get_album ((!)al);
                     } else if (pl != null) {
                         album = _library.get_playlist ((!)pl);
+                        if (album != null)
+                            _app.remember_playlist ((!)pl);
                     }
                     if (album != null && stack.get_child_by_name (((!)album).album_key) == null) {
                         if ((stack.visible_child as MusicList)?.playable ?? false)
@@ -693,8 +698,15 @@ namespace G4 {
             var children = stack.get_children ();
             for (var i = children.length - 1; i >= 0; i--) {
                 var mlist = (MusicList) children[i];
-                if (mlist.music_node != null && mlist.update_store () == 0)
+                var node = mlist.music_node;
+                if (node is Playlist) {
+                    var plist = (Playlist) node;
+                    mlist.update_store ();
+                    if (plist.list_uri.length > 0 && _library.get_playlist (plist.list_uri) == null)
+                        pop_page_without_animation (stack);
+                } else if (node != null && mlist.update_store () == 0) {
                     pop_page_without_animation (stack);
+                }
             }
         }
 

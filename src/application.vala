@@ -23,6 +23,7 @@ namespace G4 {
         private bool _window_inited = false;
 
         public signal void index_changed (int index, uint size);
+        public signal void known_playlists_changed ();
         public signal void music_changed (Music? music);
         public signal void music_cover_parsed (Music music, Gdk.Pixbuf? cover, string? cover_uri);
         public signal void music_library_changed (bool external);
@@ -342,11 +343,96 @@ namespace G4 {
                 }
                 return ret;
             });
-            if (saved)
+            if (saved) {
+                if (playlist.list_uri.length > 0)
+                    remember_playlist (playlist.list_uri);
                 playlist_added (_loader.library.add_playlist (playlist));
-            else
+            } else {
                 Window.get_default ()?.show_toast (_("Save playlist failed"));
+            }
             return saved;
+        }
+
+        public string[] get_known_playlists () {
+            return _settings.get_strv ("known-playlists");
+        }
+
+        public bool is_known_playlist (string uri) {
+            if (uri.length == 0)
+                return false;
+            var known = _settings.get_strv ("known-playlists");
+            foreach (var item in known) {
+                if (item == uri)
+                    return true;
+            }
+            return false;
+        }
+
+        public bool remember_playlist (string uri) {
+            if (uri.length == 0 || uri == get_playing_list_file ().get_uri ())
+                return false;
+
+            var known = _settings.get_strv ("known-playlists");
+            foreach (var item in known) {
+                if (item == uri)
+                    return false;
+            }
+            var arr = new GenericArray<string> (known.length + 1);
+            foreach (var item in known) {
+                arr.add (item);
+            }
+            arr.add (uri);
+            _settings.set_strv ("known-playlists", arr.data);
+            known_playlists_changed ();
+            return true;
+        }
+
+        public bool forget_playlist (string uri) {
+            if (uri.length == 0)
+                return false;
+
+            var known = _settings.get_strv ("known-playlists");
+            var arr = new GenericArray<string> (known.length);
+            var removed = false;
+            foreach (var item in known) {
+                if (item == uri)
+                    removed = true;
+                else
+                    arr.add (item);
+            }
+            if (removed) {
+                _settings.set_strv ("known-playlists", arr.data);
+                known_playlists_changed ();
+            }
+            return removed;
+        }
+
+        public async bool delete_playlist_file_async (string uri) {
+            if (uri.length == 0)
+                return false;
+
+            var deleted = false;
+            var portal = _actions?.portal ?? new Portal ();
+            try {
+                deleted = yield portal.trash_file_async (uri);
+            } catch (Error e) {
+                Window.get_default ()?.show_toast (e.message);
+            }
+            if (deleted) {
+                forget_playlist (uri);
+                yield _loader.on_file_removed (File.new_for_uri (uri));
+            }
+            return deleted;
+        }
+
+        public File get_default_playlist_dir () {
+            var music_dir = (string?) Environment.get_user_special_dir (UserDirectory.MUSIC);
+            if (music_dir != null && ((!)music_dir).length > 0) {
+                var dir = File.new_for_path ((!)music_dir);
+                if (dir.query_exists ())
+                    return dir;
+            }
+            return File.new_for_path (Environment.get_home_dir ());
         }
 
         public int insert_after_current (Playlist playlist) {
@@ -378,6 +464,9 @@ namespace G4 {
             var files = new File[] { File.new_for_uri (music_folder) };
             var musics = new GenericArray<Music> (4096);
             yield _loader.load_files_async (files, musics, false, false, _sort_mode);
+            var loaded_known = yield _loader.load_known_playlists_async (get_known_playlists ());
+            if (loaded_known > 0)
+                known_playlists_changed ();
             _store_external_changed = true;
             if (_music_queue.get_n_items () == 0) {
                 _music_queue.splice (0, _music_queue.get_n_items (), (Object[]) musics.data);
@@ -394,6 +483,13 @@ namespace G4 {
         public async bool open_files_async (File[] files, uint position = -1, bool play_now = false) {
             var playlist = new Playlist ("");
             yield _loader.load_files_async (files, playlist.items);
+            var playing_uri = get_playing_list_file ().get_uri ();
+            foreach (var file in files) {
+                var uri = file.get_uri ();
+                if (uri != playing_uri && _loader.library.get_playlist (uri) != null) {
+                    remember_playlist (uri);
+                }
+            }
             return playlist.length > 0 && insert_to_queue (playlist, position, play_now || _current_music == null);
         }
 
@@ -444,7 +540,10 @@ namespace G4 {
             var saved = yield run_async<bool> (() => save_playlist_file (file, uris, title));
             if (saved) {
                 playlist.set_title (title);
+                if (playlist.list_uri.length > 0)
+                    remember_playlist (playlist.list_uri);
                 playlist_added (_loader.library.add_playlist (playlist));
+                known_playlists_changed ();
             }
             return saved;
         }
