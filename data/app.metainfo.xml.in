@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="4.8.1-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Always open the playlists list root view when clicking the Playlists icon in the top/bottom switcher.</li>
+                </ul>
+            </description>
+        </release>
         <release version="4.8.0-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

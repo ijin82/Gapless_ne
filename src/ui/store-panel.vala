@@ -117,6 +117,7 @@ namespace G4 {
             top_revealer.child = _switcher_top;
             _switcher_top.stack = stack_view;
             fix_switcher_style (_switcher_top);
+            attach_playlists_switcher_click (_switcher_top);
             header_bar.pack_end (top_revealer);
 
             var btm_revealer = new Gtk.Revealer ();
@@ -130,6 +131,7 @@ namespace G4 {
             _switcher_btm.margin_end = 6;
             _switcher_btm.stack = stack_view;
             fix_switcher_style (_switcher_btm);
+            attach_playlists_switcher_click (_switcher_btm);
 
             app.known_playlists_changed.connect (rebuild_playlists_menu);
             app.music_changed.connect (on_music_changed);
@@ -577,6 +579,28 @@ namespace G4 {
                 stack_view.visible_child = _main_list;
             else
                 set_to_current_music ();
+        }
+
+        public void open_playlists_list () {
+            while (_playlist_stack.visible_child != _playlist_list) {
+                _playlist_stack.pop ();
+            }
+            if (stack_view.visible_child != _playlist_stack.widget) {
+                stack_view.visible_child = _playlist_stack.widget;
+            }
+        }
+
+        private void attach_playlists_switcher_click (Gtk.StackSwitcher switcher) {
+            var playlist_btn = switcher.get_last_child ();
+            if (playlist_btn != null) {
+                var gesture = new Gtk.GestureClick ();
+                gesture.button = Gdk.BUTTON_PRIMARY;
+                gesture.propagation_phase = Gtk.PropagationPhase.CAPTURE;
+                gesture.pressed.connect ((n_press, x, y) => {
+                    open_playlists_list ();
+                });
+                ((!)playlist_btn).add_controller (gesture);
+            }
         }
 
         private void on_music_changed (Music? music) {

@@ -8,7 +8,7 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Application menu launcher:** `Gapless NE` appears in the desktop application menu with the green vinyl icon carrying the **`ne`** badge to the right of the center spindle.
 - [ ] **No Desktop shortcut:** Installing via `./build.sh install` does NOT create a `.desktop` file on `~/Desktop`.
 - [ ] **Side-by-side coexistence:** Original `Gapless` (`g4music`) and `Gapless NE` (`gapless_ne`) can be installed and launched independently without overwriting each other's settings or playback state.
-- [ ] **About dialog:** Main Menu → *About* displays **Gapless Neuro**, version **`4.8.0-ne`**, and the `ne` icon.
+- [ ] **About dialog:** Main Menu → *About* displays **Gapless Neuro**, version **`4.8.1-ne`**, and the `ne` icon.
 - [ ] **Styling & shortcuts:** Dark/Light color scheme switching and *Keyboard Shortcuts* overlay work properly (verifying the updated GResource prefix).
 
 ---
@@ -92,3 +92,4 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Multiple playlists-only open:** Drag-and-drop (or open via CLI) 2+ `.m3u`/`.pls` files (with no audio files) → their tracks merge into a single deduplicated playing queue, a toast `"Opened N playlists (M tracks)"` appears, and all opened playlists are remembered in `known-playlists`.
 - [ ] **Symlink / alternate path deduplication:** Open the same `.m3u` file directly and via a symlink in another directory → it appears only once in Hamburger → *Playlists* and *Manage Known Playlists…*.
 - [ ] **Duplicate playlist names disambiguation:** Remember two different `.m3u` files with the same title (e.g. `Rock/fav.m3u` and `Jazz/fav.m3u` both titled `Favorites`) → Hamburger → *Playlists* and *Add to Known Playlist* display `Favorites (Rock)` and `Favorites (Jazz)`, while uniquely named playlists show no path suffix.
+- [ ] **Playlists switcher icon always opens playlists list:** Open a specific playlist (either via the *Playlists* tab or Hamburger → *Playlists*), then click the **Playlists** icon in the top (or bottom) navigation bar (both while inside the playlist and after visiting another tab) → it always returns to the root list of all playlists.
