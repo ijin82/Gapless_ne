@@ -1,10 +1,10 @@
 project(
-  'g4music', [ 'vala', 'c' ],
-  version: '4.6.2',
+  'gapless_ne', [ 'vala', 'c' ],
+  version: '4.6.2-ne.1',
   license: 'GPL3'
 )
 
-app_id = 'com.github.neithern.' + meson.project_name()
+app_id = 'com.github.gapless_ne.GaplessNeuro'
 version = meson.project_version()
 
 gnome = import('gnome')

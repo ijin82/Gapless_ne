@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
     <id>@app_id@</id>
-    <name>Gapless</name>
+    <name>Gapless Neuro</name>
     <metadata_license>CC0-1.0</metadata_license>
     <project_license>GPL-3.0-or-later</project_license>
     <summary>Play your music elegantly</summary>
@@ -18,10 +18,10 @@
     <launchable type="desktop-id">@app_id@.desktop</launchable>
     <provides>@app_id@.desktop</provides>
     <content_rating type="oars-1.1"/>
-    <translation type="gettext">g4music</translation>
+    <translation type="gettext">gapless_ne</translation>
 
     <description>
-      	<p>Gapless (AKA: G4Music) is a light weight music player written in GTK4, focuses on large music collection.</p>
+      	<p>Gapless Neuro (Gapless_ne) is a fork of Gapless (G4Music) v4.6.2, a lightweight GTK4 music player focused on large music collections with extended playlist management.</p>
         <p>Features</p>
         <ul>
         <li>Supports most music file types, Samba and any other remote protocols (depends on GIO and GStreamer).</li>
@@ -65,6 +65,14 @@
     </screenshots>
 
     <releases>
+        <release version="4.6.2-ne.1" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Forked from Gapless v4.6.2 as Gapless_ne (Gapless Neuro) with isolated application ID.</li>
+                <li>Added "ne" badge to the application icon.</li>
+                </ul>
+            </description>
+        </release>
         <release version="4.6.2" date="2026-6-27">
             <description translate="no">
                 <ul>

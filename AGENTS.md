@@ -1,0 +1,86 @@
+# AGENTS.md — Gapless_ne (Gapless Neuro)
+
+This document defines the architecture, coding standards, and workflow rules for contributors and AI coding agents working on **Gapless_ne (Gapless Neuro)**, a fork of [Gapless (G4Music)](https://gitlab.gnome.org/neithern/g4music) v4.6.2.
+
+---
+
+## 1. Language & Documentation Policy
+
+- **All code, identifiers, comments, UI source strings (`_("...")`), GSettings summaries, commit messages, and technical documentation in the repository MUST be written in English.**
+- Localization belongs strictly in `po/*.po` files. Wrap every user-visible string in `_("...")` (in `.vala`) or set `translatable="yes"` (in `.ui`).
+- Whenever you add a new `.vala` or `.ui` file containing translatable strings, register it in both `src/meson.build` and `po/POTFILES.in`.
+
+---
+
+## 2. Architecture & Module Boundaries
+
+Keep changes cleanly separated along the existing module boundaries:
+
+- **`src/utils/`** — Pure domain models (`Music`, `Album`, `Artist`, `Playlist`, `MusicLibrary`), playlist I/O (`playlist-file.vala`), caches (`tag-cache.vala`, `dir-cache.vala`, `cover-cache.vala`), `MusicLoader`, MPRIS, and XDG Portals.
+  - **Rule:** Do NOT introduce GTK widget dependencies into `src/utils/`.
+- **`src/ui/`** — GTK4 / Libadwaita widgets, views, and dialogs (`Window`, `StorePanel`, `MusicList`, `PlayPanel`, `PlaylistDialog`, `Dialogs`).
+- **`src/gtk/`** — GTK `.ui` XML templates and `style.css` (all resources must be listed in `src/gresource.xml`).
+- **`src/gst/`** — GStreamer playback (`gst-player.vala`), tag parsing, and peak calculation.
+- **`src/application.vala` & `src/action-handles.vala`** — Application lifecycle, playback queue, GSettings bindings, `GAction` entries, and keyboard accelerators.
+- **`data/app.gschema.xml`** — All persistent application settings.
+  - **Rule:** Use GSettings for persistent configuration (including known playlists, UI state, preferences). Do NOT invent ad-hoc JSON/INI config files.
+
+### Reuse Existing Playlist Infrastructure
+Before adding new playlist helpers, reuse and extend the existing abstractions:
+- `Playlist` and `MusicLibrary` in `src/utils/music-library.vala`
+- `load_playlist_file`, `save_playlist_file`, `is_playlist_file` in `src/utils/playlist-file.vala`
+- `to_playlist`, `merge_items_to_store`, `remove_items_from_store` in `src/utils/music-library.vala`
+- `PlaylistDialog` in `src/ui/playlist-dialog.vala`
+- `show_alert_dialog`, `show_save_file_dialog` in `src/ui/dialogs.vala`
+
+---
+
+## 3. Vala & GTK4 Coding Conventions
+
+Follow the existing codebase style so new code blends seamlessly:
+
+- **Namespace:** Everything lives under `namespace G4 { ... }`.
+- **Formatting:**
+  - 4 spaces for indentation (no tabs).
+  - K&R brace style (`if (...) {`).
+  - Space before opening parenthesis in declarations and calls: `public void do_something (string arg)`.
+  - Private fields are prefixed with an underscore: `_app`, `_library`, `_music_queue`.
+  - Keep methods concise and cohesive; avoid monolithic handlers.
+- **Strict Null Safety:**
+  - `meson.build` compiles with `--enable-experimental-non-null`.
+  - Always declare nullable types explicitly (`Type?`), guard before dereferencing (`(!)` only after null check), and prefer null-coalescing (`??`) and safe navigation (`?.`).
+- **GTK / Adw Version Guards:**
+  - Preserve existing preprocessor guards (`#if GTK_4_10`, `#if GTK_4_12`, `#if ADW_1_5`, `#if ADW_1_6`, `#if VALA_56_10`) when using version-specific APIs.
+- **Threading & Async:**
+  - Never block the GTK main loop with filesystem I/O or playlist parsing/saving. Use `run_async<T>` / `run_void_async` from `src/utils/async-task.vala` or GIO `*_async` APIs.
+  - Perform all GTK widget mutations on the main thread (`Idle.add` / `run_idle_once`).
+- **Widget & Signal Lifecycle:**
+  - Disconnect application-level signal handlers when dialogs or dynamic views close (see `PlaylistDialog.closed ()`).
+  - Avoid reference cycles in GTK4 event controllers and `DragSource` closures (follow the `find_ancestry_with_type` pattern in `src/ui/music-list.vala`).
+- **Destructive Actions:**
+  - Always distinguish clearly between *removing from a list / forgetting from config* vs. *deleting a file on disk*.
+  - Deleting a playlist file MUST NEVER delete the audio files referenced inside it, and MUST ask for user confirmation (and prefer moving to Trash via `Portal.trash_file_async` or explicit file deletion with clear wording).
+
+---
+
+## 4. Build, Test & Verification Workflow
+
+Use the repository build script `./build.sh`:
+
+```bash
+./build.sh build      # Configure (if needed) and compile debug build + local GSettings schema
+./build.sh release    # Configure and compile release build
+./build.sh test       # Compile and run Meson test suite (desktop, gschema, appstream)
+./build.sh run        # Build and launch locally using compiled build/data GSettings schema
+./build.sh install    # Build release and install locally into ~/.local (bin, desktop, icons, schemas) + Desktop shortcut
+./build.sh clean      # Remove the build/ directory
+```
+
+### Mandatory Checks & Release Workflow After Every Iteration
+1. Code compiles cleanly with `./build.sh build` (zero Vala errors; do not introduce new Vala warnings).
+2. `./build.sh test` passes all checks (`Validate desktop file`, `Validate schema file`, `Validate appstream file`).
+3. If `data/app.gschema.xml` was modified, verify schema compilation and test locally.
+4. Follow `DEV_PLAN.md` strictly: complete one iteration, run build/tests, verify behavior, fix any issues, and only then proceed to the next iteration.
+5. **After completing each iteration:**
+   - Create a clean git commit in English describing the iteration changes.
+   - Immediately build and install the **release** build into the user's local system (`./build.sh install`, installing `~/.local/bin/gapless_ne`, local icons/schemas, and the desktop launcher) so the user can test right away alongside the original Gapless installation.

@@ -1,7 +1,10 @@
 <img align="left" alt="Project logo" src="data/icons/hicolor/scalable/apps/app.svg" />
 
-# Gapless
-Play your music elegantly.
+# Gapless_ne (Gapless Neuro)
+Play your music elegantly — with extended playlist management.
+
+> [!NOTE]
+> **Gapless_ne (Gapless Neuro)** is a fork of the original [Gapless (G4Music)](https://gitlab.gnome.org/neithern/g4music) project, forked from **v4.6.2** (commit `697adc7`), with the goal of extending playlist management, multi-selection, and fast playlist switching.
 
 <img src="https://gitlab.gnome.org/neithern/screenshots/-/raw/main/g4music/window.png" width="1134"/>
 <img src="https://gitlab.gnome.org/neithern/screenshots/-/raw/main/g4music/albums.png" width="1134"/>
@@ -25,14 +28,6 @@ Gapless (AKA: G4Music) is a light weight music player written in GTK4, focuses o
 - Supports specified audio sink.
 - Supports MPRIS control.
 
-## Install from Flathub
-<a href="https://flathub.org/apps/com.github.neithern.g4music">
-<img src="https://flathub.org/assets/badges/flathub-badge-en.png" width="240"/></a>
-
-## Install from Snapcraft (unofficial)
-<a href="https://snapcraft.io/g4music">
-<img alt="Get it from the Snap Store" src="https://camo.githubusercontent.com/ab077b20ad9938c23fbdac223ab101df5ed27329bbadbe7f98bfd62d5808f0a7/68747470733a2f2f736e617063726166742e696f2f7374617469632f696d616765732f6261646765732f656e2f736e61702d73746f72652d626c61636b2e737667" data-canonical-src="https://snapcraft.io/static/images/badges/en/snap-store-black.svg" width="240" style="max-width: 100%;"> 
-
 ## FreeBSD Dependencies
 
 ```bash
@@ -42,9 +37,18 @@ pkg install vala meson libadwaita gstreamer1-plugins-all gettext gtk4
 ## How to build 
 It is written in Vala, simple and clean code, with few third-party dependencies:
 
-1. Clone the code from gitlab.
-2. Install vala, develop packages of gtk4, libadwaita, gstreamer.
-3. Run in the project directory:
+1. Clone the repository.
+2. Install vala and development packages of gtk4, libadwaita, gstreamer.
+3. Use the included build script:
+
+    ```bash
+    ./build.sh build    # Debug build
+    ./build.sh test     # Run validation tests
+    ./build.sh run      # Build and run locally with local GSettings schemas
+    ./build.sh install  # Release build and install
+    ```
+
+   Or run Meson directly:
 
     `meson setup build --buildtype=release`
 
