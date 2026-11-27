@@ -37,12 +37,69 @@ Gapless (AKA: G4Music) is a light weight music player written in GTK4, focuses o
 - Supports specified audio sink.
 - Supports MPRIS control.
 
-## How to build
+## Installation (Prebuilt Release Archive)
 
-It is written in Vala, simple and clean code, with few third-party dependencies:
+If you downloaded a prebuilt release tarball (`gapless_ne-v*-linux-x86_64.tar.gz`) and do not want to compile anything:
+
+```bash
+tar -xzf gapless_ne-v*-linux-x86_64.tar.gz
+cd gapless_ne-v*-linux-x86_64
+./install.sh local     # Install for the current user (~/.local, no root)
+# or:
+sudo ./install.sh system   # Install system-wide (/usr)
+```
+
+### Runtime Dependencies (Prebuilt Binary)
+No compilers, Meson, Vala, or `-devel`/`-dev` packages are required. You only need standard desktop runtime libraries (`x86_64`, `glibc >= 2.34`, `GTK >= 4.12`, `Libadwaita >= 1.6`), GStreamer audio plugins, and `glib-compile-schemas`:
+
+- **ALT Linux:**
+  ```bash
+  sudo apt-get install libgtk4 libadwaita glib2 gstreamer1.0 gst-plugins-base1.0 gst-plugins-good1.0 gst-plugins-bad1.0 gst-plugins-ugly1.0 gst-libav
+  ```
+- **Ubuntu / Debian (24.04+ / Debian 13+):**
+  ```bash
+  sudo apt install libgtk-4-1 libadwaita-1-0 libglib2.0-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
+  ```
+- **Fedora:**
+  ```bash
+  sudo dnf install gtk4 libadwaita glib2 gstreamer1 gstreamer1-plugins-base gstreamer1-plugins-good gstreamer1-plugins-bad-free
+  ```
+- **Arch Linux:**
+  ```bash
+  sudo pacman -S gtk4 libadwaita gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav
+  ```
+
+> [!TIP]
+> On older distributions with GTK `< 4.12` or Libadwaita `< 1.6` (e.g. Ubuntu 22.04), build from source instead — compile-time version guards automatically adapt to older library versions.
+
+## How to Build from Source
+
+It is written in Vala, simple and clean code, with few third-party dependencies.
+
+### Build Dependencies
+In addition to the runtime libraries above, building from source requires `meson`, `ninja`, `valac`, a C compiler (`gcc`/`clang`), `gettext`, and development headers for GTK4, Libadwaita, and GStreamer (`gstreamer-1.0`, `gstreamer-tag-1.0`):
+
+- **ALT Linux:**
+  ```bash
+  sudo apt-get install meson ninja-build vala gcc gettext-tools libgtk4-devel libadwaita-devel gstreamer1.0-devel gst-plugins-base1.0-devel
+  ```
+- **Ubuntu / Debian:**
+  ```bash
+  sudo apt install meson ninja-build valac gcc gettext libgtk-4-dev libadwaita-1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+  ```
+- **Fedora:**
+  ```bash
+  sudo dnf install meson ninja-build vala gcc gettext gtk4-devel libadwaita-devel gstreamer1-devel gstreamer1-plugins-base-devel
+  ```
+- **Arch Linux:**
+  ```bash
+  sudo pacman -S meson ninja vala gcc gettext gtk4 libadwaita gstreamer gst-plugins-base-libs
+  ```
+
+### Build & Install Commands
 
 1. Clone the repository.
-2. Install vala and development packages of gtk4, libadwaita, gstreamer.
+2. Install the build dependencies listed above.
 3. Use the included build script:
 
     ```bash
@@ -56,6 +113,7 @@ It is written in Vala, simple and clean code, with few third-party dependencies:
 
    Or run Meson directly:
 
-    `meson setup build --buildtype=release`
-
-    `meson install -C build`
+    ```bash
+    meson setup build --buildtype=release
+    meson install -C build
+    ```
