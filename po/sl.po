@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/neithern/g4music/issues\n"
-"POT-Creation-Date: 2024-10-11 01:38+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 19:16+0200\n"
 "PO-Revision-Date: 2024-10-11 14:31+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <gnome-si@googlegroups.com>\n"
@@ -15,15 +15,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || "
-"n%100==4 ? 3 : 0);\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
+"%100==4 ? 3 : 0);\n"
 "X-Generator: Poedit 2.2.1\n"
 "X-Poedit-SourceCharset: ISO-8859-1\n"
 
-#: data/app.desktop.in:3 data/app.metainfo.xml.in:4 src/application.vala:277
-#: src/main.vala:24
-msgid "Gapless"
-msgstr "Brez vrzeli"
+#: data/app.desktop.in:3
+msgid "Gapless NE"
+msgstr "Gapless NE"
 
 #: data/app.desktop.in:4
 msgid "Music Player"
@@ -37,13 +36,16 @@ msgstr "Elegantno predvajajte glasbo"
 msgid "music;sound;player;media;audio;playlist;"
 msgstr "glasba;zvok;predvajalnik;medij;avdio;seznam predvajanja;"
 
+#: data/app.metainfo.xml.in:4 src/application.vala:276 src/main.vala:24
+msgid "Gapless Neuro"
+msgstr "Gapless Neuro"
+
 #: data/app.metainfo.xml.in:24
 msgid ""
-"Gapless (AKA: G4Music) is a light weight music player written in GTK4, "
-"focuses on large music collection."
-msgstr ""
-"Brez vrzeli (AKA: G4Music) je lahek glasbeni predvajalnik, napisan v GTK4, "
-"ki se osredotoča na veliko glasbeno zbirko."
+"Gapless Neuro (Gapless_ne) is a fork of Gapless (G4Music) v4.6.2, a "
+"lightweight GTK4 music player focused on large music collections with "
+"extended playlist management."
+msgstr "Gapless Neuro (Gapless_ne) je izpeljanka programa Gapless (G4Music) v4.6.2, lahkega predvajalnika glasbe v GTK4 za velike zbirke z razširjenim upravljanjem seznamov predvajanja."
 
 #: data/app.metainfo.xml.in:25
 msgid "Features"
@@ -212,8 +214,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr "Shrani seznam"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:629
-#: src/ui/store-panel.vala:421
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:775
+#: src/ui/store-panel.vala:434
 msgid "Back"
 msgstr "Nazaj"
 
@@ -237,7 +239,7 @@ msgstr "Mrežni pogled za izvajalce/albume"
 msgid "Single click to activate item"
 msgstr "En klik za aktiviranje elementa"
 
-#: src/gtk/preferences.ui:56 src/application.vala:425
+#: src/gtk/preferences.ui:56 src/application.vala:527
 msgid "Keep playing after window closed"
 msgstr "Nadaljuj s predvajanjem po zaprtju okna"
 
@@ -289,181 +291,296 @@ msgstr "Normaliziraj glasnost s funkcijo ReplayGain"
 msgid "Prefer audio sink of GStreamer"
 msgstr "Prednost naj ima zvočni odtok GStreamer"
 
-#: src/gtk/store-panel.ui:22
+#: src/gtk/store-panel.ui:23
 msgid "Main Menu"
 msgstr "Glavni meni"
 
-#: src/gtk/store-panel.ui:29 src/ui/playlist-dialog.vala:36
+#: src/gtk/store-panel.ui:30 src/ui/playlist-dialog.vala:36
 msgid "Search"
 msgstr "Iskanje"
 
-#: src/gtk/store-panel.ui:39
+#: src/gtk/store-panel.ui:40
 msgid "Sort By"
 msgstr "Razvrsti po"
 
-#: src/gtk/store-panel.ui:70
+#: src/gtk/store-panel.ui:71
 msgid "_Color Scheme"
 msgstr "_Barvna shema"
 
-#: src/gtk/store-panel.ui:72
+#: src/gtk/store-panel.ui:73
 msgid "_System"
 msgstr "S_istemska"
 
-#: src/gtk/store-panel.ui:77
+#: src/gtk/store-panel.ui:78
 msgid "_Light"
 msgstr "_Svetla"
 
-#: src/gtk/store-panel.ui:82
+#: src/gtk/store-panel.ui:83
 msgid "_Dark"
 msgstr "_Temna"
 
-#: src/gtk/store-panel.ui:89
+#: src/gtk/store-panel.ui:90
 msgid "_Reload Library"
 msgstr "Znova naloži _knjižnico"
 
-#: src/gtk/store-panel.ui:93
+#: src/gtk/store-panel.ui:94
 msgid "_Multiple Select"
 msgstr "_Večdelni izbor"
 
-#: src/gtk/store-panel.ui:97
+#: src/gtk/store-panel.ui:98
 msgid "_Save List"
 msgstr "_Shrani seznam"
 
-#: src/gtk/store-panel.ui:103
+#: src/gtk/store-panel.ui:104
 msgid "_Preferences"
 msgstr "_Možnosti"
 
-#: src/gtk/store-panel.ui:107
+#: src/gtk/store-panel.ui:108
 msgid "_Keyboard Shortcuts"
 msgstr "_Tipkovne bližnjice"
 
-#: src/gtk/store-panel.ui:111
+#: src/gtk/store-panel.ui:112
 msgid "_About"
 msgstr "_O programu"
 
-#: src/gtk/store-panel.ui:120 src/ui/preferences.vala:66
+#: src/gtk/store-panel.ui:121 src/ui/preferences.vala:66
 msgid "Album"
 msgstr "Album"
 
-#: src/gtk/store-panel.ui:125
+#: src/gtk/store-panel.ui:126
 msgid "Artist"
 msgstr "Izvajalec"
 
-#: src/gtk/store-panel.ui:130
+#: src/gtk/store-panel.ui:131
 msgid "Artist/Album"
 msgstr "Izvajalec/album"
 
-#: src/gtk/store-panel.ui:135
+#: src/gtk/store-panel.ui:136
 msgid "Title"
 msgstr "Naslov"
 
-#: src/gtk/store-panel.ui:140
+#: src/gtk/store-panel.ui:141
 msgid "Recent"
 msgstr "Nedavno"
 
-#: src/gtk/store-panel.ui:145
+#: src/gtk/store-panel.ui:146
 msgid "Shuffle"
 msgstr "Premešaj"
 
-#: src/action-handles.vala:114
+#: src/action-handles.vala:127
 msgid "Image Files"
 msgstr "Slikovne datoteke"
 
-#: src/action-handles.vala:121
+#: src/action-handles.vala:134
 msgid "Export cover successfully"
 msgstr "Izvoz ovitka je uspešno zaključen"
 
-#: src/action-handles.vala:121
+#: src/action-handles.vala:134
 msgid "Export cover failed"
 msgstr "Izvoz ovitka je spodletel"
 
-#: src/application.vala:350
+#: src/action-handles.vala:157 src/ui/known-playlists-dialog.vala:123
+#, c-format
+msgid ""
+"Move playlist file \"%s\" to Trash?\n"
+"Audio files inside this playlist will not be deleted."
+msgstr ""
+"Premakni datoteko seznama predvajanja »%s« v smeti?\n"
+"Zvočne datoteke v tem seznamu ne bodo izbrisane."
+
+#: src/action-handles.vala:162 src/ui/known-playlists-dialog.vala:128
+msgid "Playlist deleted"
+msgstr "Seznam predvajanja je izbrisan"
+
+#: src/action-handles.vala:169
+msgid "Removed from known playlists"
+msgstr "Odstranjeno s poznanih seznamov"
+
+#: src/application.vala:351 src/application.vala:647
 msgid "Save playlist failed"
 msgstr "Shranjevanje seznama predvajanja je spodletelo"
 
-#: src/application.vala:447
+#: src/application.vala:415
+msgid "Playlist file not found"
+msgstr "Datoteke seznama predvajanja ni mogoče najti"
+
+#: src/application.vala:484
+#, c-format
+msgid "Opened %u playlists (%u track)"
+msgid_plural "Opened %u playlists (%u tracks)"
+msgstr[0] "Odprtih %u seznamov (%u skladba)"
+msgstr[1] "Odprtih %u seznamov (%u skladbi)"
+msgstr[2] "Odprtih %u seznamov (%u skladbe)"
+msgstr[3] "Odprtih %u seznamov (%u skladb)"
+
+#: src/application.vala:566 src/ui/dialogs.vala:229
 msgid "Playlist Files"
 msgstr "Datoteke seznama predvajanja"
 
-#: src/application.vala:461
+#: src/application.vala:581
 msgid "Save playlist successfully"
 msgstr "Seznam predvajanja uspešno shranjen"
 
-#: src/application.vala:597
+#: src/application.vala:601
+#, c-format
+msgid "Created playlist \"%s\""
+msgstr "Ustvarjen seznam »%s«"
+
+#: src/application.vala:639
+#, c-format
+msgid "Added %u track to \"%s\""
+msgid_plural "Added %u tracks to \"%s\""
+msgstr[0] "Dodana %u skladba v »%s«"
+msgstr[1] "Dodani %u skladbi v »%s«"
+msgstr[2] "Dodane %u skladbe v »%s«"
+msgstr[3] "Dodanih %u skladb v »%s«"
+
+#: src/application.vala:643
+#, c-format
+msgid "Already in \"%s\""
+msgstr "Že v »%s«"
+
+#: src/application.vala:782
 msgid "Keep playing"
 msgstr "Nadaljuj s predvajanjem"
 
-#: src/ui/dialogs.vala:51
-msgid "A fast, fluent, light weight music player written in GTK4."
-msgstr "Hiter, tekoč, lahek predvajalnik glasbe, napisan v GTK4."
-
 #. Translators: Replace "translator-credits" with your names, one name per line
-#: src/ui/dialogs.vala:53
+#: src/ui/dialogs.vala:52
 msgid "translator-credits"
 msgstr "Martin Srebotnjak <miles@filmsi.net>"
 
-#: src/ui/dialogs.vala:99 src/ui/dialogs.vala:111
+#: src/ui/dialogs.vala:96
+#, c-format
+msgid "Save in %s"
+msgstr "Shrani v %s"
+
+#: src/ui/dialogs.vala:98
+msgid "Playlist name"
+msgstr "Ime seznama predvajanja"
+
+#: src/ui/dialogs.vala:104 src/ui/dialogs.vala:132
+#: src/ui/playlist-dialog.vala:24
+msgid "New Playlist"
+msgstr "Nov seznam predvajanja"
+
+#: src/ui/dialogs.vala:106 src/ui/dialogs.vala:152
+msgid "Cancel"
+msgstr "Prekliči"
+
+#: src/ui/dialogs.vala:107 src/ui/dialogs.vala:153
+msgid "Create"
+msgstr "Ustvari"
+
+#: src/ui/dialogs.vala:189 src/ui/dialogs.vala:201
 msgid "No"
 msgstr "Ne"
 
-#: src/ui/dialogs.vala:100 src/ui/dialogs.vala:111
+#: src/ui/dialogs.vala:190 src/ui/dialogs.vala:201
 msgid "Yes"
 msgstr "Da"
 
-#: src/ui/music-list.vala:272
+#: src/ui/known-playlists-dialog.vala:6
+msgid "No known playlists yet"
+msgstr "Še ni poznanih seznamov predvajanja"
+
+#: src/ui/known-playlists-dialog.vala:15
+msgid "Known Playlists"
+msgstr "Poznani seznami predvajanja"
+
+#: src/ui/known-playlists-dialog.vala:20
+msgid "Open Playlist File…"
+msgstr "Odpri datoteko seznama…"
+
+#: src/ui/known-playlists-dialog.vala:82
+msgid "File not found"
+msgstr "Datoteke ni mogoče najti"
+
+#: src/ui/known-playlists-dialog.vala:100
+msgid "Remove from Known Playlists"
+msgstr "Odstrani s poznanih seznamov"
+
+#: src/ui/known-playlists-dialog.vala:109
+msgid "Delete Playlist File"
+msgstr "Izbriši datoteko seznama"
+
+#: src/ui/music-list.vala:315
 msgid "Playlist is modified, save it?"
 msgstr "Seznam predvajanja je spremenjen, ga želite shraniti?"
 
 #. Translators: Play this music at next position of current playing music
-#: src/ui/music-list.vala:402 src/ui/music-list.vala:418
-#: src/ui/music-widgets.vala:277 src/ui/music-widgets.vala:299
+#: src/ui/music-list.vala:471 src/ui/music-list.vala:494
+#: src/ui/music-widgets.vala:277 src/ui/music-widgets.vala:300
 msgid "Play at _Next"
 msgstr "Predvajaj kot nas_lednje"
 
-#: src/ui/music-list.vala:404 src/ui/music-list.vala:420
-#: src/ui/music-widgets.vala:278 src/ui/music-widgets.vala:300
+#: src/ui/music-list.vala:473 src/ui/music-list.vala:496
+#: src/ui/music-widgets.vala:278 src/ui/music-widgets.vala:301
 msgid "Add to _Queue"
 msgstr "Dodaj v _čakalno vrsto"
 
-#: src/ui/music-list.vala:405 src/ui/music-widgets.vala:279
-#: src/ui/music-widgets.vala:301 src/ui/music-widgets.vala:320
+#: src/ui/music-list.vala:474
+msgid "_Create Playlist…"
+msgstr "_Ustvari seznam…"
+
+#: src/ui/music-list.vala:477
+msgid "Add to _Known Playlist"
+msgstr "Dodaj na _poznan seznam"
+
+#: src/ui/music-list.vala:478 src/ui/music-widgets.vala:279
+#: src/ui/music-widgets.vala:302 src/ui/music-widgets.vala:321
 msgid "Add to _Playlist…"
 msgstr "Dodaj na seznam _predvajanja …"
 
-#: src/ui/music-list.vala:406 src/ui/music-list.vala:424
+#: src/ui/music-list.vala:480
+msgid "_Remove from Playlist"
+msgstr "_Odstrani s seznama"
+
+#: src/ui/music-list.vala:480
+msgid "_Remove from Queue"
+msgstr "_Odstrani iz čakalne vrste"
+
+#: src/ui/music-list.vala:500
 msgid "_Remove"
 msgstr "_Odstrani"
 
-#: src/ui/music-list.vala:425 src/ui/music-widgets.vala:286
+#: src/ui/music-list.vala:501
 msgid "_Move to Trash"
 msgstr "_Premakni v smeti"
 
-#: src/ui/music-list.vala:633
+#: src/ui/music-list.vala:779
 msgid "Select All"
 msgstr "Izberi vse"
 
-#: src/ui/music-list.vala:650
+#: src/ui/music-list.vala:796
 msgid "Play at Next"
 msgstr "Predvajaj kot naslednje"
 
-#: src/ui/music-list.vala:657
+#: src/ui/music-list.vala:803
 msgid "Add to Queue"
 msgstr "Dodaj v čakalno vrsto"
 
-#: src/ui/music-list.vala:664 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:810
+msgid "Create Playlist…"
+msgstr "Ustvari seznam…"
+
+#: src/ui/music-list.vala:816 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Dodaj na seznam predvajanja"
 
-#: src/ui/music-list.vala:671
-msgid "Remove"
-msgstr "Odstrani"
+#: src/ui/music-list.vala:823
+msgid "Remove from Playlist"
+msgstr "Odstrani s seznama"
 
-#: src/ui/music-widgets.vala:274 src/ui/music-widgets.vala:296
-#: src/ui/store-panel.vala:429
+#: src/ui/music-list.vala:823
+msgid "Remove from Queue"
+msgstr "Odstrani iz čakalne vrste"
+
+#: src/ui/music-widgets.vala:274 src/ui/music-widgets.vala:297
+#: src/ui/store-panel.vala:442
 msgid "Play"
 msgstr "Predvajaj"
 
-#: src/ui/music-widgets.vala:275 src/ui/music-widgets.vala:297
+#: src/ui/music-widgets.vala:275 src/ui/music-widgets.vala:298
 msgid "_Random Play"
 msgstr "_Naključno predvajanje"
 
@@ -471,31 +588,39 @@ msgstr "_Naključno predvajanje"
 msgid "Show List _File"
 msgstr "Pokaži _datoteko seznama"
 
-#: src/ui/music-widgets.vala:308 src/ui/play-panel.vala:60
+#: src/ui/music-widgets.vala:286
+msgid "Remove from _Known Playlists"
+msgstr "Odstrani s _poznanih seznamov"
+
+#: src/ui/music-widgets.vala:287
+msgid "_Delete Playlist File…"
+msgstr "_Izbriši datoteko seznama…"
+
+#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:63
 msgid "Search Title"
 msgstr "Iskanje po naslovu"
 
-#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:58
+#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:61
 msgid "Search Album"
 msgstr "Iskanje po albumu"
 
-#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:59
+#: src/ui/music-widgets.vala:311 src/ui/play-panel.vala:62
 msgid "Search Artist"
 msgstr "Iskanje po izvajalcu"
 
-#: src/ui/music-widgets.vala:314
+#: src/ui/music-widgets.vala:315
 msgid "Show Cover _File"
 msgstr "Pokaži datoteko _ovitka"
 
-#: src/ui/music-widgets.vala:316
+#: src/ui/music-widgets.vala:317
 msgid "_Export Cover"
 msgstr "_Izvozi ovitek"
 
-#: src/ui/music-widgets.vala:317
+#: src/ui/music-widgets.vala:318
 msgid "Show _Tags…"
 msgstr "Pokaži _značke ..."
 
-#: src/ui/music-widgets.vala:318
+#: src/ui/music-widgets.vala:319
 msgid "Show Music _File"
 msgstr "Pokaži _glasbeno datoteko"
 
@@ -517,7 +642,11 @@ msgstr "Predvajaj / premor"
 msgid "Play Next"
 msgstr "Predvajaj naslednje"
 
-#: src/ui/play-panel.vala:255
+#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:88
+msgid "Playing"
+msgstr "Trenutno se predvaja"
+
+#: src/ui/play-panel.vala:266
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -525,11 +654,7 @@ msgstr ""
 "Povlecite in spustite glasbene datoteke semkaj\n"
 "ali spremenite mesto glasbe: "
 
-#: src/ui/playlist-dialog.vala:24
-msgid "New Playlist"
-msgstr "Nov seznam predvajanja"
-
-#: src/ui/playlist-dialog.vala:98 src/ui/store-panel.vala:692
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:788
 #, c-format
 msgid "No playlist found in %s"
 msgstr "V %s ni mogoče najti seznama predvajanja"
@@ -550,21 +675,33 @@ msgstr "Samo grafika"
 msgid "Track"
 msgstr "Skladba/posnetek"
 
-#: src/ui/store-panel.vala:84
-msgid "Playing"
-msgstr "Trenutno se predvaja"
-
-#: src/ui/store-panel.vala:89
+#: src/ui/store-panel.vala:93
 msgid "Artists"
 msgstr "Izvajalci"
 
-#: src/ui/store-panel.vala:94
+#: src/ui/store-panel.vala:98
 msgid "Albums"
 msgstr "Albumi"
 
-#: src/ui/store-panel.vala:99
+#: src/ui/store-panel.vala:103
 msgid "Playlists"
 msgstr "Seznami predvajanja"
+
+#: src/ui/store-panel.vala:143
+msgid "_Playlists"
+msgstr "_Seznami predvajanja"
+
+#: src/ui/store-panel.vala:644
+msgid "Main _Library"
+msgstr "Glavna _knjižnica"
+
+#: src/ui/store-panel.vala:664
+msgid "_Open Playlist File…"
+msgstr "_Odpri datoteko seznama…"
+
+#: src/ui/store-panel.vala:665
+msgid "_Manage Known Playlists…"
+msgstr "_Upravljaj poznane sezname…"
 
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"
@@ -576,7 +713,7 @@ msgstr "Kopiraj"
 msgid "Volume %d%%"
 msgstr "Glasnost %d %%"
 
-#: src/ui/window.vala:112
+#: src/ui/window.vala:128
 msgid "Show"
 msgstr "Pokaži"
 
@@ -587,3 +724,16 @@ msgstr "Neznani album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Neznani izvajalec"
+
+#~ msgid ""
+#~ "Gapless (AKA: G4Music) is a light weight music player written in GTK4, "
+#~ "focuses on large music collection."
+#~ msgstr ""
+#~ "Brez vrzeli (AKA: G4Music) je lahek glasbeni predvajalnik, napisan v "
+#~ "GTK4, ki se osredotoča na veliko glasbeno zbirko."
+
+#~ msgid "A fast, fluent, light weight music player written in GTK4."
+#~ msgstr "Hiter, tekoč, lahek predvajalnik glasbe, napisan v GTK4."
+
+#~ msgid "Remove"
+#~ msgstr "Odstrani"

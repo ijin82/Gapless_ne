@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-11 09:34+0800\n"
+"POT-Creation-Date: 2026-11-27 19:16+0200\n"
 "PO-Revision-Date: 2024-10-11 09:36+0800\n"
 "Last-Translator: Nanling <neithern@outlook.com>\n"
 "Language-Team: Chinese - China <i18n-zh@googlegroups.com>\n"
@@ -20,10 +20,9 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0\n"
 "X-Generator: Gtranslator 46.1\n"
 
-#: data/app.desktop.in:3 data/app.metainfo.xml.in:4 src/application.vala:277
-#: src/main.vala:24
-msgid "Gapless"
-msgstr "無暇"
+#: data/app.desktop.in:3
+msgid "Gapless NE"
+msgstr "Gapless NE"
 
 #: data/app.desktop.in:4
 msgid "Music Player"
@@ -38,12 +37,16 @@ msgid "music;sound;player;media;audio;playlist;"
 msgstr ""
 "music;sound;player;media;audio;playlist;音樂;聲音;播放器;媒體;音訊;播放列表"
 
+#: data/app.metainfo.xml.in:4 src/application.vala:276 src/main.vala:24
+msgid "Gapless Neuro"
+msgstr "Gapless Neuro"
+
 #: data/app.metainfo.xml.in:24
 msgid ""
-"Gapless (AKA: G4Music) is a light weight music player written in GTK4, "
-"focuses on large music collection."
-msgstr ""
-"無暇 (又名: G4Music) 是以 GTK4 寫成的輕量級音樂播放器，專注於大型音樂收藏。"
+"Gapless Neuro (Gapless_ne) is a fork of Gapless (G4Music) v4.6.2, a "
+"lightweight GTK4 music player focused on large music collections with "
+"extended playlist management."
+msgstr "Gapless Neuro (Gapless_ne) 是 Gapless (G4Music) v4.6.2 的分支，一款專為大型音樂收藏設計、具備擴充播放清單管理功能的輕量級 GTK4 音樂播放器。"
 
 #: data/app.metainfo.xml.in:25
 msgid "Features"
@@ -203,8 +206,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr "儲存清單"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:629
-#: src/ui/store-panel.vala:421
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:775
+#: src/ui/store-panel.vala:434
 msgid "Back"
 msgstr "返回"
 
@@ -228,7 +231,7 @@ msgstr "藝術家/專輯使用網格檢視"
 msgid "Single click to activate item"
 msgstr "單擊啟動項目"
 
-#: src/gtk/preferences.ui:56 src/application.vala:425
+#: src/gtk/preferences.ui:56 src/application.vala:527
 msgid "Keep playing after window closed"
 msgstr "關閉視窗後繼續播放"
 
@@ -280,183 +283,292 @@ msgstr "使用 ReplayGain 正規化音量"
 msgid "Prefer audio sink of GStreamer"
 msgstr "首選音訊輸出"
 
-#: src/gtk/store-panel.ui:22
+#: src/gtk/store-panel.ui:23
 msgid "Main Menu"
 msgstr "主選單"
 
-#: src/gtk/store-panel.ui:29 src/ui/playlist-dialog.vala:36
+#: src/gtk/store-panel.ui:30 src/ui/playlist-dialog.vala:36
 msgid "Search"
 msgstr "搜尋"
 
-#: src/gtk/store-panel.ui:39
+#: src/gtk/store-panel.ui:40
 msgid "Sort By"
 msgstr "排序"
 
-#: src/gtk/store-panel.ui:70
+#: src/gtk/store-panel.ui:71
 msgid "_Color Scheme"
 msgstr "配色方案(_C)"
 
-#: src/gtk/store-panel.ui:72
+#: src/gtk/store-panel.ui:73
 msgid "_System"
 msgstr "系統(_S)"
 
-#: src/gtk/store-panel.ui:77
+#: src/gtk/store-panel.ui:78
 msgid "_Light"
 msgstr "亮色(_L)"
 
-#: src/gtk/store-panel.ui:82
+#: src/gtk/store-panel.ui:83
 msgid "_Dark"
 msgstr "暗色(_D)"
 
-#: src/gtk/store-panel.ui:89
+#: src/gtk/store-panel.ui:90
 msgid "_Reload Library"
 msgstr "更新音樂庫(_R)"
 
-#: src/gtk/store-panel.ui:93
+#: src/gtk/store-panel.ui:94
 msgid "_Multiple Select"
 msgstr "多重選擇(_M)"
 
-#: src/gtk/store-panel.ui:97
+#: src/gtk/store-panel.ui:98
 msgid "_Save List"
 msgstr "儲存清單(_S)"
 
-#: src/gtk/store-panel.ui:103
+#: src/gtk/store-panel.ui:104
 msgid "_Preferences"
 msgstr "偏好設定(_P)"
 
-#: src/gtk/store-panel.ui:107
+#: src/gtk/store-panel.ui:108
 msgid "_Keyboard Shortcuts"
 msgstr "快捷鍵(_K)"
 
-#: src/gtk/store-panel.ui:111
+#: src/gtk/store-panel.ui:112
 msgid "_About"
 msgstr "關於(_A)"
 
-#: src/gtk/store-panel.ui:120 src/ui/preferences.vala:66
+#: src/gtk/store-panel.ui:121 src/ui/preferences.vala:66
 msgid "Album"
 msgstr "專輯"
 
-#: src/gtk/store-panel.ui:125
+#: src/gtk/store-panel.ui:126
 msgid "Artist"
 msgstr "藝術家"
 
-#: src/gtk/store-panel.ui:130
+#: src/gtk/store-panel.ui:131
 msgid "Artist/Album"
 msgstr "藝術家/專輯"
 
-#: src/gtk/store-panel.ui:135
+#: src/gtk/store-panel.ui:136
 msgid "Title"
 msgstr "歌名"
 
-#: src/gtk/store-panel.ui:140
+#: src/gtk/store-panel.ui:141
 msgid "Recent"
 msgstr "最近"
 
-#: src/gtk/store-panel.ui:145
+#: src/gtk/store-panel.ui:146
 msgid "Shuffle"
 msgstr "亂序播放"
 
-#: src/action-handles.vala:114
+#: src/action-handles.vala:127
 msgid "Image Files"
 msgstr "圖像檔案"
 
-#: src/action-handles.vala:121
+#: src/action-handles.vala:134
 msgid "Export cover successfully"
 msgstr "輸出封面成功"
 
-#: src/action-handles.vala:121
+#: src/action-handles.vala:134
 msgid "Export cover failed"
 msgstr "輸出封面失败"
 
-#: src/application.vala:350
+#: src/action-handles.vala:157 src/ui/known-playlists-dialog.vala:123
+#, c-format
+msgid ""
+"Move playlist file \"%s\" to Trash?\n"
+"Audio files inside this playlist will not be deleted."
+msgstr ""
+"要將播放清單檔案「%s」移至垃圾桶嗎？\n"
+"此播放清單內的音訊檔案不會被刪除。"
+
+#: src/action-handles.vala:162 src/ui/known-playlists-dialog.vala:128
+msgid "Playlist deleted"
+msgstr "已刪除播放清單"
+
+#: src/action-handles.vala:169
+msgid "Removed from known playlists"
+msgstr "已從已知播放清單移除"
+
+#: src/application.vala:351 src/application.vala:647
 msgid "Save playlist failed"
 msgstr "儲存播放清單失敗"
 
-#: src/application.vala:447
+#: src/application.vala:415
+msgid "Playlist file not found"
+msgstr "找不到播放清單檔案"
+
+#: src/application.vala:484
+#, c-format
+msgid "Opened %u playlists (%u track)"
+msgid_plural "Opened %u playlists (%u tracks)"
+msgstr[0] "已開啟 %u 個播放清單（共 %u 首曲目）"
+
+#: src/application.vala:566 src/ui/dialogs.vala:229
 msgid "Playlist Files"
 msgstr "播放清單檔案"
 
-#: src/application.vala:461
+#: src/application.vala:581
 msgid "Save playlist successfully"
 msgstr "儲存播放清單成功"
 
-#: src/application.vala:597
+#: src/application.vala:601
+#, c-format
+msgid "Created playlist \"%s\""
+msgstr "已建立播放清單「%s」"
+
+#: src/application.vala:639
+#, c-format
+msgid "Added %u track to \"%s\""
+msgid_plural "Added %u tracks to \"%s\""
+msgstr[0] "已將 %u 首曲目加入「%s」"
+
+#: src/application.vala:643
+#, c-format
+msgid "Already in \"%s\""
+msgstr "已在「%s」中"
+
+#: src/application.vala:782
 msgid "Keep playing"
 msgstr "持續播放"
 
-#: src/ui/dialogs.vala:51
-msgid "A fast, fluent, light weight music player written in GTK4."
-msgstr "一個快速、流暢、輕量，基於 GTK4 的音樂播放軟體。"
-
 #. Translators: Replace "translator-credits" with your names, one name per line
-#: src/ui/dialogs.vala:53
+#: src/ui/dialogs.vala:52
 msgid "translator-credits"
 msgstr ""
 "Julian\n"
 "Nanling"
 
-#: src/ui/dialogs.vala:99 src/ui/dialogs.vala:111
+#: src/ui/dialogs.vala:96
+#, c-format
+msgid "Save in %s"
+msgstr "儲存於 %s"
+
+#: src/ui/dialogs.vala:98
+msgid "Playlist name"
+msgstr "播放清單名稱"
+
+#: src/ui/dialogs.vala:104 src/ui/dialogs.vala:132
+#: src/ui/playlist-dialog.vala:24
+msgid "New Playlist"
+msgstr "新建播放清單"
+
+#: src/ui/dialogs.vala:106 src/ui/dialogs.vala:152
+msgid "Cancel"
+msgstr "取消"
+
+#: src/ui/dialogs.vala:107 src/ui/dialogs.vala:153
+msgid "Create"
+msgstr "建立"
+
+#: src/ui/dialogs.vala:189 src/ui/dialogs.vala:201
 msgid "No"
 msgstr "否"
 
-#: src/ui/dialogs.vala:100 src/ui/dialogs.vala:111
+#: src/ui/dialogs.vala:190 src/ui/dialogs.vala:201
 msgid "Yes"
 msgstr "是"
 
-#: src/ui/music-list.vala:272
+#: src/ui/known-playlists-dialog.vala:6
+msgid "No known playlists yet"
+msgstr "尚無已知播放清單"
+
+#: src/ui/known-playlists-dialog.vala:15
+msgid "Known Playlists"
+msgstr "已知播放清單"
+
+#: src/ui/known-playlists-dialog.vala:20
+msgid "Open Playlist File…"
+msgstr "開啟播放清單檔案…"
+
+#: src/ui/known-playlists-dialog.vala:82
+msgid "File not found"
+msgstr "找不到檔案"
+
+#: src/ui/known-playlists-dialog.vala:100
+msgid "Remove from Known Playlists"
+msgstr "從已知播放清單移除"
+
+#: src/ui/known-playlists-dialog.vala:109
+msgid "Delete Playlist File"
+msgstr "刪除播放清單檔案"
+
+#: src/ui/music-list.vala:315
 msgid "Playlist is modified, save it?"
 msgstr "播放清單已修改，要儲存嗎？"
 
 #. Translators: Play this music at next position of current playing music
-#: src/ui/music-list.vala:402 src/ui/music-list.vala:418
-#: src/ui/music-widgets.vala:277 src/ui/music-widgets.vala:299
+#: src/ui/music-list.vala:471 src/ui/music-list.vala:494
+#: src/ui/music-widgets.vala:277 src/ui/music-widgets.vala:300
 msgid "Play at _Next"
 msgstr "插播(_N)"
 
-#: src/ui/music-list.vala:404 src/ui/music-list.vala:420
-#: src/ui/music-widgets.vala:278 src/ui/music-widgets.vala:300
+#: src/ui/music-list.vala:473 src/ui/music-list.vala:496
+#: src/ui/music-widgets.vala:278 src/ui/music-widgets.vala:301
 msgid "Add to _Queue"
 msgstr "加入列隊(_Q)"
 
-#: src/ui/music-list.vala:405 src/ui/music-widgets.vala:279
-#: src/ui/music-widgets.vala:301 src/ui/music-widgets.vala:320
+#: src/ui/music-list.vala:474
+msgid "_Create Playlist…"
+msgstr "建立播放清單(_C)…"
+
+#: src/ui/music-list.vala:477
+msgid "Add to _Known Playlist"
+msgstr "加入已知播放清單(_K)"
+
+#: src/ui/music-list.vala:478 src/ui/music-widgets.vala:279
+#: src/ui/music-widgets.vala:302 src/ui/music-widgets.vala:321
 msgid "Add to _Playlist…"
 msgstr "加入播放清單(_P)…"
 
-#: src/ui/music-list.vala:406 src/ui/music-list.vala:424
+#: src/ui/music-list.vala:480
+msgid "_Remove from Playlist"
+msgstr "從播放清單移除(_R)"
+
+#: src/ui/music-list.vala:480
+msgid "_Remove from Queue"
+msgstr "從佇列移除(_R)"
+
+#: src/ui/music-list.vala:500
 msgid "_Remove"
 msgstr "移除(_R)"
 
-#: src/ui/music-list.vala:425 src/ui/music-widgets.vala:286
+#: src/ui/music-list.vala:501
 msgid "_Move to Trash"
 msgstr "移至垃圾桶(_M)"
 
-#: src/ui/music-list.vala:633
+#: src/ui/music-list.vala:779
 msgid "Select All"
 msgstr "全選"
 
-#: src/ui/music-list.vala:650
+#: src/ui/music-list.vala:796
 msgid "Play at Next"
 msgstr "插播"
 
-#: src/ui/music-list.vala:657
+#: src/ui/music-list.vala:803
 msgid "Add to Queue"
 msgstr "加入列隊"
 
-#: src/ui/music-list.vala:664 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:810
+msgid "Create Playlist…"
+msgstr "建立播放清單…"
+
+#: src/ui/music-list.vala:816 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "加入播放清單"
 
-#: src/ui/music-list.vala:671
-msgid "Remove"
-msgstr "移除"
+#: src/ui/music-list.vala:823
+msgid "Remove from Playlist"
+msgstr "從播放清單移除"
 
-#: src/ui/music-widgets.vala:274 src/ui/music-widgets.vala:296
-#: src/ui/store-panel.vala:429
+#: src/ui/music-list.vala:823
+msgid "Remove from Queue"
+msgstr "從佇列移除"
+
+#: src/ui/music-widgets.vala:274 src/ui/music-widgets.vala:297
+#: src/ui/store-panel.vala:442
 msgid "Play"
 msgstr "播放"
 
-#: src/ui/music-widgets.vala:275 src/ui/music-widgets.vala:297
+#: src/ui/music-widgets.vala:275 src/ui/music-widgets.vala:298
 msgid "_Random Play"
 msgstr "隨機播放(_R)"
 
@@ -464,31 +576,39 @@ msgstr "隨機播放(_R)"
 msgid "Show List _File"
 msgstr "顯示清單檔案(_F)"
 
-#: src/ui/music-widgets.vala:308 src/ui/play-panel.vala:60
+#: src/ui/music-widgets.vala:286
+msgid "Remove from _Known Playlists"
+msgstr "從已知播放清單移除(_K)"
+
+#: src/ui/music-widgets.vala:287
+msgid "_Delete Playlist File…"
+msgstr "刪除播放清單檔案(_D)…"
+
+#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:63
 msgid "Search Title"
 msgstr "搜尋歌名"
 
-#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:58
+#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:61
 msgid "Search Album"
 msgstr "搜尋專輯"
 
-#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:59
+#: src/ui/music-widgets.vala:311 src/ui/play-panel.vala:62
 msgid "Search Artist"
 msgstr "搜尋藝術家"
 
-#: src/ui/music-widgets.vala:314
+#: src/ui/music-widgets.vala:315
 msgid "Show Cover _File"
 msgstr "顯示封面檔案(_F)"
 
-#: src/ui/music-widgets.vala:316
+#: src/ui/music-widgets.vala:317
 msgid "_Export Cover"
 msgstr "輸出封面(_E)"
 
-#: src/ui/music-widgets.vala:317
+#: src/ui/music-widgets.vala:318
 msgid "Show _Tags…"
 msgstr "顯示標籤(_T)..."
 
-#: src/ui/music-widgets.vala:318
+#: src/ui/music-widgets.vala:319
 msgid "Show Music _File"
 msgstr "顯示音樂檔案(_F)"
 
@@ -510,7 +630,11 @@ msgstr "播放/暫停"
 msgid "Play Next"
 msgstr "播放下一首"
 
-#: src/ui/play-panel.vala:255
+#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:88
+msgid "Playing"
+msgstr "正在播放"
+
+#: src/ui/play-panel.vala:266
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -518,11 +642,7 @@ msgstr ""
 "將音樂拖曳至這裡，\n"
 "或者修改音樂庫位置："
 
-#: src/ui/playlist-dialog.vala:24
-msgid "New Playlist"
-msgstr "新建播放清單"
-
-#: src/ui/playlist-dialog.vala:98 src/ui/store-panel.vala:692
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:788
 #, c-format
 msgid "No playlist found in %s"
 msgstr "在 %s 中找不到播放清單"
@@ -543,21 +663,33 @@ msgstr "僅封面"
 msgid "Track"
 msgstr "曲目"
 
-#: src/ui/store-panel.vala:84
-msgid "Playing"
-msgstr "正在播放"
-
-#: src/ui/store-panel.vala:89
+#: src/ui/store-panel.vala:93
 msgid "Artists"
 msgstr "藝術家"
 
-#: src/ui/store-panel.vala:94
+#: src/ui/store-panel.vala:98
 msgid "Albums"
 msgstr "專輯"
 
-#: src/ui/store-panel.vala:99
+#: src/ui/store-panel.vala:103
 msgid "Playlists"
 msgstr "播放清單"
+
+#: src/ui/store-panel.vala:143
+msgid "_Playlists"
+msgstr "播放清單(_P)"
+
+#: src/ui/store-panel.vala:644
+msgid "Main _Library"
+msgstr "主媒體庫(_L)"
+
+#: src/ui/store-panel.vala:664
+msgid "_Open Playlist File…"
+msgstr "開啟播放清單檔案(_O)…"
+
+#: src/ui/store-panel.vala:665
+msgid "_Manage Known Playlists…"
+msgstr "管理已知播放清單(_M)…"
 
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"
@@ -569,7 +701,7 @@ msgstr "複製"
 msgid "Volume %d%%"
 msgstr "音量 %d%%"
 
-#: src/ui/window.vala:112
+#: src/ui/window.vala:128
 msgid "Show"
 msgstr "顯示"
 
@@ -580,6 +712,19 @@ msgstr "未知專輯"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "未知藝術家"
+
+#~ msgid ""
+#~ "Gapless (AKA: G4Music) is a light weight music player written in GTK4, "
+#~ "focuses on large music collection."
+#~ msgstr ""
+#~ "無暇 (又名: G4Music) 是以 GTK4 寫成的輕量級音樂播放器，專注於大型音樂收"
+#~ "藏。"
+
+#~ msgid "A fast, fluent, light weight music player written in GTK4."
+#~ msgstr "一個快速、流暢、輕量，基於 GTK4 的音樂播放軟體。"
+
+#~ msgid "Remove"
+#~ msgstr "移除"
 
 #~ msgid "Play music"
 #~ msgstr "播放音樂"

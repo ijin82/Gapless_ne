@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/neithern/g4music/issues\n"
-"POT-Creation-Date: 2024-11-02 21:22+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 19:16+0200\n"
 "PO-Revision-Date: 2024-11-15 20:00+0100\n"
 "Last-Translator: Quentin PAGÈS\n"
 "Language-Team: \n"
@@ -18,10 +18,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Poedit 3.5\n"
 
-#: data/app.desktop.in:3 data/app.metainfo.xml.in:4 src/application.vala:271
-#: src/main.vala:24
-msgid "Gapless"
-msgstr "Gapless"
+#: data/app.desktop.in:3
+msgid "Gapless NE"
+msgstr "Gapless NE"
 
 #: data/app.desktop.in:4
 msgid "Music Player"
@@ -35,13 +34,16 @@ msgstr "Legissètz vòstra music amb elegància"
 msgid "music;sound;player;media;audio;playlist;"
 msgstr "musica;son;lector;mèdia;àudio;audio;lista de lectura;"
 
+#: data/app.metainfo.xml.in:4 src/application.vala:276 src/main.vala:24
+msgid "Gapless Neuro"
+msgstr "Gapless Neuro"
+
 #: data/app.metainfo.xml.in:24
 msgid ""
-"Gapless (AKA: G4Music) is a light weight music player written in GTK4, "
-"focuses on large music collection."
-msgstr ""
-"Gapless (tanben conegut coma G4Music) es un lector de musica leugièr escrich "
-"en GTK4, se concentra sus las grandas colleccions musicalas."
+"Gapless Neuro (Gapless_ne) is a fork of Gapless (G4Music) v4.6.2, a "
+"lightweight GTK4 music player focused on large music collections with "
+"extended playlist management."
+msgstr "Gapless Neuro (Gapless_ne) es una bifurcacion de Gapless (G4Music) v4.6.2, un lector de musica leugièr en GTK4 per las grandas colleccions amb gestion espandida de las listas de lectura."
 
 #: data/app.metainfo.xml.in:25
 msgid "Features"
@@ -210,8 +212,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr "Enregistrar la lista"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:633
-#: src/ui/store-panel.vala:423
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:775
+#: src/ui/store-panel.vala:434
 msgid "Back"
 msgstr "Tornar"
 
@@ -235,7 +237,7 @@ msgstr "Vista grasilha per artista/albums"
 msgid "Single click to activate item"
 msgstr "Clic simple per activar l’element"
 
-#: src/gtk/preferences.ui:56 src/application.vala:430
+#: src/gtk/preferences.ui:56 src/application.vala:527
 msgid "Keep playing after window closed"
 msgstr "Téner de legir un còp la fenèstra tampada"
 
@@ -287,181 +289,292 @@ msgstr "Normalizar lo volum amb ReplayGain"
 msgid "Prefer audio sink of GStreamer"
 msgstr "Preferir lo contenedor àudio de Gstreamer"
 
-#: src/gtk/store-panel.ui:22
+#: src/gtk/store-panel.ui:23
 msgid "Main Menu"
 msgstr "Menú principal"
 
-#: src/gtk/store-panel.ui:29 src/ui/playlist-dialog.vala:36
+#: src/gtk/store-panel.ui:30 src/ui/playlist-dialog.vala:36
 msgid "Search"
 msgstr "Cercar"
 
-#: src/gtk/store-panel.ui:39
+#: src/gtk/store-panel.ui:40
 msgid "Sort By"
 msgstr "Triar per"
 
-#: src/gtk/store-panel.ui:70
+#: src/gtk/store-panel.ui:71
 msgid "_Color Scheme"
 msgstr "Esquèma de _colors"
 
-#: src/gtk/store-panel.ui:72
+#: src/gtk/store-panel.ui:73
 msgid "_System"
 msgstr "_Sistèma"
 
-#: src/gtk/store-panel.ui:77
+#: src/gtk/store-panel.ui:78
 msgid "_Light"
 msgstr "_Clar"
 
-#: src/gtk/store-panel.ui:82
+#: src/gtk/store-panel.ui:83
 msgid "_Dark"
 msgstr "_Escur"
 
-#: src/gtk/store-panel.ui:89
+#: src/gtk/store-panel.ui:90
 msgid "_Reload Library"
 msgstr "_Recargar la bibliotèca"
 
-#: src/gtk/store-panel.ui:93
+#: src/gtk/store-panel.ui:94
 msgid "_Multiple Select"
 msgstr "_Seleccion multipla"
 
-#: src/gtk/store-panel.ui:97
+#: src/gtk/store-panel.ui:98
 msgid "_Save List"
 msgstr "_Enregistrar la lista"
 
-#: src/gtk/store-panel.ui:103
+#: src/gtk/store-panel.ui:104
 msgid "_Preferences"
 msgstr "_Preferéncias"
 
-#: src/gtk/store-panel.ui:107
+#: src/gtk/store-panel.ui:108
 msgid "_Keyboard Shortcuts"
 msgstr "_Acorchis de clavièr"
 
-#: src/gtk/store-panel.ui:111
+#: src/gtk/store-panel.ui:112
 msgid "_About"
 msgstr "_A prepaus"
 
-#: src/gtk/store-panel.ui:120 src/ui/preferences.vala:66
+#: src/gtk/store-panel.ui:121 src/ui/preferences.vala:66
 msgid "Album"
 msgstr "Album"
 
-#: src/gtk/store-panel.ui:125
+#: src/gtk/store-panel.ui:126
 msgid "Artist"
 msgstr "Artista"
 
-#: src/gtk/store-panel.ui:130
+#: src/gtk/store-panel.ui:131
 msgid "Artist/Album"
 msgstr "Artista/album"
 
-#: src/gtk/store-panel.ui:135
+#: src/gtk/store-panel.ui:136
 msgid "Title"
 msgstr "Títol"
 
-#: src/gtk/store-panel.ui:140
+#: src/gtk/store-panel.ui:141
 msgid "Recent"
 msgstr "Recents"
 
-#: src/gtk/store-panel.ui:145
+#: src/gtk/store-panel.ui:146
 msgid "Shuffle"
 msgstr "Aleatòri"
 
-#: src/action-handles.vala:114
+#: src/action-handles.vala:127
 msgid "Image Files"
 msgstr "Fichièrs imatges"
 
-#: src/action-handles.vala:121
+#: src/action-handles.vala:134
 msgid "Export cover successfully"
 msgstr "Succès de l’expòrt de la pocheta"
 
-#: src/action-handles.vala:121
+#: src/action-handles.vala:134
 msgid "Export cover failed"
 msgstr "Fracàs de l’expòrt de la pocheta"
 
-#: src/application.vala:344
+#: src/action-handles.vala:157 src/ui/known-playlists-dialog.vala:123
+#, c-format
+msgid ""
+"Move playlist file \"%s\" to Trash?\n"
+"Audio files inside this playlist will not be deleted."
+msgstr ""
+"Desplaçar lo fichièr de lista « %s » a l’escobilhièr ?\n"
+"Los fichièrs àudio d’aquesta lista seràn pas suprimits."
+
+#: src/action-handles.vala:162 src/ui/known-playlists-dialog.vala:128
+msgid "Playlist deleted"
+msgstr "Lista de lectura suprimida"
+
+#: src/action-handles.vala:169
+msgid "Removed from known playlists"
+msgstr "Levat de las listas conegudas"
+
+#: src/application.vala:351 src/application.vala:647
 msgid "Save playlist failed"
 msgstr "Fracàs de l’expòrt de la lista de lectura"
 
-#: src/application.vala:466
+#: src/application.vala:415
+msgid "Playlist file not found"
+msgstr "Fichièr de lista introbable"
+
+#: src/application.vala:484
+#, c-format
+msgid "Opened %u playlists (%u track)"
+msgid_plural "Opened %u playlists (%u tracks)"
+msgstr[0] "%u listas dobèrtas (%u pista)"
+msgstr[1] "%u listas dobèrtas (%u pistas)"
+
+#: src/application.vala:566 src/ui/dialogs.vala:229
 msgid "Playlist Files"
 msgstr "Fichièrs de lista de lectura"
 
-#: src/application.vala:480
+#: src/application.vala:581
 msgid "Save playlist successfully"
 msgstr "Succès de l’enregistrament de la lista de lectura"
 
-#: src/application.vala:615
+#: src/application.vala:601
+#, c-format
+msgid "Created playlist \"%s\""
+msgstr "Lista « %s » creada"
+
+#: src/application.vala:639
+#, c-format
+msgid "Added %u track to \"%s\""
+msgid_plural "Added %u tracks to \"%s\""
+msgstr[0] "%u pista aponduda a « %s »"
+msgstr[1] "%u pistas apondudas a « %s »"
+
+#: src/application.vala:643
+#, c-format
+msgid "Already in \"%s\""
+msgstr "Ja dins « %s »"
+
+#: src/application.vala:782
 msgid "Keep playing"
 msgstr "Contunhar de legir"
 
-#: src/ui/dialogs.vala:51
-msgid "A fast, fluent, light weight music player written in GTK4."
-msgstr "Un lector de musica rapid e leugièr esrich en GTK4."
-
 #. Translators: Replace "translator-credits" with your names, one name per line
-#: src/ui/dialogs.vala:53
+#: src/ui/dialogs.vala:52
 msgid "translator-credits"
 msgstr "Quentin PAGÈS"
 
-#: src/ui/dialogs.vala:100 src/ui/dialogs.vala:112
+#: src/ui/dialogs.vala:96
+#, c-format
+msgid "Save in %s"
+msgstr "Enregistrar dins %s"
+
+#: src/ui/dialogs.vala:98
+msgid "Playlist name"
+msgstr "Nom de la lista"
+
+#: src/ui/dialogs.vala:104 src/ui/dialogs.vala:132
+#: src/ui/playlist-dialog.vala:24
+msgid "New Playlist"
+msgstr "Lista de lectura novèla"
+
+#: src/ui/dialogs.vala:106 src/ui/dialogs.vala:152
+msgid "Cancel"
+msgstr "Anullar"
+
+#: src/ui/dialogs.vala:107 src/ui/dialogs.vala:153
+msgid "Create"
+msgstr "Crear"
+
+#: src/ui/dialogs.vala:189 src/ui/dialogs.vala:201
 msgid "No"
 msgstr "Non"
 
-#: src/ui/dialogs.vala:101 src/ui/dialogs.vala:112
+#: src/ui/dialogs.vala:190 src/ui/dialogs.vala:201
 msgid "Yes"
 msgstr "Òc"
 
-#: src/ui/music-list.vala:276
+#: src/ui/known-playlists-dialog.vala:6
+msgid "No known playlists yet"
+msgstr "Cap de lista coneguda pel moment"
+
+#: src/ui/known-playlists-dialog.vala:15
+msgid "Known Playlists"
+msgstr "Listas conegudas"
+
+#: src/ui/known-playlists-dialog.vala:20
+msgid "Open Playlist File…"
+msgstr "Dobrir un fichièr de lista…"
+
+#: src/ui/known-playlists-dialog.vala:82
+msgid "File not found"
+msgstr "Fichièr introbable"
+
+#: src/ui/known-playlists-dialog.vala:100
+msgid "Remove from Known Playlists"
+msgstr "Levar de las listas conegudas"
+
+#: src/ui/known-playlists-dialog.vala:109
+msgid "Delete Playlist File"
+msgstr "Suprimir lo fichièr de lista"
+
+#: src/ui/music-list.vala:315
 msgid "Playlist is modified, save it?"
 msgstr "Lista de lectura modificada, l’enregistrar ?"
 
 #. Translators: Play this music at next position of current playing music
-#: src/ui/music-list.vala:406 src/ui/music-list.vala:422
-#: src/ui/music-widgets.vala:277 src/ui/music-widgets.vala:299
+#: src/ui/music-list.vala:471 src/ui/music-list.vala:494
+#: src/ui/music-widgets.vala:277 src/ui/music-widgets.vala:300
 msgid "Play at _Next"
 msgstr "Legir a la _seguida"
 
-#: src/ui/music-list.vala:408 src/ui/music-list.vala:424
-#: src/ui/music-widgets.vala:278 src/ui/music-widgets.vala:300
+#: src/ui/music-list.vala:473 src/ui/music-list.vala:496
+#: src/ui/music-widgets.vala:278 src/ui/music-widgets.vala:301
 msgid "Add to _Queue"
 msgstr "_Apondre a la lista d'espèra"
 
-#: src/ui/music-list.vala:409 src/ui/music-widgets.vala:279
-#: src/ui/music-widgets.vala:301 src/ui/music-widgets.vala:320
+#: src/ui/music-list.vala:474
+msgid "_Create Playlist…"
+msgstr "_Crear una lista…"
+
+#: src/ui/music-list.vala:477
+msgid "Add to _Known Playlist"
+msgstr "Apondre a una lista _coneguda"
+
+#: src/ui/music-list.vala:478 src/ui/music-widgets.vala:279
+#: src/ui/music-widgets.vala:302 src/ui/music-widgets.vala:321
 msgid "Add to _Playlist…"
 msgstr "_Apondre a la lista de lectura…"
 
-#: src/ui/music-list.vala:410 src/ui/music-list.vala:428
+#: src/ui/music-list.vala:480
+msgid "_Remove from Playlist"
+msgstr "_Levar de la lista"
+
+#: src/ui/music-list.vala:480
+msgid "_Remove from Queue"
+msgstr "_Levar de la fila"
+
+#: src/ui/music-list.vala:500
 msgid "_Remove"
 msgstr "_Levar"
 
-#: src/ui/music-list.vala:429 src/ui/music-widgets.vala:286
+#: src/ui/music-list.vala:501
 msgid "_Move to Trash"
 msgstr "_Metre a l'escobilhièr"
 
-#: src/ui/music-list.vala:637
+#: src/ui/music-list.vala:779
 msgid "Select All"
 msgstr "Tot seleccionar"
 
-#: src/ui/music-list.vala:654
+#: src/ui/music-list.vala:796
 msgid "Play at Next"
 msgstr "Legir a la seguida"
 
-#: src/ui/music-list.vala:661
+#: src/ui/music-list.vala:803
 msgid "Add to Queue"
 msgstr "Apondre a la lista d'espèra"
 
-#: src/ui/music-list.vala:668 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:810
+msgid "Create Playlist…"
+msgstr "Crear una lista…"
+
+#: src/ui/music-list.vala:816 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Apondre a la lista de lectura"
 
-#: src/ui/music-list.vala:675
-msgid "Remove"
-msgstr "Levar"
+#: src/ui/music-list.vala:823
+msgid "Remove from Playlist"
+msgstr "Levar de la lista"
 
-#: src/ui/music-widgets.vala:274 src/ui/music-widgets.vala:296
-#: src/ui/store-panel.vala:431
+#: src/ui/music-list.vala:823
+msgid "Remove from Queue"
+msgstr "Levar de la fila"
+
+#: src/ui/music-widgets.vala:274 src/ui/music-widgets.vala:297
+#: src/ui/store-panel.vala:442
 msgid "Play"
 msgstr "Lectura"
 
-#: src/ui/music-widgets.vala:275 src/ui/music-widgets.vala:297
+#: src/ui/music-widgets.vala:275 src/ui/music-widgets.vala:298
 msgid "_Random Play"
 msgstr "Lectura _aleatòria"
 
@@ -469,31 +582,39 @@ msgstr "Lectura _aleatòria"
 msgid "Show List _File"
 msgstr "Afichar fichièr de lista"
 
-#: src/ui/music-widgets.vala:308 src/ui/play-panel.vala:60
+#: src/ui/music-widgets.vala:286
+msgid "Remove from _Known Playlists"
+msgstr "Levar de las listas _conegudas"
+
+#: src/ui/music-widgets.vala:287
+msgid "_Delete Playlist File…"
+msgstr "_Suprimir lo fichièr de lista…"
+
+#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:63
 msgid "Search Title"
 msgstr "Recercar de títols"
 
-#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:58
+#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:61
 msgid "Search Album"
 msgstr "Recercar d’albums"
 
-#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:59
+#: src/ui/music-widgets.vala:311 src/ui/play-panel.vala:62
 msgid "Search Artist"
 msgstr "Recercar d’artistas"
 
-#: src/ui/music-widgets.vala:314
+#: src/ui/music-widgets.vala:315
 msgid "Show Cover _File"
 msgstr "_Afichar fichièr de cobertura"
 
-#: src/ui/music-widgets.vala:316
+#: src/ui/music-widgets.vala:317
 msgid "_Export Cover"
 msgstr "_Exportar la pocheta"
 
-#: src/ui/music-widgets.vala:317
+#: src/ui/music-widgets.vala:318
 msgid "Show _Tags…"
 msgstr "Afichar las _etiquetas…"
 
-#: src/ui/music-widgets.vala:318
+#: src/ui/music-widgets.vala:319
 msgid "Show Music _File"
 msgstr "_Afichar fichièr musical"
 
@@ -515,7 +636,11 @@ msgstr "Lectura/Pausa"
 msgid "Play Next"
 msgstr "Legir la seguenta"
 
-#: src/ui/play-panel.vala:263
+#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:88
+msgid "Playing"
+msgstr "En lectura"
+
+#: src/ui/play-panel.vala:266
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -523,11 +648,7 @@ msgstr ""
 "Lisatz depausatz los fichièrs musicals aicí,\n"
 "o modificatz l’emplaçament de la musica : "
 
-#: src/ui/playlist-dialog.vala:24
-msgid "New Playlist"
-msgstr "Lista de lectura novèla"
-
-#: src/ui/playlist-dialog.vala:98 src/ui/store-panel.vala:702
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:788
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Cap de lista de lectura pas trobada dins %s"
@@ -548,21 +669,33 @@ msgstr "Pocheta de l'album sonque"
 msgid "Track"
 msgstr "Pista"
 
-#: src/ui/store-panel.vala:84
-msgid "Playing"
-msgstr "En lectura"
-
-#: src/ui/store-panel.vala:89
+#: src/ui/store-panel.vala:93
 msgid "Artists"
 msgstr "Artistas"
 
-#: src/ui/store-panel.vala:94
+#: src/ui/store-panel.vala:98
 msgid "Albums"
 msgstr "Albums"
 
-#: src/ui/store-panel.vala:99
+#: src/ui/store-panel.vala:103
 msgid "Playlists"
 msgstr "Listas de lectura"
+
+#: src/ui/store-panel.vala:143
+msgid "_Playlists"
+msgstr "_Listas de lectura"
+
+#: src/ui/store-panel.vala:644
+msgid "Main _Library"
+msgstr "_Bibliotèca principala"
+
+#: src/ui/store-panel.vala:664
+msgid "_Open Playlist File…"
+msgstr "_Dobrir un fichièr de lista…"
+
+#: src/ui/store-panel.vala:665
+msgid "_Manage Known Playlists…"
+msgstr "_Gerir las listas conegudas…"
 
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"
@@ -574,7 +707,7 @@ msgstr "Copiar"
 msgid "Volume %d%%"
 msgstr "Volum %d%%"
 
-#: src/ui/window.vala:119
+#: src/ui/window.vala:128
 msgid "Show"
 msgstr "Mostrar"
 
@@ -585,6 +718,19 @@ msgstr "Album desconegut"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Artista desconegut"
+
+#~ msgid ""
+#~ "Gapless (AKA: G4Music) is a light weight music player written in GTK4, "
+#~ "focuses on large music collection."
+#~ msgstr ""
+#~ "Gapless (tanben conegut coma G4Music) es un lector de musica leugièr "
+#~ "escrich en GTK4, se concentra sus las grandas colleccions musicalas."
+
+#~ msgid "A fast, fluent, light weight music player written in GTK4."
+#~ msgstr "Un lector de musica rapid e leugièr esrich en GTK4."
+
+#~ msgid "Remove"
+#~ msgstr "Levar"
 
 #~ msgid "Nanling"
 #~ msgstr "Nanling"

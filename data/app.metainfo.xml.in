@@ -11,8 +11,8 @@
     </developer>
     <update_contact>neithern@outlook.com</update_contact>
 
-    <url type="homepage">https://gitlab.gnome.org/neithern/g4music</url>
-    <url type="bugtracker">https://gitlab.gnome.org/neithern/g4music/issues</url>
+    <url type="homepage">https://gitea.wired-mind.ru/ijin82/Gapless_ne</url>
+    <url type="bugtracker">https://gitea.wired-mind.ru/ijin82/Gapless_ne/issues</url>
     <url type="translate">https://l10n.gnome.org/module/g4music</url>
 
     <launchable type="desktop-id">@app_id@.desktop</launchable>
@@ -65,6 +65,14 @@
     </screenshots>
 
     <releases>
+        <release version="4.8.2-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Updated website and issue tracker URLs in About dialog and AppStream metadata.</li>
+                <li>Added translations for all 34 new Gapless_ne strings across all 36 supported languages.</li>
+                </ul>
+            </description>
+        </release>
         <release version="4.8.1-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

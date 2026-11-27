@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/neithern/g4music/issues\n"
-"POT-Creation-Date: 2024-11-30 13:45+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 19:16+0200\n"
 "PO-Revision-Date: 2024-12-25 18:49+0100\n"
 "Last-Translator: twlvnn kraftwerk <kraft_werk@tutanota.com>\n"
 "Language-Team: Bulgarian <dict-notifications@fsa-bg.org>\n"
@@ -18,10 +18,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
 "X-Generator: Gtranslator 47.0\n"
 
-#: data/app.desktop.in:3 data/app.metainfo.xml.in:4 src/application.vala:273
-#: src/main.vala:24
-msgid "Gapless"
-msgstr "Gapless"
+#: data/app.desktop.in:3
+msgid "Gapless NE"
+msgstr "Gapless NE"
 
 #: data/app.desktop.in:4
 msgid "Music Player"
@@ -34,16 +33,19 @@ msgstr "Елегантно си слушайте музика"
 #: data/app.desktop.in:12
 msgid "music;sound;player;media;audio;playlist;"
 msgstr ""
-"музика;музикално устройство;медия;звук;аудио;списък с "
-"песни;music;sound;player;media;audio;playlist;"
+"музика;музикално устройство;медия;звук;аудио;списък с песни;music;sound;"
+"player;media;audio;playlist;"
+
+#: data/app.metainfo.xml.in:4 src/application.vala:276 src/main.vala:24
+msgid "Gapless Neuro"
+msgstr "Gapless Neuro"
 
 #: data/app.metainfo.xml.in:24
 msgid ""
-"Gapless (AKA: G4Music) is a light weight music player written in GTK4, "
-"focuses on large music collection."
-msgstr ""
-"„Gapless“ (известен още като: G4Music) е лек музикален плеър за GTK4, който "
-"се фокусира върху големи музикални колекции."
+"Gapless Neuro (Gapless_ne) is a fork of Gapless (G4Music) v4.6.2, a "
+"lightweight GTK4 music player focused on large music collections with "
+"extended playlist management."
+msgstr "Gapless Neuro (Gapless_ne) е разклонение на Gapless (G4Music) v4.6.2, лек музикален плеър с GTK4 за големи музикални колекции с разширено управление на плейлисти."
 
 #: data/app.metainfo.xml.in:25
 msgid "Features"
@@ -212,8 +214,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr "Запазване на списъка"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:632
-#: src/ui/store-panel.vala:421
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:775
+#: src/ui/store-panel.vala:434
 msgid "Back"
 msgstr "Назад"
 
@@ -237,7 +239,7 @@ msgstr "Мрежов изглед за изпълнители/албуми"
 msgid "Single click to activate item"
 msgstr "Единично натискане за включване на елемент"
 
-#: src/gtk/preferences.ui:56 src/application.vala:434
+#: src/gtk/preferences.ui:56 src/application.vala:527
 msgid "Keep playing after window closed"
 msgstr "Продължаване на изпълняването след затваряне"
 
@@ -365,44 +367,85 @@ msgstr "Скорошни"
 msgid "Shuffle"
 msgstr "Разбъркване"
 
-#: src/action-handles.vala:114
+#: src/action-handles.vala:127
 msgid "Image Files"
 msgstr "Файлове с изображения"
 
-#: src/action-handles.vala:121
+#: src/action-handles.vala:134
 msgid "Export cover successfully"
 msgstr "Обложката е успешно изнесена"
 
-#: src/action-handles.vala:121
+#: src/action-handles.vala:134
 msgid "Export cover failed"
 msgstr "Обложката не може да бъде изнесена"
 
-#: src/application.vala:346
+#: src/action-handles.vala:157 src/ui/known-playlists-dialog.vala:123
+#, c-format
+msgid ""
+"Move playlist file \"%s\" to Trash?\n"
+"Audio files inside this playlist will not be deleted."
+msgstr ""
+"Преместване на файла на плейлиста „%s“ в кошчето?\n"
+"Аудиофайловете в този плейлист няма да бъдат изтрити."
+
+#: src/action-handles.vala:162 src/ui/known-playlists-dialog.vala:128
+msgid "Playlist deleted"
+msgstr "Плейлистът е изтрит"
+
+#: src/action-handles.vala:169
+msgid "Removed from known playlists"
+msgstr "Премахнат от известните плейлисти"
+
+#: src/application.vala:351 src/application.vala:647
 msgid "Save playlist failed"
 msgstr "Списъкът не може да бъде запазен"
 
-#: src/application.vala:470
+#: src/application.vala:415
+msgid "Playlist file not found"
+msgstr "Файлът на плейлиста не е намерен"
+
+#: src/application.vala:484
+#, c-format
+msgid "Opened %u playlists (%u track)"
+msgid_plural "Opened %u playlists (%u tracks)"
+msgstr[0] "Отворени %u плейлиста (%u песен)"
+msgstr[1] "Отворени %u плейлиста (%u песни)"
+
+#: src/application.vala:566 src/ui/dialogs.vala:229
 msgid "Playlist Files"
 msgstr "Файлове на списъка"
 
-#: src/application.vala:485
+#: src/application.vala:581
 msgid "Save playlist successfully"
 msgstr "Списъкът е успешно запазен"
 
-#: src/application.vala:620
+#: src/application.vala:601
+#, c-format
+msgid "Created playlist \"%s\""
+msgstr "Създаден плейлист „%s“"
+
+#: src/application.vala:639
+#, c-format
+msgid "Added %u track to \"%s\""
+msgid_plural "Added %u tracks to \"%s\""
+msgstr[0] "Добавена %u песен в „%s“"
+msgstr[1] "Добавени %u песни в „%s“"
+
+#: src/application.vala:643
+#, c-format
+msgid "Already in \"%s\""
+msgstr "Вече е в „%s“"
+
+#: src/application.vala:782
 msgid "Keep playing"
 msgstr "Продължаване"
 
-#: src/ui/dialogs.vala:51
-msgid "A fast, fluent, light weight music player written in GTK4."
-msgstr "Бърза, адаптивна и лека програма за музика, написана на GTK4."
-
 #. Translators: Replace "translator-credits" with your names, one name per line
-#: src/ui/dialogs.vala:53
+#: src/ui/dialogs.vala:52
 msgid "translator-credits"
 msgstr ""
-"Twlvnn Kraftwerk &lt;<a "
-"href='mailto:kraft_werk@tutanota.com'>kraft_werk@tutanota.com</a>&gt;\n"
+"Twlvnn Kraftwerk &lt;<a href='mailto:kraft_werk@tutanota."
+"com'>kraft_werk@tutanota.com</a>&gt;\n"
 "\n"
 "\n"
 "Проектът за превод на GNOME има нужда от подкрепа.\n"
@@ -411,68 +454,138 @@ msgstr ""
 "Докладвайте за грешки в превода в <a href='https://fsa-bg.org/project/gtp/"
 "newticket'>съответния раздел</a>."
 
-#: src/ui/dialogs.vala:100 src/ui/dialogs.vala:112
+#: src/ui/dialogs.vala:96
+#, c-format
+msgid "Save in %s"
+msgstr "Запазване в %s"
+
+#: src/ui/dialogs.vala:98
+msgid "Playlist name"
+msgstr "Име на плейлиста"
+
+#: src/ui/dialogs.vala:104 src/ui/dialogs.vala:132
+#: src/ui/playlist-dialog.vala:24
+msgid "New Playlist"
+msgstr "Нов списък"
+
+#: src/ui/dialogs.vala:106 src/ui/dialogs.vala:152
+msgid "Cancel"
+msgstr "Отказ"
+
+#: src/ui/dialogs.vala:107 src/ui/dialogs.vala:153
+msgid "Create"
+msgstr "Създаване"
+
+#: src/ui/dialogs.vala:189 src/ui/dialogs.vala:201
 msgid "No"
 msgstr "Не"
 
-#: src/ui/dialogs.vala:101 src/ui/dialogs.vala:112
+#: src/ui/dialogs.vala:190 src/ui/dialogs.vala:201
 msgid "Yes"
 msgstr "Да"
 
-#: src/ui/music-list.vala:276
+#: src/ui/known-playlists-dialog.vala:6
+msgid "No known playlists yet"
+msgstr "Все още няма известни плейлисти"
+
+#: src/ui/known-playlists-dialog.vala:15
+msgid "Known Playlists"
+msgstr "Известни плейлисти"
+
+#: src/ui/known-playlists-dialog.vala:20
+msgid "Open Playlist File…"
+msgstr "Отваряне на файл с плейлист…"
+
+#: src/ui/known-playlists-dialog.vala:82
+msgid "File not found"
+msgstr "Файлът не е намерен"
+
+#: src/ui/known-playlists-dialog.vala:100
+msgid "Remove from Known Playlists"
+msgstr "Премахване от известните плейлисти"
+
+#: src/ui/known-playlists-dialog.vala:109
+msgid "Delete Playlist File"
+msgstr "Изтриване на файла на плейлиста"
+
+#: src/ui/music-list.vala:315
 msgid "Playlist is modified, save it?"
 msgstr "Списъкът е променен, искате ли да го запазите?"
 
 #. Translators: Play this music at next position of current playing music
-#: src/ui/music-list.vala:405 src/ui/music-list.vala:421
-#: src/ui/music-widgets.vala:277 src/ui/music-widgets.vala:299
+#: src/ui/music-list.vala:471 src/ui/music-list.vala:494
+#: src/ui/music-widgets.vala:277 src/ui/music-widgets.vala:300
 msgid "Play at _Next"
 msgstr "Изпълняване при _следваща"
 
-#: src/ui/music-list.vala:407 src/ui/music-list.vala:423
-#: src/ui/music-widgets.vala:278 src/ui/music-widgets.vala:300
+#: src/ui/music-list.vala:473 src/ui/music-list.vala:496
+#: src/ui/music-widgets.vala:278 src/ui/music-widgets.vala:301
 msgid "Add to _Queue"
 msgstr "Добавяне в _опашката"
 
-#: src/ui/music-list.vala:408 src/ui/music-widgets.vala:279
-#: src/ui/music-widgets.vala:301 src/ui/music-widgets.vala:320
+#: src/ui/music-list.vala:474
+msgid "_Create Playlist…"
+msgstr "_Създаване на плейлист…"
+
+#: src/ui/music-list.vala:477
+msgid "Add to _Known Playlist"
+msgstr "Добавяне към _известен плейлист"
+
+#: src/ui/music-list.vala:478 src/ui/music-widgets.vala:279
+#: src/ui/music-widgets.vala:302 src/ui/music-widgets.vala:321
 msgid "Add to _Playlist…"
 msgstr "Добавяне в _списък…"
 
-#: src/ui/music-list.vala:409 src/ui/music-list.vala:427
+#: src/ui/music-list.vala:480
+msgid "_Remove from Playlist"
+msgstr "_Премахване от плейлиста"
+
+#: src/ui/music-list.vala:480
+msgid "_Remove from Queue"
+msgstr "_Премахване от опашката"
+
+#: src/ui/music-list.vala:500
 msgid "_Remove"
 msgstr "_Премахване"
 
-#: src/ui/music-list.vala:428 src/ui/music-widgets.vala:286
+#: src/ui/music-list.vala:501
 msgid "_Move to Trash"
 msgstr "_Преместване в кошчето"
 
-#: src/ui/music-list.vala:636
+#: src/ui/music-list.vala:779
 msgid "Select All"
 msgstr "Избор на всички"
 
-#: src/ui/music-list.vala:653
+#: src/ui/music-list.vala:796
 msgid "Play at Next"
 msgstr "Изпълняване при следваща"
 
-#: src/ui/music-list.vala:660
+#: src/ui/music-list.vala:803
 msgid "Add to Queue"
 msgstr "Добавяне в опашката"
 
-#: src/ui/music-list.vala:667 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:810
+msgid "Create Playlist…"
+msgstr "Създаване на плейлист…"
+
+#: src/ui/music-list.vala:816 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Добавяне в списък"
 
-#: src/ui/music-list.vala:674
-msgid "Remove"
-msgstr "Премахване"
+#: src/ui/music-list.vala:823
+msgid "Remove from Playlist"
+msgstr "Премахване от плейлиста"
 
-#: src/ui/music-widgets.vala:274 src/ui/music-widgets.vala:296
-#: src/ui/store-panel.vala:429
+#: src/ui/music-list.vala:823
+msgid "Remove from Queue"
+msgstr "Премахване от опашката"
+
+#: src/ui/music-widgets.vala:274 src/ui/music-widgets.vala:297
+#: src/ui/store-panel.vala:442
 msgid "Play"
 msgstr "Изпълнение"
 
-#: src/ui/music-widgets.vala:275 src/ui/music-widgets.vala:297
+#: src/ui/music-widgets.vala:275 src/ui/music-widgets.vala:298
 msgid "_Random Play"
 msgstr "_Случайна песен"
 
@@ -480,31 +593,39 @@ msgstr "_Случайна песен"
 msgid "Show List _File"
 msgstr "Показване на _файла на списъка"
 
-#: src/ui/music-widgets.vala:308 src/ui/play-panel.vala:60
+#: src/ui/music-widgets.vala:286
+msgid "Remove from _Known Playlists"
+msgstr "Премахване от _известните плейлисти"
+
+#: src/ui/music-widgets.vala:287
+msgid "_Delete Playlist File…"
+msgstr "_Изтриване на файла на плейлиста…"
+
+#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:63
 msgid "Search Title"
 msgstr "Търсене на заглавие"
 
-#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:58
+#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:61
 msgid "Search Album"
 msgstr "Търсене на албум"
 
-#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:59
+#: src/ui/music-widgets.vala:311 src/ui/play-panel.vala:62
 msgid "Search Artist"
 msgstr "Търсене на изпълнител"
 
-#: src/ui/music-widgets.vala:314
+#: src/ui/music-widgets.vala:315
 msgid "Show Cover _File"
 msgstr "Показване на _файла на обложката"
 
-#: src/ui/music-widgets.vala:316
+#: src/ui/music-widgets.vala:317
 msgid "_Export Cover"
 msgstr "_Изнасяне на обложката"
 
-#: src/ui/music-widgets.vala:317
+#: src/ui/music-widgets.vala:318
 msgid "Show _Tags…"
 msgstr "Показване на _етикетите…"
 
-#: src/ui/music-widgets.vala:318
+#: src/ui/music-widgets.vala:319
 msgid "Show Music _File"
 msgstr "Показване на музикалния _файл"
 
@@ -526,7 +647,11 @@ msgstr "Изпълнение/Пауза"
 msgid "Play Next"
 msgstr "Следваща"
 
-#: src/ui/play-panel.vala:263
+#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:88
+msgid "Playing"
+msgstr "В момента слушате"
+
+#: src/ui/play-panel.vala:266
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -534,11 +659,7 @@ msgstr ""
 "Изтеглете и пуснете музикални файлове тук,\n"
 "или променете местоположението на музиката: "
 
-#: src/ui/playlist-dialog.vala:24
-msgid "New Playlist"
-msgstr "Нов списък"
-
-#: src/ui/playlist-dialog.vala:98 src/ui/store-panel.vala:703
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:788
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Няма намерен списък за песни в %s"
@@ -559,21 +680,33 @@ msgstr "Само обложка"
 msgid "Track"
 msgstr "Песен"
 
-#: src/ui/store-panel.vala:84
-msgid "Playing"
-msgstr "В момента слушате"
-
-#: src/ui/store-panel.vala:89
+#: src/ui/store-panel.vala:93
 msgid "Artists"
 msgstr "Автори"
 
-#: src/ui/store-panel.vala:94
+#: src/ui/store-panel.vala:98
 msgid "Albums"
 msgstr "Албуми"
 
-#: src/ui/store-panel.vala:99
+#: src/ui/store-panel.vala:103
 msgid "Playlists"
 msgstr "Списъци за изпълнение"
+
+#: src/ui/store-panel.vala:143
+msgid "_Playlists"
+msgstr "_Плейлисти"
+
+#: src/ui/store-panel.vala:644
+msgid "Main _Library"
+msgstr "Основна _библиотека"
+
+#: src/ui/store-panel.vala:664
+msgid "_Open Playlist File…"
+msgstr "_Отваряне на файл с плейлист…"
+
+#: src/ui/store-panel.vala:665
+msgid "_Manage Known Playlists…"
+msgstr "_Управление на известните плейлисти…"
 
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"
@@ -585,7 +718,7 @@ msgstr "Копиране"
 msgid "Volume %d%%"
 msgstr "Сила на звука %d%%"
 
-#: src/ui/window.vala:119
+#: src/ui/window.vala:128
 msgid "Show"
 msgstr "Показване"
 
@@ -596,3 +729,16 @@ msgstr "Неизвестен албум"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Неизвестен автор"
+
+#~ msgid ""
+#~ "Gapless (AKA: G4Music) is a light weight music player written in GTK4, "
+#~ "focuses on large music collection."
+#~ msgstr ""
+#~ "„Gapless“ (известен още като: G4Music) е лек музикален плеър за GTK4, "
+#~ "който се фокусира върху големи музикални колекции."
+
+#~ msgid "A fast, fluent, light weight music player written in GTK4."
+#~ msgstr "Бърза, адаптивна и лека програма за музика, написана на GTK4."
+
+#~ msgid "Remove"
+#~ msgstr "Премахване"
