@@ -39,7 +39,7 @@ namespace G4 {
     private void test_iter1_identity () {
         assert_cmpstr (Config.APP_ID, CompareOperator.EQ, "com.github.gapless_ne.GaplessNeuro");
         assert_cmpstr (Config.CODE_NAME, CompareOperator.EQ, "gapless_ne");
-        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "5.0.18-ne");
+        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "5.0.19-ne");
     }
 
     private void test_iter1_gschema () {
@@ -67,7 +67,7 @@ namespace G4 {
             error ("Failed to read icon SVG: %s", e.message);
         }
         assert_true (contents.contains ("id=\"ne-badge\""));
-        assert_true (contents.contains ("x=\"76\""));
+        assert_true (contents.contains ("x=\"116\""));
         assert_true (contents.contains (">ne</text>"));
     }
 
