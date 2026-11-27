@@ -528,7 +528,9 @@ namespace G4 {
 
         public void open_playing_page () {
             if (_playing_playlist_uri != null && ((!)_playing_playlist_uri).length > 0) {
-                var playlist = _library.get_playlist ((!)_playing_playlist_uri);
+                var uri = (!) _playing_playlist_uri;
+                var playlist = _library.get_playlist (uri)
+                    ?? _library.get_playlist (canonicalize_playlist_uri (uri));
                 if (playlist != null) {
                     var target_uri = build_library_uri ((!)playlist);
                     if ((_current_list.music_node as Playlist)?.list_uri == ((!)playlist).list_uri
@@ -587,20 +589,6 @@ namespace G4 {
         }
 
         private void attach_switcher_clicks (Gtk.StackSwitcher switcher) {
-            var playing_btn = switcher.get_first_child ();
-            if (playing_btn != null) {
-                var gesture = new Gtk.GestureClick ();
-                gesture.button = Gdk.BUTTON_PRIMARY;
-                gesture.propagation_phase = Gtk.PropagationPhase.CAPTURE;
-                gesture.pressed.connect ((n_press, x, y) => {
-                    if (_playing_playlist_uri != null && ((!)_playing_playlist_uri).length > 0
-                            && _library.get_playlist ((!)_playing_playlist_uri) != null) {
-                        gesture.set_state (Gtk.EventSequenceState.CLAIMED);
-                        open_playing_page ();
-                    }
-                });
-                ((!)playing_btn).add_controller (gesture);
-            }
             var playlist_btn = switcher.get_last_child ();
             if (playlist_btn != null) {
                 var gesture = new Gtk.GestureClick ();

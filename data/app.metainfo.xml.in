@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="5.0.15-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Fixed single-click on the Playing counter (e.g. 6/10) inside GtkHeaderBar by handling press in capture phase (without blocking header-bar double-click), and kept the Home icon dedicated to Main Library.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.0.14-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

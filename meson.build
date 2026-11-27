@@ -1,6 +1,6 @@
 project(
   'gapless_ne', [ 'vala', 'c' ],
-  version: '5.0.14-ne',
+  version: '5.0.15-ne',
   license: 'GPL3'
 )
 
