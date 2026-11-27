@@ -5,6 +5,8 @@ Play your music elegantly — with extended playlist management.
 
 > [!NOTE]
 > **Gapless_ne (Gapless Neuro)** is a fork of the original [Gapless (G4Music)](https://gitlab.gnome.org/neithern/g4music) project, forked from **v4.6.2** (commit `697adc7`), with the goal of extending playlist management, multi-selection, and fast playlist switching.
+>
+> Special thanks to the author of the original project for their tremendous work and for creating such an extraordinarily refined and aesthetically pleasing application.
 
 <img src="https://gitlab.gnome.org/neithern/screenshots/-/raw/main/g4music/window.png" width="1134"/>
 <img src="https://gitlab.gnome.org/neithern/screenshots/-/raw/main/g4music/albums.png" width="1134"/>
