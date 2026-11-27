@@ -39,7 +39,7 @@ namespace G4 {
     private void test_iter1_identity () {
         assert_cmpstr (Config.APP_ID, CompareOperator.EQ, "com.github.gapless_ne.GaplessNeuro");
         assert_cmpstr (Config.CODE_NAME, CompareOperator.EQ, "gapless_ne");
-        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "4.8.3-ne");
+        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "4.8.4-ne");
     }
 
     private void test_iter1_gschema () {
@@ -583,6 +583,8 @@ namespace G4 {
             "file:///mnt/b/Pop/top.m3u",
             "file:///home/u/same/a.m3u",
             "file:///home/u/same/b.m3u",
+            "file:///home/u/Music/SKWLKR.m3u",
+            "file:///home/u/Music/SKWLKR%20(2).m3u",
         };
         var titles = new HashTable<string, string> (str_hash, str_equal);
         titles[uris[0]] = "Chill";
@@ -592,6 +594,8 @@ namespace G4 {
         titles[uris[4]] = "Top";
         titles[uris[5]] = "Mix";
         titles[uris[6]] = "Mix";
+        titles[uris[7]] = "SKWLKR";
+        titles[uris[8]] = "SKWLKR";
 
         var labels = build_disambiguated_playlist_labels (uris, titles);
         assert_cmpstr (labels[uris[0]], CompareOperator.EQ, "Chill");
@@ -601,6 +605,13 @@ namespace G4 {
         assert_cmpstr (labels[uris[4]], CompareOperator.EQ, "Top (b/Pop)");
         assert_cmpstr (labels[uris[5]], CompareOperator.EQ, "Mix (a.m3u)");
         assert_cmpstr (labels[uris[6]], CompareOperator.EQ, "Mix (b.m3u)");
+        // Same folder, filename stem already starts with title -> no redundant "SKWLKR (SKWLKR.m3u)"
+        assert_cmpstr (labels[uris[7]], CompareOperator.EQ, "SKWLKR");
+        assert_cmpstr (labels[uris[8]], CompareOperator.EQ, "SKWLKR (2)");
+
+        // Location subtitle for Playlists tab
+        assert_cmpstr (format_playlist_location_subtitle (uris[1]), CompareOperator.EQ, "Rock/fav.m3u");
+        assert_cmpstr (format_playlist_location_subtitle (uris[7]), CompareOperator.EQ, "Music/SKWLKR.m3u");
     }
 
     private void test_iter8_mixed_vs_playlists_only_open () {

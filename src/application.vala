@@ -595,7 +595,16 @@ namespace G4 {
             if (title.length == 0)
                 return false;
 
-            var file = build_unique_playlist_file (save_dir, title);
+            var base_name = sanitize_playlist_filename (title);
+            var file = save_dir.get_child (@"$base_name.m3u");
+            if (file.query_exists ()) {
+                var msg = _("Playlist file \"%s\" already exists. Overwrite it?").printf (file.get_basename () ?? "");
+                var overwrite = yield show_alert_dialog (msg, Window.get_default ());
+                if (!overwrite) {
+                    file = build_unique_playlist_file (save_dir, title);
+                    title = get_file_display_name (file);
+                }
+            }
             playlist.set_list_uri (file.get_uri ());
             playlist.set_title (title);
             _settings.set_string ("recent-playlist", playlist.list_uri);

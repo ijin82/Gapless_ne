@@ -353,6 +353,7 @@ namespace G4 {
                 cell.music = playlist;
                 cell.paintable = _loading_paintable;
                 cell.title = playlist.title;
+                cell.subtitle = format_playlist_location_subtitle (playlist.list_uri);
             });
             bind_music_list_properties (list);
             return list;

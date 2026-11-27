@@ -767,3 +767,7 @@ msgstr "Неизвестный исполнитель"
 
 #~ msgid "Loading..."
 #~ msgstr "Загрузка..."
+
+#: src/application.vala
+msgid "Playlist file \"%s\" already exists. Overwrite it?"
+msgstr "Файл плейлиста «%s» уже существует. Перезаписать его?"

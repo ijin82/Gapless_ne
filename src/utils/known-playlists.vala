@@ -169,6 +169,18 @@ namespace G4 {
         return sb.str;
     }
 
+    public string format_playlist_location_subtitle (string uri) {
+        if (uri.length == 0)
+            return "";
+        var file = File.new_for_uri (uri);
+        var bname = file.get_basename () ?? "";
+        var parent = file.get_parent ();
+        var parent_name = parent?.get_basename ();
+        if (parent_name != null && ((!)parent_name).length > 0 && (!)parent_name != "/")
+            return @"$((!)parent_name)/$bname";
+        return bname;
+    }
+
     public HashTable<string, string> build_disambiguated_playlist_labels (string[] uris, HashTable<string, string> raw_titles) {
         var result = new HashTable<string, string> (str_hash, str_equal);
         var groups = new HashTable<string, GenericArray<string>> (str_hash, str_equal);
@@ -215,7 +227,7 @@ namespace G4 {
             }
 
             // If parent paths are identical (same directory, different files with same #PLAYLIST title),
-            // fall back to showing the file basename.
+            // disambiguate cleanly using stem/basename without redundant "Name (Name.m3u)" duplication.
             var final_seen = new GenericSet<string> (str_hash, str_equal);
             var has_dup_suffix = false;
             foreach (var uri in group) {
@@ -229,10 +241,19 @@ namespace G4 {
 
             foreach (var uri in group) {
                 var title = ((string?) raw_titles.lookup (uri)) ?? get_file_display_name (File.new_for_uri (uri));
-                var disamb = has_dup_suffix
-                    ? (File.new_for_uri (uri).get_basename () ?? uri)
-                    : (((string?) suffixes.lookup (uri)) ?? "");
-                result[uri] = disamb.length > 0 ? @"$title ($disamb)" : title;
+                if (has_dup_suffix) {
+                    var file = File.new_for_uri (uri);
+                    var stem = get_file_display_name (file);
+                    if (stem.casefold () == title.casefold () || stem.casefold ().has_prefix (title.casefold () + " ")) {
+                        result[uri] = stem;
+                    } else {
+                        var bname = file.get_basename () ?? stem;
+                        result[uri] = @"$title ($bname)";
+                    }
+                } else {
+                    var disamb = ((string?) suffixes.lookup (uri)) ?? "";
+                    result[uri] = disamb.length > 0 ? @"$title ($disamb)" : title;
+                }
             }
         });
 

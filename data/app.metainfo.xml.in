@@ -65,6 +65,15 @@
     </screenshots>
 
     <releases>
+        <release version="4.8.4-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Prompt before overwriting when creating a playlist with an existing filename; if kept separate, match playlist title to the unique filename.</li>
+                <li>Show parent folder and filename as subtitle in the Playlists tab so similarly named playlists are always distinguishable.</li>
+                <li>Avoid redundant "Name (Name.m3u)" labels in menus when duplicate titles share a directory.</li>
+                </ul>
+            </description>
+        </release>
         <release version="4.8.3-ne" date="2026-11-27">
             <description translate="no">
                 <ul>
