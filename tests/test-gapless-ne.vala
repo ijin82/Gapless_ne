@@ -39,7 +39,7 @@ namespace G4 {
     private void test_iter1_identity () {
         assert_cmpstr (Config.APP_ID, CompareOperator.EQ, "com.github.gapless_ne.GaplessNeuro");
         assert_cmpstr (Config.CODE_NAME, CompareOperator.EQ, "gapless_ne");
-        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "4.8.2-ne");
+        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "4.8.3-ne");
     }
 
     private void test_iter1_gschema () {
@@ -245,8 +245,17 @@ namespace G4 {
         var m3u_uri = m3u_file.get_uri ();
         assert_true (remember_known_playlist_uri (settings, m3u_uri));
 
-        // Req 0.2: Forget removes from config, keeps file on disk
+        // Req 0.2: Forget removes from config and library/UI list, keeps file on disk
+        var lib_check = new MusicLibrary ();
+        lib_check.add_playlist (new Playlist ("Removable", canonicalize_playlist_uri (m3u_uri)));
+        var ui_store = new ListStore (typeof (Music));
+        lib_check.overwrite_playlists_to (ui_store);
+        assert_cmpuint (ui_store.get_n_items (), CompareOperator.EQ, 1);
+
         assert_true (forget_known_playlist_uri (settings, m3u_uri));
+        assert_true (lib_check.remove_playlist (canonicalize_playlist_uri (m3u_uri)));
+        lib_check.overwrite_playlists_to (ui_store);
+        assert_cmpuint (ui_store.get_n_items (), CompareOperator.EQ, 0);
         assert_false (is_known_playlist_uri (settings, m3u_uri));
         assert_true (m3u_file.query_exists ());
         assert_true (audio_file.query_exists ());

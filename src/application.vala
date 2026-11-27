@@ -370,9 +370,13 @@ namespace G4 {
 
         public bool forget_playlist (string uri) {
             var removed = forget_known_playlist_uri (_settings, uri);
-            if (removed)
+            var canonical = canonicalize_playlist_uri (uri);
+            var lib_removed = _loader.library.remove_playlist (canonical);
+            if (canonical != uri)
+                lib_removed |= _loader.library.remove_playlist (uri);
+            if (removed || lib_removed)
                 known_playlists_changed ();
-            return removed;
+            return removed || lib_removed;
         }
 
         public async bool delete_playlist_file_async (string uri) {

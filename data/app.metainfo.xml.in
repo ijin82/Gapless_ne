@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="4.8.3-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Removing a playlist from Known Playlists now also removes it from the Playlists tab UI (and closes it if open) while keeping the file on disk.</li>
+                </ul>
+            </description>
+        </release>
         <release version="4.8.2-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

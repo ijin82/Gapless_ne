@@ -133,7 +133,7 @@ namespace G4 {
             fix_switcher_style (_switcher_btm);
             attach_playlists_switcher_click (_switcher_btm);
 
-            app.known_playlists_changed.connect (rebuild_playlists_menu);
+            app.known_playlists_changed.connect (on_known_playlists_changed);
             app.music_changed.connect (on_music_changed);
             app.music_library_changed.connect (on_music_library_changed);
             app.playlist_added.connect (on_playlist_added);
@@ -635,6 +635,16 @@ namespace G4 {
                 }
                 rebuild_playlists_menu ();
             }
+        }
+
+        private void on_known_playlists_changed () {
+            rebuild_playlists_menu ();
+            _updating_store = true;
+            update_stack_pages (_playlist_stack);
+            var text = _("No playlist found in %s").printf (get_display_name (_app.music_folder));
+            _library.overwrite_playlists_to (_playlist_list.data_store);
+            _playlist_list.set_empty_text (text);
+            _updating_store = false;
         }
 
         private void rebuild_playlists_menu () {

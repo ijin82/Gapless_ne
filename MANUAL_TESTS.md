@@ -7,9 +7,9 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 ## Iteration 1 — Rebranding, Icon & Side-by-Side Installation
 - [x] **Application menu launcher:** `Gapless NE` appears in the desktop application menu with the green vinyl icon carrying the **`ne`** badge to the right of the center spindle.
 - [x] **No Desktop shortcut:** Installing via `./build.sh install` does NOT create a `.desktop` file on `~/Desktop`.
-- [ ] **Side-by-side coexistence:** Original `Gapless` (`g4music`) and `Gapless NE` (`gapless_ne`) can be installed and launched independently without overwriting each other's settings or playback state.
-- [ ] **About dialog:** Main Menu → *About* displays **Gapless Neuro**, version **`4.8.2-ne`**, website `https://gitea.wired-mind.ru/ijin82/Gapless_ne`, and the `ne` icon.
-- [ ] **Styling & shortcuts:** Dark/Light color scheme switching and *Keyboard Shortcuts* overlay work properly (verifying the updated GResource prefix).
+- [x] **Side-by-side coexistence:** Original `Gapless` (`g4music`) and `Gapless NE` (`gapless_ne`) can be installed and launched independently without overwriting each other's settings or playback state.
+- [x] **About dialog:** Main Menu → *About* displays **Gapless Neuro**, version **`4.8.3-ne`**, website `https://gitea.wired-mind.ru/ijin82/Gapless_ne`, and the `ne` icon.
+- [x] **Styling & shortcuts:** Dark/Light color scheme switching and *Keyboard Shortcuts* overlay work properly (verifying the updated GResource prefix).
 
 ---
 
@@ -37,7 +37,7 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Open arbitrary playlist file (req 0.1):** Hamburger → *Playlists* → *Open Playlist File…* opens a file chooser (starting in `Music` or `$HOME`), loads the selected `.m3u`/`.pls`, opens it without interrupting playback, and remembers it in `Playlists`.
 - [ ] **Forget known playlist (req 0.2):**
   - Via Hamburger → *Playlists* → *Manage Known Playlists…* → click **`-`** (*Remove from Known Playlists*), AND via playlist context menu → *Remove from Known Playlists*.
-  - The playlist disappears from Hamburger → *Playlists* and the management dialog, while the `.m3u`/`.pls` file **remains on disk**.
+  - The playlist disappears from Hamburger → *Playlists*, the *Playlists* tab view (and closes if currently open), and the management dialog, while the `.m3u`/`.pls` file **remains on disk**.
 - [ ] **Delete playlist file (req 0.3):**
   - Via *Manage Known Playlists…* → click Trash (*Delete Playlist File*), AND via playlist context menu → *Delete Playlist File…*.
   - A confirmation dialog explicitly states that audio files inside will not be deleted.
