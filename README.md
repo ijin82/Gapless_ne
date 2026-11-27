@@ -1,6 +1,8 @@
-<img align="left" alt="Project logo" src="data/icons/hicolor/scalable/apps/app.svg" />
+<h1>
+  <img alt="Project logo" src="data/icons/hicolor/scalable/apps/app.svg" width="56" align="absmiddle" />
+  Gapless_ne (Gapless Neuro)
+</h1>
 
-# Gapless_ne (Gapless Neuro)
 Play your music elegantly — with extended playlist management.
 
 > [!NOTE]
