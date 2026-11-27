@@ -311,6 +311,7 @@ namespace G4 {
                 if (_playback_mode != clamped) {
                     _playback_mode = clamped;
                     if (clamped == PlaybackMode.SHUFFLE) {
+                        _playback_order.reset ();
                         _playback_order.sync_manual_index (_current_index, _current_list.get_n_items ());
                     }
                     update_next_item ();
@@ -522,6 +523,11 @@ namespace G4 {
             var count = _current_list.get_n_items ();
             if (count == 0)
                 return;
+            if (_playback_mode == PlaybackMode.REPEAT_ONE) {
+                _player.seek (0);
+                _player.play ();
+                return;
+            }
             var mode = _playback_mode == PlaybackMode.SHUFFLE ? PlaybackMode.SHUFFLE : PlaybackMode.REPEAT_ALL;
             var next_idx = _playback_order.advance_next (_current_index, count, mode);
             if (next_idx >= 0) {
@@ -540,6 +546,11 @@ namespace G4 {
             var count = _current_list.get_n_items ();
             if (count == 0)
                 return;
+            if (_playback_mode == PlaybackMode.REPEAT_ONE) {
+                _player.seek (0);
+                _player.play ();
+                return;
+            }
             var mode = _playback_mode == PlaybackMode.SHUFFLE ? PlaybackMode.SHUFFLE : PlaybackMode.REPEAT_ALL;
             var prev_idx = _playback_order.advance_prev (_current_index, count, mode);
             if (prev_idx >= 0) {

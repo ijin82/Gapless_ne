@@ -39,7 +39,7 @@ namespace G4 {
     private void test_iter1_identity () {
         assert_cmpstr (Config.APP_ID, CompareOperator.EQ, "com.github.gapless_ne.GaplessNeuro");
         assert_cmpstr (Config.CODE_NAME, CompareOperator.EQ, "gapless_ne");
-        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "4.10.1-ne");
+        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "4.10.2-ne");
     }
 
     private void test_iter1_gschema () {
@@ -706,11 +706,13 @@ namespace G4 {
         assert_cmpint (order.advance_next (2, 3, PlaybackMode.REPEAT_ALL), CompareOperator.EQ, 0);
         assert_cmpint (order.advance_prev (0, 3, PlaybackMode.REPEAT_ALL), CompareOperator.EQ, 2);
 
-        // REPEAT_ONE: always stays on current track
+        // REPEAT_ONE: always stays on current track (both Next and Prev)
         assert_cmpint (order.peek_next (1, 3, PlaybackMode.REPEAT_ONE), CompareOperator.EQ, 1);
         assert_cmpint (order.advance_next (1, 3, PlaybackMode.REPEAT_ONE), CompareOperator.EQ, 1);
+        assert_cmpint (order.advance_prev (1, 3, PlaybackMode.REPEAT_ONE), CompareOperator.EQ, 1);
 
-        // SHUFFLE: 10 tracks across 3 full cycles -> zero repeats within each cycle, no back-to-back repeat across cycles
+        // SHUFFLE: 10 tracks across 3 full cycles -> zero repeats within each cycle (both Next and Prev advance through unplayed tracks),
+        // no back-to-back repeat across cycle boundaries
         uint n = 10;
         order.reset ();
         int cur = 3;
@@ -721,7 +723,10 @@ namespace G4 {
             seen.add (cur);
             for (uint step = 1; step < n; step++) {
                 var peeked = order.peek_next (cur, n, PlaybackMode.SHUFFLE);
-                var next = order.advance_next (cur, n, PlaybackMode.SHUFFLE);
+                // Alternate Next and Prev to verify both pick the next unplayed random track
+                var next = (step % 2 == 0)
+                    ? order.advance_prev (cur, n, PlaybackMode.SHUFFLE)
+                    : order.advance_next (cur, n, PlaybackMode.SHUFFLE);
                 assert_cmpint (next, CompareOperator.EQ, peeked);
                 assert_true (next >= 0 && next < (int) n);
                 assert_false (seen.contains (next));
@@ -729,13 +734,6 @@ namespace G4 {
                 cur = next;
             }
             assert_cmpuint (seen.length, CompareOperator.EQ, n);
-
-            // Previous goes back to the track right before the end of the cycle
-            var prev = order.advance_prev (cur, n, PlaybackMode.SHUFFLE);
-            assert_true (prev >= 0 && prev < (int) n && prev != cur);
-            // Step forward again to return to end of cycle
-            var restored = order.advance_next (prev, n, PlaybackMode.SHUFFLE);
-            assert_cmpint (restored, CompareOperator.EQ, cur);
 
             // Transition into the next reshuffled cycle must not repeat `cur` immediately
             var next_cycle_first = order.advance_next (cur, n, PlaybackMode.SHUFFLE);

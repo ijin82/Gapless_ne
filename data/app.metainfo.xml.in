@@ -65,6 +65,15 @@
     </screenshots>
 
     <releases>
+        <release version="4.10.2-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Keep Play Previous and Play Next buttons always enabled regardless of track position.</li>
+                <li>In Repeat Single Track mode, Play Next and Play Previous restart the current track from the beginning.</li>
+                <li>In Shuffle mode, both Play Next and Play Previous advance to the next unplayed random track in the current playlist iteration, resetting played state once all tracks have been visited or when switching playlists.</li>
+                </ul>
+            </description>
+        </release>
         <release version="4.10.1-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

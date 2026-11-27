@@ -26,13 +26,20 @@ namespace G4 {
                 reset ();
                 return;
             }
-            if (_deck_count != count || _deck.length != (int) count) {
+            if (_deck_count != count || _deck.length != (int) count || _deck_pos < 0 || _deck_pos >= _deck.length) {
                 rebuild_deck (count, (uint) current_index);
                 return;
             }
             for (var i = 0; i < _deck.length; i++) {
                 if (_deck[i] == (uint) current_index) {
-                    _deck_pos = i;
+                    if (i > _deck_pos) {
+                        // Mark this unplayed track as played in the current iteration
+                        _deck_pos++;
+                        var tmp = _deck[_deck_pos];
+                        _deck[_deck_pos] = _deck[i];
+                        _deck[i] = tmp;
+                        _next_deck = {};
+                    }
                     return;
                 }
             }
@@ -116,12 +123,8 @@ namespace G4 {
                     return current_index > 0 ? current_index - 1 : (int) count - 1;
 
                 case PlaybackMode.SHUFFLE:
-                    ensure_deck (count, (uint) current_index);
-                    if (_deck_pos > 0) {
-                        _deck_pos--;
-                        return (int) _deck[_deck_pos];
-                    }
-                    return (int) _deck[0];
+                    // In shuffle mode, both Next and Previous pick the next unplayed random track
+                    return advance_next (current_index, count, PlaybackMode.SHUFFLE);
 
                 default:
                     return current_index;
