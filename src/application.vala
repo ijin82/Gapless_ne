@@ -123,7 +123,7 @@ namespace G4 {
             var load_plist = initial && files.length == 0;
             var files_ref = load_plist ? new File[] { plist_file } : files;
             // 2.Load last playing queue if no other files to load
-            open_files_async.begin (files_ref, -1, files.length > 0, (obj, res) => {
+            open_files_async.begin (files_ref, -1, files.length > 0, files.length > 0, (obj, res) => {
                 var ret = open_files_async.end (res);
                 if (ret) {
                     _list_modified = saved_modified;
@@ -484,7 +484,7 @@ namespace G4 {
             }
         }
 
-        public async bool open_files_async (File[] files, uint position = -1, bool play_now = false) {
+        public async bool open_files_async (File[] files, uint position = -1, bool play_now = false, bool external = false) {
             var playlist = new Playlist ("");
             var loaded_playlists = new GenericArray<Playlist> (4);
             yield _loader.load_files_async (files, playlist.items, false, true, -1, loaded_playlists);
@@ -506,12 +506,19 @@ namespace G4 {
                 Window.get_default ()?.open_page (build_library_uri (target), should_play);
                 return true;
             }
-            var inserted = playlist.length > 0 && insert_to_queue (playlist, position, play_now || _current_music == null);
-            if (inserted && external_playlists > 1) {
-                var msg = ngettext ("Opened %u playlists (%u track)", "Opened %u playlists (%u tracks)", playlist.length)
-                    .printf (external_playlists, playlist.length);
-                Window.get_default ()?.show_toast (msg);
+            if (external && position == -1) {
+                if (playlist.length > 0) {
+                    Window.get_default ()?.open_external_tracks (playlist.items, play_now || _current_music == null);
+                    if (external_playlists > 1) {
+                        var msg = ngettext ("Opened %u playlists (%u track)", "Opened %u playlists (%u tracks)", playlist.length)
+                            .printf (external_playlists, playlist.length);
+                        Window.get_default ()?.show_toast (msg);
+                    }
+                    return true;
+                }
+                return false;
             }
+            var inserted = playlist.length > 0 && insert_to_queue (playlist, position, play_now || _current_music == null);
             return inserted;
         }
 

@@ -117,6 +117,13 @@ namespace G4 {
             }
         }
 
+        public void open_external_tracks (GenericArray<Music> items, bool play_now = true) {
+            _store_panel.open_external_tracks (items, play_now);
+            if (_leaflet.folded) {
+                _leaflet.pop ();
+            }
+        }
+
         public void open_main_library () {
             _store_panel.open_main_library ();
             if (_leaflet.folded) {
@@ -202,7 +209,7 @@ namespace G4 {
         private bool on_file_dropped (Value value, double x, double y) {
             var files = get_dropped_files (value);
             var app = (Application) application;
-            app.open_files_async.begin (files, -1, app.current_music == null,
+            app.open_files_async.begin (files, -1, app.current_music == null, true,
                 (obj, res) => app.open_files_async.end (res));
             return true;
         }

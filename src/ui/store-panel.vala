@@ -549,6 +549,16 @@ namespace G4 {
         }
 
         public void open_playing_page () {
+            var new_list = _playlist_stack.get_child_by_name ("__new_playlist__") as MusicList;
+            if (new_list != null && ((!)new_list).is_new_playlist
+                    && ((!)new_list).filter_model == _app.current_list) {
+                stack_view.visible_child = _playlist_stack.widget;
+                if (_playlist_stack.visible_child != (!)new_list) {
+                    _playlist_stack.visible_child = (!)new_list;
+                }
+                run_idle_once (() => set_to_current_music (true));
+                return;
+            }
             if (_playing_playlist_uri != null && ((!)_playing_playlist_uri).length > 0) {
                 var uri = (!) _playing_playlist_uri;
                 var playlist = _library.get_playlist (uri)
@@ -588,6 +598,41 @@ namespace G4 {
             }
             var playlist = new Playlist ("NEW PLAYLIST", "");
             create_stack_page (playlist, true);
+        }
+
+        public void open_external_tracks (GenericArray<Music> items, bool play_now = true) {
+            if (items.length == 0)
+                return;
+
+            _library_uri = null;
+            var existing = _playlist_stack.get_child_by_name ("__new_playlist__") as MusicList;
+            var new_list = (existing != null && ((!)existing).is_new_playlist) ? existing : (MusicList?) null;
+
+            stack_view.transition_type = Gtk.StackTransitionType.NONE;
+            stack_view.visible_child = _playlist_stack.widget;
+            stack_view.transition_type = Gtk.StackTransitionType.SLIDE_LEFT_RIGHT;
+
+            if (new_list == null) {
+                while (_playlist_stack.visible_child != _playlist_list) {
+                    pop_page_without_animation (_playlist_stack);
+                }
+                var playlist = new Playlist ("NEW PLAYLIST", "");
+                create_stack_page (playlist, true);
+                new_list = _playlist_stack.visible_child as MusicList;
+            } else if (_playlist_stack.visible_child != (!)new_list) {
+                _playlist_stack.visible_child = (!)new_list;
+            }
+
+            if (new_list != null) {
+                var target = (!)new_list;
+                _current_list = target;
+                uint position = -1;
+                merge_items_to_store (target.data_store, items, ref position);
+                target.modified = true;
+                if (play_now) {
+                    play_current_list ((int) position);
+                }
+            }
         }
 
         public void open_playlists_list () {

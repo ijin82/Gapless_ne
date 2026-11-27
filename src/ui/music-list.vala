@@ -635,7 +635,7 @@ namespace G4 {
                     modified |= merge_items_to_store (_data_store, playlist.items, ref position);
                 } else {
                     var files = get_dropped_files (value);
-                    _app.open_files_async.begin (files, position, false,
+                    _app.open_files_async.begin (files, position, false, false,
                                                 (obj, res) => modified |= _app.open_files_async.end (res));
                 }
             }
