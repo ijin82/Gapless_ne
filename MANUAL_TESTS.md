@@ -60,5 +60,14 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 
 ---
 
-## Iteration 5 — Create Playlist from Selection *(Upcoming)*
-- [ ] *(Checklist will be populated upon completing Iteration 5.)*
+## Iteration 5 — Create Playlist from Selection (Req 2)
+- [ ] **Create from selection toolbar:** Select 2+ tracks using `Ctrl+Click` (or `Shift+Click`) → click the **Create Playlist…** button (`folder-new-symbolic`) in the selection toolbar → enter a playlist name and press `Enter` (or click *Create*).
+- [ ] **Create from right-click menu:** With 1+ tracks selected in multi-selection mode, right-click → **Create Playlist…** → enter a name and confirm.
+- [ ] **Default save directory:** Verify the dialog shows your `Music` folder (or `$HOME` if `Music` does not exist) and saves `<name>.m3u` there.
+- [ ] **Auto-registration & toast:** After creation, multi-selection mode exits cleanly, a toast `"Created playlist \"<name>\""` appears with a **Show** button, and the new playlist immediately appears in both the *Playlists* tab and Hamburger → *Playlists*.
+- [ ] **Duplicate name safety:** Creating another playlist with the same name creates `<name> (2).m3u` without overwriting the existing file.
+
+---
+
+## Iteration 6 — Remove Selected Tracks from Playlist *(Upcoming)*
+- [ ] *(Checklist will be populated upon completing Iteration 6.)*

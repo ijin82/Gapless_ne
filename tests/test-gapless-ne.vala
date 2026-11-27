@@ -357,6 +357,61 @@ namespace G4 {
         assert_cmpint (anchor, CompareOperator.EQ, 4);
     }
 
+    // --- Iteration 5: Create Playlist from Selection ---
+
+    private void test_iter5_create_playlist_from_selection () {
+        // Filename sanitization
+        assert_cmpstr (sanitize_playlist_filename ("  My Road Trip  "), CompareOperator.EQ, "My Road Trip");
+        assert_cmpstr (sanitize_playlist_filename ("Rock/Pop:2026?*"), CompareOperator.EQ, "Rock_Pop_2026__");
+        assert_cmpstr (sanitize_playlist_filename ("   "), CompareOperator.EQ, "Untitled");
+        assert_cmpstr (sanitize_playlist_filename (".."), CompareOperator.EQ, "Untitled");
+        assert_cmpstr (sanitize_playlist_filename ("Любимые треки"), CompareOperator.EQ, "Любимые треки");
+
+        // Unique filename generation & saving selected tracks
+        var tmp = make_temp_dir ("gapless-ne-create");
+        var dir = File.new_for_path (tmp);
+
+        var t1 = dir.get_child ("alpha.mp3");
+        var t2 = dir.get_child ("beta.flac");
+        write_dummy_file (t1);
+        write_dummy_file (t2);
+
+        var m1 = new Music (t1.get_uri (), "alpha.mp3", 10);
+        var m2 = new Music (t2.get_uri (), "beta.flac", 20);
+        var selected = to_playlist ({ m1, m2 }, "Road Trip");
+        assert_cmpuint (selected.length, CompareOperator.EQ, 2);
+
+        var file1 = build_unique_playlist_file (dir, "Road Trip");
+        assert_cmpstr (file1.get_basename (), CompareOperator.EQ, "Road Trip.m3u");
+
+        var uris = new GenericArray<string> (2);
+        selected.items.foreach ((m) => uris.add (m.uri));
+        assert_true (save_playlist_file (file1, uris, "Road Trip"));
+
+        // Second playlist with the same name gets a unique suffix instead of overwriting
+        var file2 = build_unique_playlist_file (dir, "Road Trip");
+        assert_cmpstr (file2.get_basename (), CompareOperator.EQ, "Road Trip (2).m3u");
+        assert_true (save_playlist_file (file2, uris, "Road Trip"));
+
+        var file3 = build_unique_playlist_file (dir, "Road Trip");
+        assert_cmpstr (file3.get_basename (), CompareOperator.EQ, "Road Trip (3).m3u");
+
+        // Verify saved playlist loads back intact and is remembered in GSettings
+        var loaded = new GenericArray<string> (4);
+        var loaded_title = load_playlist_file (file1, loaded);
+        assert_cmpstr (loaded_title, CompareOperator.EQ, "Road Trip");
+        assert_cmpuint (loaded.length, CompareOperator.EQ, 2);
+        assert_cmpstr (loaded[0], CompareOperator.EQ, t1.get_uri ());
+        assert_cmpstr (loaded[1], CompareOperator.EQ, t2.get_uri ());
+
+        var settings = new Settings (Config.APP_ID);
+        settings.set_strv ("known-playlists", {});
+        assert_true (remember_known_playlist_uri (settings, file1.get_uri ()));
+        assert_true (is_known_playlist_uri (settings, file1.get_uri ()));
+
+        remove_dir_recursive (dir);
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -374,6 +429,8 @@ namespace G4 {
         Test.add_func ("/iter3/library_playlist_sync", test_iter3_library_playlist_sync);
 
         Test.add_func ("/iter4/modifier_selection", test_iter4_modifier_selection);
+
+        Test.add_func ("/iter5/create_playlist_from_selection", test_iter5_create_playlist_from_selection);
 
         return Test.run ();
     }

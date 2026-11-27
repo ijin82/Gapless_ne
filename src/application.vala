@@ -572,6 +572,30 @@ namespace G4 {
                 Window.get_default ()?.show_toast (_("Save playlist successfully"), build_library_uri (null, playlist));
         }
 
+        public async bool create_playlist_from_selection_async (Playlist playlist) {
+            var save_dir = get_default_playlist_dir ();
+            var name = yield show_new_playlist_dialog (Window.get_default (), save_dir, "");
+            if (name == null)
+                return false;
+
+            var title = ((!)name).strip ();
+            if (title.length == 0)
+                return false;
+
+            var file = build_unique_playlist_file (save_dir, title);
+            playlist.set_list_uri (file.get_uri ());
+            playlist.set_title (title);
+            _settings.set_string ("recent-playlist", playlist.list_uri);
+            var saved = yield add_playlist_to_file_async (playlist, false);
+            if (saved) {
+                Window.get_default ()?.show_toast (
+                    _("Created playlist \"%s\"").printf (playlist.title),
+                    build_library_uri (null, playlist)
+                );
+            }
+            return saved;
+        }
+
         public async void show_add_playlist_dialog (Playlist playlist) {
             var dialog = new PlaylistDialog (this);
             var pls = yield dialog.choose (Window.get_default ());

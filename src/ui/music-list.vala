@@ -234,6 +234,13 @@ namespace G4 {
         public void button_command (string name) {
             var playlist = create_playlist_for_selection ();
             switch (name) {
+                case Button.CREATE:
+                    _app.create_playlist_from_selection_async.begin (playlist, (obj, res) => {
+                        if (_app.create_playlist_from_selection_async.end (res))
+                            multi_selection = false;
+                    });
+                    break;
+
                 case Button.ADDTO:
                     _app.show_add_playlist_dialog.begin (playlist, (obj, res) => _app.show_add_playlist_dialog.end (res));
                     break;
@@ -402,14 +409,17 @@ namespace G4 {
             if (_multi_selection && (position = find_item_in_model (_filter_model, node)) != -1) {
                 _selection.select_item (position, false);
             }
-            if (_selection.get_selection ().get_size () > 1) {
+            var sel_size = _selection.get_selection ().get_size ();
+            if (sel_size > 1 || (_multi_selection && sel_size == 1)) {
                 var action = ACTION_WIN + ACTION_BUTTON;
                 var menu = new Menu ();
                 menu.append_item (create_menu_item_for_button (Button.INSERT, _("Play at _Next"), action));
                 if (_has_add_to_queque)
                     menu.append_item (create_menu_item_for_button (Button.QUEUE, _("Add to _Queue"), action));
+                menu.append_item (create_menu_item_for_button (Button.CREATE, _("_Create Playlist…"), action));
                 menu.append_item (create_menu_item_for_button (Button.ADDTO, _("Add to _Playlist…"), action));
-                menu.append_item (create_menu_item_for_button (Button.REMOVE, _("_Remove"), action));
+                if (_editable)
+                    menu.append_item (create_menu_item_for_button (Button.REMOVE, _("_Remove"), action));
                 return menu;
             } else if (node is Album) {
                 return create_menu_for_album ((Album) node);
@@ -731,6 +741,12 @@ namespace G4 {
                 _action_buttons.add (queue_btn);
             }
 
+            var create_btn = new Gtk.Button.from_icon_name ("folder-new-symbolic");
+            create_btn.tooltip_text = _("Create Playlist…");
+            create_btn.clicked.connect (() => button_command (Button.CREATE));
+            create_btn.name = Button.CREATE;
+            _action_buttons.add (create_btn);
+
             var addto_btn = new Gtk.Button.from_icon_name ("document-new-symbolic");
             addto_btn.tooltip_text = _("Add to Playlist");
             addto_btn.clicked.connect (() => button_command (Button.ADDTO));
@@ -793,6 +809,7 @@ namespace G4 {
 
     namespace Button {
         public const string ADDTO = "add";
+        public const string CREATE = "create";
         public const string INSERT = "insert";
         public const string QUEUE = "queue";
         public const string REMOVE = "remove";

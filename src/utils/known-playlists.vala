@@ -61,4 +61,49 @@ namespace G4 {
         }
         return File.new_for_path (Environment.get_home_dir ());
     }
+
+    public string sanitize_playlist_filename (string name) {
+        var trimmed = name.strip ();
+        if (trimmed.length == 0)
+            return "Untitled";
+
+        var sb = new StringBuilder ();
+        unichar c;
+        for (int i = 0; trimmed.get_next_char (ref i, out c); ) {
+            switch (c) {
+                case '/':
+                case '\\':
+                case ':':
+                case '*':
+                case '?':
+                case '"':
+                case '<':
+                case '>':
+                case '|':
+                case '\n':
+                case '\r':
+                case '\t':
+                    sb.append_c ('_');
+                    break;
+                default:
+                    sb.append_unichar (c);
+                    break;
+            }
+        }
+        var sanitized = sb.str.strip ();
+        if (sanitized.length == 0 || sanitized == "." || sanitized == "..")
+            return "Untitled";
+        return sanitized;
+    }
+
+    public File build_unique_playlist_file (File dir, string name, string ext = "m3u") {
+        var base_name = sanitize_playlist_filename (name);
+        var candidate = dir.get_child (@"$base_name.$ext");
+        var index = 2;
+        while (candidate.query_exists ()) {
+            candidate = dir.get_child (@"$base_name ($index).$ext");
+            index++;
+        }
+        return candidate;
+    }
 }

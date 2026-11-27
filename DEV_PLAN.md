@@ -25,7 +25,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 2** — Known Playlists Storage & Empty Playlist Support (+ unit tests)
 - [x] **Iteration 3** — Hamburger Menu `Playlists` Submenu, Switching & Management (Req 0, 0.1, 0.2, 0.3) (+ unit tests & `MANUAL_TESTS.md`)
 - [x] **Iteration 4** — `Ctrl+Click` / `Shift+Click` Multi-Selection (Req 1) (+ unit tests)
-- [ ] **Iteration 5** — Create Playlist from Selection (Req 2)
+- [x] **Iteration 5** — Create Playlist from Selection (Req 2) (+ unit tests)
 - [ ] **Iteration 6** — Remove Selected Tracks from Playlist (Req 3)
 - [ ] **Iteration 7** — Add Selected Tracks to a Known Playlist (Req 4)
 
@@ -112,14 +112,15 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 ---
 
-## Iteration 5 — Create Playlist from Selection (Req 2)
+## Iteration 5 — Create Playlist from Selection (Req 2) (Completed)
 **Goal:** Allow creating a new playlist directly from the selected tracks in one streamlined flow.
 
 **Changes:**
-- [ ] `src/ui/music-list.vala`: add **"Create Playlist…"** button in `setup_selection_header_bar` and in the multi-selection context menu (`on_create_music_menu`).
-- [ ] `src/ui/dialogs.vala` / `src/application.vala`: add a clean **"New Playlist"** dialog (prompt for playlist name, saving `<name>.m3u` into `get_default_playlist_dir ()` — `Music` or `$HOME`).
-- [ ] Save selected tracks to the new `.m3u` file, register it in `MusicLibrary`, and automatically add it to `known-playlists`.
-- [ ] Show a confirmation toast with a **"Show"** button to jump straight to the newly created playlist.
+- [x] `src/utils/known-playlists.vala`: add `sanitize_playlist_filename` and `build_unique_playlist_file` (avoids overwriting existing `.m3u` files).
+- [x] `src/ui/dialogs.vala`: add `show_new_playlist_dialog` prompting for a playlist name and showing the target save directory (`Music` or `$HOME`).
+- [x] `src/application.vala`: add `create_playlist_from_selection_async` saving selected tracks to `<name>.m3u`, registering in `MusicLibrary` and `known-playlists`, and showing a confirmation toast with a `"Show"` button.
+- [x] `src/ui/music-list.vala`: add **Create Playlist…** button (`folder-new-symbolic`) to the selection toolbar and multi-selection context menu (`Button.CREATE`).
+- [x] Add unit test `/iter5/create_playlist_from_selection` in `tests/test-gapless-ne.vala` and checklist in `MANUAL_TESTS.md`.
 
 **Verification:**
 - `./build.sh test`.

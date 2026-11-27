@@ -91,6 +91,97 @@ namespace G4 {
 #endif
     }
 
+    public async string? show_new_playlist_dialog (Gtk.Window? parent, File save_dir, string initial_name = "") {
+        string? result = null;
+        var subtitle = _("Save in %s").printf (save_dir.get_path () ?? save_dir.get_parse_name ());
+        var entry = new Gtk.Entry ();
+        entry.placeholder_text = _("Playlist name");
+        entry.text = initial_name;
+        entry.activates_default = true;
+        entry.hexpand = true;
+
+#if ADW_1_5
+        var dialog = new Adw.AlertDialog (_("New Playlist"), subtitle);
+        dialog.extra_child = entry;
+        dialog.add_response ("cancel", _("Cancel"));
+        dialog.add_response ("create", _("Create"));
+        dialog.set_response_appearance ("create", Adw.ResponseAppearance.SUGGESTED);
+        dialog.default_response = "create";
+        dialog.close_response = "cancel";
+        dialog.set_response_enabled ("create", entry.text.strip ().length > 0);
+        entry.changed.connect (() => {
+            dialog.set_response_enabled ("create", entry.text.strip ().length > 0);
+        });
+        dialog.response.connect ((id) => {
+            if (id == "create") {
+                var text = entry.text.strip ();
+                if (text.length > 0)
+                    result = text;
+            }
+            Idle.add (show_new_playlist_dialog.callback);
+        });
+        dialog.present (parent);
+        run_idle_once (() => {
+            entry.grab_focus ();
+            entry.select_region (0, -1);
+        });
+        yield;
+        return result;
+#else
+        var win = new Gtk.Window ();
+        win.title = _("New Playlist");
+        win.modal = true;
+        if (parent != null)
+            win.transient_for = (!)parent;
+        win.default_width = 360;
+
+        var box = new Gtk.Box (Gtk.Orientation.VERTICAL, 12);
+        box.margin_top = 16;
+        box.margin_bottom = 16;
+        box.margin_start = 16;
+        box.margin_end = 16;
+        var label = new Gtk.Label (subtitle);
+        label.add_css_class ("dim-label");
+        label.halign = Gtk.Align.START;
+        label.ellipsize = Pango.EllipsizeMode.MIDDLE;
+        box.append (label);
+        box.append (entry);
+
+        var btn_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 8);
+        btn_box.halign = Gtk.Align.END;
+        var cancel_btn = new Gtk.Button.with_label (_("Cancel"));
+        var create_btn = new Gtk.Button.with_label (_("Create"));
+        create_btn.add_css_class ("suggested-action");
+        create_btn.sensitive = entry.text.strip ().length > 0;
+        entry.changed.connect (() => {
+            create_btn.sensitive = entry.text.strip ().length > 0;
+        });
+        cancel_btn.clicked.connect (() => win.close ());
+        create_btn.clicked.connect (() => {
+            var text = entry.text.strip ();
+            if (text.length > 0)
+                result = text;
+            win.close ();
+        });
+        entry.activate.connect (() => {
+            if (create_btn.sensitive)
+                create_btn.clicked ();
+        });
+        btn_box.append (cancel_btn);
+        btn_box.append (create_btn);
+        box.append (btn_box);
+        win.child = box;
+        win.close_request.connect (() => {
+            Idle.add (show_new_playlist_dialog.callback);
+            return false;
+        });
+        win.present ();
+        entry.grab_focus ();
+        yield;
+        return result;
+#endif
+    }
+
     public async bool show_alert_dialog (string text, Gtk.Window? parent = null) {
 #if ADW_1_5
         var result = false;
