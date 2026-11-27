@@ -48,7 +48,7 @@ namespace G4 {
 
     public void show_about_dialog (Application app) {
         string[] authors = {
-            "Nanling (original Gapless)",
+            "⭐ Nanling (original Gapless)",
             "⭐ Original Gapless Contributors",
             "Gapless_ne Contributors"
         };
