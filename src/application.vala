@@ -316,15 +316,6 @@ namespace G4 {
             }
         }
 
-        public bool single_loop {
-            get {
-                return _playback_mode == PlaybackMode.REPEAT_ONE;
-            }
-            set {
-                playback_mode = value ? PlaybackMode.REPEAT_ONE : PlaybackMode.NORMAL;
-            }
-        }
-
         public uint sort_mode {
             get {
                 return _sort_mode;
@@ -391,10 +382,6 @@ namespace G4 {
 
         public string[] get_known_playlists () {
             return get_known_playlist_uris (_settings);
-        }
-
-        public bool is_known_playlist (string uri) {
-            return is_known_playlist_uri (_settings, uri);
         }
 
         public bool remember_playlist (string uri) {
@@ -610,30 +597,6 @@ namespace G4 {
             if (ret)
                 _list_modified = false;
             return ret;
-        }
-
-        public async void save_to_playlist_file_async (Playlist playlist) {
-            var uri = playlist.list_uri;
-            var file = File.new_for_uri (uri);
-            var append = uri.length == 0;
-            if (append) {
-                var filter = new Gtk.FileFilter ();
-                filter.name = _("Playlist Files");
-                filter.add_mime_type ("audio/x-mpegurl");
-                filter.add_mime_type ("audio/x-scpls");
-                filter.add_mime_type ("public.m3u-playlist");
-                var initial = File.new_for_uri (music_folder).get_child (playlist.title + ".m3u");
-                var file_new = yield show_save_file_dialog (active_window, initial, {filter});
-                if (file_new == null)
-                    return;
-                file = (!)file_new;
-                playlist.set_list_uri (file.get_uri ());
-                playlist.set_title (get_file_display_name (file));
-                _settings.set_string ("recent-playlist", playlist.list_uri);
-            }
-            var saved = yield add_playlist_to_file_async (playlist, append);
-            if (saved && append)
-                Window.get_default ()?.show_toast (_("Save playlist successfully"), build_library_uri (playlist));
         }
 
         public async bool create_playlist_from_selection_async (Playlist playlist) {

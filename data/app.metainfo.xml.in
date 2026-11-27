@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="5.0.2-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Removed unused and dead code across Application, MusicList, MusicWidgets, VolumeButton, MusicLibrary, and Music models.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.0.1-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

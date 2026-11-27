@@ -46,12 +46,6 @@ namespace G4 {
             }
         }
 
-        public unowned string artist_name {
-            get {
-                return album_artist.length > 0 ? album_artist : artist;
-            }
-        }
-
         public unowned string cover_key {
             get {
                 return _cover_key ?? uri;
@@ -311,13 +305,6 @@ namespace G4 {
             }
             return date ?? year;
         }
-
-        public static void original_order (GenericArray<Music> arr) {
-            for (var i = arr.length - 1; i >= 0; i--) {
-                arr[i]._order = i;
-            }
-        }
-
     }
 
     public bool is_music_type (string content_type) {
@@ -347,13 +334,6 @@ namespace G4 {
         if (name.length == 0 || name == "/")
             name = file.get_parse_name ();
         return name.substring (0, name.index_of_char ('.'));
-    }
-
-    public string get_uri_with_end_sep (File file) {
-        var uri = file.get_uri ();
-        if (uri[uri.length - 1] != '/')
-            uri += "/";
-        return uri;
     }
 
     public string parse_abbreviation (string text) {

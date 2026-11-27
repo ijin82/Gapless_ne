@@ -73,15 +73,6 @@ namespace G4 {
             store.splice (0, store.get_n_items (), (Object[]) musics.data);
         }
 
-        public void insert_to_store (ListStore store, uint position = uint.MAX) {
-            var size = store.get_n_items ();
-            store.splice (uint.min (position, size), 0, (Object[]) items.data);
-        }
-
-        public void reset_original_order () {
-            Music.original_order (items);
-        }
-
         public void set_cover_uri () {
             has_cover = false;
             foreach (var music in items) {

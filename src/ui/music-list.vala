@@ -233,10 +233,6 @@ namespace G4 {
             }
         }
 
-        public void activate_item (int item) {
-            _grid_view.activate (item);
-        }
-
         public void add_selection_to_known_playlist (string target_uri) {
             var playlist = create_playlist_for_selection ();
             if (playlist.length > 0) {
@@ -314,18 +310,6 @@ namespace G4 {
             factory.bind.connect (on_bind_item);
             factory.unbind.connect (on_unbind_item);
             _grid_view.factory = factory;
-        }
-
-        public Playlist get_as_playlist () {
-            var pls = _music_node as Playlist;
-            var playlist = new Playlist (pls?.title ?? "", pls?.list_uri ?? "");
-            var items = playlist.items;
-            var count = _filter_model.get_n_items ();
-            for (var i = 0; i < count; i++) {
-                var music = (Music) _filter_model.get_item (i);
-                items.add (music);
-            }
-            return playlist;
         }
 
         public Playlist get_store_as_playlist () {

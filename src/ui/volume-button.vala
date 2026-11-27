@@ -2,7 +2,6 @@ namespace G4 {
 
     public class VolumeButton : Gtk.ScaleButton, Gtk.Accessible, Gtk.Buildable, Gtk.ConstraintTarget, Gtk.Orientable {
 
-        public static double EPSILON = 1e-10;
 
         public static string[] ICONS =
         {
