@@ -51,6 +51,7 @@ namespace G4 {
             _loader.loading_changed.connect ((loading) => _loading = loading);
             _loader.music_found.connect (on_music_found);
             _loader.music_lost.connect (on_music_lost);
+            _loader.playlist_removed.connect ((uri) => forget_playlist (uri));
 
             _thumbnailer.cover_finder = _loader.cover_cache;
             _thumbnailer.tag_updated.connect (_loader.add_to_cache);
@@ -406,6 +407,7 @@ namespace G4 {
             if (uri.length == 0)
                 return false;
 
+            var canonical = canonicalize_playlist_uri (uri);
             var deleted = false;
             var portal = _actions?.portal ?? new Portal ();
             try {
@@ -415,6 +417,8 @@ namespace G4 {
             }
             if (deleted) {
                 forget_playlist (uri);
+                if (canonical != uri)
+                    forget_playlist (canonical);
                 yield _loader.on_file_removed (File.new_for_uri (uri));
             }
             return deleted;

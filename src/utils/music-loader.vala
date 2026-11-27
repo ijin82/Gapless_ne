@@ -70,6 +70,7 @@ namespace G4 {
         public signal void loading_changed (bool loading);
         public signal void music_found (GenericArray<Music> arr);
         public signal void music_lost (GenericSet<Music> arr);
+        public signal void playlist_removed (string uri);
 
         public MusicLoader () {
             _dir_monitor.add_file.connect (on_file_added);
@@ -403,6 +404,7 @@ namespace G4 {
         public async void on_file_removed (File file) {
             var result = false;
             var removed = new GenericSet<Music> (direct_hash, direct_equal);
+            string? removed_playlist_uri = null;
             yield run_void_async (() => {
                 var uri = file.get_uri ();
                 var music = _tag_cache.remove (uri);
@@ -410,10 +412,18 @@ namespace G4 {
                     _library.remove_music ((!)music);
                     removed.add ((!)music);
                 } else {
+                    var canonical = canonicalize_playlist_uri (uri);
                     result = _library.remove_uri (uri, removed);
+                    if (canonical != uri)
+                        result |= _library.remove_uri (canonical, removed);
+                    if (is_playlist_uri (uri) || is_playlist_uri (canonical))
+                        removed_playlist_uri = canonical;
                     new DirCache (file).delete ();
                 }
             });
+            if (removed_playlist_uri != null) {
+                playlist_removed ((!)removed_playlist_uri);
+            }
             if (removed.length > 0 || result) {
                 music_lost (removed);
             }

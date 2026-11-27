@@ -11,6 +11,15 @@ namespace G4 {
             if (real != null && ((!)real).length > 0) {
                 return File.new_for_path ((!)real).get_uri ();
             }
+            var parent = file.get_parent ();
+            var bname = file.get_basename ();
+            var parent_path = parent?.get_path ();
+            if (parent_path != null && ((!)parent_path).length > 0 && bname != null && ((!)bname).length > 0) {
+                var real_parent = Posix.realpath ((!)parent_path);
+                if (real_parent != null && ((!)real_parent).length > 0) {
+                    return File.new_for_path ((!)real_parent).get_child ((!)bname).get_uri ();
+                }
+            }
         }
         return file.get_uri ();
     }

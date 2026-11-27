@@ -39,7 +39,7 @@ namespace G4 {
     private void test_iter1_identity () {
         assert_cmpstr (Config.APP_ID, CompareOperator.EQ, "com.github.gapless_ne.GaplessNeuro");
         assert_cmpstr (Config.CODE_NAME, CompareOperator.EQ, "gapless_ne");
-        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "5.0.20-ne");
+        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "5.0.21-ne");
     }
 
     private void test_iter1_gschema () {
@@ -814,6 +814,15 @@ namespace G4 {
             assert_cmpstr (title, CompareOperator.EQ, "Pokesh");
             assert_cmpuint (loaded.length, CompareOperator.EQ, 1);
             assert_true (File.new_for_uri (loaded[0]).query_exists ());
+
+            // 3. Deleting a playlist file in a symlinked folder still canonicalizes and forgets it from known-playlists
+            var settings = new Settings (Config.APP_ID);
+            settings.set_strv ("known-playlists", {});
+            assert_true (remember_known_playlist_uri (settings, pls_via_sym.get_uri ()));
+            pls_real.delete ();
+            assert_cmpstr (canonicalize_playlist_uri (pls_via_sym.get_uri ()), CompareOperator.EQ, pls_real.get_uri ());
+            assert_true (forget_known_playlist_uri (settings, pls_via_sym.get_uri ()));
+            assert_cmpuint (get_known_playlist_uris (settings).length, CompareOperator.EQ, 0);
         } catch (Error e) {
             error ("Symlink playlist test failed: %s", e.message);
         }
