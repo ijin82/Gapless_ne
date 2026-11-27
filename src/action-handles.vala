@@ -5,7 +5,13 @@ namespace G4 {
     public const string ACTION_PREFS = "preferences";
     public const string ACTION_ADD_TO_PLAYLIST = "add-to-playlist";
     public const string ACTION_ADD_TO_QUEUE = "add-to-queue";
+    public const string ACTION_DELETE_PLAYLIST = "delete-playlist";
     public const string ACTION_EXPORT_COVER = "export-cover";
+    public const string ACTION_FORGET_PLAYLIST = "forget-playlist";
+    public const string ACTION_MANAGE_PLAYLISTS = "manage-playlists";
+    public const string ACTION_OPEN_MAIN_LIBRARY = "open-main-library";
+    public const string ACTION_OPEN_PLAYLIST = "open-playlist";
+    public const string ACTION_OPEN_PLAYLIST_FILE = "open-playlist-file";
     public const string ACTION_PLAY = "play";
     public const string ACTION_PLAY_AT_NEXT = "play-at-next";
     public const string ACTION_PLAY_PAUSE = "play-pause";
@@ -46,8 +52,14 @@ namespace G4 {
                 { ACTION_ABOUT, () => show_about_dialog (_app) },
                 { ACTION_ADD_TO_PLAYLIST, add_to_playlist, "s" },
                 { ACTION_ADD_TO_QUEUE, play_or_queue, "s" },
+                { ACTION_DELETE_PLAYLIST, delete_playlist, "s" },
                 { ACTION_EXPORT_COVER, export_cover, "s" },
+                { ACTION_FORGET_PLAYLIST, forget_playlist, "s" },
+                { ACTION_MANAGE_PLAYLISTS, manage_playlists },
                 { ACTION_NEXT, () => _app.play_next () },
+                { ACTION_OPEN_MAIN_LIBRARY, () => Window.get_default ()?.open_playing_page () },
+                { ACTION_OPEN_PLAYLIST, open_playlist, "s" },
+                { ACTION_OPEN_PLAYLIST_FILE, open_playlist_file },
                 { ACTION_PLAY, play_or_queue, "s" },
                 { ACTION_PLAY_AT_NEXT, play_at_next, "s" },
                 { ACTION_PLAY_PAUSE, () => _app.play_pause () },
@@ -128,6 +140,56 @@ namespace G4 {
             var playlist = parse_playlist_from_music_uri (uri);
             if (playlist != null) {
                 _app.show_add_playlist_dialog.begin ((!)playlist, (obj, res) => _app.show_add_playlist_dialog.end (res));
+            }
+        }
+
+        private void delete_playlist (SimpleAction action, Variant? parameter) {
+            var uri = parameter?.get_string ();
+            if (uri != null && ((!)uri).length > 0) {
+                _delete_playlist_async.begin ((!)uri, (obj, res) => _delete_playlist_async.end (res));
+            }
+        }
+
+        private async void _delete_playlist_async (string uri) {
+            var playlist = _app.loader.library.get_playlist (uri);
+            var title = playlist?.title ?? get_file_display_name (File.new_for_uri (uri));
+            var msg = _("Move playlist file \"%s\" to Trash?\nAudio files inside this playlist will not be deleted.").printf (title);
+            var confirmed = yield show_alert_dialog (msg, Window.get_default ());
+            if (confirmed) {
+                var deleted = yield _app.delete_playlist_file_async (uri);
+                if (deleted)
+                    Window.get_default ()?.show_toast (_("Playlist deleted"));
+            }
+        }
+
+        private void forget_playlist (SimpleAction action, Variant? parameter) {
+            var uri = parameter?.get_string ();
+            if (uri != null && _app.forget_playlist ((!)uri)) {
+                Window.get_default ()?.show_toast (_("Removed from known playlists"));
+            }
+        }
+
+        private void manage_playlists () {
+            var dialog = new KnownPlaylistsDialog (_app);
+            dialog.present (Window.get_default ());
+        }
+
+        private void open_playlist (SimpleAction action, Variant? parameter) {
+            var uri = parameter?.get_string ();
+            if (uri != null && ((!)uri).length > 0) {
+                _app.open_known_playlist_async.begin ((!)uri, (obj, res) => _app.open_known_playlist_async.end (res));
+            }
+        }
+
+        private void open_playlist_file () {
+            _open_playlist_file_async.begin ((obj, res) => _open_playlist_file_async.end (res));
+        }
+
+        private async void _open_playlist_file_async () {
+            var filter = create_playlist_file_filter ();
+            var file = yield show_open_file_dialog (_app.active_window, _app.get_default_playlist_dir (), { filter });
+            if (file != null) {
+                yield _app.open_playlist_file_async ((!)file);
             }
         }
 

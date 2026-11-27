@@ -283,7 +283,8 @@ namespace G4 {
             if (list_uri.length > 0) {
                 var section2 = new Menu ();
                 section2.append_item (create_menu_item_for_uri (list_uri, _("Show List _File"), ACTION_APP + ACTION_SHOW_FILE));
-                section2.append_item (create_menu_item_for_uri (list_uri, _("_Move to Trash"), ACTION_APP + ACTION_TRASH_FILE));
+                section2.append_item (create_menu_item_for_uri (list_uri, _("Remove from _Known Playlists"), ACTION_APP + ACTION_FORGET_PLAYLIST));
+                section2.append_item (create_menu_item_for_uri (list_uri, _("_Delete Playlist File…"), ACTION_APP + ACTION_DELETE_PLAYLIST));
                 menu.append_section (null, section2);
             }
         }

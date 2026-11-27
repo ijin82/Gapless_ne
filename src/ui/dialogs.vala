@@ -133,6 +133,65 @@ namespace G4 {
 #endif
     }
 
+    public Gtk.FileFilter create_playlist_file_filter () {
+        var filter = new Gtk.FileFilter ();
+        filter.name = _("Playlist Files");
+        filter.add_mime_type ("audio/x-mpegurl");
+        filter.add_mime_type ("audio/x-scpls");
+        filter.add_mime_type ("public.m3u-playlist");
+        filter.add_suffix ("m3u");
+        filter.add_suffix ("m3u8");
+        filter.add_suffix ("pls");
+        return filter;
+    }
+
+    public async File? show_open_file_dialog (Gtk.Window? parent, File? initial_folder = null, Gtk.FileFilter[]? filters = null) {
+        Gtk.FileFilter? default_filter = filters != null && ((!)filters).length > 0 ? ((!)filters)[0] : (Gtk.FileFilter?) null;
+#if GTK_4_10
+        var filter_list = new ListStore (typeof (Gtk.FileFilter));
+        if (filters != null) {
+            foreach (var filter in (!)filters)
+                filter_list.append (filter);
+        }
+        var dialog = new Gtk.FileDialog ();
+        dialog.filters = filter_list;
+        dialog.modal = true;
+        dialog.set_default_filter (default_filter);
+        if (initial_folder != null)
+            dialog.set_initial_folder ((!)initial_folder);
+        try {
+            return yield dialog.open (parent, null);
+        } catch (Error e) {
+        }
+        return null;
+#else
+        File? result = null;
+        var chooser = new Gtk.FileChooserNative (null, parent, Gtk.FileChooserAction.OPEN, null, null);
+        chooser.modal = true;
+        try {
+            if (initial_folder != null)
+                chooser.set_current_folder ((!)initial_folder);
+        } catch (Error e) {
+        }
+        if (filters != null) {
+            foreach (var filter in (!)filters)
+                chooser.add_filter (filter);
+            if (default_filter != null)
+                chooser.set_filter ((!)default_filter);
+        }
+        chooser.response.connect ((id) => {
+            var file = chooser.get_file ();
+            if (id == Gtk.ResponseType.ACCEPT && file is File) {
+                result = file;
+            }
+            Idle.add (show_open_file_dialog.callback);
+        });
+        chooser.show ();
+        yield;
+        return result;
+#endif
+    }
+
     public async File? show_save_file_dialog (Gtk.Window? parent, File? initial = null, Gtk.FileFilter[]? filters = null) {
         Gtk.FileFilter? default_filter = filters != null && ((!)filters).length > 0 ? ((!)filters)[0] : (Gtk.FileFilter?) null;
 #if GTK_4_10

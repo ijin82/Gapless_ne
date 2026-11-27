@@ -39,7 +39,11 @@ namespace G4 {
         [GtkChild]
         private unowned Gtk.SearchEntry search_entry;
         [GtkChild]
+        private unowned Gtk.MenuButton menu_btn;
+        [GtkChild]
         private unowned Gtk.Stack stack_view;
+
+        private Menu _playlists_menu = new Menu ();
 
         private Stack _album_stack = new Stack ();
         private Stack _artist_stack = new Stack ();
@@ -127,10 +131,15 @@ namespace G4 {
             _switcher_btm.stack = stack_view;
             fix_switcher_style (_switcher_btm);
 
+            app.known_playlists_changed.connect (rebuild_playlists_menu);
             app.music_changed.connect (on_music_changed);
             app.music_library_changed.connect (on_music_library_changed);
             app.playlist_added.connect (on_playlist_added);
             app.thumbnail_changed.connect (on_thumbnail_changed);
+
+            var primary = menu_btn.menu_model as Menu;
+            primary?.prepend_submenu (_("_Playlists"), _playlists_menu);
+            rebuild_playlists_menu ();
 
             var settings = app.settings;
             settings.bind ("sort-mode", this, "sort-mode", SettingsBindFlags.DEFAULT);
@@ -600,7 +609,32 @@ namespace G4 {
                     update_visible_stack ();
                     initialize_library_page ();
                 }
+                rebuild_playlists_menu ();
             }
+        }
+
+        private void rebuild_playlists_menu () {
+            _playlists_menu.remove_all ();
+
+            var lib_section = new Menu ();
+            lib_section.append (_("Main _Library"), ACTION_APP + ACTION_OPEN_MAIN_LIBRARY);
+            _playlists_menu.append_section (null, lib_section);
+
+            var known = _app.get_known_playlists ();
+            if (known.length > 0) {
+                var list_section = new Menu ();
+                foreach (var uri in known) {
+                    var playlist = _library.get_playlist (uri);
+                    var title = playlist?.title ?? get_file_display_name (File.new_for_uri (uri));
+                    list_section.append_item (create_menu_item_for_uri (uri, title, ACTION_APP + ACTION_OPEN_PLAYLIST));
+                }
+                _playlists_menu.append_section (null, list_section);
+            }
+
+            var actions_section = new Menu ();
+            actions_section.append (_("_Open Playlist File…"), ACTION_APP + ACTION_OPEN_PLAYLIST_FILE);
+            actions_section.append (_("_Manage Known Playlists…"), ACTION_APP + ACTION_MANAGE_PLAYLISTS);
+            _playlists_menu.append_section (null, actions_section);
         }
 
         private void on_playlist_added (Playlist playlist) {
@@ -615,6 +649,7 @@ namespace G4 {
             uint position = -1;
             merge_items_to_store (_playlist_list.data_store, arr, ref position);
             sort_music_store (_playlist_list.data_store, SortMode.TITLE);
+            rebuild_playlists_menu ();
         }
 
         private void on_search_btn_toggled () {

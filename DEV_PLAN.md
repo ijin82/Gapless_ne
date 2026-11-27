@@ -63,20 +63,15 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 ---
 
-## Iteration 3 — Hamburger Menu `Playlists` Submenu & Switching (Req 0, 0.1, 0.2, 0.3)
+## Iteration 3 — Hamburger Menu `Playlists` Submenu & Switching (Req 0, 0.1, 0.2, 0.3) (Completed)
 **Goal:** Expose known playlists directly in the top-left hamburger menu (`primary_menu`) for fast switching, plus actions to forget or delete a playlist.
 
 **Changes:**
-1. `src/gtk/store-panel.ui` & `src/ui/store-panel.vala`:
-   - Add a dynamic `Playlists` submenu in `primary_menu` populated from `known-playlists` (**req 0**).
-   - Clicking a known playlist opens and switches to it (note: confirm whether clicking should open the view or also replace/play the queue).
-   - Add **"Open Playlist File…"** item in the submenu so users can open any `.m3u`/`.pls` file from disk and automatically remember it (**req 0.1**).
-   - Add **"Manage Known Playlists…"** (or per-playlist submenu / context menu items) providing:
-     - **Remove from Known Playlists** (**req 0.2** — removes only from GSettings, keeps the file on disk).
-     - **Delete Playlist File…** (**req 0.3** — confirmation dialog, moves only the `.m3u`/`.pls` file to Trash via `Portal.trash_file_async` / deletes only the playlist file without touching audio files, and removes it from `known-playlists` & `MusicLibrary`).
-2. `src/action-handles.vala`:
-   - Register actions for opening a known playlist, forgetting a known playlist, deleting a playlist file, and opening a playlist file via file chooser.
-3. Also expose **Remove from Known Playlists** and **Delete Playlist File** in the playlist context menu (`create_menu_for_album` in `src/ui/music-widgets.vala`) and open playlist header bar.
+- [x] `src/gtk/store-panel.ui` & `src/ui/store-panel.vala`: add dynamic `Playlists` submenu in `primary_menu` with `Main Library`, known playlists list (opens playlist as library without interrupting playback), `Open Playlist File…`, and `Manage Known Playlists…`.
+- [x] `src/ui/known-playlists-dialog.vala`: add `KnownPlaylistsDialog` to browse, forget (remove from config only, **req 0.2**), or delete playlist file with confirmation (moves only the playlist file to Trash, never deletes audio files, **req 0.3**).
+- [x] `src/ui/dialogs.vala`: add `create_playlist_file_filter` and `show_open_file_dialog`.
+- [x] `src/action-handles.vala` & `src/application.vala`: add `open-main-library`, `open-playlist`, `open-playlist-file`, `forget-playlist`, `delete-playlist`, and `manage-playlists` actions.
+- [x] `src/ui/music-widgets.vala`: expose `Remove from Known Playlists` and `Delete Playlist File…` in the playlist context menu and open playlist header menu.
 
 **Verification:**
 - `./build.sh test`.

@@ -435,6 +435,30 @@ namespace G4 {
             return File.new_for_path (Environment.get_home_dir ());
         }
 
+        public async bool open_known_playlist_async (string uri) {
+            if (uri.length == 0)
+                return false;
+
+            var playlist = _loader.library.get_playlist (uri);
+            if (playlist == null) {
+                yield _loader.load_known_playlists_async ({ uri });
+                playlist = _loader.library.get_playlist (uri);
+            }
+            if (playlist != null) {
+                remember_playlist (uri);
+                playlist_added ((!)playlist);
+                Window.get_default ()?.open_page (build_library_uri (null, (!)playlist), false);
+                return true;
+            }
+            Window.get_default ()?.show_toast (_("Playlist file not found"));
+            return false;
+        }
+
+        public async bool open_playlist_file_async (File file) {
+            var uri = file.get_uri ();
+            return yield open_known_playlist_async (uri);
+        }
+
         public int insert_after_current (Playlist playlist) {
             uint position = _current_index;
             if (_current_music != null && _music_queue.find ((!)_current_music, out position)) {
