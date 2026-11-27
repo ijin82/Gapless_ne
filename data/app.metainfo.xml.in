@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="5.0.12-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Fixed single-click on the Playing indicator (track counter and Playing button) to reliably jump to the active playing playlist and scroll to the current track, while preserving double-click compact mode toggle.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.0.11-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

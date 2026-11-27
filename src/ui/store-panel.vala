@@ -446,8 +446,14 @@ namespace G4 {
                 open_page ((!)_library_uri);
                 if (!_library.empty) {
                     _library_uri = null;
-                    if (_current_list.playable)
-                        _playlist_uri_of_list = (_current_list.music_node as Playlist)?.list_uri;
+                    if (_current_list.playable) {
+                        var pls = _current_list.music_node as Playlist;
+                        _playlist_uri_of_list = pls?.list_uri;
+                        if (pls != null && ((!)pls).list_uri.length > 0) {
+                            _playing_playlist_uri = ((!)pls).list_uri;
+                            _app.current_list = _current_list.filter_model;
+                        }
+                    }
                     set_to_current_music ();
                 }
             }
@@ -485,15 +491,19 @@ namespace G4 {
                         if (playlist != null)
                             _app.remember_playlist ((!)pl);
                     }
+                    var created = false;
                     if (playlist != null && stack.get_child_by_name (((!)playlist).list_uri) == null) {
                         if ((stack.visible_child as MusicList)?.playable ?? false)
                             stack.pop ();
                         create_stack_page ((!)playlist);
+                        created = true;
                     }
                     stack.animate_transitions = true;
                     if (playlist != null) {
                         _library_uri = null;
-                        ((!)playlist).overwrite_to (_current_list.data_store);
+                        if (!created && _current_list.data_store.get_n_items () == 0) {
+                            ((!)playlist).overwrite_to (_current_list.data_store);
+                        }
                         if (play_now) {
                             play_current_list ();
                         }
@@ -522,11 +532,11 @@ namespace G4 {
                     } else if (_current_list.is_new_playlist || _current_list.modified) {
                         save_if_modified (true, () => {
                             open_page (target_uri, false);
-                            set_to_current_music (true);
+                            run_idle_once (() => set_to_current_music (true));
                         });
                     } else {
                         open_page (target_uri, false);
-                        set_to_current_music (true);
+                        run_idle_once (() => set_to_current_music (true));
                     }
                     return;
                 }

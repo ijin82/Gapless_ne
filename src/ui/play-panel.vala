@@ -54,7 +54,10 @@ namespace G4 {
             create_drag_source ();
 
             index_label.tooltip_text = _("Playing");
-            make_widget_clickable (index_label).released.connect (() => win.open_playing_page ());
+            make_widget_clickable (index_label).released.connect ((n_press, x, y) => {
+                if (n_press == 1)
+                    win.open_playing_page ();
+            });
 
             initial_label.activate_link.connect (on_music_folder_clicked);
 
