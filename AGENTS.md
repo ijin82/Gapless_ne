@@ -49,6 +49,7 @@ Follow the existing codebase style so new code blends seamlessly:
 - **Strict Null Safety:**
   - `meson.build` compiles with `--enable-experimental-non-null`.
   - Always declare nullable types explicitly (`Type?`), guard before dereferencing (`(!)` only after null check), and prefer null-coalescing (`??`) and safe navigation (`?.`).
+  - **Pitfall:** Under `--enable-experimental-non-null`, comparing a nullable `string?` with a non-null `string` or string constant using `==` / `!=` compiles to a **C pointer comparison** instead of `g_strcmp0`. Always use `strcmp (a, b) == 0` when either operand is `string?`.
 - **GTK / Adw Version Guards:**
   - Preserve existing preprocessor guards (`#if GTK_4_10`, `#if GTK_4_12`, `#if ADW_1_5`, `#if ADW_1_6`, `#if VALA_56_10`) when using version-specific APIs.
 - **Threading & Async:**
@@ -113,3 +114,15 @@ When bumping the version, always update:
 ## 6. Release Notes Shortcut
 
 - When the user says **"релизные заметки"** (release notes), prepare a concise (not overly detailed) list of notable user-facing changes **in English** since the previous release tag (or requested tag) and output it directly in the chat. Do **not** save it to any file.
+
+---
+
+## 7. Debugging Workflow (Temporary File Trace)
+
+When a UI, D-Bus, or runtime bug is not immediately obvious — or if a first fix attempt fails, or the user asks to **"добавить отладку"** (add debugging):
+
+1. **Do not commit** while investigating.
+2. Add a temporary timestamped file logger appending to `/tmp/gapless_ne_debug.log` (captures traces even when launched from Nautilus / D-Bus without a terminal) at key entry points, branch decisions, and state transitions along the suspect flow.
+3. Clear `/tmp/gapless_ne_debug.log`, install the instrumented binary (`./build.sh install`), and ask the user to reproduce the exact scenario.
+4. Read `/tmp/gapless_ne_debug.log` to pinpoint the exact divergence; if Vala behavior looks unexpected, inspect the generated C code under `build/src/gapless_ne.p/`.
+5. Once the root cause is fixed and verified by the user, **remove all temporary debug logging** and `/tmp/gapless_ne_debug.log`, run `./build.sh test`, commit cleanly, and run `./build.sh install`.

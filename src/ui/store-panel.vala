@@ -499,7 +499,7 @@ namespace G4 {
         public bool open_page (string uri, bool play_now = false) {
             string? pl = null, page = null;
             if (parse_library_uri (uri, out pl, out page)) {
-                var target_page = (page == PageName.PLAYLIST) ? PageName.PLAYLIST : PageName.PLAYING;
+                var target_page = (strcmp (page, PageName.PLAYLIST) == 0) ? PageName.PLAYLIST : PageName.PLAYING;
                 stack_view.transition_type = Gtk.StackTransitionType.NONE;
                 stack_view.visible_child_name = target_page;
                 stack_view.transition_type = Gtk.StackTransitionType.SLIDE_LEFT_RIGHT;
@@ -555,7 +555,7 @@ namespace G4 {
                     ?? _library.get_playlist (canonicalize_playlist_uri (uri));
                 if (playlist != null) {
                     var target_uri = build_library_uri ((!)playlist);
-                    if ((_current_list.music_node as Playlist)?.list_uri == ((!)playlist).list_uri
+                    if (strcmp ((_current_list.music_node as Playlist)?.list_uri, ((!)playlist).list_uri) == 0
                             && stack_view.visible_child == _playlist_stack.widget) {
                         set_to_current_music (true);
                     } else if (_current_list.is_new_playlist || _current_list.modified) {
