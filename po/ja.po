@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: https://gitea.wired-mind.ru/ijin82/Gapless_ne/issues\n"
-"POT-Creation-Date: 2026-11-27 21:13+0200\n"
+"POT-Creation-Date: 2026-11-27 22:50+0200\n"
 "PO-Revision-Date: 2023-08-01 16:05+0900\n"
 "Last-Translator: Gnuey56 <gnuey56@proton.me>\n"
 "Language-Team: Japanese\n"
@@ -37,7 +37,7 @@ msgstr ""
 "music;sound;player;media;audio;playlist;音楽;サウンド;プレイヤー;メディア;"
 "オーディオ;プレイリスト;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:289 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:285 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -212,8 +212,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr ""
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:859
-#: src/ui/store-panel.vala:473
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:858
+#: src/ui/store-panel.vala:406
 msgid "Back"
 msgstr "戻る"
 
@@ -230,14 +230,14 @@ msgid "Compact playlist view"
 msgstr "プレイリストをコンパクトにする"
 
 #: src/gtk/preferences.ui:32
-msgid "Grid view for artists/albums"
-msgstr ""
+msgid "Grid view for playlists"
+msgstr "プレイリストをグリッド表示"
 
 #: src/gtk/preferences.ui:44
 msgid "Single click to activate item"
 msgstr ""
 
-#: src/gtk/preferences.ui:56 src/application.vala:586
+#: src/gtk/preferences.ui:56 src/application.vala:579
 msgid "Keep playing after window closed"
 msgstr "ウィンドウが閉じても再生を続ける"
 
@@ -323,8 +323,8 @@ msgid "_Reload Library"
 msgstr "ライブラリを再読み込み(_R)"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select"
-msgstr ""
+msgid "_Multiple Select (Ctrl+Click)"
+msgstr "複数選択(_M) (Ctrl+Click)"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -362,20 +362,20 @@ msgstr "タイトル"
 msgid "Recent"
 msgstr "最近"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:122
 msgid "Image Files"
 msgstr ""
 
-#: src/action-handles.vala:131
+#: src/action-handles.vala:129
 msgid "Export cover successfully"
 msgstr ""
 
-#: src/action-handles.vala:131
+#: src/action-handles.vala:129
 #, fuzzy
 msgid "Export cover failed"
 msgstr "オーディオカバーをエクスポート(_E)"
 
-#: src/action-handles.vala:146 src/ui/known-playlists-dialog.vala:123
+#: src/action-handles.vala:144 src/ui/known-playlists-dialog.vala:123
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -384,103 +384,99 @@ msgstr ""
 "プレイリストファイル「%s」をゴミ箱へ移動しますか？\n"
 "このプレイリスト内の音声ファイルは削除されません。"
 
-#: src/action-handles.vala:151 src/ui/known-playlists-dialog.vala:128
+#: src/action-handles.vala:149 src/ui/known-playlists-dialog.vala:128
 msgid "Playlist deleted"
 msgstr "プレイリストを削除しました"
 
-#: src/action-handles.vala:158
+#: src/action-handles.vala:156
 msgid "Removed from known playlists"
 msgstr "登録済みプレイリストから削除しました"
 
-#: src/application.vala:391 src/application.vala:715
+#: src/application.vala:378 src/application.vala:684
 #, fuzzy
 msgid "Save playlist failed"
 msgstr "プレイリストをコンパクトにする"
 
-#: src/application.vala:459
+#: src/application.vala:442
 msgid "Playlist file not found"
 msgstr "プレイリストファイルが見つかりません"
 
-#: src/application.vala:515
+#: src/application.vala:507
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u 件のプレイリストを開きました (%u 曲)"
 
-#: src/application.vala:625 src/ui/dialogs.vala:229
-#, fuzzy
-msgid "Playlist Files"
-msgstr "プレイリスト"
-
-#: src/application.vala:640 src/ui/music-list.vala:378
-msgid "Save playlist successfully"
-msgstr ""
-
-#: src/application.vala:656
+#: src/application.vala:625
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "プレイリストファイル「%s」は既に存在します。上書きしますか？"
 
-#: src/application.vala:669
+#: src/application.vala:638
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "プレイリスト「%s」を作成しました"
 
-#: src/application.vala:707
+#: src/application.vala:676
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "%u 曲を「%s」に追加しました"
 
-#: src/application.vala:711
+#: src/application.vala:680
 #, c-format
 msgid "Already in \"%s\""
 msgstr "すでに「%s」に含まれています"
 
-#: src/application.vala:866
+#: src/application.vala:835
 msgid "Keep playing"
 msgstr "再生を続ける"
 
-#: src/ui/dialogs.vala:52
+#: src/ui/dialogs.vala:56
 msgid "translator-credits"
 msgstr "Gnuey56"
 
-#: src/ui/dialogs.vala:96
+#: src/ui/dialogs.vala:100
 #, c-format
 msgid "Save in %s"
 msgstr "保存先: %s"
 
-#: src/ui/dialogs.vala:98
+#: src/ui/dialogs.vala:102
 msgid "Playlist name"
 msgstr "プレイリスト名"
 
-#: src/ui/dialogs.vala:104 src/ui/dialogs.vala:132
+#: src/ui/dialogs.vala:108 src/ui/dialogs.vala:136
 #: src/ui/playlist-dialog.vala:24
 #, fuzzy
 msgid "New Playlist"
 msgstr "プレイリスト"
 
-#: src/ui/dialogs.vala:106 src/ui/dialogs.vala:152
+#: src/ui/dialogs.vala:110 src/ui/dialogs.vala:156
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: src/ui/dialogs.vala:107 src/ui/dialogs.vala:153
+#: src/ui/dialogs.vala:111 src/ui/dialogs.vala:157
 msgid "Create"
 msgstr "作成"
 
-#: src/ui/dialogs.vala:189 src/ui/dialogs.vala:201
+#: src/ui/dialogs.vala:193 src/ui/dialogs.vala:205
 msgid "No"
 msgstr ""
 
-#: src/ui/dialogs.vala:190 src/ui/dialogs.vala:201
+#: src/ui/dialogs.vala:194 src/ui/dialogs.vala:205
 msgid "Yes"
 msgstr ""
 
-#: src/ui/dialogs.vala:241
+#: src/ui/dialogs.vala:233
+#, fuzzy
+msgid "Playlist Files"
+msgstr "プレイリスト"
+
+#: src/ui/dialogs.vala:245
 msgid "Audio Files"
 msgstr "オーディオファイル"
 
-#: src/ui/dialogs.vala:248
+#: src/ui/dialogs.vala:258
 msgid "All Files"
 msgstr "すべてのファイル"
 
@@ -508,115 +504,111 @@ msgstr "登録済みプレイリストから削除"
 msgid "Delete Playlist File"
 msgstr "プレイリストファイルを削除"
 
-#: src/ui/music-list.vala:352
+#: src/ui/music-list.vala:337
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "新しいプレイリストは保存されていません。保存しますか？"
 
-#: src/ui/music-list.vala:388
+#: src/ui/music-list.vala:363
+msgid "Save playlist successfully"
+msgstr ""
+
+#: src/ui/music-list.vala:373
 msgid "Playlist is modified, save it?"
 msgstr ""
 
-#: src/ui/music-list.vala:546
+#: src/ui/music-list.vala:527
 msgid "_Create Playlist…"
 msgstr "プレイリストを作成(_C)…"
 
-#: src/ui/music-list.vala:549
+#: src/ui/music-list.vala:530
 msgid "Add to _Known Playlist"
 msgstr "登録済みプレイリストに追加(_K)"
 
-#: src/ui/music-list.vala:550
+#: src/ui/music-list.vala:531
 msgid "Add to _Playlist…"
 msgstr ""
 
-#: src/ui/music-list.vala:552
+#: src/ui/music-list.vala:533 src/ui/music-list.vala:546
 msgid "_Remove from Playlist"
 msgstr "プレイリストから削除(_R)"
 
-#: src/ui/music-list.vala:552
+#: src/ui/music-list.vala:533
 msgid "_Remove from Queue"
 msgstr "キューから削除(_R)"
 
-#: src/ui/music-list.vala:566
-msgid "_Remove"
-msgstr ""
+#: src/ui/music-list.vala:547
+msgid "Remove File to _Trash"
+msgstr "ファイルをゴミ箱へ移動(_T)"
 
-#: src/ui/music-list.vala:567
-msgid "_Move to Trash"
-msgstr ""
-
-#: src/ui/music-list.vala:843
+#: src/ui/music-list.vala:842
 msgid "Add _Files…"
 msgstr "ファイルを追加(_F)…"
 
-#: src/ui/music-list.vala:863
+#: src/ui/music-list.vala:862
 msgid "Select All"
 msgstr ""
 
-#: src/ui/music-list.vala:880
+#: src/ui/music-list.vala:879
 msgid "Create Playlist…"
 msgstr "プレイリストを作成…"
 
-#: src/ui/music-list.vala:886 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:885 src/ui/playlist-dialog.vala:19
 #, fuzzy
 msgid "Add to Playlist"
 msgstr "プレイリスト"
 
-#: src/ui/music-list.vala:893
+#: src/ui/music-list.vala:892
 msgid "Remove from Playlist"
 msgstr "プレイリストから削除"
 
-#: src/ui/music-list.vala:893
+#: src/ui/music-list.vala:892
 msgid "Remove from Queue"
 msgstr "キューから削除"
 
-#: src/ui/music-widgets.vala:283 src/ui/music-widgets.vala:301
-#: src/ui/store-panel.vala:487
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:422
+#: src/ui/store-panel.vala:428
 msgid "Play"
 msgstr "再生"
 
-#: src/ui/music-widgets.vala:284 src/ui/music-widgets.vala:302
-msgid "_Random Play"
-msgstr ""
-
-#: src/ui/music-widgets.vala:289
+#: src/ui/music-widgets.vala:255
 #, fuzzy
 msgid "Show List _File"
 msgstr "音楽ファイルを表示(_S)"
 
-#: src/ui/music-widgets.vala:290
+#: src/ui/music-widgets.vala:256
 msgid "Remove from _Known Playlists"
 msgstr "登録済みプレイリストから削除(_K)"
 
-#: src/ui/music-widgets.vala:291
+#: src/ui/music-widgets.vala:257
 msgid "_Delete Playlist File…"
 msgstr "プレイリストファイルを削除(_D)…"
 
-#: src/ui/music-widgets.vala:308 src/ui/play-panel.vala:63
+#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:66
 msgid "Search Title"
 msgstr "タイトルを探す"
 
-#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:61
+#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:64
 msgid "Search Album"
 msgstr "アルバムを探す"
 
-#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:62
+#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:65
 msgid "Search Artist"
 msgstr "アーティストを探す"
 
-#: src/ui/music-widgets.vala:314
+#: src/ui/music-widgets.vala:271
 #, fuzzy
 msgid "Show Cover _File"
 msgstr "カバーファイルを表示(_C)"
 
-#: src/ui/music-widgets.vala:316
+#: src/ui/music-widgets.vala:273
 msgid "_Export Cover"
 msgstr "オーディオカバーをエクスポート(_E)"
 
-#: src/ui/music-widgets.vala:317
+#: src/ui/music-widgets.vala:274
 msgid "Show _Tags…"
 msgstr ""
 
-#: src/ui/music-widgets.vala:318
+#: src/ui/music-widgets.vala:275
 #, fuzzy
 msgid "Show Music _File"
 msgstr "音楽ファイルを表示(_S)"
@@ -649,11 +641,11 @@ msgstr "1曲リピート"
 msgid "Normal Playback"
 msgstr "通常再生"
 
-#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:89
+#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:76
 msgid "Playing"
 msgstr "再生"
 
-#: src/ui/play-panel.vala:266
+#: src/ui/play-panel.vala:269
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -661,8 +653,8 @@ msgstr ""
 "音源ファイルをここにドラッグアンドドロップ、\n"
 "または音源の場所を変更: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:720
-#: src/ui/store-panel.vala:879
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:639
+#: src/ui/store-panel.vala:784
 #, c-format
 msgid "No playlist found in %s"
 msgstr ""
@@ -683,36 +675,28 @@ msgstr "カバーがある場合のみ"
 msgid "Track"
 msgstr "トラック"
 
-#: src/ui/store-panel.vala:94
-msgid "Artists"
-msgstr "アーティスト"
-
-#: src/ui/store-panel.vala:99
-msgid "Albums"
-msgstr "アルバム"
-
-#: src/ui/store-panel.vala:104
+#: src/ui/store-panel.vala:81
 #, fuzzy
 msgid "Playlists"
 msgstr "プレイリスト"
 
-#: src/ui/store-panel.vala:144
+#: src/ui/store-panel.vala:121
 msgid "_Playlists"
 msgstr "プレイリスト(_P)"
 
-#: src/ui/store-panel.vala:731
+#: src/ui/store-panel.vala:649
 msgid "Main _Library"
 msgstr "メインライブラリ(_L)"
 
-#: src/ui/store-panel.vala:751
+#: src/ui/store-panel.vala:669
 msgid "_New Playlist"
 msgstr "新しいプレイリスト(_N)"
 
-#: src/ui/store-panel.vala:752
+#: src/ui/store-panel.vala:670
 msgid "_Open Playlist File…"
 msgstr "プレイリストファイルを開く(_O)…"
 
-#: src/ui/store-panel.vala:753
+#: src/ui/store-panel.vala:671
 msgid "_Manage Known Playlists…"
 msgstr "登録済みプレイリストを管理(_M)…"
 
@@ -720,12 +704,12 @@ msgstr "登録済みプレイリストを管理(_M)…"
 msgid "Copy"
 msgstr ""
 
-#: src/ui/volume-button.vala:33
+#: src/ui/volume-button.vala:32
 #, fuzzy, c-format
 msgid "Volume %d%%"
 msgstr "音量: "
 
-#: src/ui/window.vala:136
+#: src/ui/window.vala:139
 msgid "Show"
 msgstr ""
 
@@ -736,6 +720,12 @@ msgstr "不明のアルバム"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "不明のアーティスト"
+
+#~ msgid "Artists"
+#~ msgstr "アーティスト"
+
+#~ msgid "Albums"
+#~ msgstr "アルバム"
 
 #~ msgid "Shuffle"
 #~ msgstr "シャッフル"

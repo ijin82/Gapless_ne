@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: https://gitea.wired-mind.ru/ijin82/Gapless_ne/issues\n"
-"POT-Creation-Date: 2026-11-27 21:13+0200\n"
+"POT-Creation-Date: 2026-11-27 22:50+0200\n"
 "PO-Revision-Date: 2026-08-15 17:57+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
@@ -36,7 +36,7 @@ msgid "music;sound;player;media;audio;playlist;"
 msgstr ""
 "music;sound;player;media;audio;playlist;音乐;声音;播放器;媒体;音频;播放列表;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:289 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:285 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -205,8 +205,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr "保存列表"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:859
-#: src/ui/store-panel.vala:473
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:858
+#: src/ui/store-panel.vala:406
 msgid "Back"
 msgstr "返回"
 
@@ -223,14 +223,14 @@ msgid "Compact playlist view"
 msgstr "紧凑播放列表"
 
 #: src/gtk/preferences.ui:32
-msgid "Grid view for artists/albums"
-msgstr "艺术家/专辑使用网格视图"
+msgid "Grid view for playlists"
+msgstr "播放列表使用网格视图"
 
 #: src/gtk/preferences.ui:44
 msgid "Single click to activate item"
 msgstr "单击激活项目"
 
-#: src/gtk/preferences.ui:56 src/application.vala:586
+#: src/gtk/preferences.ui:56 src/application.vala:579
 msgid "Keep playing after window closed"
 msgstr "关闭窗口后继续播放"
 
@@ -315,8 +315,8 @@ msgid "_Reload Library"
 msgstr "重载曲库(_R)"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select"
-msgstr "多重选择(_M)"
+msgid "_Multiple Select (Ctrl+Click)"
+msgstr "多选(_M) (Ctrl+Click)"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -354,19 +354,19 @@ msgstr "标题"
 msgid "Recent"
 msgstr "最近"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:122
 msgid "Image Files"
 msgstr "图像文件"
 
-#: src/action-handles.vala:131
+#: src/action-handles.vala:129
 msgid "Export cover successfully"
 msgstr "导出封面成功"
 
-#: src/action-handles.vala:131
+#: src/action-handles.vala:129
 msgid "Export cover failed"
 msgstr "导出封面失败"
 
-#: src/action-handles.vala:146 src/ui/known-playlists-dialog.vala:123
+#: src/action-handles.vala:144 src/ui/known-playlists-dialog.vala:123
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -375,102 +375,98 @@ msgstr ""
 "将播放列表文件“%s”移至回收站？\n"
 "此播放列表中的音频文件不会被删除。"
 
-#: src/action-handles.vala:151 src/ui/known-playlists-dialog.vala:128
+#: src/action-handles.vala:149 src/ui/known-playlists-dialog.vala:128
 msgid "Playlist deleted"
 msgstr "已删除播放列表"
 
-#: src/action-handles.vala:158
+#: src/action-handles.vala:156
 msgid "Removed from known playlists"
 msgstr "已从已知播放列表中移除"
 
-#: src/application.vala:391 src/application.vala:715
+#: src/application.vala:378 src/application.vala:684
 msgid "Save playlist failed"
 msgstr "保存播放列表失败"
 
-#: src/application.vala:459
+#: src/application.vala:442
 msgid "Playlist file not found"
 msgstr "未找到播放列表文件"
 
-#: src/application.vala:515
+#: src/application.vala:507
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "已打开 %u 个播放列表（共 %u 首曲目）"
 
-#: src/application.vala:625 src/ui/dialogs.vala:229
-msgid "Playlist Files"
-msgstr "播放列表文件"
-
-#: src/application.vala:640 src/ui/music-list.vala:378
-msgid "Save playlist successfully"
-msgstr "保存播放列表成功"
-
-#: src/application.vala:656
+#: src/application.vala:625
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "播放列表文件“%s”已存在。是否覆盖？"
 
-#: src/application.vala:669
+#: src/application.vala:638
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "已创建播放列表“%s”"
 
-#: src/application.vala:707
+#: src/application.vala:676
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "已添加 %u 首曲目到“%s”"
 
-#: src/application.vala:711
+#: src/application.vala:680
 #, c-format
 msgid "Already in \"%s\""
 msgstr "已在“%s”中"
 
-#: src/application.vala:866
+#: src/application.vala:835
 msgid "Keep playing"
 msgstr "持续播放"
 
-#: src/ui/dialogs.vala:52
+#: src/ui/dialogs.vala:56
 msgid "translator-credits"
 msgstr ""
 "Nanling <neithern@outlook.com>, 2022-2024.\n"
 "lumingzh <lumingzh@qq.com>, 2024."
 
-#: src/ui/dialogs.vala:96
+#: src/ui/dialogs.vala:100
 #, c-format
 msgid "Save in %s"
 msgstr "保存到 %s"
 
-#: src/ui/dialogs.vala:98
+#: src/ui/dialogs.vala:102
 msgid "Playlist name"
 msgstr "播放列表名称"
 
-#: src/ui/dialogs.vala:104 src/ui/dialogs.vala:132
+#: src/ui/dialogs.vala:108 src/ui/dialogs.vala:136
 #: src/ui/playlist-dialog.vala:24
 msgid "New Playlist"
 msgstr "新建播放列表"
 
-#: src/ui/dialogs.vala:106 src/ui/dialogs.vala:152
+#: src/ui/dialogs.vala:110 src/ui/dialogs.vala:156
 msgid "Cancel"
 msgstr "取消"
 
-#: src/ui/dialogs.vala:107 src/ui/dialogs.vala:153
+#: src/ui/dialogs.vala:111 src/ui/dialogs.vala:157
 msgid "Create"
 msgstr "创建"
 
-#: src/ui/dialogs.vala:189 src/ui/dialogs.vala:201
+#: src/ui/dialogs.vala:193 src/ui/dialogs.vala:205
 msgid "No"
 msgstr "否"
 
-#: src/ui/dialogs.vala:190 src/ui/dialogs.vala:201
+#: src/ui/dialogs.vala:194 src/ui/dialogs.vala:205
 msgid "Yes"
 msgstr "是"
 
-#: src/ui/dialogs.vala:241
+#: src/ui/dialogs.vala:233
+msgid "Playlist Files"
+msgstr "播放列表文件"
+
+#: src/ui/dialogs.vala:245
 msgid "Audio Files"
 msgstr "音频文件"
 
-#: src/ui/dialogs.vala:248
+#: src/ui/dialogs.vala:258
 msgid "All Files"
 msgstr "所有文件"
 
@@ -498,112 +494,108 @@ msgstr "从已知播放列表中移除"
 msgid "Delete Playlist File"
 msgstr "删除播放列表文件"
 
-#: src/ui/music-list.vala:352
+#: src/ui/music-list.vala:337
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "新播放列表尚未保存。是否保存？"
 
-#: src/ui/music-list.vala:388
+#: src/ui/music-list.vala:363
+msgid "Save playlist successfully"
+msgstr "保存播放列表成功"
+
+#: src/ui/music-list.vala:373
 msgid "Playlist is modified, save it?"
 msgstr "播放列表已修改，是否保存？"
 
-#: src/ui/music-list.vala:546
+#: src/ui/music-list.vala:527
 msgid "_Create Playlist…"
 msgstr "创建播放列表(_C)…"
 
-#: src/ui/music-list.vala:549
+#: src/ui/music-list.vala:530
 msgid "Add to _Known Playlist"
 msgstr "添加到已知播放列表(_K)"
 
-#: src/ui/music-list.vala:550
+#: src/ui/music-list.vala:531
 msgid "Add to _Playlist…"
 msgstr "添加到播放列表(_P)…"
 
-#: src/ui/music-list.vala:552
+#: src/ui/music-list.vala:533 src/ui/music-list.vala:546
 msgid "_Remove from Playlist"
 msgstr "从播放列表中移除(_R)"
 
-#: src/ui/music-list.vala:552
+#: src/ui/music-list.vala:533
 msgid "_Remove from Queue"
 msgstr "从队列中移除(_R)"
 
-#: src/ui/music-list.vala:566
-msgid "_Remove"
-msgstr "移除(_R)"
+#: src/ui/music-list.vala:547
+msgid "Remove File to _Trash"
+msgstr "将文件移到回收站(_T)"
 
-#: src/ui/music-list.vala:567
-msgid "_Move to Trash"
-msgstr "移至回收站(_M)"
-
-#: src/ui/music-list.vala:843
+#: src/ui/music-list.vala:842
 msgid "Add _Files…"
 msgstr "添加文件(_F)…"
 
-#: src/ui/music-list.vala:863
+#: src/ui/music-list.vala:862
 msgid "Select All"
 msgstr "全选"
 
-#: src/ui/music-list.vala:880
+#: src/ui/music-list.vala:879
 msgid "Create Playlist…"
 msgstr "创建播放列表…"
 
-#: src/ui/music-list.vala:886 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:885 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "添加到播放列表"
 
-#: src/ui/music-list.vala:893
+#: src/ui/music-list.vala:892
 msgid "Remove from Playlist"
 msgstr "从播放列表中移除"
 
-#: src/ui/music-list.vala:893
+#: src/ui/music-list.vala:892
 msgid "Remove from Queue"
 msgstr "从队列中移除"
 
-#: src/ui/music-widgets.vala:283 src/ui/music-widgets.vala:301
-#: src/ui/store-panel.vala:487
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:422
+#: src/ui/store-panel.vala:428
 msgid "Play"
 msgstr "播放"
 
-#: src/ui/music-widgets.vala:284 src/ui/music-widgets.vala:302
-msgid "_Random Play"
-msgstr "随机播放(_R)"
-
-#: src/ui/music-widgets.vala:289
+#: src/ui/music-widgets.vala:255
 msgid "Show List _File"
 msgstr "显示列表文件(_F)"
 
-#: src/ui/music-widgets.vala:290
+#: src/ui/music-widgets.vala:256
 msgid "Remove from _Known Playlists"
 msgstr "从已知播放列表中移除(_K)"
 
-#: src/ui/music-widgets.vala:291
+#: src/ui/music-widgets.vala:257
 msgid "_Delete Playlist File…"
 msgstr "删除播放列表文件(_D)…"
 
-#: src/ui/music-widgets.vala:308 src/ui/play-panel.vala:63
+#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:66
 msgid "Search Title"
 msgstr "搜索标题"
 
-#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:61
+#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:64
 msgid "Search Album"
 msgstr "搜索专辑"
 
-#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:62
+#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:65
 msgid "Search Artist"
 msgstr "搜索艺术家"
 
-#: src/ui/music-widgets.vala:314
+#: src/ui/music-widgets.vala:271
 msgid "Show Cover _File"
 msgstr "显示封面文件(_F)"
 
-#: src/ui/music-widgets.vala:316
+#: src/ui/music-widgets.vala:273
 msgid "_Export Cover"
 msgstr "导出封面(_E)"
 
-#: src/ui/music-widgets.vala:317
+#: src/ui/music-widgets.vala:274
 msgid "Show _Tags…"
 msgstr "显示标签(_T)…"
 
-#: src/ui/music-widgets.vala:318
+#: src/ui/music-widgets.vala:275
 msgid "Show Music _File"
 msgstr "显示音乐文件(_F)"
 
@@ -635,11 +627,11 @@ msgstr "单曲循环"
 msgid "Normal Playback"
 msgstr "顺序播放"
 
-#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:89
+#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:76
 msgid "Playing"
 msgstr "正在播放"
 
-#: src/ui/play-panel.vala:266
+#: src/ui/play-panel.vala:269
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -647,8 +639,8 @@ msgstr ""
 "拖放音乐文件到这里，\n"
 "或者修改曲库的位置："
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:720
-#: src/ui/store-panel.vala:879
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:639
+#: src/ui/store-panel.vala:784
 #, c-format
 msgid "No playlist found in %s"
 msgstr "在 %s 中未找到播放列表"
@@ -669,35 +661,27 @@ msgstr "仅封面"
 msgid "Track"
 msgstr "曲目"
 
-#: src/ui/store-panel.vala:94
-msgid "Artists"
-msgstr "艺术家"
-
-#: src/ui/store-panel.vala:99
-msgid "Albums"
-msgstr "专辑"
-
-#: src/ui/store-panel.vala:104
+#: src/ui/store-panel.vala:81
 msgid "Playlists"
 msgstr "播放列表"
 
-#: src/ui/store-panel.vala:144
+#: src/ui/store-panel.vala:121
 msgid "_Playlists"
 msgstr "播放列表(_P)"
 
-#: src/ui/store-panel.vala:731
+#: src/ui/store-panel.vala:649
 msgid "Main _Library"
 msgstr "主媒体库(_L)"
 
-#: src/ui/store-panel.vala:751
+#: src/ui/store-panel.vala:669
 msgid "_New Playlist"
 msgstr "新建播放列表(_N)"
 
-#: src/ui/store-panel.vala:752
+#: src/ui/store-panel.vala:670
 msgid "_Open Playlist File…"
 msgstr "打开播放列表文件(_O)…"
 
-#: src/ui/store-panel.vala:753
+#: src/ui/store-panel.vala:671
 msgid "_Manage Known Playlists…"
 msgstr "管理已知播放列表(_M)…"
 
@@ -705,12 +689,12 @@ msgstr "管理已知播放列表(_M)…"
 msgid "Copy"
 msgstr "复制"
 
-#: src/ui/volume-button.vala:33
+#: src/ui/volume-button.vala:32
 #, c-format
 msgid "Volume %d%%"
 msgstr "音量 %d%%"
 
-#: src/ui/window.vala:136
+#: src/ui/window.vala:139
 msgid "Show"
 msgstr "显示"
 
@@ -721,6 +705,27 @@ msgstr "未知专辑"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "未知艺术家"
+
+#~ msgid "Grid view for artists/albums"
+#~ msgstr "艺术家/专辑使用网格视图"
+
+#~ msgid "_Multiple Select"
+#~ msgstr "多重选择(_M)"
+
+#~ msgid "_Remove"
+#~ msgstr "移除(_R)"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "移至回收站(_M)"
+
+#~ msgid "_Random Play"
+#~ msgstr "随机播放(_R)"
+
+#~ msgid "Artists"
+#~ msgstr "艺术家"
+
+#~ msgid "Albums"
+#~ msgstr "专辑"
 
 #~ msgid "Shuffle"
 #~ msgstr "乱序"

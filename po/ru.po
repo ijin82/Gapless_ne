@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://gitea.wired-mind.ru/ijin82/Gapless_ne/issues\n"
-"POT-Creation-Date: 2026-11-27 21:13+0200\n"
+"POT-Creation-Date: 2026-11-27 22:50+0200\n"
 "PO-Revision-Date: 2024-10-11 13:49+0300\n"
 "Last-Translator: Artur So <arturios2005@mail.ru>\n"
 "Language-Team: \n"
@@ -37,7 +37,7 @@ msgstr ""
 "music;sound;player;media;audio;playlist;музыка;звук;проигрыватель;медиа;"
 "аудио;список;воспроизведения;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:289 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:285 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -219,8 +219,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr "Сохранить список"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:859
-#: src/ui/store-panel.vala:473
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:858
+#: src/ui/store-panel.vala:406
 msgid "Back"
 msgstr "Назад"
 
@@ -244,7 +244,7 @@ msgstr "Вид сеткой для исполнителей/альбомов"
 msgid "Single click to activate item"
 msgstr "Активация элемента одним щелчком мыши"
 
-#: src/gtk/preferences.ui:56 src/application.vala:586
+#: src/gtk/preferences.ui:56 src/application.vala:579
 msgid "Keep playing after window closed"
 msgstr "Продолжать воспроизведение после закрытия окна"
 
@@ -368,19 +368,19 @@ msgstr "Название"
 msgid "Recent"
 msgstr "Недавние"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:122
 msgid "Image Files"
 msgstr "Файлы изображения"
 
-#: src/action-handles.vala:131
+#: src/action-handles.vala:129
 msgid "Export cover successfully"
 msgstr "Обложка успешно экспортирована"
 
-#: src/action-handles.vala:131
+#: src/action-handles.vala:129
 msgid "Export cover failed"
 msgstr "Экспортировать обложку не удалось"
 
-#: src/action-handles.vala:146 src/ui/known-playlists-dialog.vala:123
+#: src/action-handles.vala:144 src/ui/known-playlists-dialog.vala:123
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -389,23 +389,23 @@ msgstr ""
 "Переместить файл плейлиста «%s» в корзину?\n"
 "Аудиофайлы внутри этого плейлиста не будут удалены."
 
-#: src/action-handles.vala:151 src/ui/known-playlists-dialog.vala:128
+#: src/action-handles.vala:149 src/ui/known-playlists-dialog.vala:128
 msgid "Playlist deleted"
 msgstr "Плейлист удалён"
 
-#: src/action-handles.vala:158
+#: src/action-handles.vala:156
 msgid "Removed from known playlists"
 msgstr "Удалено из известных плейлистов"
 
-#: src/application.vala:391 src/application.vala:715
+#: src/application.vala:378 src/application.vala:684
 msgid "Save playlist failed"
 msgstr "Сохранить список воспроизведения не удалось"
 
-#: src/application.vala:459
+#: src/application.vala:442
 msgid "Playlist file not found"
 msgstr "Файл плейлиста не найден"
 
-#: src/application.vala:515
+#: src/application.vala:507
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
@@ -413,25 +413,17 @@ msgstr[0] "Открыто плейлистов: %u (%u трек)"
 msgstr[1] "Открыто плейлистов: %u (%u трека)"
 msgstr[2] "Открыто плейлистов: %u (%u треков)"
 
-#: src/application.vala:625 src/ui/dialogs.vala:229
-msgid "Playlist Files"
-msgstr "Файлы списка воспроизведения"
-
-#: src/application.vala:640 src/ui/music-list.vala:378
-msgid "Save playlist successfully"
-msgstr "Список воспроизведения успешно сохранен"
-
-#: src/application.vala:656
+#: src/application.vala:625
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Файл плейлиста «%s» уже существует. Перезаписать его?"
 
-#: src/application.vala:669
+#: src/application.vala:638
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Создан плейлист «%s»"
 
-#: src/application.vala:707
+#: src/application.vala:676
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -439,54 +431,58 @@ msgstr[0] "Добавлен %u трек в «%s»"
 msgstr[1] "Добавлено %u трека в «%s»"
 msgstr[2] "Добавлено %u треков в «%s»"
 
-#: src/application.vala:711
+#: src/application.vala:680
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Уже есть в «%s»"
 
-#: src/application.vala:866
+#: src/application.vala:835
 msgid "Keep playing"
 msgstr "Продолжать воспроизведение"
 
-#: src/ui/dialogs.vala:52
+#: src/ui/dialogs.vala:56
 msgid "translator-credits"
 msgstr "Давид Лапшин <ddaudix@gmail.com>, 2022"
 
-#: src/ui/dialogs.vala:96
+#: src/ui/dialogs.vala:100
 #, c-format
 msgid "Save in %s"
 msgstr "Сохранить в %s"
 
-#: src/ui/dialogs.vala:98
+#: src/ui/dialogs.vala:102
 msgid "Playlist name"
 msgstr "Название плейлиста"
 
-#: src/ui/dialogs.vala:104 src/ui/dialogs.vala:132
+#: src/ui/dialogs.vala:108 src/ui/dialogs.vala:136
 #: src/ui/playlist-dialog.vala:24
 msgid "New Playlist"
 msgstr "Новый список воспроизведения"
 
-#: src/ui/dialogs.vala:106 src/ui/dialogs.vala:152
+#: src/ui/dialogs.vala:110 src/ui/dialogs.vala:156
 msgid "Cancel"
 msgstr "Отмена"
 
-#: src/ui/dialogs.vala:107 src/ui/dialogs.vala:153
+#: src/ui/dialogs.vala:111 src/ui/dialogs.vala:157
 msgid "Create"
 msgstr "Создать"
 
-#: src/ui/dialogs.vala:189 src/ui/dialogs.vala:201
+#: src/ui/dialogs.vala:193 src/ui/dialogs.vala:205
 msgid "No"
 msgstr "Нет"
 
-#: src/ui/dialogs.vala:190 src/ui/dialogs.vala:201
+#: src/ui/dialogs.vala:194 src/ui/dialogs.vala:205
 msgid "Yes"
 msgstr "Да"
 
-#: src/ui/dialogs.vala:241
+#: src/ui/dialogs.vala:233
+msgid "Playlist Files"
+msgstr "Файлы списка воспроизведения"
+
+#: src/ui/dialogs.vala:245
 msgid "Audio Files"
 msgstr "Аудиофайлы"
 
-#: src/ui/dialogs.vala:248
+#: src/ui/dialogs.vala:258
 msgid "All Files"
 msgstr "Все файлы"
 
@@ -514,112 +510,108 @@ msgstr "Убрать из известных плейлистов"
 msgid "Delete Playlist File"
 msgstr "Удалить файл плейлиста"
 
-#: src/ui/music-list.vala:352
+#: src/ui/music-list.vala:337
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Новый плейлист не сохранён. Сохранить его?"
 
-#: src/ui/music-list.vala:388
+#: src/ui/music-list.vala:363
+msgid "Save playlist successfully"
+msgstr "Список воспроизведения успешно сохранен"
+
+#: src/ui/music-list.vala:373
 msgid "Playlist is modified, save it?"
 msgstr "Список воспроизведения изменен, сохранить его?"
 
-#: src/ui/music-list.vala:546
+#: src/ui/music-list.vala:527
 msgid "_Create Playlist…"
 msgstr "_Создать плейлист…"
 
-#: src/ui/music-list.vala:549
+#: src/ui/music-list.vala:530
 msgid "Add to _Known Playlist"
 msgstr "Добавить в _известный плейлист"
 
-#: src/ui/music-list.vala:550
+#: src/ui/music-list.vala:531
 msgid "Add to _Playlist…"
 msgstr "Добавить в список _воспроизведения…"
 
-#: src/ui/music-list.vala:552
+#: src/ui/music-list.vala:533 src/ui/music-list.vala:546
 msgid "_Remove from Playlist"
 msgstr "_Убрать из плейлиста"
 
-#: src/ui/music-list.vala:552
+#: src/ui/music-list.vala:533
 msgid "_Remove from Queue"
 msgstr "_Убрать из очереди"
 
-#: src/ui/music-list.vala:566
-msgid "_Remove"
-msgstr "_Удалить"
+#: src/ui/music-list.vala:547
+msgid "Remove File to _Trash"
+msgstr "Удалить файл в _корзину"
 
-#: src/ui/music-list.vala:567
-msgid "_Move to Trash"
-msgstr "О_тправить в корзину"
-
-#: src/ui/music-list.vala:843
+#: src/ui/music-list.vala:842
 msgid "Add _Files…"
 msgstr "Добавить _файлы…"
 
-#: src/ui/music-list.vala:863
+#: src/ui/music-list.vala:862
 msgid "Select All"
 msgstr "Выбрать все"
 
-#: src/ui/music-list.vala:880
+#: src/ui/music-list.vala:879
 msgid "Create Playlist…"
 msgstr "Создать плейлист…"
 
-#: src/ui/music-list.vala:886 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:885 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Добавить в список воспроизведения"
 
-#: src/ui/music-list.vala:893
+#: src/ui/music-list.vala:892
 msgid "Remove from Playlist"
 msgstr "Убрать из плейлиста"
 
-#: src/ui/music-list.vala:893
+#: src/ui/music-list.vala:892
 msgid "Remove from Queue"
 msgstr "Убрать из очереди"
 
-#: src/ui/music-widgets.vala:283 src/ui/music-widgets.vala:301
-#: src/ui/store-panel.vala:487
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:422
+#: src/ui/store-panel.vala:428
 msgid "Play"
 msgstr "Воспроизвести"
 
-#: src/ui/music-widgets.vala:284 src/ui/music-widgets.vala:302
-msgid "_Random Play"
-msgstr "Воспроизвести в _случайном порядке"
-
-#: src/ui/music-widgets.vala:289
+#: src/ui/music-widgets.vala:255
 msgid "Show List _File"
 msgstr "Показать список _файлов"
 
-#: src/ui/music-widgets.vala:290
+#: src/ui/music-widgets.vala:256
 msgid "Remove from _Known Playlists"
 msgstr "Убрать из _известных плейлистов"
 
-#: src/ui/music-widgets.vala:291
+#: src/ui/music-widgets.vala:257
 msgid "_Delete Playlist File…"
 msgstr "_Удалить файл плейлиста…"
 
-#: src/ui/music-widgets.vala:308 src/ui/play-panel.vala:63
+#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:66
 msgid "Search Title"
 msgstr "Поиск названия"
 
-#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:61
+#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:64
 msgid "Search Album"
 msgstr "Поиск альбома"
 
-#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:62
+#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:65
 msgid "Search Artist"
 msgstr "Поиск исполнителя"
 
-#: src/ui/music-widgets.vala:314
+#: src/ui/music-widgets.vala:271
 msgid "Show Cover _File"
 msgstr "Показать ф_айл обложки"
 
-#: src/ui/music-widgets.vala:316
+#: src/ui/music-widgets.vala:273
 msgid "_Export Cover"
 msgstr "_Экспортировать обложку"
 
-#: src/ui/music-widgets.vala:317
+#: src/ui/music-widgets.vala:274
 msgid "Show _Tags…"
 msgstr "Показать _метки…"
 
-#: src/ui/music-widgets.vala:318
+#: src/ui/music-widgets.vala:275
 msgid "Show Music _File"
 msgstr "_Показать музыкальный файл"
 
@@ -651,11 +643,11 @@ msgstr "Повтор одной композиции"
 msgid "Normal Playback"
 msgstr "Обычное воспроизведение"
 
-#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:89
+#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:76
 msgid "Playing"
 msgstr "Играет сейчас"
 
-#: src/ui/play-panel.vala:266
+#: src/ui/play-panel.vala:269
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -663,8 +655,8 @@ msgstr ""
 "Перетащите файлы песен сюда,\n"
 "или измените расположение музыки: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:720
-#: src/ui/store-panel.vala:879
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:639
+#: src/ui/store-panel.vala:784
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Список воспроизведения не найден в %s"
@@ -685,35 +677,27 @@ msgstr "Только оформление"
 msgid "Track"
 msgstr "Композиция"
 
-#: src/ui/store-panel.vala:94
-msgid "Artists"
-msgstr "Исполнители"
-
-#: src/ui/store-panel.vala:99
-msgid "Albums"
-msgstr "Альбомы"
-
-#: src/ui/store-panel.vala:104
+#: src/ui/store-panel.vala:81
 msgid "Playlists"
 msgstr "Списки воспроизведения"
 
-#: src/ui/store-panel.vala:144
+#: src/ui/store-panel.vala:121
 msgid "_Playlists"
 msgstr "_Плейлисты"
 
-#: src/ui/store-panel.vala:731
+#: src/ui/store-panel.vala:649
 msgid "Main _Library"
 msgstr "Основная _библиотека"
 
-#: src/ui/store-panel.vala:751
+#: src/ui/store-panel.vala:669
 msgid "_New Playlist"
 msgstr "_Новый плейлист"
 
-#: src/ui/store-panel.vala:752
+#: src/ui/store-panel.vala:670
 msgid "_Open Playlist File…"
 msgstr "_Открыть файл плейлиста…"
 
-#: src/ui/store-panel.vala:753
+#: src/ui/store-panel.vala:671
 msgid "_Manage Known Playlists…"
 msgstr "_Управление известными плейлистами…"
 
@@ -721,12 +705,12 @@ msgstr "_Управление известными плейлистами…"
 msgid "Copy"
 msgstr "Копировать"
 
-#: src/ui/volume-button.vala:33
+#: src/ui/volume-button.vala:32
 #, c-format
 msgid "Volume %d%%"
 msgstr "Громкость %d%%"
 
-#: src/ui/window.vala:136
+#: src/ui/window.vala:139
 msgid "Show"
 msgstr "Показать"
 
@@ -737,6 +721,21 @@ msgstr "Неизвестный альбом"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Неизвестный исполнитель"
+
+#~ msgid "_Remove"
+#~ msgstr "_Удалить"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "О_тправить в корзину"
+
+#~ msgid "_Random Play"
+#~ msgstr "Воспроизвести в _случайном порядке"
+
+#~ msgid "Artists"
+#~ msgstr "Исполнители"
+
+#~ msgid "Albums"
+#~ msgstr "Альбомы"
 
 #~ msgid "Shuffle"
 #~ msgstr "Перемешать"

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: https://gitea.wired-mind.ru/ijin82/Gapless_ne/issues\n"
-"POT-Creation-Date: 2026-11-27 21:13+0200\n"
+"POT-Creation-Date: 2026-11-27 22:50+0200\n"
 "PO-Revision-Date: 2024-10-23 22:55+0300\n"
 "Last-Translator: Sabri Ünal <yakushabb@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
@@ -38,7 +38,7 @@ msgstr ""
 "music;sound;player;media;audio;playlist;müzik;ses;çalıcı;medya;ortam;çalma "
 "listesi;oynatma listesi;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:289 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:285 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -217,8 +217,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr "Listeyi Kaydet"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:859
-#: src/ui/store-panel.vala:473
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:858
+#: src/ui/store-panel.vala:406
 msgid "Back"
 msgstr "Geri"
 
@@ -235,14 +235,14 @@ msgid "Compact playlist view"
 msgstr "Sıkışık oynatma listesi görünümü"
 
 #: src/gtk/preferences.ui:32
-msgid "Grid view for artists/albums"
-msgstr "Sanatçılar/albümler için ızgara görünümü"
+msgid "Grid view for playlists"
+msgstr "Çalma listeleri için ızgara görünümü"
 
 #: src/gtk/preferences.ui:44
 msgid "Single click to activate item"
 msgstr "Tek tıkla ögeyi etkinleştir"
 
-#: src/gtk/preferences.ui:56 src/application.vala:586
+#: src/gtk/preferences.ui:56 src/application.vala:579
 msgid "Keep playing after window closed"
 msgstr "Pencere kapatıldıktan sonra oynatmayı sürdür"
 
@@ -327,8 +327,8 @@ msgid "_Reload Library"
 msgstr "Kitaplığı _Yeniden Yükle"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select"
-msgstr "Ç_oklu Seçim"
+msgid "_Multiple Select (Ctrl+Click)"
+msgstr "_Çoklu Seçim (Ctrl+Click)"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -366,19 +366,19 @@ msgstr "Başlık"
 msgid "Recent"
 msgstr "Son"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:122
 msgid "Image Files"
 msgstr "Görüntü Dosyaları"
 
-#: src/action-handles.vala:131
+#: src/action-handles.vala:129
 msgid "Export cover successfully"
 msgstr "Kapak dışa aktarıldı"
 
-#: src/action-handles.vala:131
+#: src/action-handles.vala:129
 msgid "Export cover failed"
 msgstr "Kapak dışa aktarılamadı"
 
-#: src/action-handles.vala:146 src/ui/known-playlists-dialog.vala:123
+#: src/action-handles.vala:144 src/ui/known-playlists-dialog.vala:123
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -387,100 +387,96 @@ msgstr ""
 "“%s” oynatma listesi dosyası çöpe taşınsın mı?\n"
 "Bu listedeki ses dosyaları silinmeyecektir."
 
-#: src/action-handles.vala:151 src/ui/known-playlists-dialog.vala:128
+#: src/action-handles.vala:149 src/ui/known-playlists-dialog.vala:128
 msgid "Playlist deleted"
 msgstr "Oynatma listesi silindi"
 
-#: src/action-handles.vala:158
+#: src/action-handles.vala:156
 msgid "Removed from known playlists"
 msgstr "Bilinen oynatma listelerinden kaldırıldı"
 
-#: src/application.vala:391 src/application.vala:715
+#: src/application.vala:378 src/application.vala:684
 msgid "Save playlist failed"
 msgstr "Oynatma listesi kaydedilemedi"
 
-#: src/application.vala:459
+#: src/application.vala:442
 msgid "Playlist file not found"
 msgstr "Oynatma listesi dosyası bulunamadı"
 
-#: src/application.vala:515
+#: src/application.vala:507
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u oynatma listesi açıldı (%u parça)"
 
-#: src/application.vala:625 src/ui/dialogs.vala:229
-msgid "Playlist Files"
-msgstr "Çalma Listesi Dosyaları"
-
-#: src/application.vala:640 src/ui/music-list.vala:378
-msgid "Save playlist successfully"
-msgstr "Oynatma listesi kaydedildi"
-
-#: src/application.vala:656
+#: src/application.vala:625
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "“%s” çalma listesi dosyası zaten var. Üzerine yazılsın mı?"
 
-#: src/application.vala:669
+#: src/application.vala:638
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "“%s” oynatma listesi oluşturuldu"
 
-#: src/application.vala:707
+#: src/application.vala:676
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "%u parça “%s” listesine eklendi"
 
-#: src/application.vala:711
+#: src/application.vala:680
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Zaten “%s” listesinde"
 
-#: src/application.vala:866
+#: src/application.vala:835
 msgid "Keep playing"
 msgstr "Oynamayı sürdür"
 
-#: src/ui/dialogs.vala:52
+#: src/ui/dialogs.vala:56
 msgid "translator-credits"
 msgstr "Sabri Ünal <libreajans@gmail.com>"
 
-#: src/ui/dialogs.vala:96
+#: src/ui/dialogs.vala:100
 #, c-format
 msgid "Save in %s"
 msgstr "%s konumuna kaydet"
 
-#: src/ui/dialogs.vala:98
+#: src/ui/dialogs.vala:102
 msgid "Playlist name"
 msgstr "Oynatma listesi adı"
 
-#: src/ui/dialogs.vala:104 src/ui/dialogs.vala:132
+#: src/ui/dialogs.vala:108 src/ui/dialogs.vala:136
 #: src/ui/playlist-dialog.vala:24
 msgid "New Playlist"
 msgstr "Yeni Oynatma Listesi"
 
-#: src/ui/dialogs.vala:106 src/ui/dialogs.vala:152
+#: src/ui/dialogs.vala:110 src/ui/dialogs.vala:156
 msgid "Cancel"
 msgstr "İptal"
 
-#: src/ui/dialogs.vala:107 src/ui/dialogs.vala:153
+#: src/ui/dialogs.vala:111 src/ui/dialogs.vala:157
 msgid "Create"
 msgstr "Oluştur"
 
-#: src/ui/dialogs.vala:189 src/ui/dialogs.vala:201
+#: src/ui/dialogs.vala:193 src/ui/dialogs.vala:205
 msgid "No"
 msgstr "Hayır"
 
-#: src/ui/dialogs.vala:190 src/ui/dialogs.vala:201
+#: src/ui/dialogs.vala:194 src/ui/dialogs.vala:205
 msgid "Yes"
 msgstr "Evet"
 
-#: src/ui/dialogs.vala:241
+#: src/ui/dialogs.vala:233
+msgid "Playlist Files"
+msgstr "Çalma Listesi Dosyaları"
+
+#: src/ui/dialogs.vala:245
 msgid "Audio Files"
 msgstr "Ses Dosyaları"
 
-#: src/ui/dialogs.vala:248
+#: src/ui/dialogs.vala:258
 msgid "All Files"
 msgstr "Tüm Dosyalar"
 
@@ -508,112 +504,108 @@ msgstr "Bilinen Listelerden Kaldır"
 msgid "Delete Playlist File"
 msgstr "Oynatma Listesi Dosyasını Sil"
 
-#: src/ui/music-list.vala:352
+#: src/ui/music-list.vala:337
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Yeni çalma listesi kaydedilmedi. Kaydetmek ister misiniz?"
 
-#: src/ui/music-list.vala:388
+#: src/ui/music-list.vala:363
+msgid "Save playlist successfully"
+msgstr "Oynatma listesi kaydedildi"
+
+#: src/ui/music-list.vala:373
 msgid "Playlist is modified, save it?"
 msgstr "Oynatma listesi değiştirildi, kaydedilsin mi?"
 
-#: src/ui/music-list.vala:546
+#: src/ui/music-list.vala:527
 msgid "_Create Playlist…"
 msgstr "Oynatma Listesi _Oluştur…"
 
-#: src/ui/music-list.vala:549
+#: src/ui/music-list.vala:530
 msgid "Add to _Known Playlist"
 msgstr "_Bilinen Listeye Ekle"
 
-#: src/ui/music-list.vala:550
+#: src/ui/music-list.vala:531
 msgid "Add to _Playlist…"
 msgstr "_Oynatma Listesine Ekle…"
 
-#: src/ui/music-list.vala:552
+#: src/ui/music-list.vala:533 src/ui/music-list.vala:546
 msgid "_Remove from Playlist"
 msgstr "Listeden _Kaldır"
 
-#: src/ui/music-list.vala:552
+#: src/ui/music-list.vala:533
 msgid "_Remove from Queue"
 msgstr "Kuyruktan _Kaldır"
 
-#: src/ui/music-list.vala:566
-msgid "_Remove"
-msgstr "_Kaldır"
+#: src/ui/music-list.vala:547
+msgid "Remove File to _Trash"
+msgstr "Dosyayı _Çöpe Taşı"
 
-#: src/ui/music-list.vala:567
-msgid "_Move to Trash"
-msgstr "Çöpe _Taşı"
-
-#: src/ui/music-list.vala:843
+#: src/ui/music-list.vala:842
 msgid "Add _Files…"
 msgstr "_Dosya Ekle…"
 
-#: src/ui/music-list.vala:863
+#: src/ui/music-list.vala:862
 msgid "Select All"
 msgstr "Tümünü Seç"
 
-#: src/ui/music-list.vala:880
+#: src/ui/music-list.vala:879
 msgid "Create Playlist…"
 msgstr "Oynatma Listesi Oluştur…"
 
-#: src/ui/music-list.vala:886 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:885 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Çalma Listesine Ekle"
 
-#: src/ui/music-list.vala:893
+#: src/ui/music-list.vala:892
 msgid "Remove from Playlist"
 msgstr "Listeden Kaldır"
 
-#: src/ui/music-list.vala:893
+#: src/ui/music-list.vala:892
 msgid "Remove from Queue"
 msgstr "Kuyruktan Kaldır"
 
-#: src/ui/music-widgets.vala:283 src/ui/music-widgets.vala:301
-#: src/ui/store-panel.vala:487
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:422
+#: src/ui/store-panel.vala:428
 msgid "Play"
 msgstr "Çal"
 
-#: src/ui/music-widgets.vala:284 src/ui/music-widgets.vala:302
-msgid "_Random Play"
-msgstr "_Rastgele Oynat"
-
-#: src/ui/music-widgets.vala:289
+#: src/ui/music-widgets.vala:255
 msgid "Show List _File"
 msgstr "Liste _Dosyasını Göster"
 
-#: src/ui/music-widgets.vala:290
+#: src/ui/music-widgets.vala:256
 msgid "Remove from _Known Playlists"
 msgstr "_Bilinen Listelerden Kaldır"
 
-#: src/ui/music-widgets.vala:291
+#: src/ui/music-widgets.vala:257
 msgid "_Delete Playlist File…"
 msgstr "Oynatma Listesi Dosyasını _Sil…"
 
-#: src/ui/music-widgets.vala:308 src/ui/play-panel.vala:63
+#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:66
 msgid "Search Title"
 msgstr "Başlığı Göster"
 
-#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:61
+#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:64
 msgid "Search Album"
 msgstr "Albüm Ara"
 
-#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:62
+#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:65
 msgid "Search Artist"
 msgstr "Sanatçı Ara"
 
-#: src/ui/music-widgets.vala:314
+#: src/ui/music-widgets.vala:271
 msgid "Show Cover _File"
 msgstr "Kapak _Dosyalasını Göster"
 
-#: src/ui/music-widgets.vala:316
+#: src/ui/music-widgets.vala:273
 msgid "_Export Cover"
 msgstr "_Kapağı Dışa Aktar"
 
-#: src/ui/music-widgets.vala:317
+#: src/ui/music-widgets.vala:274
 msgid "Show _Tags…"
 msgstr "_Etiketleri Göster…"
 
-#: src/ui/music-widgets.vala:318
+#: src/ui/music-widgets.vala:275
 msgid "Show Music _File"
 msgstr "Müzik _Dosyasını Göster"
 
@@ -645,11 +637,11 @@ msgstr "Tek Parçayı Yinele"
 msgid "Normal Playback"
 msgstr "Normal Oynatma"
 
-#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:89
+#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:76
 msgid "Playing"
 msgstr "Çalıyor"
 
-#: src/ui/play-panel.vala:266
+#: src/ui/play-panel.vala:269
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -657,8 +649,8 @@ msgstr ""
 "Şarkı dosyalarını sürükleyip buraya bırakın\n"
 "veya müzik konumunu değiştirin: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:720
-#: src/ui/store-panel.vala:879
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:639
+#: src/ui/store-panel.vala:784
 #, c-format
 msgid "No playlist found in %s"
 msgstr "%s içinde oynatma listesi bulunamadı"
@@ -679,35 +671,27 @@ msgstr "Yalnızca Kapak"
 msgid "Track"
 msgstr "Parça"
 
-#: src/ui/store-panel.vala:94
-msgid "Artists"
-msgstr "Sanatçılar"
-
-#: src/ui/store-panel.vala:99
-msgid "Albums"
-msgstr "Albümler"
-
-#: src/ui/store-panel.vala:104
+#: src/ui/store-panel.vala:81
 msgid "Playlists"
 msgstr "Çalma Listesi"
 
-#: src/ui/store-panel.vala:144
+#: src/ui/store-panel.vala:121
 msgid "_Playlists"
 msgstr "_Oynatma Listeleri"
 
-#: src/ui/store-panel.vala:731
+#: src/ui/store-panel.vala:649
 msgid "Main _Library"
 msgstr "Ana _Kitaplık"
 
-#: src/ui/store-panel.vala:751
+#: src/ui/store-panel.vala:669
 msgid "_New Playlist"
 msgstr "_Yeni Çalma Listesi"
 
-#: src/ui/store-panel.vala:752
+#: src/ui/store-panel.vala:670
 msgid "_Open Playlist File…"
 msgstr "Oynatma Listesi Dosyası _Aç…"
 
-#: src/ui/store-panel.vala:753
+#: src/ui/store-panel.vala:671
 msgid "_Manage Known Playlists…"
 msgstr "Bilinen Listeleri _Yönet…"
 
@@ -715,12 +699,12 @@ msgstr "Bilinen Listeleri _Yönet…"
 msgid "Copy"
 msgstr "Kopyala"
 
-#: src/ui/volume-button.vala:33
+#: src/ui/volume-button.vala:32
 #, c-format
 msgid "Volume %d%%"
 msgstr "Ses %%%d"
 
-#: src/ui/window.vala:136
+#: src/ui/window.vala:139
 msgid "Show"
 msgstr "Göster"
 
@@ -731,6 +715,27 @@ msgstr "Bilinmeyen Albüm"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Bilinmeyen Sanatçı"
+
+#~ msgid "Grid view for artists/albums"
+#~ msgstr "Sanatçılar/albümler için ızgara görünümü"
+
+#~ msgid "_Multiple Select"
+#~ msgstr "Ç_oklu Seçim"
+
+#~ msgid "_Remove"
+#~ msgstr "_Kaldır"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "Çöpe _Taşı"
+
+#~ msgid "_Random Play"
+#~ msgstr "_Rastgele Oynat"
+
+#~ msgid "Artists"
+#~ msgstr "Sanatçılar"
+
+#~ msgid "Albums"
+#~ msgstr "Albümler"
 
 #~ msgid "Shuffle"
 #~ msgstr "Karıştır"

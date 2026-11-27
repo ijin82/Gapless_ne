@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: https://gitea.wired-mind.ru/ijin82/Gapless_ne/issues\n"
-"POT-Creation-Date: 2026-11-27 21:13+0200\n"
+"POT-Creation-Date: 2026-11-27 22:50+0200\n"
 "PO-Revision-Date: 2026-06-18 00:09+0200\n"
 "Last-Translator: Victoria Niedzielska <victorian@gnome.org>\n"
 "Language-Team: Polish <https://l10n.gnome.org/teams/pl/>\n"
@@ -38,7 +38,7 @@ msgstr ""
 "muzyka;dźwięk;odtwarzacz;media;audio;lista odtwarzania;multimedia;music;"
 "gapless;playlist;playlista;plejlista;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:289 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:285 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -220,8 +220,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr "Zapisanie listy"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:859
-#: src/ui/store-panel.vala:473
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:858
+#: src/ui/store-panel.vala:406
 msgid "Back"
 msgstr "Wstecz"
 
@@ -238,14 +238,14 @@ msgid "Compact playlist view"
 msgstr "Kompaktowy widok playlisty"
 
 #: src/gtk/preferences.ui:32
-msgid "Grid view for artists/albums"
-msgstr "Widok siatki dla wykonawców/albumów"
+msgid "Grid view for playlists"
+msgstr "Widok siatki dla list odtwarzania"
 
 #: src/gtk/preferences.ui:44
 msgid "Single click to activate item"
 msgstr "Otwieranie elementów po pojedynczym kliknięciu"
 
-#: src/gtk/preferences.ui:56 src/application.vala:586
+#: src/gtk/preferences.ui:56 src/application.vala:579
 msgid "Keep playing after window closed"
 msgstr "Kontynuowanie odtwarzania po zamknięciu okna"
 
@@ -330,8 +330,8 @@ msgid "_Reload Library"
 msgstr "_Przeładuj bibliotekę"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select"
-msgstr "_Zaznacz wiele"
+msgid "_Multiple Select (Ctrl+Click)"
+msgstr "Zaznaczenie _wielokrotne (Ctrl+Click)"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -369,19 +369,19 @@ msgstr "Utwór"
 msgid "Recent"
 msgstr "Nowe"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:122
 msgid "Image Files"
 msgstr "Pliki obrazów"
 
-#: src/action-handles.vala:131
+#: src/action-handles.vala:129
 msgid "Export cover successfully"
 msgstr "Pomyślnie eksportowano okładkę"
 
-#: src/action-handles.vala:131
+#: src/action-handles.vala:129
 msgid "Export cover failed"
 msgstr "eksportować okładki nie powiodło się"
 
-#: src/action-handles.vala:146 src/ui/known-playlists-dialog.vala:123
+#: src/action-handles.vala:144 src/ui/known-playlists-dialog.vala:123
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -390,23 +390,23 @@ msgstr ""
 "Przenieść plik listy „%s” do kosza?\n"
 "Pliki dźwiękowe na tej liście nie zostaną usunięte."
 
-#: src/action-handles.vala:151 src/ui/known-playlists-dialog.vala:128
+#: src/action-handles.vala:149 src/ui/known-playlists-dialog.vala:128
 msgid "Playlist deleted"
 msgstr "Usunięto listę odtwarzania"
 
-#: src/action-handles.vala:158
+#: src/action-handles.vala:156
 msgid "Removed from known playlists"
 msgstr "Usunięto ze znanych list odtwarzania"
 
-#: src/application.vala:391 src/application.vala:715
+#: src/application.vala:378 src/application.vala:684
 msgid "Save playlist failed"
 msgstr "Nie udało się zapisać playlisty"
 
-#: src/application.vala:459
+#: src/application.vala:442
 msgid "Playlist file not found"
 msgstr "Nie znaleziono pliku listy odtwarzania"
 
-#: src/application.vala:515
+#: src/application.vala:507
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
@@ -414,25 +414,17 @@ msgstr[0] "Otwarto %u listy (%u utwór)"
 msgstr[1] "Otwarto %u listy (%u utwory)"
 msgstr[2] "Otwarto %u list (%u utworów)"
 
-#: src/application.vala:625 src/ui/dialogs.vala:229
-msgid "Playlist Files"
-msgstr "Pliki playlisty"
-
-#: src/application.vala:640 src/ui/music-list.vala:378
-msgid "Save playlist successfully"
-msgstr "Pomyślnie zapisano playlistę"
-
-#: src/application.vala:656
+#: src/application.vala:625
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Plik listy odtwarzania „%s” już istnieje. Zastąpić go?"
 
-#: src/application.vala:669
+#: src/application.vala:638
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Utworzono listę „%s”"
 
-#: src/application.vala:707
+#: src/application.vala:676
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -440,56 +432,60 @@ msgstr[0] "Dodano %u utwór do „%s”"
 msgstr[1] "Dodano %u utwory do „%s”"
 msgstr[2] "Dodano %u utworów do „%s”"
 
-#: src/application.vala:711
+#: src/application.vala:680
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Już na liście „%s”"
 
-#: src/application.vala:866
+#: src/application.vala:835
 msgid "Keep playing"
 msgstr "Kontynuuj odtwarzanie"
 
-#: src/ui/dialogs.vala:52
+#: src/ui/dialogs.vala:56
 msgid "translator-credits"
 msgstr ""
 "Mateusz Dadura <mateusz.dadura@int.pl>, 2024\n"
 "Victoria Niedzielska <victorian@gnome.org>, 2026"
 
-#: src/ui/dialogs.vala:96
+#: src/ui/dialogs.vala:100
 #, c-format
 msgid "Save in %s"
 msgstr "Zapisz w %s"
 
-#: src/ui/dialogs.vala:98
+#: src/ui/dialogs.vala:102
 msgid "Playlist name"
 msgstr "Nazwa listy odtwarzania"
 
-#: src/ui/dialogs.vala:104 src/ui/dialogs.vala:132
+#: src/ui/dialogs.vala:108 src/ui/dialogs.vala:136
 #: src/ui/playlist-dialog.vala:24
 msgid "New Playlist"
 msgstr "Nowa playlista"
 
-#: src/ui/dialogs.vala:106 src/ui/dialogs.vala:152
+#: src/ui/dialogs.vala:110 src/ui/dialogs.vala:156
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: src/ui/dialogs.vala:107 src/ui/dialogs.vala:153
+#: src/ui/dialogs.vala:111 src/ui/dialogs.vala:157
 msgid "Create"
 msgstr "Utwórz"
 
-#: src/ui/dialogs.vala:189 src/ui/dialogs.vala:201
+#: src/ui/dialogs.vala:193 src/ui/dialogs.vala:205
 msgid "No"
 msgstr "Nie"
 
-#: src/ui/dialogs.vala:190 src/ui/dialogs.vala:201
+#: src/ui/dialogs.vala:194 src/ui/dialogs.vala:205
 msgid "Yes"
 msgstr "Tak"
 
-#: src/ui/dialogs.vala:241
+#: src/ui/dialogs.vala:233
+msgid "Playlist Files"
+msgstr "Pliki playlisty"
+
+#: src/ui/dialogs.vala:245
 msgid "Audio Files"
 msgstr "Pliki dźwiękowe"
 
-#: src/ui/dialogs.vala:248
+#: src/ui/dialogs.vala:258
 msgid "All Files"
 msgstr "Wszystkie pliki"
 
@@ -517,112 +513,108 @@ msgstr "Usuń ze znanych list odtwarzania"
 msgid "Delete Playlist File"
 msgstr "Usuń plik listy odtwarzania"
 
-#: src/ui/music-list.vala:352
+#: src/ui/music-list.vala:337
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Nowa lista odtwarzania nie została zapisana. Czy chcesz ją zapisać?"
 
-#: src/ui/music-list.vala:388
+#: src/ui/music-list.vala:363
+msgid "Save playlist successfully"
+msgstr "Pomyślnie zapisano playlistę"
+
+#: src/ui/music-list.vala:373
 msgid "Playlist is modified, save it?"
 msgstr "Playlista została zmodyfikowana, zapisać ją?"
 
-#: src/ui/music-list.vala:546
+#: src/ui/music-list.vala:527
 msgid "_Create Playlist…"
 msgstr "_Utwórz listę odtwarzania…"
 
-#: src/ui/music-list.vala:549
+#: src/ui/music-list.vala:530
 msgid "Add to _Known Playlist"
 msgstr "Dodaj do _znanej listy"
 
-#: src/ui/music-list.vala:550
+#: src/ui/music-list.vala:531
 msgid "Add to _Playlist…"
 msgstr "Dodaj do _playlisty…"
 
-#: src/ui/music-list.vala:552
+#: src/ui/music-list.vala:533 src/ui/music-list.vala:546
 msgid "_Remove from Playlist"
 msgstr "_Usuń z listy odtwarzania"
 
-#: src/ui/music-list.vala:552
+#: src/ui/music-list.vala:533
 msgid "_Remove from Queue"
 msgstr "_Usuń z kolejki"
 
-#: src/ui/music-list.vala:566
-msgid "_Remove"
-msgstr "_Usuń"
+#: src/ui/music-list.vala:547
+msgid "Remove File to _Trash"
+msgstr "Przenieś plik do _kosza"
 
-#: src/ui/music-list.vala:567
-msgid "_Move to Trash"
-msgstr "P_rzenieś do kosza"
-
-#: src/ui/music-list.vala:843
+#: src/ui/music-list.vala:842
 msgid "Add _Files…"
 msgstr "Dodaj _pliki…"
 
-#: src/ui/music-list.vala:863
+#: src/ui/music-list.vala:862
 msgid "Select All"
 msgstr "Zaznacz wszystko"
 
-#: src/ui/music-list.vala:880
+#: src/ui/music-list.vala:879
 msgid "Create Playlist…"
 msgstr "Utwórz listę odtwarzania…"
 
-#: src/ui/music-list.vala:886 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:885 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Dodaj do playlisty"
 
-#: src/ui/music-list.vala:893
+#: src/ui/music-list.vala:892
 msgid "Remove from Playlist"
 msgstr "Usuń z listy odtwarzania"
 
-#: src/ui/music-list.vala:893
+#: src/ui/music-list.vala:892
 msgid "Remove from Queue"
 msgstr "Usuń z kolejki"
 
-#: src/ui/music-widgets.vala:283 src/ui/music-widgets.vala:301
-#: src/ui/store-panel.vala:487
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:422
+#: src/ui/store-panel.vala:428
 msgid "Play"
 msgstr "Odtwarzaj"
 
-#: src/ui/music-widgets.vala:284 src/ui/music-widgets.vala:302
-msgid "_Random Play"
-msgstr "Losowe _odtwarzanie"
-
-#: src/ui/music-widgets.vala:289
+#: src/ui/music-widgets.vala:255
 msgid "Show List _File"
 msgstr "Pokaż plik _listy"
 
-#: src/ui/music-widgets.vala:290
+#: src/ui/music-widgets.vala:256
 msgid "Remove from _Known Playlists"
 msgstr "Usuń ze _znanych list"
 
-#: src/ui/music-widgets.vala:291
+#: src/ui/music-widgets.vala:257
 msgid "_Delete Playlist File…"
 msgstr "_Usuń plik listy odtwarzania…"
 
-#: src/ui/music-widgets.vala:308 src/ui/play-panel.vala:63
+#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:66
 msgid "Search Title"
 msgstr "Wyszukaj utwór"
 
-#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:61
+#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:64
 msgid "Search Album"
 msgstr "Wyszukaj album"
 
-#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:62
+#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:65
 msgid "Search Artist"
 msgstr "Wyszukaj wykonawcę"
 
-#: src/ui/music-widgets.vala:314
+#: src/ui/music-widgets.vala:271
 msgid "Show Cover _File"
 msgstr "Pokaż plik _okładki"
 
-#: src/ui/music-widgets.vala:316
+#: src/ui/music-widgets.vala:273
 msgid "_Export Cover"
 msgstr "_Eksportuj okładkę"
 
-#: src/ui/music-widgets.vala:317
+#: src/ui/music-widgets.vala:274
 msgid "Show _Tags…"
 msgstr "Pokaż _tagi…"
 
-#: src/ui/music-widgets.vala:318
+#: src/ui/music-widgets.vala:275
 msgid "Show Music _File"
 msgstr "Pokaż plik _muzyczny"
 
@@ -654,11 +646,11 @@ msgstr "Powtarzanie jednego utworu"
 msgid "Normal Playback"
 msgstr "Zwykłe odtwarzanie"
 
-#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:89
+#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:76
 msgid "Playing"
 msgstr "Odtwarzane"
 
-#: src/ui/play-panel.vala:266
+#: src/ui/play-panel.vala:269
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -666,8 +658,8 @@ msgstr ""
 "Przeciągnij pliki muzyczne tutaj,\n"
 "lub zmień lokalizację muzyki: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:720
-#: src/ui/store-panel.vala:879
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:639
+#: src/ui/store-panel.vala:784
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Nie znaleziono playlisty w %s"
@@ -688,35 +680,27 @@ msgstr "Tylko okładka"
 msgid "Track"
 msgstr "Utwór"
 
-#: src/ui/store-panel.vala:94
-msgid "Artists"
-msgstr "Wykonawcy"
-
-#: src/ui/store-panel.vala:99
-msgid "Albums"
-msgstr "Albumy"
-
-#: src/ui/store-panel.vala:104
+#: src/ui/store-panel.vala:81
 msgid "Playlists"
 msgstr "Playlisty"
 
-#: src/ui/store-panel.vala:144
+#: src/ui/store-panel.vala:121
 msgid "_Playlists"
 msgstr "_Listy odtwarzania"
 
-#: src/ui/store-panel.vala:731
+#: src/ui/store-panel.vala:649
 msgid "Main _Library"
 msgstr "Główna _biblioteka"
 
-#: src/ui/store-panel.vala:751
+#: src/ui/store-panel.vala:669
 msgid "_New Playlist"
 msgstr "_Nowa lista odtwarzania"
 
-#: src/ui/store-panel.vala:752
+#: src/ui/store-panel.vala:670
 msgid "_Open Playlist File…"
 msgstr "_Otwórz plik listy odtwarzania…"
 
-#: src/ui/store-panel.vala:753
+#: src/ui/store-panel.vala:671
 msgid "_Manage Known Playlists…"
 msgstr "_Zarządzaj znanymi listami…"
 
@@ -724,12 +708,12 @@ msgstr "_Zarządzaj znanymi listami…"
 msgid "Copy"
 msgstr "Skopiuj"
 
-#: src/ui/volume-button.vala:33
+#: src/ui/volume-button.vala:32
 #, c-format
 msgid "Volume %d%%"
 msgstr "Głośność %d%%"
 
-#: src/ui/window.vala:136
+#: src/ui/window.vala:139
 msgid "Show"
 msgstr "Wyświetlanie"
 
@@ -740,6 +724,27 @@ msgstr "Nieznany album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Nieznany wykonawca"
+
+#~ msgid "Grid view for artists/albums"
+#~ msgstr "Widok siatki dla wykonawców/albumów"
+
+#~ msgid "_Multiple Select"
+#~ msgstr "_Zaznacz wiele"
+
+#~ msgid "_Remove"
+#~ msgstr "_Usuń"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "P_rzenieś do kosza"
+
+#~ msgid "_Random Play"
+#~ msgstr "Losowe _odtwarzanie"
+
+#~ msgid "Artists"
+#~ msgstr "Wykonawcy"
+
+#~ msgid "Albums"
+#~ msgstr "Albumy"
 
 #~ msgid "Shuffle"
 #~ msgstr "Losowe"

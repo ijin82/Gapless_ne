@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: https://gitea.wired-mind.ru/ijin82/Gapless_ne/issues\n"
-"POT-Creation-Date: 2026-11-27 21:13+0200\n"
+"POT-Creation-Date: 2026-11-27 22:50+0200\n"
 "PO-Revision-Date: 2025-01-13 16:21+0330\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian <kde-i18n-doc@kde.org>\n"
@@ -36,7 +36,7 @@ msgid "music;sound;player;media;audio;playlist;"
 msgstr ""
 "music;sound;player;media;audio;playlist;آهنگ;صدا;پخش‌کننده;رسانه;صوت;سیاهه‌پخش;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:289 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:285 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -212,8 +212,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr "ذخیرهٔ سیاهه"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:859
-#: src/ui/store-panel.vala:473
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:858
+#: src/ui/store-panel.vala:406
 msgid "Back"
 msgstr "بازگشت"
 
@@ -230,14 +230,14 @@ msgid "Compact playlist view"
 msgstr "نمای‌ سیاههٔ پخش فشرده"
 
 #: src/gtk/preferences.ui:32
-msgid "Grid view for artists/albums"
-msgstr "نمای شبکه‌ای برای هنرمند‌ها و آلبوم‌ها"
+msgid "Grid view for playlists"
+msgstr "نمای شبکه‌ای برای فهرست‌های پخش"
 
 #: src/gtk/preferences.ui:44
 msgid "Single click to activate item"
 msgstr "یک بار زدن برای فعّال کردن مورد"
 
-#: src/gtk/preferences.ui:56 src/application.vala:586
+#: src/gtk/preferences.ui:56 src/application.vala:579
 msgid "Keep playing after window closed"
 msgstr "ادامهٔ پخش پس از بستن پنجره"
 
@@ -322,8 +322,8 @@ msgid "_Reload Library"
 msgstr "_بازخوانی کتابخانه"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select"
-msgstr "گزینش _چندگانه"
+msgid "_Multiple Select (Ctrl+Click)"
+msgstr "انتخاب _چندگانه (Ctrl+Click)"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
@@ -361,19 +361,19 @@ msgstr "عنوان"
 msgid "Recent"
 msgstr "اخیر"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:122
 msgid "Image Files"
 msgstr "پرونده‌های تصویر"
 
-#: src/action-handles.vala:131
+#: src/action-handles.vala:129
 msgid "Export cover successfully"
 msgstr "برون‌ریزی موفّق طرح جلد"
 
-#: src/action-handles.vala:131
+#: src/action-handles.vala:129
 msgid "Export cover failed"
 msgstr "برون‌ریزی طرح جلد شکست خورد"
 
-#: src/action-handles.vala:146 src/ui/known-playlists-dialog.vala:123
+#: src/action-handles.vala:144 src/ui/known-playlists-dialog.vala:123
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -382,104 +382,100 @@ msgstr ""
 "پرونده فهرست پخش «%s» به زباله‌دان منتقل شود؟\n"
 "پرونده‌های صوتی داخل این فهرست حذف نخواهند شد."
 
-#: src/action-handles.vala:151 src/ui/known-playlists-dialog.vala:128
+#: src/action-handles.vala:149 src/ui/known-playlists-dialog.vala:128
 msgid "Playlist deleted"
 msgstr "فهرست پخش حذف شد"
 
-#: src/action-handles.vala:158
+#: src/action-handles.vala:156
 msgid "Removed from known playlists"
 msgstr "از فهرست‌های پخش شناخته‌شده حذف شد"
 
-#: src/application.vala:391 src/application.vala:715
+#: src/application.vala:378 src/application.vala:684
 msgid "Save playlist failed"
 msgstr "ذخیرهٔ سیاههٔ پخش شکست خورد"
 
-#: src/application.vala:459
+#: src/application.vala:442
 msgid "Playlist file not found"
 msgstr "پرونده فهرست پخش پیدا نشد"
 
-#: src/application.vala:515
+#: src/application.vala:507
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u فهرست پخش باز شد (%u قطعه)"
 msgstr[1] "%u فهرست پخش باز شد (%u قطعه)"
 
-#: src/application.vala:625 src/ui/dialogs.vala:229
-msgid "Playlist Files"
-msgstr "پرونده‌های سیاههٔ پخش"
-
-#: src/application.vala:640 src/ui/music-list.vala:378
-msgid "Save playlist successfully"
-msgstr "ذخیرهٔ موفّق سیاههٔ پخش"
-
-#: src/application.vala:656
+#: src/application.vala:625
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "پروندهٔ فهرست پخش «%s» از پیش وجود دارد. جایگزین شود؟"
 
-#: src/application.vala:669
+#: src/application.vala:638
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "فهرست پخش «%s» ساخته شد"
 
-#: src/application.vala:707
+#: src/application.vala:676
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "%u قطعه به «%s» افزوده شد"
 msgstr[1] "%u قطعه به «%s» افزوده شد"
 
-#: src/application.vala:711
+#: src/application.vala:680
 #, c-format
 msgid "Already in \"%s\""
 msgstr "از پیش در «%s» وجود دارد"
 
-#: src/application.vala:866
+#: src/application.vala:835
 msgid "Keep playing"
 msgstr "ادامهٔ پخش"
 
-#: src/ui/dialogs.vala:52
+#: src/ui/dialogs.vala:56
 msgid "translator-credits"
 msgstr ""
 "سهراب بهدانی <behdanisohrab@gmail.com>\n"
 "دانیال بهزادی <dani.behzi@ubuntu.com>"
 
-#: src/ui/dialogs.vala:96
+#: src/ui/dialogs.vala:100
 #, c-format
 msgid "Save in %s"
 msgstr "ذخیره در %s"
 
-#: src/ui/dialogs.vala:98
+#: src/ui/dialogs.vala:102
 msgid "Playlist name"
 msgstr "نام فهرست پخش"
 
-#: src/ui/dialogs.vala:104 src/ui/dialogs.vala:132
+#: src/ui/dialogs.vala:108 src/ui/dialogs.vala:136
 #: src/ui/playlist-dialog.vala:24
 msgid "New Playlist"
 msgstr "سیاههٔ پخش جدید"
 
-#: src/ui/dialogs.vala:106 src/ui/dialogs.vala:152
+#: src/ui/dialogs.vala:110 src/ui/dialogs.vala:156
 msgid "Cancel"
 msgstr "لغو"
 
-#: src/ui/dialogs.vala:107 src/ui/dialogs.vala:153
+#: src/ui/dialogs.vala:111 src/ui/dialogs.vala:157
 msgid "Create"
 msgstr "ایجاد"
 
-#: src/ui/dialogs.vala:189 src/ui/dialogs.vala:201
+#: src/ui/dialogs.vala:193 src/ui/dialogs.vala:205
 msgid "No"
 msgstr "نه"
 
-#: src/ui/dialogs.vala:190 src/ui/dialogs.vala:201
+#: src/ui/dialogs.vala:194 src/ui/dialogs.vala:205
 msgid "Yes"
 msgstr "بله"
 
-#: src/ui/dialogs.vala:241
+#: src/ui/dialogs.vala:233
+msgid "Playlist Files"
+msgstr "پرونده‌های سیاههٔ پخش"
+
+#: src/ui/dialogs.vala:245
 msgid "Audio Files"
 msgstr "پرونده‌های صوتی"
 
-#: src/ui/dialogs.vala:248
+#: src/ui/dialogs.vala:258
 msgid "All Files"
 msgstr "همهٔ پرونده‌ها"
 
@@ -507,112 +503,108 @@ msgstr "حذف از فهرست‌های شناخته‌شده"
 msgid "Delete Playlist File"
 msgstr "حذف پرونده فهرست پخش"
 
-#: src/ui/music-list.vala:352
+#: src/ui/music-list.vala:337
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "فهرست پخش جدید ذخیره نشده است. می‌خواهید ذخیره شود؟"
 
-#: src/ui/music-list.vala:388
+#: src/ui/music-list.vala:363
+msgid "Save playlist successfully"
+msgstr "ذخیرهٔ موفّق سیاههٔ پخش"
+
+#: src/ui/music-list.vala:373
 msgid "Playlist is modified, save it?"
 msgstr "سیاههٔ پخش دستگاری شده. ذخیره شود؟"
 
-#: src/ui/music-list.vala:546
+#: src/ui/music-list.vala:527
 msgid "_Create Playlist…"
 msgstr "_ایجاد فهرست پخش…"
 
-#: src/ui/music-list.vala:549
+#: src/ui/music-list.vala:530
 msgid "Add to _Known Playlist"
 msgstr "افزودن به فهرست پخش _شناخته‌شده"
 
-#: src/ui/music-list.vala:550
+#: src/ui/music-list.vala:531
 msgid "Add to _Playlist…"
 msgstr "افزودن به _سیاههٔ پخش…"
 
-#: src/ui/music-list.vala:552
+#: src/ui/music-list.vala:533 src/ui/music-list.vala:546
 msgid "_Remove from Playlist"
 msgstr "_حذف از فهرست پخش"
 
-#: src/ui/music-list.vala:552
+#: src/ui/music-list.vala:533
 msgid "_Remove from Queue"
 msgstr "_حذف از صف"
 
-#: src/ui/music-list.vala:566
-msgid "_Remove"
-msgstr "_برداشتن"
+#: src/ui/music-list.vala:547
+msgid "Remove File to _Trash"
+msgstr "انتقال پرونده به _زباله‌دان"
 
-#: src/ui/music-list.vala:567
-msgid "_Move to Trash"
-msgstr "انداختن به _زباله‌دان"
-
-#: src/ui/music-list.vala:843
+#: src/ui/music-list.vala:842
 msgid "Add _Files…"
 msgstr "افزودن _پرونده‌ها…"
 
-#: src/ui/music-list.vala:863
+#: src/ui/music-list.vala:862
 msgid "Select All"
 msgstr "گزینش همه"
 
-#: src/ui/music-list.vala:880
+#: src/ui/music-list.vala:879
 msgid "Create Playlist…"
 msgstr "ایجاد فهرست پخش…"
 
-#: src/ui/music-list.vala:886 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:885 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "افزودن به سیاههٔ پخش"
 
-#: src/ui/music-list.vala:893
+#: src/ui/music-list.vala:892
 msgid "Remove from Playlist"
 msgstr "حذف از فهرست پخش"
 
-#: src/ui/music-list.vala:893
+#: src/ui/music-list.vala:892
 msgid "Remove from Queue"
 msgstr "حذف از صف"
 
-#: src/ui/music-widgets.vala:283 src/ui/music-widgets.vala:301
-#: src/ui/store-panel.vala:487
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:422
+#: src/ui/store-panel.vala:428
 msgid "Play"
 msgstr "پخش"
 
-#: src/ui/music-widgets.vala:284 src/ui/music-widgets.vala:302
-msgid "_Random Play"
-msgstr "پخش _کاتوره‌ای"
-
-#: src/ui/music-widgets.vala:289
+#: src/ui/music-widgets.vala:255
 msgid "Show List _File"
 msgstr "نمایش _پروندهٔ سیاهه"
 
-#: src/ui/music-widgets.vala:290
+#: src/ui/music-widgets.vala:256
 msgid "Remove from _Known Playlists"
 msgstr "حذف از فهرست‌های _شناخته‌شده"
 
-#: src/ui/music-widgets.vala:291
+#: src/ui/music-widgets.vala:257
 msgid "_Delete Playlist File…"
 msgstr "_حذف پرونده فهرست پخش…"
 
-#: src/ui/music-widgets.vala:308 src/ui/play-panel.vala:63
+#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:66
 msgid "Search Title"
 msgstr "جست‌وجوی عنوان"
 
-#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:61
+#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:64
 msgid "Search Album"
 msgstr "جست‌وجوی آلبوم"
 
-#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:62
+#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:65
 msgid "Search Artist"
 msgstr "جست‌وجوی هنرمند"
 
-#: src/ui/music-widgets.vala:314
+#: src/ui/music-widgets.vala:271
 msgid "Show Cover _File"
 msgstr "نمایش _پروندهٔ طرح جلد"
 
-#: src/ui/music-widgets.vala:316
+#: src/ui/music-widgets.vala:273
 msgid "_Export Cover"
 msgstr "_برون‌ریزی طرح جلد"
 
-#: src/ui/music-widgets.vala:317
+#: src/ui/music-widgets.vala:274
 msgid "Show _Tags…"
 msgstr "نمایش _برچسب‌ها…"
 
-#: src/ui/music-widgets.vala:318
+#: src/ui/music-widgets.vala:275
 msgid "Show Music _File"
 msgstr "نمایش _پروندهٔ آهنگ"
 
@@ -644,11 +636,11 @@ msgstr "تکرار یک قطعه"
 msgid "Normal Playback"
 msgstr "پخش عادی"
 
-#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:89
+#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:76
 msgid "Playing"
 msgstr "پخش کردن"
 
-#: src/ui/play-panel.vala:266
+#: src/ui/play-panel.vala:269
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -656,8 +648,8 @@ msgstr ""
 "کشیدن و رها سازی پرونده‌های آهنگ‌ها در این‌جا،\n"
 "یا تغییر مکان آهنگ‌ها: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:720
-#: src/ui/store-panel.vala:879
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:639
+#: src/ui/store-panel.vala:784
 #, c-format
 msgid "No playlist found in %s"
 msgstr "هیچ سیاههٔ پخشی در %s پیدا نشد."
@@ -678,35 +670,27 @@ msgstr "فقط کار هنری"
 msgid "Track"
 msgstr "قطعه"
 
-#: src/ui/store-panel.vala:94
-msgid "Artists"
-msgstr "هنرمندان"
-
-#: src/ui/store-panel.vala:99
-msgid "Albums"
-msgstr "آلبوم‌ها"
-
-#: src/ui/store-panel.vala:104
+#: src/ui/store-panel.vala:81
 msgid "Playlists"
 msgstr "سیاهه‌‌های پخش"
 
-#: src/ui/store-panel.vala:144
+#: src/ui/store-panel.vala:121
 msgid "_Playlists"
 msgstr "_فهرست‌های پخش"
 
-#: src/ui/store-panel.vala:731
+#: src/ui/store-panel.vala:649
 msgid "Main _Library"
 msgstr "_کتابخانه اصلی"
 
-#: src/ui/store-panel.vala:751
+#: src/ui/store-panel.vala:669
 msgid "_New Playlist"
 msgstr "فهرست پخش _جدید"
 
-#: src/ui/store-panel.vala:752
+#: src/ui/store-panel.vala:670
 msgid "_Open Playlist File…"
 msgstr "_باز کردن پرونده فهرست پخش…"
 
-#: src/ui/store-panel.vala:753
+#: src/ui/store-panel.vala:671
 msgid "_Manage Known Playlists…"
 msgstr "_مدیریت فهرست‌های شناخته‌شده…"
 
@@ -714,12 +698,12 @@ msgstr "_مدیریت فهرست‌های شناخته‌شده…"
 msgid "Copy"
 msgstr "رونوشت"
 
-#: src/ui/volume-button.vala:33
+#: src/ui/volume-button.vala:32
 #, c-format
 msgid "Volume %d%%"
 msgstr "حجم صدا %d٪"
 
-#: src/ui/window.vala:136
+#: src/ui/window.vala:139
 msgid "Show"
 msgstr "نمایش"
 
@@ -730,6 +714,27 @@ msgstr "آلبوم ناشناخته"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "هنرمند ناشناس"
+
+#~ msgid "Grid view for artists/albums"
+#~ msgstr "نمای شبکه‌ای برای هنرمند‌ها و آلبوم‌ها"
+
+#~ msgid "_Multiple Select"
+#~ msgstr "گزینش _چندگانه"
+
+#~ msgid "_Remove"
+#~ msgstr "_برداشتن"
+
+#~ msgid "_Move to Trash"
+#~ msgstr "انداختن به _زباله‌دان"
+
+#~ msgid "_Random Play"
+#~ msgstr "پخش _کاتوره‌ای"
+
+#~ msgid "Artists"
+#~ msgstr "هنرمندان"
+
+#~ msgid "Albums"
+#~ msgstr "آلبوم‌ها"
 
 #~ msgid "Shuffle"
 #~ msgstr "بُرزنی"
