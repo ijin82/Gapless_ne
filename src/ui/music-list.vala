@@ -654,11 +654,34 @@ namespace G4 {
         }
 
         private Gdk.DragAction on_drop_motion (double x, double y) {
-            _columns = get_grid_view_item_size (_grid_view, ref _item_size, ref _cell_size);
-            var col = (int) (x / _cell_size.width);
-            var row = (int) ((y + _scroll_view.vadjustment.value) / _cell_size.height);
-            var index = (int) _columns * row + col;
-            dropping_item = int.min (index, (int) visible_count);
+            var picked = _grid_view.pick (x, y, Gtk.PickFlags.DEFAULT);
+            MusicWidget? target_widget = null;
+            if (picked != null) {
+                target_widget = (picked as MusicWidget)
+                    ?? (find_ancestry_with_type ((!)picked, typeof (MusicWidget)) as MusicWidget);
+            }
+            int index = -1;
+            if (target_widget != null) {
+                _binding_items.foreach ((music, item) => {
+                    if (item.child == (!)target_widget) {
+                        index = (int) item.position;
+                    }
+                });
+            }
+            if (index == -1) {
+                var count = (int) visible_count;
+                if (count > 0) {
+                    var last_widget = get_binding_widget (_filter_model.get_item (count - 1) as Music);
+                    var rc_last = Graphene.Rect ();
+                    if (last_widget != null && ((!)last_widget).compute_bounds (_grid_view, out rc_last)
+                            && y > rc_last.origin.y + rc_last.size.height) {
+                        index = count;
+                    }
+                }
+            }
+            if (index != -1) {
+                dropping_item = index;
+            }
             return Gdk.DragAction.MOVE;
         }
 
@@ -955,7 +978,7 @@ namespace G4 {
     public Gtk.Widget? find_ancestry_with_type (Gtk.Widget widget, Type type) {
         var parent = widget.get_parent ();
         if (parent?.get_type ()?.is_a (type) ?? false)
-            return parent as MusicList;
+            return parent;
         else if (parent != null)
             return find_ancestry_with_type ((!)parent, type);
         return null;
