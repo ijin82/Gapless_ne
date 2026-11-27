@@ -44,13 +44,17 @@ namespace G4 {
             var fis = file.read ();
             var bis = new BufferedInputStream (fis);
             var dis = new DataInputStream (bis);
-            var parent = file.get_parent ();
+            var orig_parent = file.get_parent ();
+            var real_file = File.new_for_uri (canonicalize_playlist_uri (file.get_uri ()));
+            var parent = real_file.get_parent () ?? orig_parent;
+            var fallback_parent = (orig_parent != null && parent != null && ((!)orig_parent).get_uri () != ((!)parent).get_uri ())
+                ? orig_parent : (File?) null;
             switch (type) {
                 case PlayListType.M3U:
-                    title = load_m3u_file (dis, parent, uris);
+                    title = load_m3u_file (dis, parent, uris, fallback_parent);
                     break;
                 case PlayListType.PLS:
-                    title = load_pls_file (dis, parent, uris);
+                    title = load_pls_file (dis, parent, uris, fallback_parent);
                     break;
             }
             return title ?? get_file_display_name (file);
@@ -59,7 +63,7 @@ namespace G4 {
         return null;
     }
 
-    public string? load_m3u_file (DataInputStream dis, File? parent, GenericArray<string> uris) throws Error {
+    public string? load_m3u_file (DataInputStream dis, File? parent, GenericArray<string> uris, File? fallback_parent = null) throws Error {
         size_t length = 0;
         string? str = null, title = null;
         while ((str = dis.read_line_utf8 (out length)) != null) {
@@ -69,7 +73,7 @@ namespace G4 {
                 if (text.length > 0)
                     title = text;
             } else if (length > 0 && line[0] != '#') {
-                var abs_uri = parse_relative_uri (line.strip (), parent);
+                var abs_uri = parse_relative_uri (line.strip (), parent, fallback_parent);
                 if (abs_uri != null && !is_playlist_uri ((!)abs_uri))
                     uris.add ((!)abs_uri);
             }
@@ -77,7 +81,7 @@ namespace G4 {
         return title;
     }
 
-    public string? load_pls_file (DataInputStream dis, File? parent, GenericArray<string> uris) throws Error {
+    public string? load_pls_file (DataInputStream dis, File? parent, GenericArray<string> uris, File? fallback_parent = null) throws Error {
         bool list_found = false;
         size_t length = 0;
         string? str = null, title = null;
@@ -89,7 +93,7 @@ namespace G4 {
             } else if (list_found && (pos = line.index_of_char ('=')) > 0) {
                 if (line.has_prefix ("File")) {
                     var uri = line.substring (pos + 1).strip ();
-                    var abs_uri = parse_relative_uri (uri, parent);
+                    var abs_uri = parse_relative_uri (uri, parent, fallback_parent);
                     if (abs_uri != null && !is_playlist_uri ((!)abs_uri))
                         uris.add ((!)abs_uri);
                 } else if (line.ascii_ncasecmp ("X-GNOME-Title", pos) == 0) {
@@ -102,17 +106,29 @@ namespace G4 {
         return title;
     }
 
+    private File canonicalize_file_if_exists (File file) {
+        var path = file.get_path ();
+        if (path != null) {
+            var resolved = Posix.realpath ((!)path);
+            if (resolved != null && ((!)resolved).length > 0)
+                return File.new_for_path ((!)resolved);
+        }
+        return file;
+    }
+
     public string get_relative_path (File? parent, File file) {
-        var path = parent?.get_relative_path (file);
+        var real_parent = parent != null ? canonicalize_file_if_exists ((!)parent) : (File?) null;
+        var real_file = canonicalize_file_if_exists (file);
+        var path = real_parent?.get_relative_path (real_file);
         if (path != null)
             return (!)path;
 
-        path = file.get_path ();
+        path = real_file.get_path ();
         if (path == null)
             return "";
         var file_path = (!)path;
 
-        path = parent?.get_path ();
+        path = real_parent?.get_path ();
         if (path == null)
             return file_path;
         var parent_path = (!)path;
@@ -135,14 +151,22 @@ namespace G4 {
         return file_path;
     }
 
-    public string? parse_relative_uri (string uri, File? parent = null) {
+    public string? parse_relative_uri (string uri, File? parent = null, File? fallback_parent = null) {
         if (uri.length > 0 && uri[0] == '/') {
             return File.new_for_path (uri).get_uri ();
         } else if (is_valid_uri (uri)) {
             //  Native files only
             return uri.has_prefix ("file://") ? (string?) uri : null;
         }
-        return parent?.resolve_relative_path (uri)?.get_uri ();
+        var resolved = parent?.resolve_relative_path (uri);
+        if (resolved != null && ((!)resolved).query_exists ())
+            return ((!)resolved).get_uri ();
+        if (fallback_parent != null) {
+            var alt = ((!)fallback_parent).resolve_relative_path (uri);
+            if (alt.query_exists ())
+                return alt.get_uri ();
+        }
+        return resolved?.get_uri ();
     }
 
     public bool save_m3u8_file (DataOutputStream dos, File? parent, GenericArray<string> uris, string? title, bool with_titles) throws Error {

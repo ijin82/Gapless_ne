@@ -39,7 +39,7 @@ namespace G4 {
     private void test_iter1_identity () {
         assert_cmpstr (Config.APP_ID, CompareOperator.EQ, "com.github.gapless_ne.GaplessNeuro");
         assert_cmpstr (Config.CODE_NAME, CompareOperator.EQ, "gapless_ne");
-        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "5.0.8-ne");
+        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "5.0.9-ne");
     }
 
     private void test_iter1_gschema () {
@@ -781,6 +781,45 @@ namespace G4 {
         remove_dir_recursive (dir);
     }
 
+    private void test_iter11_symlink_music_dir_playlist_paths () {
+        var tmp = make_temp_dir ("gapless-ne-symlink-pls");
+        var root_dir = File.new_for_path (tmp);
+        var real_dir = root_dir.get_child ("nested").get_child ("pub_mp3");
+        try {
+            real_dir.make_directory_with_parents ();
+            var symlink_music = root_dir.get_child ("Music");
+            symlink_music.make_symbolic_link (real_dir.get_path () ?? "");
+
+            var real_song = real_dir.get_child ("track.mp3");
+            write_dummy_file (real_song);
+            var sym_song = symlink_music.get_child ("track.mp3");
+
+            // 1. Saving a playlist in real_dir referencing track via symlink_music writes clean relative path "track.mp3"
+            var pls_real = real_dir.get_child ("Pokesh.m3u");
+            var uris = new GenericArray<string> (1);
+            uris.add (sym_song.get_uri ());
+            assert_true (save_playlist_file (pls_real, uris, "Pokesh"));
+
+            uint8[] bytes;
+            pls_real.load_contents (null, out bytes, null);
+            var text = (string) bytes;
+            assert_true ("track.mp3" in text);
+            assert_false ("../" in text);
+
+            // 2. Loading a legacy playlist containing "../../Music/track.mp3" through the symlink Music/Pokesh.m3u still resolves track.mp3
+            write_dummy_file (pls_real, "#EXTM3U\n#PLAYLIST:Pokesh\n../../Music/track.mp3\n");
+            var pls_via_sym = symlink_music.get_child ("Pokesh.m3u");
+            var loaded = new GenericArray<string> (2);
+            var title = load_playlist_file (pls_via_sym, loaded);
+            assert_cmpstr (title, CompareOperator.EQ, "Pokesh");
+            assert_cmpuint (loaded.length, CompareOperator.EQ, 1);
+            assert_true (File.new_for_uri (loaded[0]).query_exists ());
+        } catch (Error e) {
+            error ("Symlink playlist test failed: %s", e.message);
+        }
+        remove_dir_recursive (root_dir);
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -812,6 +851,7 @@ namespace G4 {
         Test.add_func ("/iter9/playback_modes_and_shuffle_cycle", test_iter9_playback_modes_and_shuffle_cycle);
 
         Test.add_func ("/iter10/new_playlist_extension_and_save", test_iter10_new_playlist_extension_and_save);
+        Test.add_func ("/iter11/symlink_music_dir_playlist_paths", test_iter11_symlink_music_dir_playlist_paths);
 
         return Test.run ();
     }
