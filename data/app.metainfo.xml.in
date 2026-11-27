@@ -65,6 +65,16 @@
     </screenshots>
 
     <releases>
+        <release version="5.1.0" date="2026-11-28">
+            <description translate="no">
+                <ul>
+                <li>Externally opened audio files (from file manager, CLI, or drag-and-drop) now always open and append in an unsaved NEW PLAYLIST and start playing immediately without polluting Main Library.</li>
+                <li>Added a right-click context menu with "New Playlist" on empty space in the Playlists overview.</li>
+                <li>Automatically remove deleted playlist files from Known Playlists and the hamburger Playlists menu, including files deleted externally or inside symlinked folders.</li>
+                <li>Updated development plan and refreshed translations across all 36 languages.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.0.20" date="2026-11-27">
             <description translate="no">
                 <ul>
