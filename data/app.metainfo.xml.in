@@ -65,7 +65,7 @@
     </screenshots>
 
     <releases>
-        <release version="4.6.2-ne.1" date="2026-11-27">
+        <release version="4.7.0-ne" date="2026-11-27">
             <description translate="no">
                 <ul>
                 <li>Forked from Gapless v4.6.2 as Gapless_ne (Gapless Neuro) with isolated application ID and "ne" icon badge.</li>

@@ -89,3 +89,20 @@ Use the repository build script `./build.sh`:
 7. **After completing each iteration:**
    - Create a clean git commit in English describing the iteration changes.
    - Immediately build and install the **release** build into the user's local system (`./build.sh install`, installing `~/.local/bin/gapless_ne`, local icons/schemas, and the desktop launcher) so the user can test right away alongside the original Gapless installation.
+
+---
+
+## 5. Versioning Policy (`MAJOR.MINOR.PATCH-ne`)
+
+The fork uses semantic versioning with the `-ne` suffix (`MAJOR.MINOR.PATCH-ne`, forked from upstream Gapless `4.6.2`). Three bump modes are supported:
+
+- **Major bump** (*мажорный бамп*): increment the 1st component (`MAJOR`) by 1 and reset `MINOR` and `PATCH` to `0` (e.g., `4.7.0-ne` → `5.0.0-ne`). Use for breaking architectural or UX changes.
+- **Minor bump** (*минорный бамп*): increment the 2nd component (`MINOR`) by 1 and reset `PATCH` to `0` (e.g., `4.6.2-ne` → `4.7.0-ne`). Use when adding new user-facing features.
+- **Patch / Fix bump** (*бамп фикс* or simply *бамп*): increment the 3rd component (`PATCH`) by 1 (e.g., `4.7.0-ne` → `4.7.1-ne`). Use for bug fixes, polish, and minor adjustments.
+
+When bumping the version, always update:
+1. `meson.build` (`version: '...'`)
+2. `data/app.metainfo.xml.in` (`<release version="..." date="...">`)
+3. `tests/test-gapless-ne.vala` (identity version assertion)
+4. `DEV_PLAN.md` (current version header)
+5. Run `./build.sh test`, commit, and run `./build.sh install`.
