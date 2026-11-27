@@ -492,6 +492,7 @@ namespace G4 {
                     }
                     stack.animate_transitions = true;
                     if (playlist != null) {
+                        _library_uri = null;
                         ((!)playlist).overwrite_to (_current_list.data_store);
                         if (play_now) {
                             play_current_list ();

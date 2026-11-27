@@ -486,12 +486,21 @@ namespace G4 {
             yield _loader.load_files_async (files, playlist.items, false, true, -1, loaded_playlists);
             var playing_uri = canonicalize_playlist_uri (get_playing_list_file ().get_uri ());
             uint external_playlists = 0;
+            Playlist? single_external = null;
             foreach (var loaded in loaded_playlists) {
                 var uri = canonicalize_playlist_uri (loaded.list_uri);
                 if (uri.length > 0 && uri != playing_uri) {
                     remember_playlist (uri);
                     external_playlists++;
+                    single_external = loaded;
                 }
+            }
+            if (external_playlists == 1 && files.length == 1 && position == -1 && single_external != null) {
+                var target = _loader.library.add_playlist ((!)single_external);
+                playlist_added (target);
+                var should_play = (play_now || _current_music == null) && target.length > 0;
+                Window.get_default ()?.open_page (build_library_uri (target), should_play);
+                return true;
             }
             var inserted = playlist.length > 0 && insert_to_queue (playlist, position, play_now || _current_music == null);
             if (inserted && external_playlists > 1) {

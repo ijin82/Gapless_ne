@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="5.0.10-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Opening a playlist file from the file manager now remembers it in Known Playlists, opens its playlist view in the sidebar, and starts playing within that playlist's context.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.0.9-ne" date="2026-11-27">
             <description translate="no">
                 <ul>
