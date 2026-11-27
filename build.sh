@@ -100,6 +100,7 @@ case "$CMD" in
     test)
         ensure_setup debug
         meson compile -C "$BUILD_DIR"
+        compile_local_schemas
         meson test -C "$BUILD_DIR" --print-errorlogs
         ;;
     run)

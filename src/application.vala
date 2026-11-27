@@ -354,56 +354,24 @@ namespace G4 {
         }
 
         public string[] get_known_playlists () {
-            return _settings.get_strv ("known-playlists");
+            return get_known_playlist_uris (_settings);
         }
 
         public bool is_known_playlist (string uri) {
-            if (uri.length == 0)
-                return false;
-            var known = _settings.get_strv ("known-playlists");
-            foreach (var item in known) {
-                if (item == uri)
-                    return true;
-            }
-            return false;
+            return is_known_playlist_uri (_settings, uri);
         }
 
         public bool remember_playlist (string uri) {
-            if (uri.length == 0 || uri == get_playing_list_file ().get_uri ())
-                return false;
-
-            var known = _settings.get_strv ("known-playlists");
-            foreach (var item in known) {
-                if (item == uri)
-                    return false;
-            }
-            var arr = new GenericArray<string> (known.length + 1);
-            foreach (var item in known) {
-                arr.add (item);
-            }
-            arr.add (uri);
-            _settings.set_strv ("known-playlists", arr.data);
-            known_playlists_changed ();
-            return true;
+            var added = remember_known_playlist_uri (_settings, uri, get_playing_list_file ().get_uri ());
+            if (added)
+                known_playlists_changed ();
+            return added;
         }
 
         public bool forget_playlist (string uri) {
-            if (uri.length == 0)
-                return false;
-
-            var known = _settings.get_strv ("known-playlists");
-            var arr = new GenericArray<string> (known.length);
-            var removed = false;
-            foreach (var item in known) {
-                if (item == uri)
-                    removed = true;
-                else
-                    arr.add (item);
-            }
-            if (removed) {
-                _settings.set_strv ("known-playlists", arr.data);
+            var removed = forget_known_playlist_uri (_settings, uri);
+            if (removed)
                 known_playlists_changed ();
-            }
             return removed;
         }
 
@@ -426,13 +394,7 @@ namespace G4 {
         }
 
         public File get_default_playlist_dir () {
-            var music_dir = (string?) Environment.get_user_special_dir (UserDirectory.MUSIC);
-            if (music_dir != null && ((!)music_dir).length > 0) {
-                var dir = File.new_for_path ((!)music_dir);
-                if (dir.query_exists ())
-                    return dir;
-            }
-            return File.new_for_path (Environment.get_home_dir ());
+            return resolve_default_playlist_dir ();
         }
 
         public async bool open_known_playlist_async (string uri) {

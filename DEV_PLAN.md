@@ -21,9 +21,9 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 ## Iteration Overview
 - [x] **Iteration 0** — Foundation (`AGENTS.md`, `build.sh`, `README.md`, `DEV_PLAN.md`)
-- [x] **Iteration 1** — Fork Rebranding, Isolated Identity & `ne` Icon
-- [x] **Iteration 2** — Known Playlists Storage & Empty Playlist Support
-- [x] **Iteration 3** — Hamburger Menu `Playlists` Submenu, Switching & Management (Req 0, 0.1, 0.2, 0.3)
+- [x] **Iteration 1** — Fork Rebranding, Isolated Identity & `ne` Icon (+ unit tests)
+- [x] **Iteration 2** — Known Playlists Storage & Empty Playlist Support (+ unit tests)
+- [x] **Iteration 3** — Hamburger Menu `Playlists` Submenu, Switching & Management (Req 0, 0.1, 0.2, 0.3) (+ unit tests & `MANUAL_TESTS.md`)
 - [ ] **Iteration 4** — `Ctrl+Click` / `Shift+Click` Multi-Selection (Req 1)
 - [ ] **Iteration 5** — Create Playlist from Selection (Req 2)
 - [ ] **Iteration 6** — Remove Selected Tracks from Playlist (Req 3)

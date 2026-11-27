@@ -1,0 +1,53 @@
+# Manual Testing Checklist — Gapless_ne (Gapless Neuro)
+
+Use this checklist to verify UI/UX behavior that cannot be fully covered by headless automated tests. Check off each item (`- [x]`) after verifying it on the installed release build (`~/.local/bin/gapless_ne`).
+
+---
+
+## Iteration 1 — Rebranding, Icon & Side-by-Side Installation
+- [ ] **Application menu launcher:** `Gapless NE` appears in the desktop application menu with the green vinyl icon carrying the **`ne`** badge to the right of the center spindle.
+- [ ] **No Desktop shortcut:** Installing via `./build.sh install` does NOT create a `.desktop` file on `~/Desktop`.
+- [ ] **Side-by-side coexistence:** Original `Gapless` (`g4music`) and `Gapless NE` (`gapless_ne`) can be installed and launched independently without overwriting each other's settings or playback state.
+- [ ] **About dialog:** Main Menu → *About* displays **Gapless Neuro**, version **`4.6.2-ne.1`**, and the `ne` icon.
+- [ ] **Styling & shortcuts:** Dark/Light color scheme switching and *Keyboard Shortcuts* overlay work properly (verifying the updated GResource prefix).
+
+---
+
+## Iteration 2 — Known Playlists Storage & Empty Playlist Support
+- [ ] **Auto-remember on open (req 0.1):** Opening any playlist from the *Playlists* tab records its URI in `known-playlists` (persists after restarting the app).
+- [ ] **Auto-remember on save/create (req 0.1):** Creating or saving a playlist via *Add to Playlist…* → *New Playlist* automatically adds it to `known-playlists`.
+- [ ] **Auto-remember on rename:** Renaming a playlist (clicking its title bar) keeps it in `known-playlists` and updates its displayed title in the menu.
+- [ ] **Internal queue excluded:** The internal `playing.m3u` cache file NEVER appears in the known playlists list.
+- [ ] **Empty playlist support:** Opening an empty `.m3u` file (or removing all tracks from an open playlist) keeps the playlist visible and open instead of closing the page or hiding it on restart.
+- [ ] **External playlists (outside `Music`):** A known playlist saved in another folder (e.g., `$HOME` or `/tmp`) is still loaded and accessible after restarting the app.
+
+---
+
+## Iteration 3 — Hamburger `Playlists` Submenu, Switching & Management
+- [ ] **Hamburger `Playlists` submenu (req 0):** Clicking the top-left hamburger menu shows **Playlists** at the top, containing:
+  - *Main Library*
+  - All remembered known playlists
+  - *Open Playlist File…*
+  - *Manage Known Playlists…*
+- [ ] **Non-interrupting switching:** While a track is playing, open Hamburger → *Playlists* → click a playlist:
+  - The playlist opens as a library/browse view.
+  - Current playback continues uninterrupted (does NOT stop or auto-start the newly opened playlist).
+- [ ] **Switching between multiple playlists:** Open one playlist, then switch to another via Hamburger → *Playlists* — the view switches cleanly to the newly chosen playlist.
+- [ ] **Return to main library:** Open Hamburger → *Playlists* → *Main Library* — returns to the main library (`Playing`) without interrupting playback.
+- [ ] **Open arbitrary playlist file (req 0.1):** Hamburger → *Playlists* → *Open Playlist File…* opens a file chooser (starting in `Music` or `$HOME`), loads the selected `.m3u`/`.pls`, opens it without interrupting playback, and remembers it in `Playlists`.
+- [ ] **Forget known playlist (req 0.2):**
+  - Via Hamburger → *Playlists* → *Manage Known Playlists…* → click **`-`** (*Remove from Known Playlists*), AND via playlist context menu → *Remove from Known Playlists*.
+  - The playlist disappears from Hamburger → *Playlists* and the management dialog, while the `.m3u`/`.pls` file **remains on disk**.
+- [ ] **Delete playlist file (req 0.3):**
+  - Via *Manage Known Playlists…* → click Trash (*Delete Playlist File*), AND via playlist context menu → *Delete Playlist File…*.
+  - A confirmation dialog explicitly states that audio files inside will not be deleted.
+  - Canceling leaves everything untouched.
+  - Confirming moves **only the playlist file** to Trash, removes it from `known-playlists` and the *Playlists* tab, and **keeps all audio files intact on disk**.
+- [ ] **Missing file handling:** Move or delete a remembered `.m3u` file externally, then:
+  - Clicking it in Hamburger → *Playlists* shows a `"Playlist file not found"` toast without crashing.
+  - Opening *Manage Known Playlists…* marks it as `"File not found"` and allows removing it from the known list via **`-`**.
+
+---
+
+## Iteration 4 — `Ctrl+Click` / `Shift+Click` Multi-Selection *(Upcoming)*
+- [ ] *(Checklist will be populated upon completing Iteration 4.)*

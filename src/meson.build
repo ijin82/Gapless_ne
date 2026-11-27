@@ -31,6 +31,7 @@ sources = [
   'utils/data-io.vala',
   'utils/dir-cache.vala',
   'utils/dir-monitor.vala',
+  'utils/known-playlists.vala',
   'utils/mpris.vala',
   'utils/music.vala',
   'utils/music-library.vala',
@@ -65,4 +66,29 @@ executable(c_name, sources,
   ],
   dependencies: dependencies,
   install: true,
+)
+
+core_test_sources = [
+  'config.vapi',
+  'gst/ape-demux.c',
+  'gst/tag-parser.vala',
+  'utils/async-task.vala',
+  'utils/cover-cache.vala',
+  'utils/data-io.vala',
+  'utils/dir-cache.vala',
+  'utils/dir-monitor.vala',
+  'utils/known-playlists.vala',
+  'utils/music.vala',
+  'utils/music-library.vala',
+  'utils/music-loader.vala',
+  'utils/playlist-file.vala',
+  'utils/tag-cache.vala',
+]
+
+core_test_lib = static_library('gapless_ne_core_test', core_test_sources,
+  vala_args: [
+    meson.current_source_dir () + '/gst/gst-ext.vapi',
+  ],
+  dependencies: dependencies,
+  build_by_default: false,
 )

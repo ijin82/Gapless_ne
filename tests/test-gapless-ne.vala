@@ -1,0 +1,330 @@
+namespace G4 {
+
+    private string make_temp_dir (string prefix) {
+        try {
+            return DirUtils.make_tmp (prefix + "-XXXXXX");
+        } catch (Error e) {
+            error ("Failed to create temp dir: %s", e.message);
+        }
+    }
+
+    private void remove_dir_recursive (File dir) {
+        try {
+            var enumerator = dir.enumerate_children (FileAttribute.STANDARD_NAME + "," + FileAttribute.STANDARD_TYPE, FileQueryInfoFlags.NONE);
+            FileInfo? info;
+            while ((info = enumerator.next_file ()) != null) {
+                var child = dir.get_child (((!)info).get_name ());
+                if (((!)info).get_file_type () == FileType.DIRECTORY)
+                    remove_dir_recursive (child);
+                else
+                    child.delete ();
+            }
+            dir.delete ();
+        } catch (Error e) {
+        }
+    }
+
+    private void write_dummy_file (File file, string content = "dummy") {
+        try {
+            var os = file.replace (null, false, FileCreateFlags.NONE);
+            os.write (content.data);
+            os.close ();
+        } catch (Error e) {
+            error ("Failed to write dummy file %s: %s", file.get_path () ?? "", e.message);
+        }
+    }
+
+    // --- Iteration 1: Fork Rebranding, Identity & Icon ---
+
+    private void test_iter1_identity () {
+        assert_cmpstr (Config.APP_ID, CompareOperator.EQ, "com.github.gapless_ne.GaplessNeuro");
+        assert_cmpstr (Config.CODE_NAME, CompareOperator.EQ, "gapless_ne");
+        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "4.6.2-ne.1");
+    }
+
+    private void test_iter1_gschema () {
+        var source = SettingsSchemaSource.get_default ();
+        assert_nonnull (source);
+        var schema = ((!)source).lookup (Config.APP_ID, true);
+        assert_nonnull (schema);
+        assert_true (((!)schema).has_key ("known-playlists"));
+
+        var settings = new Settings (Config.APP_ID);
+        var known = get_known_playlist_uris (settings);
+        assert_cmpuint (known.length, CompareOperator.EQ, 0);
+    }
+
+    private void test_iter1_icon_badge () {
+        var src_dir = Environment.get_variable ("GAPLESS_NE_SRC_DIR");
+        assert_nonnull (src_dir);
+        var icon_path = Path.build_filename ((!)src_dir, "data", "icons", "hicolor", "scalable", "apps", "app.svg");
+        string contents = "";
+        try {
+            FileUtils.get_contents (icon_path, out contents);
+        } catch (Error e) {
+            error ("Failed to read icon SVG: %s", e.message);
+        }
+        assert_true (contents.contains ("id=\"ne-badge\""));
+        assert_true (contents.contains ("x=\"76\""));
+        assert_true (contents.contains (">ne</text>"));
+    }
+
+    // --- Iteration 2: Known Playlists Storage & Empty Playlist Support ---
+
+    private void test_iter2_playlist_io_m3u_and_empty () {
+        var tmp = make_temp_dir ("gapless-ne-m3u");
+        var dir = File.new_for_path (tmp);
+
+        var track1 = dir.get_child ("song1.mp3");
+        var track2 = dir.get_child ("song2.flac");
+        write_dummy_file (track1);
+        write_dummy_file (track2);
+
+        // Save and load non-empty M3U
+        var m3u_file = dir.get_child ("favorites.m3u");
+        var out_uris = new GenericArray<string> (2);
+        out_uris.add (track1.get_uri ());
+        out_uris.add (track2.get_uri ());
+        assert_true (save_playlist_file (m3u_file, out_uris, "My Favorites"));
+
+        var loaded_uris = new GenericArray<string> (4);
+        var title = load_playlist_file (m3u_file, loaded_uris);
+        assert_cmpstr (title, CompareOperator.EQ, "My Favorites");
+        assert_cmpuint (loaded_uris.length, CompareOperator.EQ, 2);
+        assert_cmpstr (loaded_uris[0], CompareOperator.EQ, track1.get_uri ());
+        assert_cmpstr (loaded_uris[1], CompareOperator.EQ, track2.get_uri ());
+
+        // Save and load empty M3U
+        var empty_m3u = dir.get_child ("empty.m3u");
+        var empty_uris = new GenericArray<string> (0);
+        assert_true (save_playlist_file (empty_m3u, empty_uris, "Empty List"));
+
+        var loaded_empty = new GenericArray<string> (4);
+        var empty_title = load_playlist_file (empty_m3u, loaded_empty);
+        assert_cmpstr (empty_title, CompareOperator.EQ, "Empty List");
+        assert_cmpuint (loaded_empty.length, CompareOperator.EQ, 0);
+
+        // Missing file returns null
+        var missing = dir.get_child ("does-not-exist.m3u");
+        var loaded_missing = new GenericArray<string> (4);
+        assert_null (load_playlist_file (missing, loaded_missing));
+
+        remove_dir_recursive (dir);
+    }
+
+    private void test_iter2_playlist_io_pls_and_empty () {
+        var tmp = make_temp_dir ("gapless-ne-pls");
+        var dir = File.new_for_path (tmp);
+
+        var track = dir.get_child ("track.ogg");
+        write_dummy_file (track);
+
+        // Non-empty PLS
+        var pls_file = dir.get_child ("radio.pls");
+        var out_uris = new GenericArray<string> (1);
+        out_uris.add (track.get_uri ());
+        assert_true (save_playlist_file (pls_file, out_uris, "Chill PLS"));
+
+        var loaded_uris = new GenericArray<string> (4);
+        var title = load_playlist_file (pls_file, loaded_uris);
+        assert_cmpstr (title, CompareOperator.EQ, "Chill PLS");
+        assert_cmpuint (loaded_uris.length, CompareOperator.EQ, 1);
+        assert_cmpstr (loaded_uris[0], CompareOperator.EQ, track.get_uri ());
+
+        // Empty PLS
+        var empty_pls = dir.get_child ("empty.pls");
+        var empty_uris = new GenericArray<string> (0);
+        assert_true (save_playlist_file (empty_pls, empty_uris, "Empty PLS"));
+
+        var loaded_empty = new GenericArray<string> (4);
+        var empty_title = load_playlist_file (empty_pls, loaded_empty);
+        assert_cmpstr (empty_title, CompareOperator.EQ, "Empty PLS");
+        assert_cmpuint (loaded_empty.length, CompareOperator.EQ, 0);
+
+        remove_dir_recursive (dir);
+    }
+
+    private void test_iter2_known_playlists_settings () {
+        var settings = new Settings (Config.APP_ID);
+        settings.set_strv ("known-playlists", {});
+
+        var playing_uri = "file:///tmp/cache/playing.m3u";
+        var uri1 = "file:///tmp/music/rock.m3u";
+        var uri2 = "file:///tmp/other/jazz.m3u";
+
+        // Ignore empty and internal playing.m3u
+        assert_false (remember_known_playlist_uri (settings, "", playing_uri));
+        assert_false (remember_known_playlist_uri (settings, playing_uri, playing_uri));
+        assert_cmpuint (get_known_playlist_uris (settings).length, CompareOperator.EQ, 0);
+
+        // Remember and deduplicate
+        assert_true (remember_known_playlist_uri (settings, uri1, playing_uri));
+        assert_false (remember_known_playlist_uri (settings, uri1, playing_uri));
+        assert_true (remember_known_playlist_uri (settings, uri2, playing_uri));
+
+        assert_true (is_known_playlist_uri (settings, uri1));
+        assert_true (is_known_playlist_uri (settings, uri2));
+        assert_cmpuint (get_known_playlist_uris (settings).length, CompareOperator.EQ, 2);
+
+        // Forget removes only the targeted URI
+        assert_true (forget_known_playlist_uri (settings, uri1));
+        assert_false (forget_known_playlist_uri (settings, uri1));
+        assert_false (is_known_playlist_uri (settings, uri1));
+        assert_true (is_known_playlist_uri (settings, uri2));
+        assert_cmpuint (get_known_playlist_uris (settings).length, CompareOperator.EQ, 1);
+
+        // Default playlist dir always resolves to an existing directory
+        var default_dir = resolve_default_playlist_dir ();
+        assert_true (default_dir.query_exists ());
+    }
+
+    private void test_iter2_loader_empty_and_external () {
+        var tmp_music = make_temp_dir ("gapless-ne-music");
+        var tmp_ext = make_temp_dir ("gapless-ne-ext");
+        var music_dir = File.new_for_path (tmp_music);
+        var ext_dir = File.new_for_path (tmp_ext);
+
+        // Empty playlist inside music_dir
+        var empty_m3u = music_dir.get_child ("empty_inside.m3u");
+        assert_true (save_playlist_file (empty_m3u, new GenericArray<string> (0), "Empty Inside"));
+
+        // External playlist outside music_dir
+        var ext_m3u = ext_dir.get_child ("external.m3u");
+        assert_true (save_playlist_file (ext_m3u, new GenericArray<string> (0), "External List"));
+
+        var missing_uri = ext_dir.get_child ("missing.m3u").get_uri ();
+
+        var loader = new MusicLoader ();
+        loader.load_tag_cache ();
+        var loop = new MainLoop ();
+        uint loaded_known = 0;
+
+        var musics = new GenericArray<Music> (16);
+        loader.load_files_async.begin ({ music_dir }, musics, false, false, -1, (obj, res) => {
+            loader.load_files_async.end (res);
+            loader.load_known_playlists_async.begin ({ ext_m3u.get_uri (), missing_uri }, (obj2, res2) => {
+                loaded_known = loader.load_known_playlists_async.end (res2);
+                loop.quit ();
+            });
+        });
+        loop.run ();
+
+        // Empty playlist inside music_dir was loaded
+        var p_inside = loader.library.get_playlist (empty_m3u.get_uri ());
+        assert_nonnull (p_inside);
+        assert_cmpstr (((!)p_inside).title, CompareOperator.EQ, "Empty Inside");
+        assert_cmpuint (((!)p_inside).length, CompareOperator.EQ, 0);
+
+        // External playlist was loaded; missing one was skipped cleanly
+        assert_cmpuint (loaded_known, CompareOperator.EQ, 1);
+        var p_ext = loader.library.get_playlist (ext_m3u.get_uri ());
+        assert_nonnull (p_ext);
+        assert_cmpstr (((!)p_ext).title, CompareOperator.EQ, "External List");
+        assert_null (loader.library.get_playlist (missing_uri));
+
+        remove_dir_recursive (music_dir);
+        remove_dir_recursive (ext_dir);
+    }
+
+    // --- Iteration 3: Forget vs Delete Playlist Safety & Library Sync ---
+
+    private void test_iter3_forget_and_delete_safety () {
+        var tmp = make_temp_dir ("gapless-ne-del");
+        var dir = File.new_for_path (tmp);
+
+        var audio_file = dir.get_child ("keep_me.mp3");
+        write_dummy_file (audio_file, "audio-bytes");
+
+        var m3u_file = dir.get_child ("removable.m3u");
+        var uris = new GenericArray<string> (1);
+        uris.add (audio_file.get_uri ());
+        assert_true (save_playlist_file (m3u_file, uris, "Removable"));
+
+        var settings = new Settings (Config.APP_ID);
+        settings.set_strv ("known-playlists", {});
+        var m3u_uri = m3u_file.get_uri ();
+        assert_true (remember_known_playlist_uri (settings, m3u_uri));
+
+        // Req 0.2: Forget removes from config, keeps file on disk
+        assert_true (forget_known_playlist_uri (settings, m3u_uri));
+        assert_false (is_known_playlist_uri (settings, m3u_uri));
+        assert_true (m3u_file.query_exists ());
+        assert_true (audio_file.query_exists ());
+
+        // Load into library, then simulate deleting ONLY the playlist file (Req 0.3)
+        assert_true (remember_known_playlist_uri (settings, m3u_uri));
+        var loader = new MusicLoader ();
+        loader.load_tag_cache ();
+        var loop = new MainLoop ();
+        loader.load_known_playlists_async.begin ({ m3u_uri }, (obj, res) => {
+            loader.load_known_playlists_async.end (res);
+            assert_nonnull (loader.library.get_playlist (m3u_uri));
+            try {
+                m3u_file.delete ();
+            } catch (Error e) {
+                error ("Failed to delete test playlist file: %s", e.message);
+            }
+            forget_known_playlist_uri (settings, m3u_uri);
+            loader.on_file_removed.begin (m3u_file, (obj2, res2) => {
+                loader.on_file_removed.end (res2);
+                loop.quit ();
+            });
+        });
+        loop.run ();
+
+        // Playlist removed from library and config, playlist file gone, audio file intact!
+        assert_null (loader.library.get_playlist (m3u_uri));
+        assert_false (is_known_playlist_uri (settings, m3u_uri));
+        assert_false (m3u_file.query_exists ());
+        assert_true (audio_file.query_exists ());
+
+        remove_dir_recursive (dir);
+    }
+
+    private void test_iter3_library_playlist_sync () {
+        var library = new MusicLibrary ();
+        var p1 = new Playlist ("First", "file:///tmp/a.m3u");
+        var m1 = new Music ("file:///tmp/1.mp3", "1.mp3", 100);
+        p1.add_music (m1);
+        library.add_playlist (p1);
+        assert_cmpuint (library.playlist_count, CompareOperator.EQ, 1);
+
+        // Updating existing playlist URI merges/replaces content in place
+        var p1_updated = new Playlist ("First Renamed", "file:///tmp/a.m3u");
+        var ret = library.add_playlist (p1_updated);
+        assert_true (ret == p1);
+        assert_cmpstr (p1.title, CompareOperator.EQ, "First Renamed");
+        assert_cmpuint (p1.length, CompareOperator.EQ, 0);
+
+        // Overwrite to ListStore sorts by title
+        var p2 = new Playlist ("Alpha", "file:///tmp/b.m3u");
+        library.add_playlist (p2);
+        var store = new ListStore (typeof (Music));
+        library.overwrite_playlists_to (store);
+        assert_cmpuint (store.get_n_items (), CompareOperator.EQ, 2);
+        assert_cmpstr (((Playlist) store.get_item (0)).title, CompareOperator.EQ, "Alpha");
+        assert_cmpstr (((Playlist) store.get_item (1)).title, CompareOperator.EQ, "First Renamed");
+
+        assert_true (library.remove_playlist ("file:///tmp/a.m3u"));
+        assert_cmpuint (library.playlist_count, CompareOperator.EQ, 1);
+    }
+
+    public static int main (string[] args) {
+        Test.init (ref args);
+        Gst.init (ref args);
+
+        Test.add_func ("/iter1/identity", test_iter1_identity);
+        Test.add_func ("/iter1/gschema", test_iter1_gschema);
+        Test.add_func ("/iter1/icon_badge", test_iter1_icon_badge);
+
+        Test.add_func ("/iter2/playlist_io_m3u_and_empty", test_iter2_playlist_io_m3u_and_empty);
+        Test.add_func ("/iter2/playlist_io_pls_and_empty", test_iter2_playlist_io_pls_and_empty);
+        Test.add_func ("/iter2/known_playlists_settings", test_iter2_known_playlists_settings);
+        Test.add_func ("/iter2/loader_empty_and_external", test_iter2_loader_empty_and_external);
+
+        Test.add_func ("/iter3/forget_and_delete_safety", test_iter3_forget_and_delete_safety);
+        Test.add_func ("/iter3/library_playlist_sync", test_iter3_library_playlist_sync);
+
+        return Test.run ();
+    }
+}
