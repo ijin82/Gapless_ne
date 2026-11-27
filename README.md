@@ -8,10 +8,10 @@ Play your music elegantly — with extended playlist management.
 >
 > Special thanks to the author of the original project for their tremendous work and for creating such an extraordinarily refined and aesthetically pleasing application.
 
-<img src="https://gitlab.gnome.org/neithern/screenshots/-/raw/main/g4music/window.png" width="1134"/>
-<img src="https://gitlab.gnome.org/neithern/screenshots/-/raw/main/g4music/albums.png" width="1134"/>
-<img src="https://gitlab.gnome.org/neithern/screenshots/-/raw/main/g4music/playing.png" width="462"/>
-<img src="https://gitlab.gnome.org/neithern/screenshots/-/raw/main/g4music/playlist.png" width="466"/>
+<img src="data/images/window.png" width="1134"/>
+<img src="data/images/albums.png" width="1134"/>
+<img src="data/images/playing.png" width="462"/>
+<img src="data/images/playlist.png" width="466"/>
 
 Gapless (AKA: G4Music) is a light weight music player written in GTK4, focuses on large music collection.
 
