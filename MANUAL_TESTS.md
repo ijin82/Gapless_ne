@@ -79,5 +79,8 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 
 ---
 
-## Iteration 7 — Add Selected Tracks to a Known Playlist *(Upcoming)*
-- [ ] *(Checklist will be populated upon completing Iteration 7.)*
+## Iteration 7 — Add Selected Tracks to a Known Playlist (Req 4)
+- [ ] **1-click add via context menu:** Select 2+ tracks with `Ctrl+Click` → right-click → **Add to Known Playlist** → pick a known playlist → tracks are appended to that `.m3u` file, multi-selection exits cleanly, and a toast `"Added N tracks to \"<Playlist>\""` appears with a **Show** button.
+- [ ] **Deduplication feedback:** Select the same tracks again and add them to the same playlist → no duplicates are written and the toast reports `"Already in \"<Playlist>\""`.
+- [ ] **Add via toolbar `Add to Playlist…` dialog:** Select tracks → click *Add to Playlist* in the selection toolbar → all known playlists (including external ones outside `Music`) appear in `PlaylistDialog`; choosing one appends with deduplication and toast feedback; clicking *New Playlist* opens the quick name dialog.
+- [ ] **Current playlist excluded from submenu:** When selecting tracks inside an already-open playlist, the **Add to Known Playlist** submenu does not offer adding the playlist's tracks back into itself.

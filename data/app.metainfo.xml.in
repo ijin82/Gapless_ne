@@ -68,8 +68,11 @@
         <release version="4.6.2-ne.1" date="2026-11-27">
             <description translate="no">
                 <ul>
-                <li>Forked from Gapless v4.6.2 as Gapless_ne (Gapless Neuro) with isolated application ID.</li>
-                <li>Added "ne" badge to the application icon.</li>
+                <li>Forked from Gapless v4.6.2 as Gapless_ne (Gapless Neuro) with isolated application ID and "ne" icon badge.</li>
+                <li>Added persistent known playlists list with hamburger Playlists submenu, non-interrupting switching, and management dialog (forget / safe delete).</li>
+                <li>Added support for empty and external playlists.</li>
+                <li>Added Ctrl+Click / Shift+Click multi-selection, Escape exit, and Delete key track removal.</li>
+                <li>Added Create Playlist from selection and 1-click Add to Known Playlist with deduplication.</li>
                 </ul>
             </description>
         </release>

@@ -596,16 +596,58 @@ namespace G4 {
             return saved;
         }
 
+        public async int append_playlist_to_uri_async (Playlist playlist, string target_uri) {
+            if (target_uri.length == 0)
+                return -1;
+
+            playlist.set_list_uri (target_uri);
+            var file = File.new_for_uri (target_uri);
+            var uris = new GenericArray<string> (1024);
+            uint added_count = 0;
+            var saved = yield run_async<bool> (() => {
+                var title = load_playlist_file (file, uris);
+                added_count = append_unique_uris (uris, playlist.items);
+                var ret = save_playlist_file (file, uris, title ?? playlist.title);
+                if (ret) {
+                    playlist.clear ();
+                    foreach (var uri in uris) {
+                        var music = _loader.find_cache (uri);
+                        if (music != null)
+                            playlist.add_music ((!)music);
+                    }
+                    playlist.set_cover_uri ();
+                    if (title != null)
+                        playlist.set_title ((!)title);
+                }
+                return ret;
+            });
+            if (saved) {
+                remember_playlist (target_uri);
+                _settings.set_string ("recent-playlist", target_uri);
+                var updated = _loader.library.add_playlist (playlist);
+                playlist_added (updated);
+                if (added_count > 0) {
+                    var msg = ngettext ("Added %u track to \"%s\"", "Added %u tracks to \"%s\"", added_count)
+                        .printf (added_count, updated.title);
+                    Window.get_default ()?.show_toast (msg, build_library_uri (null, updated));
+                } else {
+                    Window.get_default ()?.show_toast (_("Already in \"%s\"").printf (updated.title));
+                }
+                return (int) added_count;
+            }
+            Window.get_default ()?.show_toast (_("Save playlist failed"));
+            return -1;
+        }
+
         public async void show_add_playlist_dialog (Playlist playlist) {
             var dialog = new PlaylistDialog (this);
             var pls = yield dialog.choose (Window.get_default ());
             if (pls != null) {
                 var list_uri = ((!)pls).list_uri;
                 if (list_uri.length > 0) {
-                    playlist.set_list_uri (list_uri);
-                    yield add_playlist_to_file_async (playlist, true);
+                    yield append_playlist_to_uri_async (playlist, list_uri);
                 } else {
-                    yield save_to_playlist_file_async (playlist);
+                    yield create_playlist_from_selection_async (playlist);
                 }
             }
         }

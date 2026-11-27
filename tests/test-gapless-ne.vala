@@ -477,6 +477,58 @@ namespace G4 {
         remove_dir_recursive (dir);
     }
 
+    // --- Iteration 7: Add Selected Tracks to Known Playlist (Dedup) ---
+
+    private void test_iter7_append_to_known_playlist_dedup () {
+        var tmp = make_temp_dir ("gapless-ne-append");
+        var dir = File.new_for_path (tmp);
+
+        var f1 = dir.get_child ("s1.mp3");
+        var f2 = dir.get_child ("s2.mp3");
+        var f3 = dir.get_child ("s3.mp3");
+        write_dummy_file (f1);
+        write_dummy_file (f2);
+        write_dummy_file (f3);
+
+        var m1 = new Music (f1.get_uri (), "s1.mp3", 1);
+        var m2 = new Music (f2.get_uri (), "s2.mp3", 2);
+        var m3 = new Music (f3.get_uri (), "s3.mp3", 3);
+
+        // Existing known playlist with 1 track
+        var m3u_file = dir.get_child ("chill.m3u");
+        var initial_uris = new GenericArray<string> (1);
+        initial_uris.add (f1.get_uri ());
+        assert_true (save_playlist_file (m3u_file, initial_uris, "Chill"));
+
+        // Append selection {m1, m2, m3} -> only 2 new tracks should be added (m1 deduplicated)
+        var existing = new GenericArray<string> (4);
+        assert_cmpstr (load_playlist_file (m3u_file, existing), CompareOperator.EQ, "Chill");
+        var to_add = new GenericArray<Music> (3);
+        to_add.add (m1);
+        to_add.add (m2);
+        to_add.add (m3);
+
+        var added = append_unique_uris (existing, to_add);
+        assert_cmpuint (added, CompareOperator.EQ, 2);
+        assert_cmpuint (existing.length, CompareOperator.EQ, 3);
+        assert_cmpstr (existing[0], CompareOperator.EQ, f1.get_uri ());
+        assert_cmpstr (existing[1], CompareOperator.EQ, f2.get_uri ());
+        assert_cmpstr (existing[2], CompareOperator.EQ, f3.get_uri ());
+
+        // Re-adding already present tracks adds 0
+        var added_again = append_unique_uris (existing, to_add);
+        assert_cmpuint (added_again, CompareOperator.EQ, 0);
+        assert_cmpuint (existing.length, CompareOperator.EQ, 3);
+
+        // Save and reload to verify persistence
+        assert_true (save_playlist_file (m3u_file, existing, "Chill"));
+        var reloaded = new GenericArray<string> (4);
+        assert_cmpstr (load_playlist_file (m3u_file, reloaded), CompareOperator.EQ, "Chill");
+        assert_cmpuint (reloaded.length, CompareOperator.EQ, 3);
+
+        remove_dir_recursive (dir);
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -498,6 +550,8 @@ namespace G4 {
         Test.add_func ("/iter5/create_playlist_from_selection", test_iter5_create_playlist_from_selection);
 
         Test.add_func ("/iter6/remove_selected_tracks", test_iter6_remove_selected_tracks);
+
+        Test.add_func ("/iter7/append_to_known_playlist_dedup", test_iter7_append_to_known_playlist_dedup);
 
         return Test.run ();
     }

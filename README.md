@@ -14,6 +14,11 @@ Play your music elegantly — with extended playlist management.
 Gapless (AKA: G4Music) is a light weight music player written in GTK4, focuses on large music collection.
 
 ## Features
+- **Gapless_ne playlist extensions:**
+  - Known playlists list persisted in GSettings and accessible from the top-left hamburger menu (`Playlists`) for instant switching without interrupting playback, plus `Main Library` return.
+  - Auto-remember opened/created playlists, open arbitrary `.m3u`/`.pls` files, forget from known list (keep file), or delete playlist file safely (never deletes audio files).
+  - Desktop multi-selection via `Ctrl+Click`, `Shift+Click` (range), `Ctrl+Shift+Click`, and `Escape` to exit.
+  - Create a new `.m3u` playlist from selected tracks (saved in `Music` or `$HOME`), remove selected tracks with `Delete` or toolbar button, and add selected tracks directly to any known playlist with deduplication.
 - Supports most music file types, Samba and any other remote protocols (depends on GIO and GStreamer).
 - Fast loading and parsing thousands of music files in very few seconds, monitor local changes.
 - Low memory usage for large music collection with album covers (embedded and external), no thumbnail caches to store.

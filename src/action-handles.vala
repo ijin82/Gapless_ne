@@ -31,6 +31,7 @@ namespace G4 {
     public const string ACTION_QUIT = "quit";
 
     public const string ACTION_WIN = "win.";
+    public const string ACTION_ADD_TO_KNOWN = "add-to-known";
     public const string ACTION_BUTTON = "button";
     public const string ACTION_SEARCH = "search";
     public const string ACTION_SELECT = "select";

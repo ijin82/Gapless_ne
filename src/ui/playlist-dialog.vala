@@ -59,6 +59,7 @@ namespace G4 {
             content.append (list);
             _list = list;
 
+            app.known_playlists_changed.connect (on_known_playlists_changed);
             app.music_library_changed.connect (on_music_library_changed);
             on_music_library_changed (true);
         }
@@ -71,6 +72,7 @@ namespace G4 {
         }
 
         public override void closed () {
+            _app.known_playlists_changed.disconnect (on_known_playlists_changed);
             _app.music_library_changed.disconnect (on_music_library_changed);
 
             var list = _list;
@@ -88,6 +90,10 @@ namespace G4 {
             if ((playlist?.list_uri?.length ?? 0) > 0)
                 _app.settings.set_string ("recent-playlist", ((!)playlist).list_uri);
             close ();
+        }
+
+        private void on_known_playlists_changed () {
+            on_music_library_changed (true);
         }
 
         private void on_music_library_changed (bool external) {

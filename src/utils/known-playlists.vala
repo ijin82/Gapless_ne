@@ -106,4 +106,19 @@ namespace G4 {
         }
         return candidate;
     }
+
+    public uint append_unique_uris (GenericArray<string> existing_uris, GenericArray<Music> to_add) {
+        var seen = new GenericSet<string> (str_hash, str_equal);
+        existing_uris.foreach ((uri) => seen.add (uri));
+        uint added = 0;
+        foreach (var music in to_add) {
+            var uri = music.uri;
+            if (uri.length > 0 && !seen.contains (uri)) {
+                seen.add (uri);
+                existing_uris.add (uri);
+                added++;
+            }
+        }
+        return added;
+    }
 }

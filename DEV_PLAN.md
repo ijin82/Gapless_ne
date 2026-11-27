@@ -27,7 +27,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 4** — `Ctrl+Click` / `Shift+Click` Multi-Selection (Req 1) (+ unit tests)
 - [x] **Iteration 5** — Create Playlist from Selection (Req 2) (+ unit tests)
 - [x] **Iteration 6** — Remove Selected Tracks from Playlist (Req 3) (+ unit tests)
-- [ ] **Iteration 7** — Add Selected Tracks to a Known Playlist (Req 4)
+- [x] **Iteration 7** — Add Selected Tracks to a Known Playlist (Req 4) (+ unit tests)
 
 ---
 
@@ -144,14 +144,15 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 ---
 
-## Iteration 7 — Add Selected Tracks to a Known Playlist (Req 4)
+## Iteration 7 — Add Selected Tracks to a Known Playlist (Req 4) (Completed)
 **Goal:** Allow adding selected tracks directly to any known playlist with minimal friction.
 
 **Changes:**
-- [ ] `src/ui/playlist-dialog.vala`: include all `known-playlists` (not just playlists inside `music-dir`), with search and quick creation.
-- [ ] `src/ui/music-list.vala`: add an **"Add to Known Playlist"** submenu inside the multi-selection context menu (and single-track context menu) listing known playlists directly for 1-click adding, alongside **"Add to Playlist…"** (dialog).
-- [ ] `src/application.vala`: deduplicate tracks when appending to an existing playlist and show an informative toast (e.g. `"Added N tracks to <Playlist>"`).
-- [ ] Ensure the target playlist is remembered in `known-playlists` and refreshed if currently open.
+- [x] `src/utils/known-playlists.vala`: add `append_unique_uris` with deduplication and added-track count.
+- [x] `src/application.vala`: add `append_playlist_to_uri_async` (deduplicates tracks, updates `MusicLibrary` & open playlist view, remembers URI, shows `"Added N track(s) to \"<Playlist>\""` or `"Already in \"<Playlist>\""` toast), and route `PlaylistDialog` new-playlist creation through `create_playlist_from_selection_async`.
+- [x] `src/ui/playlist-dialog.vala`: subscribe to `known_playlists_changed` (with clean disconnect on `closed ()`) so known playlists stay in sync.
+- [x] `src/ui/music-list.vala`, `src/ui/window.vala`, `src/action-handles.vala`: add **Add to Known Playlist** submenu in the multi-selection context menu (`win.add-to-known`) for 1-click appending to any known playlist (excluding the currently open playlist).
+- [x] Add unit test `/iter7/append_to_known_playlist_dedup` in `tests/test-gapless-ne.vala` and checklist in `MANUAL_TESTS.md`.
 
 **Verification:**
 - `./build.sh test`.

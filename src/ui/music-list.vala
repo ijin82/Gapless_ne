@@ -231,6 +231,16 @@ namespace G4 {
             _grid_view.activate (item);
         }
 
+        public void add_selection_to_known_playlist (string target_uri) {
+            var playlist = create_playlist_for_selection ();
+            if (playlist.length > 0) {
+                _app.append_playlist_to_uri_async.begin (playlist, target_uri, (obj, res) => {
+                    if (_app.append_playlist_to_uri_async.end (res) >= 0)
+                        multi_selection = false;
+                });
+            }
+        }
+
         public void button_command (string name) {
             var playlist = create_playlist_for_selection ();
             switch (name) {
@@ -423,6 +433,26 @@ namespace G4 {
             return _data_store.get_n_items ();
         }
 
+        private Menu? create_known_playlists_submenu () {
+            var known = _app.get_known_playlists ();
+            if (known.length == 0)
+                return null;
+
+            var current_uri = (_music_node as Playlist)?.list_uri ?? "";
+            var library = _app.loader.library;
+            var submenu = new Menu ();
+            uint count = 0;
+            foreach (var uri in known) {
+                if (uri.length == 0 || uri == current_uri)
+                    continue;
+                var playlist = library.get_playlist (uri);
+                var title = playlist?.title ?? get_file_display_name (File.new_for_uri (uri));
+                submenu.append_item (create_menu_item_for_uri (uri, title, ACTION_WIN + ACTION_ADD_TO_KNOWN));
+                count++;
+            }
+            return count > 0 ? submenu : (Menu?) null;
+        }
+
         private Menu? on_create_music_menu (Music? node) {
             int position = -1;
             if (_multi_selection && (position = find_item_in_model (_filter_model, node)) != -1) {
@@ -436,6 +466,9 @@ namespace G4 {
                 if (_has_add_to_queque)
                     menu.append_item (create_menu_item_for_button (Button.QUEUE, _("Add to _Queue"), action));
                 menu.append_item (create_menu_item_for_button (Button.CREATE, _("_Create Playlist…"), action));
+                var known_submenu = create_known_playlists_submenu ();
+                if (known_submenu != null)
+                    menu.append_submenu (_("Add to _Known Playlist"), (!)known_submenu);
                 menu.append_item (create_menu_item_for_button (Button.ADDTO, _("Add to _Playlist…"), action));
                 if (_editable) {
                     var remove_label = (_music_node is Playlist) ? _("_Remove from Playlist") : _("_Remove from Queue");
