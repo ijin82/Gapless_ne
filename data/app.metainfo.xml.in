@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="5.0.5-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Fixed Add Files context menu item in playlists not opening the file chooser (deferred popover unparent until after GTK4 action dispatch).</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.0.4-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

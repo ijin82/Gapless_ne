@@ -821,7 +821,7 @@ namespace G4 {
                 menu.append (_("Add _Files…"), ACTION_WIN + ACTION_ADD_FILES);
                 var popover = create_popover_menu (menu, x, y);
                 popover.set_parent (_scroll_view);
-                popover.closed.connect (() => popover.unparent ());
+                popover.closed.connect (() => run_idle_once (() => popover.unparent ()));
                 popover.popup ();
             });
             _scroll_view.add_controller (gesture);
