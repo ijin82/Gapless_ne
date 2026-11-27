@@ -68,6 +68,12 @@ namespace G4 {
             if (editable || item_type == typeof (Playlist)) {
                 create_drop_target (_grid_view);
             }
+
+            if (selectable) {
+                var key_controller = new Gtk.EventControllerKey ();
+                key_controller.key_pressed.connect (on_key_pressed);
+                this.add_controller (key_controller);
+            }
         }
 
         public bool compact_list {
@@ -157,6 +163,7 @@ namespace G4 {
         private Gtk.Revealer? _header_revealer = null;
         private Gtk.Label? _header_title = null;
         private bool _multi_selection = false;
+        private int _selection_anchor = -1;
 
         public bool multi_selection {
             get {
@@ -180,10 +187,12 @@ namespace G4 {
                 if (_multi_selection != value) {
                     _multi_selection = value;
                     update_grid_view ();
-                    if (value)
+                    if (value) {
                         on_selection_changed (0, 0);
-                    else
+                    } else {
+                        _selection_anchor = -1;
                         _selection.unselect_all ();
+                    }
                 }
             }
         }
@@ -436,6 +445,7 @@ namespace G4 {
 
             if (_selectable) {
                 create_drag_source (child.image, item);
+                create_modifier_click_controller (child, item);
                 child.create_music_menu.connect (on_create_music_menu);
                 make_right_clickable (child, child.show_popover_menu);
                 make_long_pressable (child, (widget, x, y) => multi_selection = true);
@@ -540,6 +550,74 @@ namespace G4 {
             return item?.child as MusicWidget;
         }
 
+        private static void create_modifier_click_controller (Gtk.Widget widget, Gtk.ListItem item) {
+            var gesture = new Gtk.GestureClick ();
+            gesture.button = Gdk.BUTTON_PRIMARY;
+            gesture.propagation_phase = Gtk.PropagationPhase.CAPTURE;
+            gesture.pressed.connect ((n_press, x, y) => {
+                var state = gesture.get_current_event_state ();
+                var ctrl = (state & Gdk.ModifierType.CONTROL_MASK) != 0;
+                var shift = (state & Gdk.ModifierType.SHIFT_MASK) != 0;
+                if (ctrl || shift) {
+                    var list = find_ancestry_with_type (widget, typeof (MusicList)) as MusicList;
+                    if (list != null && ((!)list).handle_modifier_click (item.position, ctrl, shift)) {
+                        gesture.set_state (Gtk.EventSequenceState.CLAIMED);
+                    }
+                }
+            });
+            widget.add_controller (gesture);
+        }
+
+        private bool handle_modifier_click (uint position, bool ctrl, bool shift) {
+            var total = _filter_model.get_n_items ();
+            var change = compute_modifier_selection (position, total, ctrl, shift, ref _selection_anchor);
+            if (change.op == SelectionOp.NONE)
+                return false;
+
+            if (!_multi_selection)
+                multi_selection = true;
+
+            switch (change.op) {
+                case SelectionOp.TOGGLE:
+                    if (_selection.is_selected (change.start))
+                        _selection.unselect_item (change.start);
+                    else
+                        _selection.select_item (change.start, false);
+                    break;
+                case SelectionOp.RANGE_REPLACE:
+                    _selection.select_range (change.start, change.count, true);
+                    break;
+                case SelectionOp.RANGE_ADD:
+                    _selection.select_range (change.start, change.count, false);
+                    break;
+                default:
+                    return false;
+            }
+            return true;
+        }
+
+        private bool on_key_pressed (uint keyval, uint keycode, Gdk.ModifierType state) {
+            if (keyval == Gdk.Key.Escape && _multi_selection) {
+                exit_multi_selection ();
+                return true;
+            }
+            return false;
+        }
+
+        private void exit_multi_selection () {
+            if (_modified && _prompt_to_save) {
+                save_if_modified.begin (true, (obj, res) => {
+                    var ret = save_if_modified.end (res);
+                    if (ret != Result.FAILED) {
+                        modified = false;
+                        multi_selection = false;
+                    }
+                });
+            } else {
+                multi_selection = false;
+            }
+        }
+
         private static void create_drag_source (Gtk.Widget widget, Gtk.ListItem item) {
             //  Hack: don't use `this` directly, because it will not be destroyed when detach???
             var point = Graphene.Point ();
@@ -589,6 +667,10 @@ namespace G4 {
             var selected = bits.get_size ();
             if (selected > 1)
                 multi_selection = true;
+            if (selected == 1)
+                _selection_anchor = (int) bits.get_minimum ();
+            else if (selected == 0)
+                _selection_anchor = -1;
             _header_title?.set_label (@"$selected/$visible_count");
 
             var enabled = selected > 0;
@@ -597,11 +679,15 @@ namespace G4 {
 
             if (_remove_selection_handle != 0)
                 Source.remove (_remove_selection_handle);
-            _remove_selection_handle = run_timeout_once (3000, () => {
+            if (!_multi_selection && selected == 1) {
+                _remove_selection_handle = run_timeout_once (3000, () => {
+                    _remove_selection_handle = 0;
+                    if (!_multi_selection && _selection.get_selection ().get_size () == 1)
+                        _selection.unselect_item (_selection.get_selection ().get_minimum ());
+                });
+            } else {
                 _remove_selection_handle = 0;
-                if (!_multi_selection && bits.get_size () == 1)
-                    _selection.unselect_item (bits.get_minimum ());
-            });
+            }
         }
 
         private void setup_selection_header_bar (Gtk.Box header) {
@@ -610,19 +696,7 @@ namespace G4 {
             header.add_css_class ("toolbar");
 
             var back_btn = new Gtk.Button.from_icon_name ("go-previous-symbolic");
-            back_btn.clicked.connect (() => {
-                if (_modified && _prompt_to_save) {
-                    save_if_modified.begin (true, (obj, res) => {
-                        var ret = save_if_modified.end (res);
-                        if (ret != Result.FAILED) {
-                            modified = false;
-                            multi_selection = false;
-                        }
-                    });
-                } else {
-                    multi_selection = false;
-                }
-            });
+            back_btn.clicked.connect (exit_multi_selection);
             back_btn.tooltip_text = _("Back");
             header.append (back_btn);
 

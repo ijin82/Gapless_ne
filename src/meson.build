@@ -38,6 +38,7 @@ sources = [
   'utils/music-loader.vala',
   'utils/playlist-file.vala',
   'utils/portal.vala',
+  'utils/selection-utils.vala',
   'utils/tag-cache.vala',
   'utils/thumbnailer.vala',
 ]
@@ -82,6 +83,7 @@ core_test_sources = [
   'utils/music-library.vala',
   'utils/music-loader.vala',
   'utils/playlist-file.vala',
+  'utils/selection-utils.vala',
   'utils/tag-cache.vala',
 ]
 

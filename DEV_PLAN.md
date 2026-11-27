@@ -24,7 +24,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 1** — Fork Rebranding, Isolated Identity & `ne` Icon (+ unit tests)
 - [x] **Iteration 2** — Known Playlists Storage & Empty Playlist Support (+ unit tests)
 - [x] **Iteration 3** — Hamburger Menu `Playlists` Submenu, Switching & Management (Req 0, 0.1, 0.2, 0.3) (+ unit tests & `MANUAL_TESTS.md`)
-- [ ] **Iteration 4** — `Ctrl+Click` / `Shift+Click` Multi-Selection (Req 1)
+- [x] **Iteration 4** — `Ctrl+Click` / `Shift+Click` Multi-Selection (Req 1) (+ unit tests)
 - [ ] **Iteration 5** — Create Playlist from Selection (Req 2)
 - [ ] **Iteration 6** — Remove Selected Tracks from Playlist (Req 3)
 - [ ] **Iteration 7** — Add Selected Tracks to a Known Playlist (Req 4)
@@ -94,15 +94,15 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 ---
 
-## Iteration 4 — `Ctrl+Click` (and `Shift+Click`) Multi-Selection (Req 1)
+## Iteration 4 — `Ctrl+Click` (and `Shift+Click`) Multi-Selection (Req 1) (Completed)
 **Goal:** Enable natural desktop multi-selection of tracks/items in the library and playlists using `Ctrl+Click` (and `Shift+Click` for ranges).
 
 **Changes:**
-- [ ] `src/ui/music-list.vala`: attach a `Gtk.GestureClick` (capture phase) on `_grid_view` / item widgets to detect `Gdk.ModifierType.CONTROL_MASK` and `SHIFT_MASK`.
-- [ ] On `Ctrl+Click`: enter `multi_selection = true` automatically (even when `single_click_activate` is enabled) and toggle selection of the clicked item without triggering playback/activation.
-- [ ] On `Shift+Click`: select contiguous range from the last anchor item to the clicked item.
-- [ ] Add `Escape` key handler to cleanly exit `multi_selection` mode (prompting to save if modified).
-- [ ] Ensure the 3-second auto-unselect timer does not interfere with `Ctrl+Click` selection.
+- [x] `src/utils/selection-utils.vala`: add pure `compute_modifier_selection` logic for `Ctrl+Click` toggle, `Shift+Click` range, and `Ctrl+Shift+Click` additive range.
+- [x] `src/ui/music-list.vala`: attach capture-phase `Gtk.GestureClick` on list items to detect `CONTROL_MASK` and `SHIFT_MASK`, enter `multi_selection = true` automatically (even with `single_click_activate`), and toggle/range-select without triggering playback.
+- [x] Add `Escape` key handler (`Gtk.EventControllerKey`) to cleanly exit `multi_selection` mode (prompting to save if modified).
+- [x] Ensure the 3-second auto-unselect timer only runs when not in `multi_selection` mode.
+- [x] Add unit test `/iter4/modifier_selection` in `tests/test-gapless-ne.vala` and checklist in `MANUAL_TESTS.md`.
 
 **Verification:**
 - `./build.sh test`.

@@ -309,6 +309,54 @@ namespace G4 {
         assert_cmpuint (library.playlist_count, CompareOperator.EQ, 1);
     }
 
+    // --- Iteration 4: Ctrl+Click & Shift+Click Multi-Selection ---
+
+    private void test_iter4_modifier_selection () {
+        int anchor = -1;
+
+        // No modifier -> NONE
+        var c0 = compute_modifier_selection (2, 10, false, false, ref anchor);
+        assert_true (c0.op == SelectionOp.NONE);
+        assert_cmpint (anchor, CompareOperator.EQ, -1);
+
+        // Out of bounds -> NONE
+        var coob = compute_modifier_selection (10, 10, true, false, ref anchor);
+        assert_true (coob.op == SelectionOp.NONE);
+
+        // Ctrl+Click toggles item and sets anchor
+        var c1 = compute_modifier_selection (2, 10, true, false, ref anchor);
+        assert_true (c1.op == SelectionOp.TOGGLE);
+        assert_cmpuint (c1.start, CompareOperator.EQ, 2);
+        assert_cmpuint (c1.count, CompareOperator.EQ, 1);
+        assert_cmpint (anchor, CompareOperator.EQ, 2);
+
+        // Shift+Click selects inclusive range [2..5] (4 items) and replaces selection
+        var c2 = compute_modifier_selection (5, 10, false, true, ref anchor);
+        assert_true (c2.op == SelectionOp.RANGE_REPLACE);
+        assert_cmpuint (c2.start, CompareOperator.EQ, 2);
+        assert_cmpuint (c2.count, CompareOperator.EQ, 4);
+        assert_cmpint (anchor, CompareOperator.EQ, 2);
+
+        // Reverse Shift+Click (anchor=2, pos=0) selects [0..2] (3 items)
+        var c3 = compute_modifier_selection (0, 10, false, true, ref anchor);
+        assert_true (c3.op == SelectionOp.RANGE_REPLACE);
+        assert_cmpuint (c3.start, CompareOperator.EQ, 0);
+        assert_cmpuint (c3.count, CompareOperator.EQ, 3);
+
+        // Ctrl+Shift+Click adds range [2..7] (6 items) without clearing prior selection
+        var c4 = compute_modifier_selection (7, 10, true, true, ref anchor);
+        assert_true (c4.op == SelectionOp.RANGE_ADD);
+        assert_cmpuint (c4.start, CompareOperator.EQ, 2);
+        assert_cmpuint (c4.count, CompareOperator.EQ, 6);
+
+        // Shift+Click without anchor falls back to TOGGLE and sets anchor
+        anchor = -1;
+        var c5 = compute_modifier_selection (4, 10, false, true, ref anchor);
+        assert_true (c5.op == SelectionOp.TOGGLE);
+        assert_cmpuint (c5.start, CompareOperator.EQ, 4);
+        assert_cmpint (anchor, CompareOperator.EQ, 4);
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -324,6 +372,8 @@ namespace G4 {
 
         Test.add_func ("/iter3/forget_and_delete_safety", test_iter3_forget_and_delete_safety);
         Test.add_func ("/iter3/library_playlist_sync", test_iter3_library_playlist_sync);
+
+        Test.add_func ("/iter4/modifier_selection", test_iter4_modifier_selection);
 
         return Test.run ();
     }

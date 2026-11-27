@@ -49,5 +49,16 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 
 ---
 
-## Iteration 4 — `Ctrl+Click` / `Shift+Click` Multi-Selection *(Upcoming)*
-- [ ] *(Checklist will be populated upon completing Iteration 4.)*
+## Iteration 4 — `Ctrl+Click` / `Shift+Click` Multi-Selection (Req 1)
+- [ ] **`Ctrl+Click` enters multi-selection without playing:** In *Playing*, *Albums*, *Artists*, or an open *Playlist*, hold `Ctrl` and click a track/item — multi-selection mode activates (selection toolbar appears with `1/N`) and playback is NOT triggered or interrupted.
+- [ ] **`Ctrl+Click` toggles multiple items:** Continue `Ctrl+Click`ing additional items to select them (`2/N`, `3/N`...) and `Ctrl+Click` an already-selected item to deselect it.
+- [ ] **No premature deselection:** After `Ctrl+Click`ing a single item, wait >3 seconds — the selection remains active (the 3-second auto-unselect timer does not clear it).
+- [ ] **`Shift+Click` range selection:** `Ctrl+Click` item A, then `Shift+Click` item B (either below or above A) — all items between A and B inclusively are selected.
+- [ ] **`Ctrl+Shift+Click` additive range:** Keep existing selection while adding another range with `Ctrl+Shift+Click`.
+- [ ] **`Escape` exits selection mode:** Press `Escape` while in multi-selection mode — selection clears and the selection toolbar hides cleanly (prompting to save if an open playlist was modified).
+- [ ] **Normal single-click unchanged:** Without holding `Ctrl`/`Shift`, clicking a track or album still plays/opens it immediately as before.
+
+---
+
+## Iteration 5 — Create Playlist from Selection *(Upcoming)*
+- [ ] *(Checklist will be populated upon completing Iteration 5.)*
