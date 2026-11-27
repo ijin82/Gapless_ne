@@ -66,11 +66,8 @@ namespace G4 {
             _scroll_view.vexpand = true;
             append (_scroll_view);
 
-            if (editable || item_type == typeof (Playlist)) {
-                create_drop_target (_grid_view);
-            }
-
             if (editable && node is Playlist) {
+                create_drop_target (_grid_view);
                 setup_empty_area_menu (_("Add _Files…"), ACTION_WIN + ACTION_ADD_FILES);
             } else if (item_type == typeof (Playlist)) {
                 setup_empty_area_menu (_("_New Playlist"), ACTION_APP + ACTION_NEW_PLAYLIST);
@@ -562,7 +559,9 @@ namespace G4 {
             item_created (item);
 
             if (_selectable) {
-                create_drag_source (child.image, item);
+                if (_editable && _music_node is Playlist) {
+                    create_drag_source (child, child.image, item);
+                }
                 create_modifier_click_controller (child, item);
                 child.create_music_menu.connect (on_create_music_menu);
                 make_right_clickable (child, child.show_popover_menu);
@@ -625,42 +624,25 @@ namespace G4 {
         private int _dropping_item = -1;
 
         private bool on_drop_done (Value value, double x, double y) {
-            if (_editable) {
+            if (_editable && _music_node is Playlist && value.holds (typeof (Playlist))) {
                 uint position = uint.min (_dropping_item, visible_count);
-                if (value.holds (typeof (Playlist))) {
-                    var dst_obj = _filter_model.get_item (position);
-                    if (dst_obj == null || !_data_store.find ((!)dst_obj, out position))
-                        position = _data_store.get_n_items ();
-                    var playlist = (Playlist) value.get_object ();
-                    modified |= merge_items_to_store (_data_store, playlist.items, ref position);
-                } else {
-                    var files = get_dropped_files (value);
-                    _app.open_files_async.begin (files, position, false, false,
-                                                (obj, res) => modified |= _app.open_files_async.end (res));
-                }
+                var dst_obj = _filter_model.get_item (position);
+                if (dst_obj == null || !_data_store.find ((!)dst_obj, out position))
+                    position = _data_store.get_n_items ();
+                var playlist = (Playlist) value.get_object ();
+                modified |= merge_items_to_store (_data_store, playlist.items, ref position);
             }
             dropping_item = -1;
             return true;
         }
-
-        private uint _activate_handle = 0;
 
         private Gdk.DragAction on_drop_motion (double x, double y) {
             _columns = get_grid_view_item_size (_grid_view, ref _item_size, ref _cell_size);
             var col = (int) (x / _cell_size.width);
             var row = (int) ((y + _scroll_view.vadjustment.value) / _cell_size.height);
             var index = (int) _columns * row + col;
-            if (_dropping_item != index && _filter_model.get_item (index) is Playlist) {
-                if (_activate_handle != 0)
-                    Source.remove (_activate_handle);
-                _activate_handle = run_timeout_once (1000, () => {
-                    _activate_handle = 0;
-                    if (_dropping_item == index)
-                        _grid_view.activate (index);
-                });
-            }
             dropping_item = int.min (index, (int) visible_count);
-            return Gdk.DragAction.LINK;
+            return Gdk.DragAction.MOVE;
         }
 
         private MusicWidget? get_binding_widget (Music? music) {
@@ -741,17 +723,17 @@ namespace G4 {
             }
         }
 
-        private static void create_drag_source (Gtk.Widget widget, Gtk.ListItem item) {
+        private static void create_drag_source (Gtk.Widget widget, Gtk.Widget icon_widget, Gtk.ListItem item) {
             //  Hack: don't use `this` directly, because it will not be destroyed when detach???
-            var point = Graphene.Point ();
             var source = new Gtk.DragSource ();
-            source.actions = Gdk.DragAction.LINK;
+            source.actions = Gdk.DragAction.MOVE;
             source.drag_begin.connect ((drag) => {
                 var list = find_ancestry_with_type (widget, typeof (MusicList));
-                (list as MusicList)?.on_drag_begin (source, drag, widget, point);
+                var icon_pt = Graphene.Point ();
+                icon_pt.init (icon_widget.get_width () / 2f, icon_widget.get_height () / 2f);
+                (list as MusicList)?.on_drag_begin (source, drag, icon_widget, icon_pt);
             });
             source.prepare.connect ((x, y) => {
-                point.init ((float) x, (float) y);
                 var list = find_ancestry_with_type (widget, typeof (MusicList));
                 return (list as MusicList)?.on_drag_prepare (item.item as Music);
             });
@@ -759,10 +741,8 @@ namespace G4 {
         }
 
         private void create_drop_target (Gtk.Widget widget) {
-            var target = new Gtk.DropTarget (Type.INVALID, Gdk.DragAction.COPY | Gdk.DragAction.LINK);
-            target.set_gtypes ({ typeof (Playlist), typeof (Gdk.FileList) });
-            target.accept.connect ((drop) => drop.formats.contain_gtype (typeof (Playlist))
-                                || drop.formats.contain_gtype (typeof (Gdk.FileList)));
+            var target = new Gtk.DropTarget (typeof (Playlist), Gdk.DragAction.MOVE);
+            target.accept.connect ((drop) => drop.formats.contain_gtype (typeof (Playlist)));
             target.motion.connect (on_drop_motion);
             target.leave.connect (() => run_timeout_once (100, () => dropping_item = -1));
 #if GTK_4_10
