@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
-"Report-Msgid-Bugs-To: https://gitea.wired-mind.ru/ijin82/Gapless_ne/issues\n"
-"POT-Creation-Date: 2026-11-27 22:50+0200\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 00:40+0200\n"
 "PO-Revision-Date: 2024-11-11 20:34+0200\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos+l10n@iki.fi>\n"
 "Language-Team: Finnish <lokalisointi-lista@googlegroups.com>\n"
@@ -34,7 +34,7 @@ msgstr "Toista musiikkia hienostuneesti"
 msgid "music;sound;player;media;audio;playlist;"
 msgstr "music;sound;player;media;audio;playlist;musiikki;ääni;soittolista;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:285 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:286 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -212,8 +212,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr "Tallenna lista"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:858
-#: src/ui/store-panel.vala:406
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:860
+#: src/ui/store-panel.vala:428
 msgid "Back"
 msgstr "Takaisin"
 
@@ -237,7 +237,7 @@ msgstr "Ruudukkonäkymä soittolistoille"
 msgid "Single click to activate item"
 msgstr "Kertanapsautus aktivoi kohteen"
 
-#: src/gtk/preferences.ui:56 src/application.vala:579
+#: src/gtk/preferences.ui:56 src/application.vala:590
 msgid "Keep playing after window closed"
 msgstr "Jatka toistamista ikkunan sulkemisen jälkeen"
 
@@ -321,43 +321,39 @@ msgstr "_Tumma"
 msgid "_Reload Library"
 msgstr "_Lataa kirjasto uudelleen"
 
-#: src/gtk/store-panel.ui:94
-msgid "_Multiple Select"
-msgstr "_Monivalinta"
-
-#: src/gtk/store-panel.ui:98
+#: src/gtk/store-panel.ui:97
 msgid "_Save List"
 msgstr "_Tallenna lista"
 
-#: src/gtk/store-panel.ui:104
+#: src/gtk/store-panel.ui:103
 msgid "_Preferences"
 msgstr "_Asetukset"
 
-#: src/gtk/store-panel.ui:108
+#: src/gtk/store-panel.ui:107
 msgid "_Keyboard Shortcuts"
 msgstr "_Pikanäppäimet"
 
-#: src/gtk/store-panel.ui:112
+#: src/gtk/store-panel.ui:111
 msgid "_About"
 msgstr "_Tietoja"
 
-#: src/gtk/store-panel.ui:121 src/ui/preferences.vala:66
+#: src/gtk/store-panel.ui:120 src/ui/preferences.vala:66
 msgid "Album"
 msgstr "Albumi"
 
-#: src/gtk/store-panel.ui:126
+#: src/gtk/store-panel.ui:125
 msgid "Artist"
 msgstr "Esittäjä"
 
-#: src/gtk/store-panel.ui:131
+#: src/gtk/store-panel.ui:130
 msgid "Artist/Album"
 msgstr "Esittäjä/albumi"
 
-#: src/gtk/store-panel.ui:136
+#: src/gtk/store-panel.ui:135
 msgid "Title"
 msgstr "Nimi"
 
-#: src/gtk/store-panel.ui:141
+#: src/gtk/store-panel.ui:140
 msgid "Recent"
 msgstr "Viimeisimmät"
 
@@ -390,47 +386,48 @@ msgstr "Soittolista poistettu"
 msgid "Removed from known playlists"
 msgstr "Poistettu tunnetuista soittolistoista"
 
-#: src/application.vala:378 src/application.vala:684
+#: src/application.vala:379 src/application.vala:695
 msgid "Save playlist failed"
 msgstr "Soittolistan tallentaminen epäonnistui"
 
-#: src/application.vala:442
+#: src/application.vala:446
 msgid "Playlist file not found"
 msgstr "Soittolistatiedostoa ei löytynyt"
 
-#: src/application.vala:507
+#: src/application.vala:513
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "Avattiin %u soittolistaa (%u kappale)"
 msgstr[1] "Avattiin %u soittolistaa (%u kappaletta)"
 
-#: src/application.vala:625
+#: src/application.vala:636
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Soittolistatiedosto \"%s\" on jo olemassa. Korvataanko se?"
 
-#: src/application.vala:638
+#: src/application.vala:649
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Luotiin soittolista \"%s\""
 
-#: src/application.vala:676
+#: src/application.vala:687
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "Lisättiin %u kappale listaan \"%s\""
 msgstr[1] "Lisättiin %u kappaletta listaan \"%s\""
 
-#: src/application.vala:680
+#: src/application.vala:691
 #, c-format
 msgid "Already in \"%s\""
 msgstr "On jo listassa \"%s\""
 
-#: src/application.vala:835
+#: src/application.vala:846
 msgid "Keep playing"
 msgstr "Jatka toistamista"
 
+#. Translators: Replace "translator-credits" with your names, one name per line
 #: src/ui/dialogs.vala:56
 msgid "translator-credits"
 msgstr "Jiri Grönroos"
@@ -501,68 +498,72 @@ msgstr "Poista tunnetuista soittolistoista"
 msgid "Delete Playlist File"
 msgstr "Poista soittolistatiedosto"
 
-#: src/ui/music-list.vala:337
-msgid "New playlist is not saved. Do you want to save it?"
-msgstr "Uutta soittolistaa ei ole tallennettu. Haluatko tallentaa sen?"
-
-#: src/ui/music-list.vala:363
-msgid "Save playlist successfully"
-msgstr "Soittolista tallennettu"
-
-#: src/ui/music-list.vala:373
-msgid "Playlist is modified, save it?"
-msgstr "Soittolistaa on muokattu, tallennetaanko se?"
-
-#: src/ui/music-list.vala:527
-msgid "_Create Playlist…"
-msgstr "_Luo soittolista…"
-
-#: src/ui/music-list.vala:530
-msgid "Add to _Known Playlist"
-msgstr "Lisää _tunnettuun soittolistaan"
-
-#: src/ui/music-list.vala:531
-msgid "Add to _Playlist…"
-msgstr "Lisää _soittolistalle…"
-
-#: src/ui/music-list.vala:533 src/ui/music-list.vala:546
-msgid "_Remove from Playlist"
-msgstr "_Poista soittolistalta"
-
-#: src/ui/music-list.vala:533
-msgid "_Remove from Queue"
-msgstr "_Poista jonosta"
-
-#: src/ui/music-list.vala:547
-msgid "Remove File to _Trash"
-msgstr "Siirrä tiedosto _roskakoriin"
-
-#: src/ui/music-list.vala:842
+#: src/ui/music-list.vala:74
 msgid "Add _Files…"
 msgstr "Lisää _tiedostoja…"
 
-#: src/ui/music-list.vala:862
+#: src/ui/music-list.vala:76 src/ui/store-panel.vala:729
+msgid "_New Playlist"
+msgstr "_Uusi soittolista"
+
+#: src/ui/music-list.vala:339
+msgid "New playlist is not saved. Do you want to save it?"
+msgstr "Uutta soittolistaa ei ole tallennettu. Haluatko tallentaa sen?"
+
+#: src/ui/music-list.vala:365
+msgid "Save playlist successfully"
+msgstr "Soittolista tallennettu"
+
+#: src/ui/music-list.vala:375
+msgid "Playlist is modified, save it?"
+msgstr "Soittolistaa on muokattu, tallennetaanko se?"
+
+#: src/ui/music-list.vala:529
+msgid "_Create Playlist…"
+msgstr "_Luo soittolista…"
+
+#: src/ui/music-list.vala:532
+msgid "Add to _Known Playlist"
+msgstr "Lisää _tunnettuun soittolistaan"
+
+#: src/ui/music-list.vala:533
+msgid "Add to _Playlist…"
+msgstr "Lisää _soittolistalle…"
+
+#: src/ui/music-list.vala:535 src/ui/music-list.vala:548
+msgid "_Remove from Playlist"
+msgstr "_Poista soittolistalta"
+
+#: src/ui/music-list.vala:535
+msgid "_Remove from Queue"
+msgstr "_Poista jonosta"
+
+#: src/ui/music-list.vala:549
+msgid "Remove File to _Trash"
+msgstr "Siirrä tiedosto _roskakoriin"
+
+#: src/ui/music-list.vala:864
 msgid "Select All"
 msgstr "Valitse kaikki"
 
-#: src/ui/music-list.vala:879
+#: src/ui/music-list.vala:881
 msgid "Create Playlist…"
 msgstr "Luo soittolista…"
 
-#: src/ui/music-list.vala:885 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:887 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Lisää soittolistalle"
 
-#: src/ui/music-list.vala:892
+#: src/ui/music-list.vala:894
 msgid "Remove from Playlist"
 msgstr "Poista soittolistalta"
 
-#: src/ui/music-list.vala:892
+#: src/ui/music-list.vala:894
 msgid "Remove from Queue"
 msgstr "Poista jonosta"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:422
-#: src/ui/store-panel.vala:428
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:444
+#: src/ui/store-panel.vala:450
 msgid "Play"
 msgstr "Toista"
 
@@ -578,15 +579,15 @@ msgstr "Poista _tunnetuista soittolistoista"
 msgid "_Delete Playlist File…"
 msgstr "_Poista soittolistatiedosto…"
 
-#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:66
+#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:68
 msgid "Search Title"
 msgstr "Etsi nimeä"
 
-#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:64
+#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:66
 msgid "Search Album"
 msgstr "Etsi albumia"
 
-#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:65
+#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:67
 msgid "Search Artist"
 msgstr "Etsi esittäjää"
 
@@ -610,6 +611,7 @@ msgstr "Näytä _musiikkitiedosto"
 msgid "Play Previous"
 msgstr "Toista edellinen"
 
+#. media-playback-pause-symbolic
 #: src/ui/play-bar.vala:86
 msgid "Play/Pause"
 msgstr "Toista/keskeytä"
@@ -630,6 +632,7 @@ msgstr "Sekoita soittolista"
 msgid "Repeat Single Track"
 msgstr "Toista yksi kappale uudelleen"
 
+#. PlaybackMode.NORMAL
 #: src/ui/play-bar.vala:162
 msgid "Normal Playback"
 msgstr "Normaali toisto"
@@ -638,7 +641,7 @@ msgstr "Normaali toisto"
 msgid "Playing"
 msgstr "Toistetaan"
 
-#: src/ui/play-panel.vala:269
+#: src/ui/play-panel.vala:271
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -646,8 +649,8 @@ msgstr ""
 "Vedä ja pudota musiikkitiedostot tähän\n"
 "tai vaihda musiikin sijaintia: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:639
-#: src/ui/store-panel.vala:784
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:699
+#: src/ui/store-panel.vala:844
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Soittolistaa %s ei löytynyt"
@@ -676,19 +679,19 @@ msgstr "Soittolistat"
 msgid "_Playlists"
 msgstr "_Soittolistat"
 
-#: src/ui/store-panel.vala:649
+#: src/ui/store-panel.vala:127
+msgid "_Multiple Select"
+msgstr "_Monivalinta"
+
+#: src/ui/store-panel.vala:709
 msgid "Main _Library"
 msgstr "Pää_kirjasto"
 
-#: src/ui/store-panel.vala:669
-msgid "_New Playlist"
-msgstr "_Uusi soittolista"
-
-#: src/ui/store-panel.vala:670
+#: src/ui/store-panel.vala:730
 msgid "_Open Playlist File…"
 msgstr "_Avaa soittolistatiedosto…"
 
-#: src/ui/store-panel.vala:671
+#: src/ui/store-panel.vala:731
 msgid "_Manage Known Playlists…"
 msgstr "_Hallitse tunnettuja soittolistoja…"
 
@@ -696,12 +699,13 @@ msgstr "_Hallitse tunnettuja soittolistoja…"
 msgid "Copy"
 msgstr "Kopioi"
 
+#. Translators: Current volume percent: 0~100%
 #: src/ui/volume-button.vala:32
 #, c-format
 msgid "Volume %d%%"
 msgstr "Äänenvoimakkuus %d% %"
 
-#: src/ui/window.vala:139
+#: src/ui/window.vala:146
 msgid "Show"
 msgstr "Näytä"
 

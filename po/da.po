@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
-"Report-Msgid-Bugs-To: https://gitea.wired-mind.ru/ijin82/Gapless_ne/issues\n"
-"POT-Creation-Date: 2026-11-27 22:50+0200\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 00:40+0200\n"
 "PO-Revision-Date: 2025-02-18 15:06+0100\n"
 "Last-Translator: Alan Mortensen <alanmortensen.am@gmail.com>\n"
 "Language-Team: Danish <dansk@dansk-gruppen.dk>\n"
@@ -34,7 +34,7 @@ msgstr "Afspil din musik på en elegant måde"
 msgid "music;sound;player;media;audio;playlist;"
 msgstr "musik;lyd;afspiller;medie;afspilningsliste;playliste;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:285 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:286 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -213,8 +213,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr "Gem liste"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:858
-#: src/ui/store-panel.vala:406
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:860
+#: src/ui/store-panel.vala:428
 msgid "Back"
 msgstr "Tilbage"
 
@@ -238,7 +238,7 @@ msgstr "Gittervisning for afspilningslister"
 msgid "Single click to activate item"
 msgstr "Enkeltklik for at aktivere element"
 
-#: src/gtk/preferences.ui:56 src/application.vala:579
+#: src/gtk/preferences.ui:56 src/application.vala:590
 msgid "Keep playing after window closed"
 msgstr "Fortsæt med at afspille, efter vinduet er lukket"
 
@@ -322,43 +322,39 @@ msgstr "_Mørk"
 msgid "_Reload Library"
 msgstr "_Genindlæs bibliotek"
 
-#: src/gtk/store-panel.ui:94
-msgid "_Multiple Select"
-msgstr "_Flere valg"
-
-#: src/gtk/store-panel.ui:98
+#: src/gtk/store-panel.ui:97
 msgid "_Save List"
 msgstr "G_em liste"
 
-#: src/gtk/store-panel.ui:104
+#: src/gtk/store-panel.ui:103
 msgid "_Preferences"
 msgstr "_Indstillinger"
 
-#: src/gtk/store-panel.ui:108
+#: src/gtk/store-panel.ui:107
 msgid "_Keyboard Shortcuts"
 msgstr "_Tastaturgenveje"
 
-#: src/gtk/store-panel.ui:112
+#: src/gtk/store-panel.ui:111
 msgid "_About"
 msgstr "_Om"
 
-#: src/gtk/store-panel.ui:121 src/ui/preferences.vala:66
+#: src/gtk/store-panel.ui:120 src/ui/preferences.vala:66
 msgid "Album"
 msgstr "Album"
 
-#: src/gtk/store-panel.ui:126
+#: src/gtk/store-panel.ui:125
 msgid "Artist"
 msgstr "Kunstner"
 
-#: src/gtk/store-panel.ui:131
+#: src/gtk/store-panel.ui:130
 msgid "Artist/Album"
 msgstr "Kunstner/Album"
 
-#: src/gtk/store-panel.ui:136
+#: src/gtk/store-panel.ui:135
 msgid "Title"
 msgstr "Titel"
 
-#: src/gtk/store-panel.ui:141
+#: src/gtk/store-panel.ui:140
 msgid "Recent"
 msgstr "Seneste"
 
@@ -391,47 +387,48 @@ msgstr "Spilleliste slettet"
 msgid "Removed from known playlists"
 msgstr "Fjernet fra kendte spillelister"
 
-#: src/application.vala:378 src/application.vala:684
+#: src/application.vala:379 src/application.vala:695
 msgid "Save playlist failed"
 msgstr "Afspilningsliste kunne ikke gemmes"
 
-#: src/application.vala:442
+#: src/application.vala:446
 msgid "Playlist file not found"
 msgstr "Spillelistefil ikke fundet"
 
-#: src/application.vala:507
+#: src/application.vala:513
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "Åbnede %u spillelister (%u nummer)"
 msgstr[1] "Åbnede %u spillelister (%u numre)"
 
-#: src/application.vala:625
+#: src/application.vala:636
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Afspilningslistefilen \"%s\" findes allerede. Vil du overskrive den?"
 
-#: src/application.vala:638
+#: src/application.vala:649
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Oprettede spillelisten \"%s\""
 
-#: src/application.vala:676
+#: src/application.vala:687
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "Tilføjede %u nummer til \"%s\""
 msgstr[1] "Tilføjede %u numre til \"%s\""
 
-#: src/application.vala:680
+#: src/application.vala:691
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Allerede i \"%s\""
 
-#: src/application.vala:835
+#: src/application.vala:846
 msgid "Keep playing"
 msgstr "Fortsæt med at afspille"
 
+#. Translators: Replace "translator-credits" with your names, one name per line
 #: src/ui/dialogs.vala:56
 msgid "translator-credits"
 msgstr ""
@@ -507,68 +504,72 @@ msgstr "Fjern fra kendte spillelister"
 msgid "Delete Playlist File"
 msgstr "Slet spillelistefil"
 
-#: src/ui/music-list.vala:337
-msgid "New playlist is not saved. Do you want to save it?"
-msgstr "Den nye afspilningsliste er ikke gemt. Vil du gemme den?"
-
-#: src/ui/music-list.vala:363
-msgid "Save playlist successfully"
-msgstr "Afspilningsliste blev gemt"
-
-#: src/ui/music-list.vala:373
-msgid "Playlist is modified, save it?"
-msgstr "Vil du gemme den ændrede afspilningsliste?"
-
-#: src/ui/music-list.vala:527
-msgid "_Create Playlist…"
-msgstr "_Opret spilleliste…"
-
-#: src/ui/music-list.vala:530
-msgid "Add to _Known Playlist"
-msgstr "Føj til _kendt spilleliste"
-
-#: src/ui/music-list.vala:531
-msgid "Add to _Playlist…"
-msgstr "F_øj til afspilningsliste …"
-
-#: src/ui/music-list.vala:533 src/ui/music-list.vala:546
-msgid "_Remove from Playlist"
-msgstr "_Fjern fra spilleliste"
-
-#: src/ui/music-list.vala:533
-msgid "_Remove from Queue"
-msgstr "_Fjern fra kø"
-
-#: src/ui/music-list.vala:547
-msgid "Remove File to _Trash"
-msgstr "Flyt fil til _papirkurven"
-
-#: src/ui/music-list.vala:842
+#: src/ui/music-list.vala:74
 msgid "Add _Files…"
 msgstr "Tilføj _filer…"
 
-#: src/ui/music-list.vala:862
+#: src/ui/music-list.vala:76 src/ui/store-panel.vala:729
+msgid "_New Playlist"
+msgstr "_Ny afspilningsliste"
+
+#: src/ui/music-list.vala:339
+msgid "New playlist is not saved. Do you want to save it?"
+msgstr "Den nye afspilningsliste er ikke gemt. Vil du gemme den?"
+
+#: src/ui/music-list.vala:365
+msgid "Save playlist successfully"
+msgstr "Afspilningsliste blev gemt"
+
+#: src/ui/music-list.vala:375
+msgid "Playlist is modified, save it?"
+msgstr "Vil du gemme den ændrede afspilningsliste?"
+
+#: src/ui/music-list.vala:529
+msgid "_Create Playlist…"
+msgstr "_Opret spilleliste…"
+
+#: src/ui/music-list.vala:532
+msgid "Add to _Known Playlist"
+msgstr "Føj til _kendt spilleliste"
+
+#: src/ui/music-list.vala:533
+msgid "Add to _Playlist…"
+msgstr "F_øj til afspilningsliste …"
+
+#: src/ui/music-list.vala:535 src/ui/music-list.vala:548
+msgid "_Remove from Playlist"
+msgstr "_Fjern fra spilleliste"
+
+#: src/ui/music-list.vala:535
+msgid "_Remove from Queue"
+msgstr "_Fjern fra kø"
+
+#: src/ui/music-list.vala:549
+msgid "Remove File to _Trash"
+msgstr "Flyt fil til _papirkurven"
+
+#: src/ui/music-list.vala:864
 msgid "Select All"
 msgstr "Markér alt"
 
-#: src/ui/music-list.vala:879
+#: src/ui/music-list.vala:881
 msgid "Create Playlist…"
 msgstr "Opret spilleliste…"
 
-#: src/ui/music-list.vala:885 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:887 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Føj til afspilningsliste"
 
-#: src/ui/music-list.vala:892
+#: src/ui/music-list.vala:894
 msgid "Remove from Playlist"
 msgstr "Fjern fra spilleliste"
 
-#: src/ui/music-list.vala:892
+#: src/ui/music-list.vala:894
 msgid "Remove from Queue"
 msgstr "Fjern fra kø"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:422
-#: src/ui/store-panel.vala:428
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:444
+#: src/ui/store-panel.vala:450
 msgid "Play"
 msgstr "Afspil"
 
@@ -584,15 +585,15 @@ msgstr "Fjern fra _kendte spillelister"
 msgid "_Delete Playlist File…"
 msgstr "_Slet spillelistefil…"
 
-#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:66
+#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:68
 msgid "Search Title"
 msgstr "Søg efter titel"
 
-#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:64
+#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:66
 msgid "Search Album"
 msgstr "Søg efter album"
 
-#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:65
+#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:67
 msgid "Search Artist"
 msgstr "Søg efter kunstner"
 
@@ -616,6 +617,7 @@ msgstr "Vis musikfil"
 msgid "Play Previous"
 msgstr "Afspil forrige"
 
+#. media-playback-pause-symbolic
 #: src/ui/play-bar.vala:86
 msgid "Play/Pause"
 msgstr "Afspil/pause"
@@ -636,6 +638,7 @@ msgstr "Bland afspilningsliste"
 msgid "Repeat Single Track"
 msgstr "Gentag enkelt spor"
 
+#. PlaybackMode.NORMAL
 #: src/ui/play-bar.vala:162
 msgid "Normal Playback"
 msgstr "Normal afspilning"
@@ -644,7 +647,7 @@ msgstr "Normal afspilning"
 msgid "Playing"
 msgstr "Afspiller"
 
-#: src/ui/play-panel.vala:269
+#: src/ui/play-panel.vala:271
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -652,8 +655,8 @@ msgstr ""
 "Træk og slip musikfiler her,\n"
 "eller ændr musikplacering: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:639
-#: src/ui/store-panel.vala:784
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:699
+#: src/ui/store-panel.vala:844
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Fandt ingen afspilningsliste i %s"
@@ -682,19 +685,19 @@ msgstr "Afspilningslister"
 msgid "_Playlists"
 msgstr "_Spillelister"
 
-#: src/ui/store-panel.vala:649
+#: src/ui/store-panel.vala:127
+msgid "_Multiple Select"
+msgstr "_Flere valg"
+
+#: src/ui/store-panel.vala:709
 msgid "Main _Library"
 msgstr "Hoved_bibliotek"
 
-#: src/ui/store-panel.vala:669
-msgid "_New Playlist"
-msgstr "_Ny afspilningsliste"
-
-#: src/ui/store-panel.vala:670
+#: src/ui/store-panel.vala:730
 msgid "_Open Playlist File…"
 msgstr "_Åbn spillelistefil…"
 
-#: src/ui/store-panel.vala:671
+#: src/ui/store-panel.vala:731
 msgid "_Manage Known Playlists…"
 msgstr "_Administrer kendte spillelister…"
 
@@ -702,12 +705,13 @@ msgstr "_Administrer kendte spillelister…"
 msgid "Copy"
 msgstr "Kopiér"
 
+#. Translators: Current volume percent: 0~100%
 #: src/ui/volume-button.vala:32
 #, c-format
 msgid "Volume %d%%"
 msgstr "Lydstyrke %d %%"
 
-#: src/ui/window.vala:139
+#: src/ui/window.vala:146
 msgid "Show"
 msgstr "Vis"
 

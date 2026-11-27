@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: https://gitea.wired-mind.ru/ijin82/Gapless_ne/issues\n"
-"POT-Creation-Date: 2026-11-27 22:50+0200\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 00:40+0200\n"
 "PO-Revision-Date: 2024-10-30 18:08+0100\n"
 "Last-Translator: Nathan Follens <nfollens@gnome.org>\n"
 "Language-Team: GNOME-NL https://matrix.to/#/#nl:gnome.org\n"
@@ -36,7 +36,7 @@ msgstr ""
 "music;sound;player;media;audio;playlist;muziek;geluid;speler;muziekspeler;"
 "speellijst;afspeellijst;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:285 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:286 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -217,8 +217,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr "Lijst opslaan"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:858
-#: src/ui/store-panel.vala:406
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:860
+#: src/ui/store-panel.vala:428
 msgid "Back"
 msgstr "Terug"
 
@@ -242,7 +242,7 @@ msgstr "Rasterweergave voor afspeellijsten"
 msgid "Single click to activate item"
 msgstr "Eén keer klikken om item te activeren"
 
-#: src/gtk/preferences.ui:56 src/application.vala:579
+#: src/gtk/preferences.ui:56 src/application.vala:590
 msgid "Keep playing after window closed"
 msgstr "Doorgaan met afspelen wanneer het venster gesloten is"
 
@@ -326,43 +326,39 @@ msgstr "_Donker"
 msgid "_Reload Library"
 msgstr "Bibliotheek he_rladen"
 
-#: src/gtk/store-panel.ui:94
-msgid "_Multiple Select"
-msgstr "_Meervoudige selectie"
-
-#: src/gtk/store-panel.ui:98
+#: src/gtk/store-panel.ui:97
 msgid "_Save List"
 msgstr "Lijst op_slaan"
 
-#: src/gtk/store-panel.ui:104
+#: src/gtk/store-panel.ui:103
 msgid "_Preferences"
 msgstr "_Voorkeuren"
 
-#: src/gtk/store-panel.ui:108
+#: src/gtk/store-panel.ui:107
 msgid "_Keyboard Shortcuts"
 msgstr "Snel_toetsen"
 
-#: src/gtk/store-panel.ui:112
+#: src/gtk/store-panel.ui:111
 msgid "_About"
 msgstr "_Over"
 
-#: src/gtk/store-panel.ui:121 src/ui/preferences.vala:66
+#: src/gtk/store-panel.ui:120 src/ui/preferences.vala:66
 msgid "Album"
 msgstr "Album"
 
-#: src/gtk/store-panel.ui:126
+#: src/gtk/store-panel.ui:125
 msgid "Artist"
 msgstr "Artiest"
 
-#: src/gtk/store-panel.ui:131
+#: src/gtk/store-panel.ui:130
 msgid "Artist/Album"
 msgstr "Artiest/album"
 
-#: src/gtk/store-panel.ui:136
+#: src/gtk/store-panel.ui:135
 msgid "Title"
 msgstr "Titel"
 
-#: src/gtk/store-panel.ui:141
+#: src/gtk/store-panel.ui:140
 msgid "Recent"
 msgstr "Recent"
 
@@ -395,47 +391,48 @@ msgstr "Afspeellijst verwijderd"
 msgid "Removed from known playlists"
 msgstr "Verwijderd uit bekende afspeellijsten"
 
-#: src/application.vala:378 src/application.vala:684
+#: src/application.vala:379 src/application.vala:695
 msgid "Save playlist failed"
 msgstr "Opslaan van afspeellijst mislukt"
 
-#: src/application.vala:442
+#: src/application.vala:446
 msgid "Playlist file not found"
 msgstr "Afspeellijstbestand niet gevonden"
 
-#: src/application.vala:507
+#: src/application.vala:513
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u afspeellijsten geopend (%u nummer)"
 msgstr[1] "%u afspeellijsten geopend (%u nummers)"
 
-#: src/application.vala:625
+#: src/application.vala:636
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Afspeellijstbestand ‘%s’ bestaat al. Overschrijven?"
 
-#: src/application.vala:638
+#: src/application.vala:649
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Afspeellijst “%s” aangemaakt"
 
-#: src/application.vala:676
+#: src/application.vala:687
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "%u nummer toegevoegd aan “%s”"
 msgstr[1] "%u nummers toegevoegd aan “%s”"
 
-#: src/application.vala:680
+#: src/application.vala:691
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Al aanwezig in “%s”"
 
-#: src/application.vala:835
+#: src/application.vala:846
 msgid "Keep playing"
 msgstr "Blijven afspelen"
 
+#. Translators: Replace "translator-credits" with your names, one name per line
 #: src/ui/dialogs.vala:56
 msgid "translator-credits"
 msgstr ""
@@ -509,68 +506,72 @@ msgstr "Verwijderen uit bekende afspeellijsten"
 msgid "Delete Playlist File"
 msgstr "Afspeellijstbestand verwijderen"
 
-#: src/ui/music-list.vala:337
-msgid "New playlist is not saved. Do you want to save it?"
-msgstr "De nieuwe afspeellijst is niet opgeslagen. Wilt u deze opslaan?"
-
-#: src/ui/music-list.vala:363
-msgid "Save playlist successfully"
-msgstr "Afspeellijst opgeslagen"
-
-#: src/ui/music-list.vala:373
-msgid "Playlist is modified, save it?"
-msgstr "De afspeellijst is bewerkt, wilt u deze opslaan?"
-
-#: src/ui/music-list.vala:527
-msgid "_Create Playlist…"
-msgstr "Afspeellijst _aanmaken…"
-
-#: src/ui/music-list.vala:530
-msgid "Add to _Known Playlist"
-msgstr "Toevoegen aan _bekende afspeellijst"
-
-#: src/ui/music-list.vala:531
-msgid "Add to _Playlist…"
-msgstr "Toevoegen aan afs_peellijst…"
-
-#: src/ui/music-list.vala:533 src/ui/music-list.vala:546
-msgid "_Remove from Playlist"
-msgstr "_Verwijderen uit afspeellijst"
-
-#: src/ui/music-list.vala:533
-msgid "_Remove from Queue"
-msgstr "_Verwijderen uit wachtrij"
-
-#: src/ui/music-list.vala:547
-msgid "Remove File to _Trash"
-msgstr "Bestand naar _prullenbak verplaatsen"
-
-#: src/ui/music-list.vala:842
+#: src/ui/music-list.vala:74
 msgid "Add _Files…"
 msgstr "_Bestanden toevoegen…"
 
-#: src/ui/music-list.vala:862
+#: src/ui/music-list.vala:76 src/ui/store-panel.vala:729
+msgid "_New Playlist"
+msgstr "_Nieuwe afspeellijst"
+
+#: src/ui/music-list.vala:339
+msgid "New playlist is not saved. Do you want to save it?"
+msgstr "De nieuwe afspeellijst is niet opgeslagen. Wilt u deze opslaan?"
+
+#: src/ui/music-list.vala:365
+msgid "Save playlist successfully"
+msgstr "Afspeellijst opgeslagen"
+
+#: src/ui/music-list.vala:375
+msgid "Playlist is modified, save it?"
+msgstr "De afspeellijst is bewerkt, wilt u deze opslaan?"
+
+#: src/ui/music-list.vala:529
+msgid "_Create Playlist…"
+msgstr "Afspeellijst _aanmaken…"
+
+#: src/ui/music-list.vala:532
+msgid "Add to _Known Playlist"
+msgstr "Toevoegen aan _bekende afspeellijst"
+
+#: src/ui/music-list.vala:533
+msgid "Add to _Playlist…"
+msgstr "Toevoegen aan afs_peellijst…"
+
+#: src/ui/music-list.vala:535 src/ui/music-list.vala:548
+msgid "_Remove from Playlist"
+msgstr "_Verwijderen uit afspeellijst"
+
+#: src/ui/music-list.vala:535
+msgid "_Remove from Queue"
+msgstr "_Verwijderen uit wachtrij"
+
+#: src/ui/music-list.vala:549
+msgid "Remove File to _Trash"
+msgstr "Bestand naar _prullenbak verplaatsen"
+
+#: src/ui/music-list.vala:864
 msgid "Select All"
 msgstr "Alles selecteren"
 
-#: src/ui/music-list.vala:879
+#: src/ui/music-list.vala:881
 msgid "Create Playlist…"
 msgstr "Afspeellijst aanmaken…"
 
-#: src/ui/music-list.vala:885 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:887 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Toevoegen aan afspeellijst"
 
-#: src/ui/music-list.vala:892
+#: src/ui/music-list.vala:894
 msgid "Remove from Playlist"
 msgstr "Verwijderen uit afspeellijst"
 
-#: src/ui/music-list.vala:892
+#: src/ui/music-list.vala:894
 msgid "Remove from Queue"
 msgstr "Verwijderen uit wachtrij"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:422
-#: src/ui/store-panel.vala:428
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:444
+#: src/ui/store-panel.vala:450
 msgid "Play"
 msgstr "Afspelen"
 
@@ -586,15 +587,15 @@ msgstr "Verwijderen uit _bekende afspeellijsten"
 msgid "_Delete Playlist File…"
 msgstr "Afspeellijstbestand _verwijderen…"
 
-#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:66
+#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:68
 msgid "Search Title"
 msgstr "Titel zoeken"
 
-#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:64
+#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:66
 msgid "Search Album"
 msgstr "Album zoeken"
 
-#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:65
+#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:67
 msgid "Search Artist"
 msgstr "Artiest zoeken"
 
@@ -618,6 +619,7 @@ msgstr "Muziek_bestand tonen"
 msgid "Play Previous"
 msgstr "Vorig nummer afspelen"
 
+#. media-playback-pause-symbolic
 #: src/ui/play-bar.vala:86
 msgid "Play/Pause"
 msgstr "Afspelen/pauzeren"
@@ -638,6 +640,7 @@ msgstr "Willekeurige volgorde"
 msgid "Repeat Single Track"
 msgstr "Eén nummer herhalen"
 
+#. PlaybackMode.NORMAL
 #: src/ui/play-bar.vala:162
 msgid "Normal Playback"
 msgstr "Normaal afspelen"
@@ -646,7 +649,7 @@ msgstr "Normaal afspelen"
 msgid "Playing"
 msgstr "U luistert naar"
 
-#: src/ui/play-panel.vala:269
+#: src/ui/play-panel.vala:271
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -654,8 +657,8 @@ msgstr ""
 "Sleep bestanden hierheen\n"
 "of wijzig de muzieklocatie: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:639
-#: src/ui/store-panel.vala:784
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:699
+#: src/ui/store-panel.vala:844
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Geen afspeellijst gevonden in %s"
@@ -684,19 +687,19 @@ msgstr "Afspeellijsten"
 msgid "_Playlists"
 msgstr "_Afspeellijsten"
 
-#: src/ui/store-panel.vala:649
+#: src/ui/store-panel.vala:127
+msgid "_Multiple Select"
+msgstr "_Meervoudige selectie"
+
+#: src/ui/store-panel.vala:709
 msgid "Main _Library"
 msgstr "Hoofd_bibliotheek"
 
-#: src/ui/store-panel.vala:669
-msgid "_New Playlist"
-msgstr "_Nieuwe afspeellijst"
-
-#: src/ui/store-panel.vala:670
+#: src/ui/store-panel.vala:730
 msgid "_Open Playlist File…"
 msgstr "Afspeellijstbestand _openen…"
 
-#: src/ui/store-panel.vala:671
+#: src/ui/store-panel.vala:731
 msgid "_Manage Known Playlists…"
 msgstr "Bekende afspeellijsten _beheren…"
 
@@ -704,12 +707,13 @@ msgstr "Bekende afspeellijsten _beheren…"
 msgid "Copy"
 msgstr "Kopiëren"
 
+#. Translators: Current volume percent: 0~100%
 #: src/ui/volume-button.vala:32
 #, c-format
 msgid "Volume %d%%"
 msgstr "Volume %d%%"
 
-#: src/ui/window.vala:139
+#: src/ui/window.vala:146
 msgid "Show"
 msgstr "Tonen"
 

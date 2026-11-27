@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
-"Report-Msgid-Bugs-To: https://gitea.wired-mind.ru/ijin82/Gapless_ne/issues\n"
-"POT-Creation-Date: 2026-11-27 22:50+0200\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 00:40+0200\n"
 "PO-Revision-Date: 2023-08-18 18:04+0000\n"
 "Last-Translator: Asier Sarasua Garmendia <asiersarasua@ni.eus>\n"
 "Language-Team: Basque <librezale@librezale.eus>\n"
@@ -34,7 +34,7 @@ msgid "music;sound;player;media;audio;playlist;"
 msgstr ""
 "musika;soinua;erreproduzigailua;multimedia;audioa;erreprodukzio-zerrenda;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:285 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:286 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -208,8 +208,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr ""
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:858
-#: src/ui/store-panel.vala:406
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:860
+#: src/ui/store-panel.vala:428
 msgid "Back"
 msgstr "Atzera"
 
@@ -233,7 +233,7 @@ msgstr "Sareta-ikuspegia erreprodukzio-zerrendetarako"
 msgid "Single click to activate item"
 msgstr ""
 
-#: src/gtk/preferences.ui:56 src/application.vala:579
+#: src/gtk/preferences.ui:56 src/application.vala:590
 msgid "Keep playing after window closed"
 msgstr "Jarraitu erreproduzitzen leihoa itxi ondoren"
 
@@ -317,43 +317,39 @@ msgstr ""
 msgid "_Reload Library"
 msgstr "Birkargatu _liburutegia"
 
-#: src/gtk/store-panel.ui:94
-msgid "_Multiple Select"
-msgstr "Hautapen _anizkoitza"
-
-#: src/gtk/store-panel.ui:98
+#: src/gtk/store-panel.ui:97
 msgid "_Save List"
 msgstr ""
 
-#: src/gtk/store-panel.ui:104
+#: src/gtk/store-panel.ui:103
 msgid "_Preferences"
 msgstr "_Hobespenak"
 
-#: src/gtk/store-panel.ui:108
+#: src/gtk/store-panel.ui:107
 msgid "_Keyboard Shortcuts"
 msgstr "Las_ter-teklak"
 
-#: src/gtk/store-panel.ui:112
+#: src/gtk/store-panel.ui:111
 msgid "_About"
 msgstr "Honi _buruz"
 
-#: src/gtk/store-panel.ui:121 src/ui/preferences.vala:66
+#: src/gtk/store-panel.ui:120 src/ui/preferences.vala:66
 msgid "Album"
 msgstr "Albuma"
 
-#: src/gtk/store-panel.ui:126
+#: src/gtk/store-panel.ui:125
 msgid "Artist"
 msgstr "Artista"
 
-#: src/gtk/store-panel.ui:131
+#: src/gtk/store-panel.ui:130
 msgid "Artist/Album"
 msgstr "Artista/Albuma"
 
-#: src/gtk/store-panel.ui:136
+#: src/gtk/store-panel.ui:135
 msgid "Title"
 msgstr "Titulua"
 
-#: src/gtk/store-panel.ui:141
+#: src/gtk/store-panel.ui:140
 msgid "Recent"
 msgstr "Azken aldikoa"
 
@@ -387,49 +383,50 @@ msgstr "Erreprodukzio-zerrenda ezabatuta"
 msgid "Removed from known playlists"
 msgstr "Zerrenda ezagunetatik kenduta"
 
-#: src/application.vala:378 src/application.vala:684
+#: src/application.vala:379 src/application.vala:695
 #, fuzzy
 msgid "Save playlist failed"
 msgstr "Erreprodukzio-zerrendaren ikuspegi trinkoa"
 
-#: src/application.vala:442
+#: src/application.vala:446
 msgid "Playlist file not found"
 msgstr "Ez da erreprodukzio-zerrendaren fitxategia aurkitu"
 
-#: src/application.vala:507
+#: src/application.vala:513
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u zerrenda irekita (pista %u)"
 msgstr[1] "%u zerrenda irekita (%u pista)"
 
-#: src/application.vala:625
+#: src/application.vala:636
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr ""
 "\"%s\" erreprodukzio-zerrendaren fitxategia badago lehendik. Gainidatzi?"
 
-#: src/application.vala:638
+#: src/application.vala:649
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "\"%s\" zerrenda sortuta"
 
-#: src/application.vala:676
+#: src/application.vala:687
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "Pista %u gehituta \"%s\" zerrendara"
 msgstr[1] "%u pista gehituta \"%s\" zerrendara"
 
-#: src/application.vala:680
+#: src/application.vala:691
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Dagoeneko \"%s\" zerrendan dago"
 
-#: src/application.vala:835
+#: src/application.vala:846
 msgid "Keep playing"
 msgstr "Jarraitu erreproduzitzen"
 
+#. Translators: Replace "translator-credits" with your names, one name per line
 #: src/ui/dialogs.vala:56
 msgid "translator-credits"
 msgstr "translator-credits"
@@ -502,69 +499,73 @@ msgstr "Kendu zerrenda ezagunetatik"
 msgid "Delete Playlist File"
 msgstr "Ezabatu zerrenda-fitxategia"
 
-#: src/ui/music-list.vala:337
-msgid "New playlist is not saved. Do you want to save it?"
-msgstr "Erreprodukzio-zerrenda berria ez dago gordeta. Gorde nahi duzu?"
-
-#: src/ui/music-list.vala:363
-msgid "Save playlist successfully"
-msgstr ""
-
-#: src/ui/music-list.vala:373
-msgid "Playlist is modified, save it?"
-msgstr ""
-
-#: src/ui/music-list.vala:527
-msgid "_Create Playlist…"
-msgstr "_Sortu zerrenda…"
-
-#: src/ui/music-list.vala:530
-msgid "Add to _Known Playlist"
-msgstr "Gehitu zerrenda _ezagunera"
-
-#: src/ui/music-list.vala:531
-msgid "Add to _Playlist…"
-msgstr ""
-
-#: src/ui/music-list.vala:533 src/ui/music-list.vala:546
-msgid "_Remove from Playlist"
-msgstr "_Kendu zerrendatik"
-
-#: src/ui/music-list.vala:533
-msgid "_Remove from Queue"
-msgstr "_Kendu ilaratik"
-
-#: src/ui/music-list.vala:547
-msgid "Remove File to _Trash"
-msgstr "Bota fitxategia _zakarrontzira"
-
-#: src/ui/music-list.vala:842
+#: src/ui/music-list.vala:74
 msgid "Add _Files…"
 msgstr "Gehitu _fitxategiak…"
 
-#: src/ui/music-list.vala:862
+#: src/ui/music-list.vala:76 src/ui/store-panel.vala:729
+msgid "_New Playlist"
+msgstr "Erreprodukzio-zerrenda _berria"
+
+#: src/ui/music-list.vala:339
+msgid "New playlist is not saved. Do you want to save it?"
+msgstr "Erreprodukzio-zerrenda berria ez dago gordeta. Gorde nahi duzu?"
+
+#: src/ui/music-list.vala:365
+msgid "Save playlist successfully"
+msgstr ""
+
+#: src/ui/music-list.vala:375
+msgid "Playlist is modified, save it?"
+msgstr ""
+
+#: src/ui/music-list.vala:529
+msgid "_Create Playlist…"
+msgstr "_Sortu zerrenda…"
+
+#: src/ui/music-list.vala:532
+msgid "Add to _Known Playlist"
+msgstr "Gehitu zerrenda _ezagunera"
+
+#: src/ui/music-list.vala:533
+msgid "Add to _Playlist…"
+msgstr ""
+
+#: src/ui/music-list.vala:535 src/ui/music-list.vala:548
+msgid "_Remove from Playlist"
+msgstr "_Kendu zerrendatik"
+
+#: src/ui/music-list.vala:535
+msgid "_Remove from Queue"
+msgstr "_Kendu ilaratik"
+
+#: src/ui/music-list.vala:549
+msgid "Remove File to _Trash"
+msgstr "Bota fitxategia _zakarrontzira"
+
+#: src/ui/music-list.vala:864
 msgid "Select All"
 msgstr ""
 
-#: src/ui/music-list.vala:879
+#: src/ui/music-list.vala:881
 msgid "Create Playlist…"
 msgstr "Sortu zerrenda…"
 
-#: src/ui/music-list.vala:885 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:887 src/ui/playlist-dialog.vala:19
 #, fuzzy
 msgid "Add to Playlist"
 msgstr "Erreprodukzio-zerrenda"
 
-#: src/ui/music-list.vala:892
+#: src/ui/music-list.vala:894
 msgid "Remove from Playlist"
 msgstr "Kendu zerrendatik"
 
-#: src/ui/music-list.vala:892
+#: src/ui/music-list.vala:894
 msgid "Remove from Queue"
 msgstr "Kendu ilaratik"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:422
-#: src/ui/store-panel.vala:428
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:444
+#: src/ui/store-panel.vala:450
 msgid "Play"
 msgstr "Erreproduzitu"
 
@@ -581,15 +582,15 @@ msgstr "Kendu zerrenda _ezagunetatik"
 msgid "_Delete Playlist File…"
 msgstr "_Ezabatu zerrenda-fitxategia…"
 
-#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:66
+#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:68
 msgid "Search Title"
 msgstr "Bilatu titulua"
 
-#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:64
+#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:66
 msgid "Search Album"
 msgstr "Bilatu albuma"
 
-#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:65
+#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:67
 msgid "Search Artist"
 msgstr "Bilatu artista"
 
@@ -615,6 +616,7 @@ msgstr "_Erakutsi musika-fitxategia"
 msgid "Play Previous"
 msgstr "Erreproduzitu aurrekoa"
 
+#. media-playback-pause-symbolic
 #: src/ui/play-bar.vala:86
 msgid "Play/Pause"
 msgstr "Erreproduzitu/pausarazi"
@@ -635,6 +637,7 @@ msgstr "Ausazko erreprodukzioa"
 msgid "Repeat Single Track"
 msgstr "Errepikatu pista bakarra"
 
+#. PlaybackMode.NORMAL
 #: src/ui/play-bar.vala:162
 msgid "Normal Playback"
 msgstr "Erreprodukzio arrunta"
@@ -643,7 +646,7 @@ msgstr "Erreprodukzio arrunta"
 msgid "Playing"
 msgstr "Erreproduzitzen"
 
-#: src/ui/play-panel.vala:269
+#: src/ui/play-panel.vala:271
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -651,8 +654,8 @@ msgstr ""
 "Arrastatu eta jaregin musika-fitxategiak hemen,\n"
 "edo aldatu musikaren kokalekua: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:639
-#: src/ui/store-panel.vala:784
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:699
+#: src/ui/store-panel.vala:844
 #, c-format
 msgid "No playlist found in %s"
 msgstr ""
@@ -681,19 +684,19 @@ msgstr "Erreprodukzio-zerrendak"
 msgid "_Playlists"
 msgstr "_Zerrendak"
 
-#: src/ui/store-panel.vala:649
+#: src/ui/store-panel.vala:127
+msgid "_Multiple Select"
+msgstr "Hautapen _anizkoitza"
+
+#: src/ui/store-panel.vala:709
 msgid "Main _Library"
 msgstr "_Liburutegi nagusia"
 
-#: src/ui/store-panel.vala:669
-msgid "_New Playlist"
-msgstr "Erreprodukzio-zerrenda _berria"
-
-#: src/ui/store-panel.vala:670
+#: src/ui/store-panel.vala:730
 msgid "_Open Playlist File…"
 msgstr "_Ireki zerrenda-fitxategia…"
 
-#: src/ui/store-panel.vala:671
+#: src/ui/store-panel.vala:731
 msgid "_Manage Known Playlists…"
 msgstr "_Kudeatu zerrenda ezagunak…"
 
@@ -701,12 +704,13 @@ msgstr "_Kudeatu zerrenda ezagunak…"
 msgid "Copy"
 msgstr ""
 
+#. Translators: Current volume percent: 0~100%
 #: src/ui/volume-button.vala:32
 #, fuzzy, c-format
 msgid "Volume %d%%"
 msgstr "%d. bolumena"
 
-#: src/ui/window.vala:139
+#: src/ui/window.vala:146
 msgid "Show"
 msgstr ""
 

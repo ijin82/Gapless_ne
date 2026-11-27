@@ -31,7 +31,8 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 8** — Smart Multi-File Open, Canonical URI Dedup & Duplicate Name Disambiguation (+ unit tests)
 - [x] **Iteration 9** — 4-State Playback Modes (Normal, Repeat Playlist, Non-Repeating Shuffle, Repeat One) & Sort Menu Cleanup (+ unit tests)
 - [x] **Iteration 10** — Menu Cleanup, Unsaved `NEW PLAYLIST` Workflow & Right-Click `Add Files` (+ unit tests)
-- [x] **Iteration 11 (`5.0.0-ne`)** — Remove Artists & Albums Modes and Streamline Library Models
+- [x] **Iteration 11 (`5.0.0`)** — Remove Artists & Albums Modes, UI/Icon Polish & Symlink-Safe Playlists (+ unit tests)
+- [x] **Iteration 12** — External File `NEW PLAYLIST` Workflow, Playlist Lifecycle Fixes, Context Menus & Classic SemVer Policy (+ unit tests)
 
 ---
 
@@ -197,6 +198,33 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] `src/utils/known-playlists.vala` & `src/ui/dialogs.vala`: add `ensure_playlist_file_extension`, `create_audio_file_filter`, `create_all_files_filter`, and `show_open_files_dialog` (multi-file chooser).
 - [x] `src/ui/store-panel.vala`, `src/ui/window.vala`, `src/ui/music-list.vala`: add `New Playlist` in Hamburger → `Playlists` opening an unsaved `NEW PLAYLIST` view (not written to disk), right-click `Add Files…` on empty space of new or existing playlists to add supported audio files from disk, and unsaved exit confirmation opening the Save File dialog and adding the saved playlist to `known-playlists`.
 - [x] Add unit test `/iter10/new_playlist_extension_and_save` in `tests/test-gapless-ne.vala`, bump version to `4.10.0-ne`, and update `MANUAL_TESTS.md`, `data/app.metainfo.xml.in`, `po/ru.po`.
+
+---
+
+## Iteration 11 — Remove Artists & Albums Modes, UI/Icon Polish & Symlink-Safe Playlists (Completed)
+**Goal:** Streamline the sidebar to Main Library (`Playing`) and `Playlists`, refine visual styling & app icon, and harden symlinked music directory playlist I/O.
+
+**Changes:**
+- [x] Removed Artists & Albums views, `Album`/`Artist` models, and related dead code; `Playlist` inherits directly from `Music`; enabled `Sort By` in playlists and removed `Random Play` / `SortMode.SHUFFLE`.
+- [x] Enlarged list cover thumbnails (`51px` compact / `63px` normal), moved playing indicator to a high-contrast `.playing-badge` in the bottom-right corner of the cover, and moved the `ne` icon mark into the top-right tonearm pivot circle (`cx=116, cy=12`).
+- [x] Added upstream Gapless attribution & links in About dialog (`⭐ Nanling (original Gapless)`, `⭐ Original Gapless Contributors`) and updated Website / Issues URLs to GitHub.
+- [x] Fixed symlinked `Music` folder playlist saving/loading (`get_relative_path`, `load_playlist_file`, `parse_relative_uri`) + regression test `/iter11/symlink_music_dir_playlist_paths`.
+- [x] Cleaned up track context menus (removed `Remove` from Main Library, renamed to `Remove from Playlist` and `Remove File to Trash`).
+
+---
+
+## Iteration 12 — External File `NEW PLAYLIST` Workflow, Playlist Lifecycle Fixes & Classic SemVer (Completed)
+**Goal:** Fix external playlist/file launching, Playing counter navigation, library reload, deleted playlist cleanup, right-click playlist creation, and adopt classic GitHub-style SemVer.
+
+**Changes:**
+- [x] Fixed Vala `--enable-experimental-non-null` nullable `string? == string` pointer comparisons in `StorePanel.open_page ()` and `open_playing_page ()` (using `strcmp`), fixing both opening `.m3u` playlists from the file manager and single-clicking the Playing counter (`6/10`) to jump to the active playlist while keeping double-click compact toggle and Home → Main Library.
+- [x] Fixed `Ctrl+R` (`reload_library ()`) to delete `DirCache` and replace `_music_queue` so restored/new files appear immediately.
+- [x] Styled the `Ctrl+Click` hint on **Multiple Select** in the hamburger menu as a right-aligned dimmed accelerator label.
+- [x] Automatically remove deleted playlist files (internal or external, including symlinked folders) from `known-playlists` and the hamburger `Playlists` menu (`canonicalize_playlist_uri` parent-dir fallback + `MusicLoader.playlist_removed` signal + unit test).
+- [x] Added right-click **New Playlist** context menu on empty space in the Playlists overview (`MusicList.setup_empty_area_menu`).
+- [x] Externally opened audio files (file manager, CLI, drag-and-drop) now always open and append in an unsaved `NEW PLAYLIST` and start playing immediately without polluting Main Library.
+- [x] Adopted classic `MAJOR.MINOR.PATCH` / `vMAJOR.MINOR.PATCH` versioning (bumped only on explicit user command) and documented temporary `/tmp/gapless_ne_debug.log` debugging workflow in `AGENTS.md`.
+- [x] Regenerated `po/gapless_ne.pot` and updated all 36 `po/*.po` language files.
 
 ---
 
