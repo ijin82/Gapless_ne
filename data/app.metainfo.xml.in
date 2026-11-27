@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="5.0.1-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Improved contrast, size, 4px padding, and rounded-corner styling of the active-track playing badge on cover icons.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.0.0-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

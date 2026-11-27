@@ -21,9 +21,9 @@ namespace G4 {
             _playing.halign = Gtk.Align.END;
             _playing.valign = Gtk.Align.END;
             _playing.icon_name = "media-playback-start-symbolic";
-            _playing.margin_end = 3;
-            _playing.margin_bottom = 3;
-            _playing.pixel_size = 10;
+            _playing.margin_end = 4;
+            _playing.margin_bottom = 4;
+            _playing.pixel_size = 12;
             _playing.visible = false;
             _playing.add_css_class ("playing-badge");
         }
