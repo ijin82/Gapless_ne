@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="5.0.3-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Added Original Gapless Contributors (with gold star) as the second entry in the About dialog "Code by" section.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.0.2-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

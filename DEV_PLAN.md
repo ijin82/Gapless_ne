@@ -11,7 +11,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - **Display Name / Launcher Name:** `Gapless Neuro` (`Gapless NE` in application menu launcher)
 - **Executable / Project Name:** `gapless_ne` (installed to `~/.local/bin/gapless_ne`, keeping upstream `g4music` untouched for side-by-side comparison)
 - **Application ID (`app_id`):** `com.github.gapless_ne.GaplessNeuro` (isolated GSettings, D-Bus, MPRIS, and cache directories)
-- **Version:** `5.0.2-ne` (forked from upstream `4.6.2`; dead-code cleanup across application, UI, and model layers)
+- **Version:** `5.0.3-ne` (forked from upstream `4.6.2`; added Original Gapless Contributors with gold star in About dialog)
 - **App Icon:** Original green vinyl disc with a clean `ne` badge placed to the right of the center spindle on the green vinyl background (`x=76`, `y=47`) for instant visual distinction.
 - **Hamburger → `Playlists` Click Behavior:** Opens the selected playlist as a library/browse view **without** interrupting or starting playback; if something is already playing, it continues playing. Must also provide a clear way to return to the main library (`Main Library`).
 - **Default Save Location for New Playlists:** Save new `.m3u` playlists in the user's `Music` folder (`UserDirectory.MUSIC`); if unavailable or non-existent, fall back to the user's home directory (`Environment.get_home_dir ()`).

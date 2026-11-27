@@ -47,7 +47,11 @@ namespace G4 {
     }
 
     public void show_about_dialog (Application app) {
-        string[] authors = { "Nanling (original Gapless)", "Gapless_ne Contributors" };
+        string[] authors = {
+            "Nanling (original Gapless)",
+            "⭐ Original Gapless Contributors",
+            "Gapless_ne Contributors"
+        };
         /* Translators: Replace "translator-credits" with your names, one name per line */
         var translator_credits = _("translator-credits");
         var website = "https://gitea.wired-mind.ru/ijin82/Gapless_ne";
