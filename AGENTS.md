@@ -107,3 +107,6 @@ When bumping the version, always update:
 3. `tests/test-gapless-ne.vala` (identity version assertion)
 4. `DEV_PLAN.md` (current version header)
 5. Run `./build.sh test`, commit, and run `./build.sh install`.
+
+### Release Notes Shortcut
+- When the user says **"релизные заметки"** (or asks for release notes), prepare a concise, high-level list of notable changes **in English** (ready for a Git/Gitea release description, not overly detailed) covering commits since the latest git tag (or the specified tag).
