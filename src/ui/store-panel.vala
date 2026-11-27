@@ -822,11 +822,11 @@ namespace G4 {
         private string? _album_key_of_list = null;
 
         private void play_current_list (int index = 0) {
-            if (_app.current_list == _current_list.filter_model) {
+            if (_current_list.playable) {
+                if (_app.current_list != _current_list.filter_model) {
+                    _app.current_list = _current_list.filter_model;
+                }
                 _app.current_item = index;
-            } else if (_current_list.playable) {
-                var playlist = _current_list.get_as_playlist ();
-                _app.current_item = _app.insert_after_current (playlist) + index;
             }
             if (!_app.player.playing) {
                 _app.player.play ();

@@ -37,13 +37,8 @@ Gapless (AKA: G4Music) is a light weight music player written in GTK4, focuses o
 - Supports specified audio sink.
 - Supports MPRIS control.
 
-## FreeBSD Dependencies
+## How to build
 
-```bash
-pkg install vala meson libadwaita gstreamer1-plugins-all gettext gtk4
-```
-
-## How to build 
 It is written in Vala, simple and clean code, with few third-party dependencies:
 
 1. Clone the repository.
@@ -64,6 +59,3 @@ It is written in Vala, simple and clean code, with few third-party dependencies:
     `meson setup build --buildtype=release`
 
     `meson install -C build`
-
-## Change Log
-Check the [release tags](https://gitlab.gnome.org/neithern/g4music/-/tags) for change log.

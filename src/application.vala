@@ -199,6 +199,7 @@ namespace G4 {
                     _current_list.items_changed.disconnect (on_music_list_changed);
                     _current_list = value;
                     _current_list.items_changed.connect (on_music_list_changed);
+                    _playback_order.reset ();
                     update_current_item ();
                 }
             }
@@ -463,19 +464,6 @@ namespace G4 {
             return yield open_known_playlist_async (uri);
         }
 
-        public int insert_after_current (Playlist playlist) {
-            uint position = _current_index;
-            if (_current_music != null && _music_queue.find ((!)_current_music, out position)) {
-                position++;
-            }
-            var changed = merge_items_to_store (_music_queue, playlist.items, ref position);
-            list_modified |= changed;
-            if (changed) {
-                update_current_item ();
-            }
-            return (int) position;
-        }
-
         public bool insert_to_queue (Playlist playlist, uint position = -1, bool play_now = false) {
             var changed = merge_items_to_store (_music_queue, playlist.items, ref position);
             list_modified |= changed;
@@ -534,7 +522,7 @@ namespace G4 {
             var count = _current_list.get_n_items ();
             if (count == 0)
                 return;
-            var mode = _playback_mode == PlaybackMode.REPEAT_ONE ? PlaybackMode.REPEAT_ALL : _playback_mode;
+            var mode = _playback_mode == PlaybackMode.SHUFFLE ? PlaybackMode.SHUFFLE : PlaybackMode.REPEAT_ALL;
             var next_idx = _playback_order.advance_next (_current_index, count, mode);
             if (next_idx >= 0) {
                 _advancing_playback = true;
@@ -552,7 +540,7 @@ namespace G4 {
             var count = _current_list.get_n_items ();
             if (count == 0)
                 return;
-            var mode = _playback_mode == PlaybackMode.REPEAT_ONE ? PlaybackMode.REPEAT_ALL : _playback_mode;
+            var mode = _playback_mode == PlaybackMode.SHUFFLE ? PlaybackMode.SHUFFLE : PlaybackMode.REPEAT_ALL;
             var prev_idx = _playback_order.advance_prev (_current_index, count, mode);
             if (prev_idx >= 0) {
                 _advancing_playback = true;

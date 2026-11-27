@@ -29,23 +29,13 @@ namespace G4 {
 
         public bool can_go_next {
             get {
-                var count = (int) _app.current_list.get_n_items ();
-                if (count == 0)
-                    return false;
-                if (_app.playback_mode == PlaybackMode.REPEAT_ALL || _app.playback_mode == PlaybackMode.SHUFFLE)
-                    return true;
-                return _app.current_item < count - 1;
+                return _app.current_list.get_n_items () > 0;
             }
         }
 
         public bool can_go_previous {
             get {
-                var count = (int) _app.current_list.get_n_items ();
-                if (count == 0)
-                    return false;
-                if (_app.playback_mode == PlaybackMode.REPEAT_ALL || _app.playback_mode == PlaybackMode.SHUFFLE)
-                    return true;
-                return _app.current_item > 0;
+                return _app.current_list.get_n_items () > 0;
             }
         }
 

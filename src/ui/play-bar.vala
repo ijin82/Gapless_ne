@@ -140,7 +140,6 @@ namespace G4 {
                     _repeat.icon_name = "media-playlist-repeat-symbolic";
                     _repeat.tooltip_text = _("Repeat Playlist");
                     _repeat.remove_css_class ("dim-label");
-                    _repeat.add_css_class ("accent");
                     _repeat.opacity = 1.0;
                     break;
 
@@ -148,7 +147,6 @@ namespace G4 {
                     _repeat.icon_name = "media-playlist-shuffle-symbolic";
                     _repeat.tooltip_text = _("Shuffle Playlist");
                     _repeat.remove_css_class ("dim-label");
-                    _repeat.add_css_class ("accent");
                     _repeat.opacity = 1.0;
                     break;
 
@@ -156,16 +154,14 @@ namespace G4 {
                     _repeat.icon_name = "media-playlist-repeat-song-symbolic";
                     _repeat.tooltip_text = _("Repeat Single Track");
                     _repeat.remove_css_class ("dim-label");
-                    _repeat.add_css_class ("accent");
                     _repeat.opacity = 1.0;
                     break;
 
                 default: // PlaybackMode.NORMAL
                     _repeat.icon_name = "media-playlist-repeat-symbolic";
                     _repeat.tooltip_text = _("Normal Playback");
-                    _repeat.remove_css_class ("accent");
                     _repeat.add_css_class ("dim-label");
-                    _repeat.opacity = 0.5;
+                    _repeat.opacity = 0.45;
                     break;
             }
         }

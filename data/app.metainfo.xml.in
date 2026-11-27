@@ -65,6 +65,14 @@
     </screenshots>
 
     <releases>
+        <release version="4.10.1-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Keep playback strictly inside the active playlist context when playing from an open playlist, wrapping Play Next from last to first track and Play Previous from first to last track.</li>
+                <li>Removed accent color tint from the playback mode button so active modes use standard white icon color and Normal mode is subtly dimmed.</li>
+                </ul>
+            </description>
+        </release>
         <release version="4.10.0-ne" date="2026-11-27">
             <description translate="no">
                 <ul>
