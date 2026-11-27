@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="5.0.8-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Fixed Add Files context menu in playlists by parenting the popover on MusicList (Gtk.Box) instead of Gtk.ScrolledWindow and adding explicit audio file suffixes to the file chooser filter.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.0.7-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

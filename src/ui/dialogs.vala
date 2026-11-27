@@ -244,6 +244,12 @@ namespace G4 {
         var filter = new Gtk.FileFilter ();
         filter.name = _("Audio Files");
         filter.add_mime_type ("audio/*");
+        string[] exts = {
+            "mp3", "flac", "ogg", "oga", "opus", "wav", "m4a", "aac",
+            "wma", "aiff", "aif", "ape", "wv", "mpc", "mka", "webm", "mp4", "dsf", "dff"
+        };
+        foreach (var ext in exts)
+            filter.add_suffix (ext);
         return filter;
     }
 
@@ -267,7 +273,7 @@ namespace G4 {
         dialog.filters = filter_list;
         dialog.modal = true;
         dialog.set_default_filter (default_filter);
-        if (initial_folder != null)
+        if (initial_folder != null && ((!)initial_folder).query_exists ())
             dialog.set_initial_folder ((!)initial_folder);
         try {
             var model = yield dialog.open_multiple (parent, null);
@@ -279,6 +285,8 @@ namespace G4 {
                 }
             }
         } catch (Error e) {
+            if (!(e is Gtk.DialogError.DISMISSED))
+                warning ("show_open_files_dialog failed: %s\n", e.message);
         }
         return result;
 #else

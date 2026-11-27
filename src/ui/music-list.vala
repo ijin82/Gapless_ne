@@ -247,8 +247,9 @@ namespace G4 {
             if (!_editable || !(_music_node is Playlist))
                 return;
 
+            var parent = (root as Gtk.Window) ?? Window.get_default ();
             var initial = File.new_for_uri (_app.music_folder);
-            var files = yield show_open_files_dialog (root as Gtk.Window, initial,
+            var files = yield show_open_files_dialog (parent, initial,
                 { create_audio_file_filter (), create_all_files_filter () });
             if (files.length == 0)
                 return;
@@ -810,6 +811,14 @@ namespace G4 {
             }
         }
 
+        private Gtk.PopoverMenu? _empty_popover = null;
+
+        public override void dispose () {
+            _empty_popover?.unparent ();
+            _empty_popover = null;
+            base.dispose ();
+        }
+
         private void setup_empty_area_menu () {
             var gesture = new Gtk.GestureClick ();
             gesture.button = Gdk.BUTTON_SECONDARY;
@@ -818,11 +827,22 @@ namespace G4 {
                 if (picked != null && (picked is MusicWidget || find_ancestry_with_type ((!)picked, typeof (MusicWidget)) != null))
                     return;
 
+                var pt = Graphene.Point ();
+                pt.init ((float) x, (float) y);
+                Graphene.Point box_pt;
+                var px = x;
+                var py = y;
+                if (_scroll_view.compute_point (this, pt, out box_pt)) {
+                    px = box_pt.x;
+                    py = box_pt.y;
+                }
+
+                _empty_popover?.unparent ();
                 var menu = new Menu ();
                 menu.append (_("Add _Files…"), ACTION_WIN + ACTION_ADD_FILES);
-                var popover = create_popover_menu (menu, x, y);
-                popover.set_parent (_scroll_view);
-                popover.closed.connect (() => run_idle_once (() => popover.unparent ()));
+                var popover = create_popover_menu (menu, px, py);
+                popover.set_parent (this);
+                _empty_popover = popover;
                 popover.popup ();
             });
             _scroll_view.add_controller (gesture);
