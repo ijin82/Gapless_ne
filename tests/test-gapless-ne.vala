@@ -39,7 +39,7 @@ namespace G4 {
     private void test_iter1_identity () {
         assert_cmpstr (Config.APP_ID, CompareOperator.EQ, "com.github.gapless_ne.GaplessNeuro");
         assert_cmpstr (Config.CODE_NAME, CompareOperator.EQ, "gapless_ne");
-        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "5.0.10-ne");
+        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "5.0.11-ne");
     }
 
     private void test_iter1_gschema () {

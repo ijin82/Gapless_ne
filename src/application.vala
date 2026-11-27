@@ -131,7 +131,7 @@ namespace G4 {
                 }
                 if (initial) {
                     // 3. Load music folder to build the library
-                    load_music_folder_async.begin ((obj, res)
+                    load_music_folder_async.begin (false, (obj, res)
                         => load_music_folder_async.end (res));
                 }
             });
@@ -460,15 +460,15 @@ namespace G4 {
             return changed;
         }
 
-        public async void load_music_folder_async () {
+        public async void load_music_folder_async (bool replace_queue = false) {
             var files = new File[] { File.new_for_uri (music_folder) };
             var musics = new GenericArray<Music> (4096);
             yield _loader.load_files_async (files, musics, false, false, _sort_mode);
             var loaded_known = yield _loader.load_known_playlists_async (get_known_playlists ());
-            if (loaded_known > 0)
+            if (loaded_known > 0 || replace_queue)
                 known_playlists_changed ();
             _store_external_changed = true;
-            if (_music_queue.get_n_items () == 0) {
+            if (replace_queue || _music_queue.get_n_items () == 0) {
                 _music_queue.splice (0, _music_queue.get_n_items (), (Object[]) musics.data);
             } else {
                 on_music_library_changed (0, 1, 1);
@@ -565,7 +565,8 @@ namespace G4 {
                     } catch (Error e) {
                     }
                     _loader.remove_all ();
-                    load_music_folder_async.begin ((obj, res) => {
+                    new DirCache (File.new_for_uri (music_folder)).delete ();
+                    load_music_folder_async.begin (true, (obj, res) => {
                         load_music_folder_async.end (res);
                         _reloading = false;
                     });
