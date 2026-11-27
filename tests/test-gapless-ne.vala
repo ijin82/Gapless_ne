@@ -39,7 +39,7 @@ namespace G4 {
     private void test_iter1_identity () {
         assert_cmpstr (Config.APP_ID, CompareOperator.EQ, "com.github.gapless_ne.GaplessNeuro");
         assert_cmpstr (Config.CODE_NAME, CompareOperator.EQ, "gapless_ne");
-        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "4.9.0-ne");
+        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "4.10.0-ne");
     }
 
     private void test_iter1_gschema () {
@@ -745,6 +745,44 @@ namespace G4 {
         }
     }
 
+    // --- Iteration 10: New Playlist, Add Files & Menu Cleanup ---
+
+    private void test_iter10_new_playlist_extension_and_save () {
+        var tmp = make_temp_dir ("gapless-ne-iter10");
+        var dir = File.new_for_path (tmp);
+
+        var no_ext = dir.get_child ("MyMix");
+        var with_ext = ensure_playlist_file_extension (no_ext);
+        assert_cmpstr (with_ext.get_basename (), CompareOperator.EQ, "MyMix.m3u");
+
+        var m3u_file = dir.get_child ("Keep.m3u");
+        assert_cmpstr (ensure_playlist_file_extension (m3u_file).get_basename (), CompareOperator.EQ, "Keep.m3u");
+
+        var m3u8_file = dir.get_child ("Keep.m3u8");
+        assert_cmpstr (ensure_playlist_file_extension (m3u8_file).get_basename (), CompareOperator.EQ, "Keep.m3u8");
+
+        var pls_file = dir.get_child ("Keep.pls");
+        assert_cmpstr (ensure_playlist_file_extension (pls_file).get_basename (), CompareOperator.EQ, "Keep.pls");
+
+        var upper_file = dir.get_child ("UPPER.M3U");
+        assert_cmpstr (ensure_playlist_file_extension (upper_file).get_basename (), CompareOperator.EQ, "UPPER.M3U");
+
+        // Save new playlist and remember it in GSettings
+        var track = dir.get_child ("song.mp3");
+        write_dummy_file (track);
+        var uris = new GenericArray<string> (1);
+        uris.add (track.get_uri ());
+        assert_true (save_playlist_file (with_ext, uris, get_file_display_name (with_ext)));
+        assert_true (with_ext.query_exists ());
+
+        var settings = new Settings (Config.APP_ID);
+        var saved_uri = canonicalize_playlist_uri (with_ext.get_uri ());
+        assert_true (remember_known_playlist_uri (settings, saved_uri));
+        assert_true (is_known_playlist_uri (settings, saved_uri));
+
+        remove_dir_recursive (dir);
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -774,6 +812,8 @@ namespace G4 {
         Test.add_func ("/iter8/mixed_vs_playlists_only_open", test_iter8_mixed_vs_playlists_only_open);
 
         Test.add_func ("/iter9/playback_modes_and_shuffle_cycle", test_iter9_playback_modes_and_shuffle_cycle);
+
+        Test.add_func ("/iter10/new_playlist_extension_and_save", test_iter10_new_playlist_extension_and_save);
 
         return Test.run ();
     }

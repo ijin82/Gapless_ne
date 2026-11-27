@@ -11,7 +11,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - **Display Name / Launcher Name:** `Gapless Neuro` (`Gapless NE` in application menu launcher)
 - **Executable / Project Name:** `gapless_ne` (installed to `~/.local/bin/gapless_ne`, keeping upstream `g4music` untouched for side-by-side comparison)
 - **Application ID (`app_id`):** `com.github.gapless_ne.GaplessNeuro` (isolated GSettings, D-Bus, MPRIS, and cache directories)
-- **Version:** `4.9.0-ne` (forked from upstream `4.6.2`; minor bump for Iteration 9 4-state playback modes and non-repeating shuffle)
+- **Version:** `4.10.0-ne` (forked from upstream `4.6.2`; minor bump for Iteration 10 menu cleanup, New Playlist workflow, and Add Files)
 - **App Icon:** Original green vinyl disc with a clean `ne` badge placed to the right of the center spindle on the green vinyl background (`x=76`, `y=47`) for instant visual distinction.
 - **Hamburger → `Playlists` Click Behavior:** Opens the selected playlist as a library/browse view **without** interrupting or starting playback; if something is already playing, it continues playing. Must also provide a clear way to return to the main library (`Main Library`).
 - **Default Save Location for New Playlists:** Save new `.m3u` playlists in the user's `Music` folder (`UserDirectory.MUSIC`); if unavailable or non-existent, fall back to the user's home directory (`Environment.get_home_dir ()`).
@@ -30,6 +30,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 7** — Add Selected Tracks to a Known Playlist (Req 4) (+ unit tests)
 - [x] **Iteration 8** — Smart Multi-File Open, Canonical URI Dedup & Duplicate Name Disambiguation (+ unit tests)
 - [x] **Iteration 9** — 4-State Playback Modes (Normal, Repeat Playlist, Non-Repeating Shuffle, Repeat One) & Sort Menu Cleanup (+ unit tests)
+- [x] **Iteration 10** — Menu Cleanup, Unsaved `NEW PLAYLIST` Workflow & Right-Click `Add Files` (+ unit tests)
 
 ---
 
@@ -184,6 +185,17 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] `src/ui/play-bar.vala`: convert repeat toggle into a 4-state cycling button (dimmed repeat icon for Normal, active repeat icon for Repeat Playlist, active shuffle icon for Shuffle, active repeat-song icon for Repeat Single Track).
 - [x] `src/gtk/store-panel.ui` & `src/utils/music-library.vala`: remove Shuffle from the Sort By menu and `toggle_sort` cycle (`SortMode.MAX = 4`).
 - [x] Add unit test `/iter9/playback_modes_and_shuffle_cycle` in `tests/test-gapless-ne.vala`, bump version to `4.9.0-ne`, and update `MANUAL_TESTS.md`, `README.md`, `po/ru.po`.
+
+---
+
+## Iteration 10 — Menu Cleanup, Unsaved `NEW PLAYLIST` Workflow & Right-Click `Add Files` (Completed)
+**Goal:** Remove `Play at Next`, `Add to Queue` (and associated dead code), restrict `Add to Playlist` to selected tracks, add an unsaved `NEW PLAYLIST` workflow in the hamburger `Playlists` submenu with right-click `Add Files` on empty playlist space, and prompt to save on exit.
+
+**Changes:**
+- [x] `src/action-handles.vala`, `src/ui/music-widgets.vala`, `src/ui/music-list.vala`: remove `Play at Next` (`ACTION_PLAY_AT_NEXT`, `Button.INSERT`), `Add to Queue` (`ACTION_ADD_TO_QUEUE`, `Button.QUEUE`, `_has_add_to_queque`), and non-selection `Add to Playlist` (`ACTION_ADD_TO_PLAYLIST`, `parse_playlist_from_music_uri`); keep `Add to Playlist` strictly for multi-selected tracks.
+- [x] `src/utils/known-playlists.vala` & `src/ui/dialogs.vala`: add `ensure_playlist_file_extension`, `create_audio_file_filter`, `create_all_files_filter`, and `show_open_files_dialog` (multi-file chooser).
+- [x] `src/ui/store-panel.vala`, `src/ui/window.vala`, `src/ui/music-list.vala`: add `New Playlist` in Hamburger → `Playlists` opening an unsaved `NEW PLAYLIST` view (not written to disk), right-click `Add Files…` on empty space of new or existing playlists to add supported audio files from disk, and unsaved exit confirmation opening the Save File dialog and adding the saved playlist to `known-playlists`.
+- [x] Add unit test `/iter10/new_playlist_extension_and_save` in `tests/test-gapless-ne.vala`, bump version to `4.10.0-ne`, and update `MANUAL_TESTS.md`, `data/app.metainfo.xml.in`, `po/ru.po`.
 
 ---
 

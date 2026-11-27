@@ -26,6 +26,7 @@ namespace G4 {
             _toast.child = _leaflet;
 
             ActionEntry[] action_entries = {
+                { ACTION_ADD_FILES, add_files_to_list },
                 { ACTION_ADD_TO_KNOWN, add_selection_to_known, "s" },
                 { ACTION_BUTTON, button_command, "s" },
                 { ACTION_REMOVE, remove_from_list, "s" },
@@ -111,6 +112,13 @@ namespace G4 {
 
         public int open_next_playable_page () {
             return _store_panel.open_next_playable_page ();
+        }
+
+        public void open_new_playlist () {
+            _store_panel.open_new_playlist ();
+            if (_leaflet.folded) {
+                _leaflet.pop ();
+            }
         }
 
         public void open_playing_page () {
@@ -260,6 +268,10 @@ namespace G4 {
             this.content.add_controller (controller);
             this.bind_property ("focus_visible", this, "focused_visible");
             this.bind_property ("focus_widget", this, "focused_widget");
+        }
+
+        private void add_files_to_list () {
+            _store_panel.current_list.add_files_async.begin ((obj, res) => _store_panel.current_list.add_files_async.end (res));
         }
 
         private void add_selection_to_known (SimpleAction action, Variant? parameter) {

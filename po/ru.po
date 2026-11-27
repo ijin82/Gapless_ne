@@ -787,3 +787,23 @@ msgstr "Случайный порядок"
 #: src/ui/play-bar.vala
 msgid "Repeat Single Track"
 msgstr "Повтор одной композиции"
+
+#: src/ui/store-panel.vala
+msgid "_New Playlist"
+msgstr "_Новый плейлист"
+
+#: src/ui/music-list.vala
+msgid "Add _Files…"
+msgstr "Добавить _файлы…"
+
+#: src/ui/music-list.vala
+msgid "New playlist is not saved. Do you want to save it?"
+msgstr "Новый плейлист не сохранён. Сохранить его?"
+
+#: src/ui/dialogs.vala
+msgid "Audio Files"
+msgstr "Аудиофайлы"
+
+#: src/ui/dialogs.vala
+msgid "All Files"
+msgstr "Все файлы"

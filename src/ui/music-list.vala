@@ -35,6 +35,7 @@ namespace G4 {
         public signal void item_binded (Gtk.ListItem item);
         public signal void item_created (Gtk.ListItem item);
         public signal void item_unbinded (Gtk.ListItem item);
+        public signal void playlist_saved (Playlist playlist);
 
         public MusicList (Application app, Type item_type = typeof (Music), Music? node = null, bool editable = false, bool selectable = true) {
             orientation = Gtk.Orientation.VERTICAL;
@@ -67,6 +68,10 @@ namespace G4 {
 
             if (editable || item_type == typeof (Playlist)) {
                 create_drop_target (_grid_view);
+            }
+
+            if (editable && node is Playlist) {
+                setup_empty_area_menu ();
             }
 
             if (selectable) {
@@ -147,6 +152,8 @@ namespace G4 {
             }
         }
 
+        public bool is_new_playlist { get; set; default = false; }
+
         public bool modified {
             get {
                 return _modified;
@@ -156,7 +163,6 @@ namespace G4 {
             }
         }
 
-        protected bool _has_add_to_queque = true;
         protected bool _prompt_to_save = true;
         private GenericArray<Gtk.Button> _action_buttons = new GenericArray<Gtk.Button> (4);
         private Gtk.Widget? _header_bar_hided = null;
@@ -241,6 +247,39 @@ namespace G4 {
             }
         }
 
+        public async void add_files_async () {
+            if (!_editable || !(_music_node is Playlist))
+                return;
+
+            var initial = File.new_for_uri (_app.music_folder);
+            var files = yield show_open_files_dialog (root as Gtk.Window, initial,
+                { create_audio_file_filter (), create_all_files_filter () });
+            if (files.length == 0)
+                return;
+
+            var musics = new GenericArray<Music> (files.length);
+            yield _app.loader.load_files_async (files, musics, false, false);
+            if (musics.length == 0)
+                return;
+
+            var existing = new GenericSet<string> (str_hash, str_equal);
+            var count = _data_store.get_n_items ();
+            for (uint i = 0; i < count; i++) {
+                existing.add (((Music) _data_store.get_item (i)).uri);
+            }
+            var to_add = new GenericArray<Music> (musics.length);
+            foreach (var music in musics) {
+                if (!existing.contains (music.uri)) {
+                    existing.add (music.uri);
+                    to_add.add (music);
+                }
+            }
+            if (to_add.length > 0) {
+                _data_store.splice (count, 0, (Object[]) to_add.data);
+                modified = true;
+            }
+        }
+
         public void button_command (string name) {
             var playlist = create_playlist_for_selection ();
             switch (name) {
@@ -253,14 +292,6 @@ namespace G4 {
 
                 case Button.ADDTO:
                     _app.show_add_playlist_dialog.begin (playlist, (obj, res) => _app.show_add_playlist_dialog.end (res));
-                    break;
-
-                case Button.INSERT:
-                    _app.insert_after_current (playlist);
-                    break;
-
-                case Button.QUEUE:
-                    _app.insert_to_queue (playlist);
                     break;
 
                 case Button.REMOVE:
@@ -309,7 +340,49 @@ namespace G4 {
             return playlist;
         }
 
+        private bool _saving = false;
+
         public virtual async Result save_if_modified (bool prompt = true) {
+            if (_saving)
+                return Result.CANCEL;
+            _saving = true;
+            var result = Result.OK;
+            if (is_new_playlist && _music_node is Playlist) {
+                var want_save = !prompt || yield show_alert_dialog (
+                    _("New playlist is not saved. Do you want to save it?"), root as Gtk.Window);
+                if (!want_save) {
+                    is_new_playlist = false;
+                    modified = false;
+                    _saving = false;
+                    return Result.OK;
+                }
+                var initial = _app.get_default_playlist_dir ().get_child ("NEW PLAYLIST.m3u");
+                var file = yield show_save_file_dialog (root as Gtk.Window, initial, { create_playlist_file_filter () });
+                if (file == null) {
+                    _saving = false;
+                    return Result.CANCEL;
+                }
+
+                var target_file = ensure_playlist_file_extension ((!)file);
+                var playlist = get_store_as_playlist ();
+                playlist.set_list_uri (canonicalize_playlist_uri (target_file.get_uri ()));
+                playlist.set_title (get_file_display_name (target_file));
+                var saved = yield _app.add_playlist_to_file_async (playlist, false);
+                if (saved) {
+                    var node_pls = (Playlist) _music_node;
+                    node_pls.set_list_uri (playlist.list_uri);
+                    node_pls.copy_from (playlist);
+                    is_new_playlist = false;
+                    modified = false;
+                    playlist_saved (node_pls);
+                    Window.get_default ()?.show_toast (_("Save playlist successfully"), build_library_uri (null, node_pls));
+                    result = Result.OK;
+                } else {
+                    result = Result.FAILED;
+                }
+                _saving = false;
+                return result;
+            }
             if (_modified && _music_node is Playlist) {
                 var playlist = get_store_as_playlist ();
                 var ret = !prompt || yield show_alert_dialog (_("Playlist is modified, save it?"), root as Gtk.Window);
@@ -317,11 +390,13 @@ namespace G4 {
                     ret = yield _app.add_playlist_to_file_async (playlist, false);
                     if (ret)
                         modified = false;
+                    _saving = false;
                     return ret ? Result.OK : Result.FAILED;
                 }
                 update_store ();
                 modified = false;
             }
+            _saving = false;
             return _modified ? Result.CANCEL : Result.OK;
         }
 
@@ -468,9 +543,6 @@ namespace G4 {
             if (sel_size > 1 || (_multi_selection && sel_size == 1)) {
                 var action = ACTION_WIN + ACTION_BUTTON;
                 var menu = new Menu ();
-                menu.append_item (create_menu_item_for_button (Button.INSERT, _("Play at _Next"), action));
-                if (_has_add_to_queque)
-                    menu.append_item (create_menu_item_for_button (Button.QUEUE, _("Add to _Queue"), action));
                 menu.append_item (create_menu_item_for_button (Button.CREATE, _("_Create Playlist…"), action));
                 var known_submenu = create_known_playlists_submenu ();
                 if (known_submenu != null)
@@ -489,12 +561,6 @@ namespace G4 {
                 var music = (Music) node;
                 unowned var uri = music.uri;
                 var menu = create_menu_for_music (music, _app.thumbnailer.find (music) is Gdk.Texture);
-                if (music != _app.current_music) {
-                    /* Translators: Play this music at next position of current playing music */
-                    menu.insert_item (0, create_menu_item_for_uri (uri, _("Play at _Next"), ACTION_APP + ACTION_PLAY_AT_NEXT));
-                    if (_has_add_to_queque)
-                        menu.insert_item (1, create_menu_item_for_uri (uri, _("Add to _Queue"), ACTION_APP + ACTION_ADD_TO_QUEUE));
-                }
                 if (_editable) {
                     var section = new Menu ();
                     section.append_item (create_menu_item_for_uri (uri, _("_Remove"), ACTION_WIN + ACTION_REMOVE));
@@ -765,6 +831,24 @@ namespace G4 {
             }
         }
 
+        private void setup_empty_area_menu () {
+            var gesture = new Gtk.GestureClick ();
+            gesture.button = Gdk.BUTTON_SECONDARY;
+            gesture.pressed.connect ((n_press, x, y) => {
+                var picked = _scroll_view.pick (x, y, Gtk.PickFlags.DEFAULT);
+                if (picked != null && (picked is MusicWidget || find_ancestry_with_type ((!)picked, typeof (MusicWidget)) != null))
+                    return;
+
+                var menu = new Menu ();
+                menu.append (_("Add _Files…"), ACTION_WIN + ACTION_ADD_FILES);
+                var popover = create_popover_menu (menu, x, y);
+                popover.set_parent (_scroll_view);
+                popover.closed.connect (() => popover.unparent ());
+                popover.popup ();
+            });
+            _scroll_view.add_controller (gesture);
+        }
+
         private void setup_selection_header_bar (Gtk.Box header) {
             header.hexpand = true;
             header.add_css_class ("flat");
@@ -791,20 +875,6 @@ namespace G4 {
             title.hexpand = true;
             header.append (title);
             _header_title = title;
-
-            var insert_btn = new Gtk.Button.from_icon_name ("format-indent-more-symbolic");
-            insert_btn.tooltip_text = _("Play at Next");
-            insert_btn.clicked.connect (() => button_command (Button.INSERT));
-            insert_btn.name = Button.INSERT;
-            _action_buttons.add (insert_btn);
-
-            if (_has_add_to_queque) {
-                var queue_btn = new Gtk.Button.from_icon_name ("document-send-symbolic");
-                queue_btn.tooltip_text = _("Add to Queue");
-                queue_btn.clicked.connect (() => button_command (Button.QUEUE));
-                queue_btn.name = Button.QUEUE;
-                _action_buttons.add (queue_btn);
-            }
 
             var create_btn = new Gtk.Button.from_icon_name ("folder-new-symbolic");
             create_btn.tooltip_text = _("Create Playlist…");
@@ -840,7 +910,6 @@ namespace G4 {
     public class MainMusicList : MusicList {
         public MainMusicList (Application app) {
             base (app, typeof (Music), null, true);
-            _has_add_to_queque = false;
             _prompt_to_save = false;
         }
 
@@ -875,8 +944,6 @@ namespace G4 {
     namespace Button {
         public const string ADDTO = "add";
         public const string CREATE = "create";
-        public const string INSERT = "insert";
-        public const string QUEUE = "queue";
         public const string REMOVE = "remove";
     }
 

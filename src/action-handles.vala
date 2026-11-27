@@ -3,17 +3,15 @@ namespace G4 {
     public const string ACTION_APP = "app.";
     public const string ACTION_ABOUT = "about";
     public const string ACTION_PREFS = "preferences";
-    public const string ACTION_ADD_TO_PLAYLIST = "add-to-playlist";
-    public const string ACTION_ADD_TO_QUEUE = "add-to-queue";
     public const string ACTION_DELETE_PLAYLIST = "delete-playlist";
     public const string ACTION_EXPORT_COVER = "export-cover";
     public const string ACTION_FORGET_PLAYLIST = "forget-playlist";
     public const string ACTION_MANAGE_PLAYLISTS = "manage-playlists";
+    public const string ACTION_NEW_PLAYLIST = "new-playlist";
     public const string ACTION_OPEN_MAIN_LIBRARY = "open-main-library";
     public const string ACTION_OPEN_PLAYLIST = "open-playlist";
     public const string ACTION_OPEN_PLAYLIST_FILE = "open-playlist-file";
     public const string ACTION_PLAY = "play";
-    public const string ACTION_PLAY_AT_NEXT = "play-at-next";
     public const string ACTION_PLAY_PAUSE = "play-pause";
     public const string ACTION_PREV = "prev";
     public const string ACTION_NEXT = "next";
@@ -31,6 +29,7 @@ namespace G4 {
     public const string ACTION_QUIT = "quit";
 
     public const string ACTION_WIN = "win.";
+    public const string ACTION_ADD_FILES = "add-files";
     public const string ACTION_ADD_TO_KNOWN = "add-to-known";
     public const string ACTION_BUTTON = "button";
     public const string ACTION_SEARCH = "search";
@@ -51,22 +50,20 @@ namespace G4 {
 
             ActionEntry[] action_entries = {
                 { ACTION_ABOUT, () => show_about_dialog (_app) },
-                { ACTION_ADD_TO_PLAYLIST, add_to_playlist, "s" },
-                { ACTION_ADD_TO_QUEUE, play_or_queue, "s" },
                 { ACTION_DELETE_PLAYLIST, delete_playlist, "s" },
                 { ACTION_EXPORT_COVER, export_cover, "s" },
                 { ACTION_FORGET_PLAYLIST, forget_playlist, "s" },
                 { ACTION_MANAGE_PLAYLISTS, manage_playlists },
+                { ACTION_NEW_PLAYLIST, () => Window.get_default ()?.open_new_playlist () },
                 { ACTION_NEXT, () => _app.play_next () },
                 { ACTION_OPEN_MAIN_LIBRARY, () => Window.get_default ()?.open_playing_page () },
                 { ACTION_OPEN_PLAYLIST, open_playlist, "s" },
                 { ACTION_OPEN_PLAYLIST_FILE, open_playlist_file },
-                { ACTION_PLAY, play_or_queue, "s" },
-                { ACTION_PLAY_AT_NEXT, play_at_next, "s" },
+                { ACTION_PLAY, play_item, "s" },
                 { ACTION_PLAY_PAUSE, () => _app.play_pause () },
                 { ACTION_PREV, () => _app.play_previous () },
                 { ACTION_PREFS, show_preferences },
-                { ACTION_RANDOM_PLAY, play_or_queue, "s" },
+                { ACTION_RANDOM_PLAY, play_item, "s" },
                 { ACTION_RELOAD, () => _app.reload_library () },
                 { ACTION_SCHEME, scheme, "s", "'0'" },
                 { ACTION_SHOW_FILE, show_file, "s" },
@@ -136,14 +133,6 @@ namespace G4 {
             }
         }
 
-        private void add_to_playlist (SimpleAction action, Variant? parameter) {
-            var uri = parameter?.get_string ();
-            var playlist = parse_playlist_from_music_uri (uri);
-            if (playlist != null) {
-                _app.show_add_playlist_dialog.begin ((!)playlist, (obj, res) => _app.show_add_playlist_dialog.end (res));
-            }
-        }
-
         private void delete_playlist (SimpleAction action, Variant? parameter) {
             var uri = parameter?.get_string ();
             if (uri != null && ((!)uri).length > 0) {
@@ -201,46 +190,11 @@ namespace G4 {
                 _export_cover_async.begin ((!)music, (obj, res) => _export_cover_async.end (res));
         }
 
-        private Playlist? parse_playlist_from_music_uri (string? uri) {
-            Music? node = null;
-            if (uri != null) {
-                string? ar = null, al = null, pl = null;
-                parse_library_uri ((!)uri, out ar, out al, out pl);
-                var loader = _app.loader;
-                var library = loader.library;
-                if (ar != null) {
-                    var artist = library.get_artist ((!)ar);
-                    if (artist != null && al != null && ((!)al).length > 0)
-                        node = ((!)artist)[(!)al];
-                    else
-                        node = artist;
-                } else if (al != null) {
-                    node = library.get_album ((!)al);
-                } else if (pl != null) {
-                    node = library.get_playlist ((!)pl);
-                } else {
-                    node = loader.find_cache ((!)uri);
-                }
-            }
-            return node != null ? to_playlist ({(!)node}) : (Playlist?) null;
-        }
-
-        private void play_or_queue (SimpleAction action, Variant? parameter) {
+        private void play_item (SimpleAction action, Variant? parameter) {
             var uri = parameter?.get_string ();
-            if (action.name.has_suffix (ACTION_ADD_TO_QUEUE)) {
-                var playlist = parse_playlist_from_music_uri (uri);
-                if (playlist != null)
-                    _app.insert_to_queue ((!)playlist);
-            } else if (uri != null) {
+            if (uri != null) {
                 Window.get_default ()?.open_page ((!)uri, true, action.name.has_suffix (ACTION_RANDOM_PLAY));
             }
-        }
-
-        private void play_at_next (SimpleAction action, Variant? parameter) {
-            var uri = parameter?.get_string ();
-            var playlist = parse_playlist_from_music_uri (uri);
-            if (playlist != null)
-                _app.insert_after_current ((!)playlist);
         }
 
         private void scheme (SimpleAction action, Variant? state) {

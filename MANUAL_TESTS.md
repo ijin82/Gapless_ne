@@ -104,3 +104,15 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
   3. **Shuffle Playlist** — active shuffle icon. Plays tracks in random order without repeating any track until all tracks in the list have been played, then reshuffles and continues forever; *Play Previous* goes back through the shuffle history.
   4. **Repeat Single Track** — active repeat-song icon (with dot/1). Loops the current track forever.
 - [ ] **Persistence:** Selected playback mode is remembered across app restarts.
+
+---
+
+## Iteration 10 — Menu Cleanup, New Playlist & Add Files (`4.10.0-ne`)
+
+- [ ] **Play Menu Cleanup:** Open a playlist and click the dropdown arrow on the **Play** button in the header — `Play at Next`, `Add to Queue`, and `Add to Playlist…` are gone.
+- [ ] **Track Context Menu Cleanup:** Right-click a single unselected track — `Play at Next`, `Add to Queue`, and `Add to Playlist…` are gone.
+- [ ] **Selection Add to Playlist Still Works:** Select 1+ tracks with `Ctrl+Click` / `Shift+Click` — `Add to Playlist` still works from both the selection toolbar and right-click menu (while `Play at Next` and `Add to Queue` are removed).
+- [ ] **New Playlist from Hamburger Menu:** Open Hamburger → `Playlists` → **New Playlist** — an empty playlist named `NEW PLAYLIST` opens immediately without creating any file on disk.
+- [ ] **Right-Click Add Files (New & Existing Playlist):** Right-click on the empty space inside `NEW PLAYLIST` or any existing playlist — a context menu with **Add Files…** appears, opens a multi-file chooser for supported audio files, and adds the chosen tracks to the playlist.
+- [ ] **Unsaved Exit Prompt (Discard):** Leave `NEW PLAYLIST` (Back button, switching tabs, or closing window) → click **No** in the confirmation dialog — playlist is discarded without writing a file.
+- [ ] **Unsaved Exit Prompt (Save):** Add files to `NEW PLAYLIST`, try to leave → click **Yes** → choose folder & filename in the Save File dialog — playlist is saved to disk and automatically appears in **Known Playlists** (hamburger menu and Playlists tab).

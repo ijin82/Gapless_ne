@@ -65,6 +65,15 @@
     </screenshots>
 
     <releases>
+        <release version="4.10.0-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Removed Play at Next, Add to Queue (and unused queue-action code), and non-selection Add to Playlist items from Play and track menus; Add to Playlist now works strictly on selected tracks.</li>
+                <li>Added New Playlist item in the hamburger Playlists submenu that opens an unsaved NEW PLAYLIST view, with right-click Add Files on empty playlist space to pick audio files from disk.</li>
+                <li>Prompt to save an unsaved New Playlist when leaving it, opening a Save File dialog and adding the saved playlist to Known Playlists.</li>
+                </ul>
+            </description>
+        </release>
         <release version="4.9.0-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

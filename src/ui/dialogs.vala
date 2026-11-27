@@ -236,6 +236,79 @@ namespace G4 {
         return filter;
     }
 
+    public Gtk.FileFilter create_audio_file_filter () {
+        var filter = new Gtk.FileFilter ();
+        filter.name = _("Audio Files");
+        filter.add_mime_type ("audio/*");
+        return filter;
+    }
+
+    public Gtk.FileFilter create_all_files_filter () {
+        var filter = new Gtk.FileFilter ();
+        filter.name = _("All Files");
+        filter.add_pattern ("*");
+        return filter;
+    }
+
+    public async File[] show_open_files_dialog (Gtk.Window? parent, File? initial_folder = null, Gtk.FileFilter[]? filters = null) {
+        Gtk.FileFilter? default_filter = filters != null && ((!)filters).length > 0 ? ((!)filters)[0] : (Gtk.FileFilter?) null;
+        File[] result = {};
+#if GTK_4_10
+        var filter_list = new ListStore (typeof (Gtk.FileFilter));
+        if (filters != null) {
+            foreach (var filter in (!)filters)
+                filter_list.append (filter);
+        }
+        var dialog = new Gtk.FileDialog ();
+        dialog.filters = filter_list;
+        dialog.modal = true;
+        dialog.set_default_filter (default_filter);
+        if (initial_folder != null)
+            dialog.set_initial_folder ((!)initial_folder);
+        try {
+            var model = yield dialog.open_multiple (parent, null);
+            if (model != null) {
+                var count = ((!)model).get_n_items ();
+                result = new File[count];
+                for (uint i = 0; i < count; i++) {
+                    result[i] = (File) ((!)model).get_item (i);
+                }
+            }
+        } catch (Error e) {
+        }
+        return result;
+#else
+        var chooser = new Gtk.FileChooserNative (null, parent, Gtk.FileChooserAction.OPEN, null, null);
+        chooser.modal = true;
+        chooser.select_multiple = true;
+        try {
+            if (initial_folder != null)
+                chooser.set_current_folder ((!)initial_folder);
+        } catch (Error e) {
+        }
+        if (filters != null) {
+            foreach (var filter in (!)filters)
+                chooser.add_filter (filter);
+            if (default_filter != null)
+                chooser.set_filter ((!)default_filter);
+        }
+        chooser.response.connect ((id) => {
+            if (id == Gtk.ResponseType.ACCEPT) {
+                var model = chooser.get_files ();
+                var count = model.get_n_items ();
+                result = new File[count];
+                for (uint i = 0; i < count; i++) {
+                    result[i] = (File) model.get_item (i);
+                }
+            }
+            Idle.add (show_open_files_dialog.callback);
+        });
+        chooser.show ();
+        yield;
+        return result;
+#endif
+    }
+
     public async File? show_open_file_dialog (Gtk.Window? parent, File? initial_folder = null, Gtk.FileFilter[]? filters = null) {
         Gtk.FileFilter? default_filter = filters != null && ((!)filters).length > 0 ? ((!)filters)[0] : (Gtk.FileFilter?) null;
 #if GTK_4_10

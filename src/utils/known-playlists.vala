@@ -209,6 +209,15 @@ namespace G4 {
         return result;
     }
 
+    public File ensure_playlist_file_extension (File file) {
+        var name = file.get_basename () ?? "";
+        var lower = name.down ();
+        if (lower.has_suffix (".m3u") || lower.has_suffix (".m3u8") || lower.has_suffix (".pls"))
+            return file;
+        var parent = file.get_parent ();
+        return parent != null ? ((!)parent).get_child (name + ".m3u") : file;
+    }
+
     public HashTable<string, string> build_disambiguated_playlist_labels (string[] uris, HashTable<string, string> raw_titles) {
         var result = new HashTable<string, string> (str_hash, str_equal);
         var groups = new HashTable<string, GenericArray<string>> (str_hash, str_equal);

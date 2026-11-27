@@ -359,8 +359,10 @@ namespace G4 {
                     title = load_playlist_file (file, uris);
                     uris.foreach ((uri) => map.add (uri));
                 }
+                var existing = new HashTable<string, Music> (str_hash, str_equal);
                 foreach (var music in playlist.items) {
                     var uri = music.uri;
+                    existing[uri] = music;
                     if (!map.contains (uri))
                         uris.add (uri);
                 }
@@ -369,7 +371,7 @@ namespace G4 {
                     //  Replace items if loaded from existing file
                     playlist.clear ();
                     foreach (var uri in uris) {
-                        var music = _loader.find_cache (uri);
+                        var music = _loader.find_cache (uri) ?? (Music?) existing.lookup (uri);
                         if (music != null)
                             playlist.add_music ((!)music);
                     }
