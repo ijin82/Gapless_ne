@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:16+0200\n"
+"Report-Msgid-Bugs-To: https://gitea.wired-mind.ru/ijin82/Gapless_ne/issues\n"
+"POT-Creation-Date: 2026-11-27 21:13+0200\n"
 "PO-Revision-Date: 2022-08-01 18:49+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -36,7 +36,7 @@ msgstr ""
 "music;sound;player;media;audio;playlist;muusika;heli;muusikamängija;meedia;"
 "esitusloend;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:276 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:289 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -45,7 +45,9 @@ msgid ""
 "Gapless Neuro (Gapless_ne) is a fork of Gapless (G4Music) v4.6.2, a "
 "lightweight GTK4 music player focused on large music collections with "
 "extended playlist management."
-msgstr "Gapless Neuro (Gapless_ne) on Gapless (G4Music) v4.6.2 haru, kerge GTK4 muusikamängija suurtele muusikakogudele laiendatud esitusloendite haldusega."
+msgstr ""
+"Gapless Neuro (Gapless_ne) on Gapless (G4Music) v4.6.2 haru, kerge GTK4 "
+"muusikamängija suurtele muusikakogudele laiendatud esitusloendite haldusega."
 
 #: data/app.metainfo.xml.in:25
 msgid "Features"
@@ -210,8 +212,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr ""
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:775
-#: src/ui/store-panel.vala:434
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:859
+#: src/ui/store-panel.vala:473
 msgid "Back"
 msgstr "Tagasi"
 
@@ -236,7 +238,7 @@ msgstr ""
 msgid "Single click to activate item"
 msgstr ""
 
-#: src/gtk/preferences.ui:56 src/application.vala:527
+#: src/gtk/preferences.ui:56 src/application.vala:586
 msgid "Keep playing after window closed"
 msgstr "Mängi ka siis kui aken on suletud"
 
@@ -366,24 +368,20 @@ msgstr "Pealkiri"
 msgid "Recent"
 msgstr ""
 
-#: src/gtk/store-panel.ui:146
-msgid "Shuffle"
-msgstr "Juhuesitus"
-
-#: src/action-handles.vala:127
+#: src/action-handles.vala:124
 msgid "Image Files"
 msgstr ""
 
-#: src/action-handles.vala:134
+#: src/action-handles.vala:131
 msgid "Export cover successfully"
 msgstr ""
 
-#: src/action-handles.vala:134
+#: src/action-handles.vala:131
 #, fuzzy
 msgid "Export cover failed"
 msgstr "_Ekspordi loo pilt"
 
-#: src/action-handles.vala:157 src/ui/known-playlists-dialog.vala:123
+#: src/action-handles.vala:146 src/ui/known-playlists-dialog.vala:123
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -392,60 +390,64 @@ msgstr ""
 "Teisaldada esitusloendi fail „%s“ prügikasti?\n"
 "Selles esitusloendis olevaid helifaile ei kustutata."
 
-#: src/action-handles.vala:162 src/ui/known-playlists-dialog.vala:128
+#: src/action-handles.vala:151 src/ui/known-playlists-dialog.vala:128
 msgid "Playlist deleted"
 msgstr "Esitusloend kustutatud"
 
-#: src/action-handles.vala:169
+#: src/action-handles.vala:158
 msgid "Removed from known playlists"
 msgstr "Eemaldatud teadaolevatest esitusloenditest"
 
-#: src/application.vala:351 src/application.vala:647
+#: src/application.vala:391 src/application.vala:715
 msgid "Save playlist failed"
 msgstr ""
 
-#: src/application.vala:415
+#: src/application.vala:459
 msgid "Playlist file not found"
 msgstr "Esitusloendi faili ei leitud"
 
-#: src/application.vala:484
+#: src/application.vala:515
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "Avati %u esitusloendit (%u lugu)"
 msgstr[1] "Avati %u esitusloendit (%u lugu)"
 
-#: src/application.vala:566 src/ui/dialogs.vala:229
+#: src/application.vala:625 src/ui/dialogs.vala:229
 #, fuzzy
 msgid "Playlist Files"
 msgstr "Esitusloend"
 
-#: src/application.vala:581
+#: src/application.vala:640 src/ui/music-list.vala:378
 msgid "Save playlist successfully"
 msgstr ""
 
-#: src/application.vala:601
+#: src/application.vala:656
+#, c-format
+msgid "Playlist file \"%s\" already exists. Overwrite it?"
+msgstr "Esitusloendi fail „%s“ on juba olemas. Kas kirjutada üle?"
+
+#: src/application.vala:669
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Loodi esitusloend „%s“"
 
-#: src/application.vala:639
+#: src/application.vala:707
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "Lisati %u lugu loendisse „%s“"
 msgstr[1] "Lisati %u lugu loendisse „%s“"
 
-#: src/application.vala:643
+#: src/application.vala:711
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Juba olemas loendis „%s“"
 
-#: src/application.vala:782
+#: src/application.vala:866
 msgid "Keep playing"
 msgstr "Jätka mängimist"
 
-#. Translators: Replace "translator-credits" with your names, one name per line
 #: src/ui/dialogs.vala:52
 msgid "translator-credits"
 msgstr "Henri <contact@hen.ee>, 2022"
@@ -481,6 +483,14 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
+#: src/ui/dialogs.vala:241
+msgid "Audio Files"
+msgstr "Helifailid"
+
+#: src/ui/dialogs.vala:248
+msgid "All Files"
+msgstr "Kõik failid"
+
 #: src/ui/known-playlists-dialog.vala:6
 msgid "No known playlists yet"
 msgstr "Teadaolevaid esitusloendeid veel pole"
@@ -505,156 +515,152 @@ msgstr "Eemalda teadaolevatest esitusloenditest"
 msgid "Delete Playlist File"
 msgstr "Kustuta esitusloendi fail"
 
-#: src/ui/music-list.vala:315
+#: src/ui/music-list.vala:352
+msgid "New playlist is not saved. Do you want to save it?"
+msgstr "Uus esitusloend pole salvestatud. Kas soovid selle salvestada?"
+
+#: src/ui/music-list.vala:388
 msgid "Playlist is modified, save it?"
 msgstr ""
 
-#. Translators: Play this music at next position of current playing music
-#: src/ui/music-list.vala:471 src/ui/music-list.vala:494
-#: src/ui/music-widgets.vala:277 src/ui/music-widgets.vala:300
-#, fuzzy
-msgid "Play at _Next"
-msgstr "Järgmine lugu"
-
-#: src/ui/music-list.vala:473 src/ui/music-list.vala:496
-#: src/ui/music-widgets.vala:278 src/ui/music-widgets.vala:301
-msgid "Add to _Queue"
-msgstr ""
-
-#: src/ui/music-list.vala:474
+#: src/ui/music-list.vala:546
 msgid "_Create Playlist…"
 msgstr "_Loo esitusloend…"
 
-#: src/ui/music-list.vala:477
+#: src/ui/music-list.vala:549
 msgid "Add to _Known Playlist"
 msgstr "Lisa _teadaolevasse esitusloendisse"
 
-#: src/ui/music-list.vala:478 src/ui/music-widgets.vala:279
-#: src/ui/music-widgets.vala:302 src/ui/music-widgets.vala:321
+#: src/ui/music-list.vala:550
 msgid "Add to _Playlist…"
 msgstr ""
 
-#: src/ui/music-list.vala:480
+#: src/ui/music-list.vala:552
 msgid "_Remove from Playlist"
 msgstr "_Eemalda esitusloendist"
 
-#: src/ui/music-list.vala:480
+#: src/ui/music-list.vala:552
 msgid "_Remove from Queue"
 msgstr "_Eemalda järjekorrast"
 
-#: src/ui/music-list.vala:500
+#: src/ui/music-list.vala:566
 msgid "_Remove"
 msgstr ""
 
-#: src/ui/music-list.vala:501
+#: src/ui/music-list.vala:567
 msgid "_Move to Trash"
 msgstr ""
 
-#: src/ui/music-list.vala:779
+#: src/ui/music-list.vala:843
+msgid "Add _Files…"
+msgstr "Lisa _failid…"
+
+#: src/ui/music-list.vala:863
 msgid "Select All"
 msgstr ""
 
-#: src/ui/music-list.vala:796
-#, fuzzy
-msgid "Play at Next"
-msgstr "Järgmine lugu"
-
-#: src/ui/music-list.vala:803
-msgid "Add to Queue"
-msgstr ""
-
-#: src/ui/music-list.vala:810
+#: src/ui/music-list.vala:880
 msgid "Create Playlist…"
 msgstr "Loo esitusloend…"
 
-#: src/ui/music-list.vala:816 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:886 src/ui/playlist-dialog.vala:19
 #, fuzzy
 msgid "Add to Playlist"
 msgstr "Esitusloend"
 
-#: src/ui/music-list.vala:823
+#: src/ui/music-list.vala:893
 msgid "Remove from Playlist"
 msgstr "Eemalda esitusloendist"
 
-#: src/ui/music-list.vala:823
+#: src/ui/music-list.vala:893
 msgid "Remove from Queue"
 msgstr "Eemalda järjekorrast"
 
-#: src/ui/music-widgets.vala:274 src/ui/music-widgets.vala:297
-#: src/ui/store-panel.vala:442
+#: src/ui/music-widgets.vala:283 src/ui/music-widgets.vala:301
+#: src/ui/store-panel.vala:487
 #, fuzzy
 msgid "Play"
 msgstr "Esitamine"
 
-#: src/ui/music-widgets.vala:275 src/ui/music-widgets.vala:298
+#: src/ui/music-widgets.vala:284 src/ui/music-widgets.vala:302
 msgid "_Random Play"
 msgstr ""
 
-#: src/ui/music-widgets.vala:285
+#: src/ui/music-widgets.vala:289
 #, fuzzy
 msgid "Show List _File"
 msgstr "_Kuva failides"
 
-#: src/ui/music-widgets.vala:286
+#: src/ui/music-widgets.vala:290
 msgid "Remove from _Known Playlists"
 msgstr "Eemalda _teadaolevatest esitusloenditest"
 
-#: src/ui/music-widgets.vala:287
+#: src/ui/music-widgets.vala:291
 msgid "_Delete Playlist File…"
 msgstr "_Kustuta esitusloendi fail…"
 
-#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:63
+#: src/ui/music-widgets.vala:308 src/ui/play-panel.vala:63
 #, fuzzy
 msgid "Search Title"
 msgstr "Otsi"
 
-#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:61
+#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:61
 #, fuzzy
 msgid "Search Album"
 msgstr "Kuva album"
 
-#: src/ui/music-widgets.vala:311 src/ui/play-panel.vala:62
+#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:62
 #, fuzzy
 msgid "Search Artist"
 msgstr "Kuva esitaja"
 
-#: src/ui/music-widgets.vala:315
+#: src/ui/music-widgets.vala:314
 #, fuzzy
 msgid "Show Cover _File"
 msgstr "_Kuva failides"
 
-#: src/ui/music-widgets.vala:317
+#: src/ui/music-widgets.vala:316
 msgid "_Export Cover"
 msgstr "_Ekspordi loo pilt"
 
-#: src/ui/music-widgets.vala:318
+#: src/ui/music-widgets.vala:317
 msgid "Show _Tags…"
 msgstr ""
 
-#: src/ui/music-widgets.vala:319
+#: src/ui/music-widgets.vala:318
 #, fuzzy
 msgid "Show Music _File"
 msgstr "_Kuva failides"
 
-#. Translators: single loop the current music
-#: src/ui/play-bar.vala:72
-msgid "Single Loop"
-msgstr ""
-
-#: src/ui/play-bar.vala:82
+#: src/ui/play-bar.vala:80
 msgid "Play Previous"
 msgstr "Eelmine lugu"
 
-#. media-playback-pause-symbolic
-#: src/ui/play-bar.vala:88
+#: src/ui/play-bar.vala:86
 msgid "Play/Pause"
 msgstr "Esita/Peata"
 
-#: src/ui/play-bar.vala:95
+#: src/ui/play-bar.vala:93
 msgid "Play Next"
 msgstr "Järgmine lugu"
 
-#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:88
+#: src/ui/play-bar.vala:141
+msgid "Repeat Playlist"
+msgstr "Korda esitusloendit"
+
+#: src/ui/play-bar.vala:148
+msgid "Shuffle Playlist"
+msgstr "Juhuslik järjekord"
+
+#: src/ui/play-bar.vala:155
+msgid "Repeat Single Track"
+msgstr "Korda ühte lugu"
+
+#: src/ui/play-bar.vala:162
+msgid "Normal Playback"
+msgstr "Tavaline esitus"
+
+#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:89
 #, fuzzy
 msgid "Playing"
 msgstr "Esitusloend"
@@ -667,7 +673,8 @@ msgstr ""
 "Lohista muusikafail siia,\n"
 "või muuda muusika asukoht: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:788
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:720
+#: src/ui/store-panel.vala:879
 #, c-format
 msgid "No playlist found in %s"
 msgstr ""
@@ -688,34 +695,38 @@ msgstr ""
 msgid "Track"
 msgstr ""
 
-#: src/ui/store-panel.vala:93
+#: src/ui/store-panel.vala:94
 #, fuzzy
 msgid "Artists"
 msgstr "Esitaja"
 
-#: src/ui/store-panel.vala:98
+#: src/ui/store-panel.vala:99
 #, fuzzy
 msgid "Albums"
 msgstr "Album"
 
-#: src/ui/store-panel.vala:103
+#: src/ui/store-panel.vala:104
 #, fuzzy
 msgid "Playlists"
 msgstr "Esitusloend"
 
-#: src/ui/store-panel.vala:143
+#: src/ui/store-panel.vala:144
 msgid "_Playlists"
 msgstr "_Esitusloendid"
 
-#: src/ui/store-panel.vala:644
+#: src/ui/store-panel.vala:731
 msgid "Main _Library"
 msgstr "Põhi_kogu"
 
-#: src/ui/store-panel.vala:664
+#: src/ui/store-panel.vala:751
+msgid "_New Playlist"
+msgstr "_Uus esitusloend"
+
+#: src/ui/store-panel.vala:752
 msgid "_Open Playlist File…"
 msgstr "_Ava esitusloendi fail…"
 
-#: src/ui/store-panel.vala:665
+#: src/ui/store-panel.vala:753
 msgid "_Manage Known Playlists…"
 msgstr "_Halda teadaolevaid esitusloendeid…"
 
@@ -723,13 +734,12 @@ msgstr "_Halda teadaolevaid esitusloendeid…"
 msgid "Copy"
 msgstr ""
 
-#. Translators: Current volume percent: 0~100%
 #: src/ui/volume-button.vala:33
 #, c-format
 msgid "Volume %d%%"
 msgstr ""
 
-#: src/ui/window.vala:128
+#: src/ui/window.vala:136
 msgid "Show"
 msgstr ""
 
@@ -740,6 +750,17 @@ msgstr "Tundmatu album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Tundmatu esitaja"
+
+#~ msgid "Shuffle"
+#~ msgstr "Juhuesitus"
+
+#, fuzzy
+#~ msgid "Play at _Next"
+#~ msgstr "Järgmine lugu"
+
+#, fuzzy
+#~ msgid "Play at Next"
+#~ msgstr "Järgmine lugu"
 
 #~ msgid "G4Music"
 #~ msgstr "G4Music"

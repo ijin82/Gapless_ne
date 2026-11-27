@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:16+0200\n"
+"Report-Msgid-Bugs-To: https://gitea.wired-mind.ru/ijin82/Gapless_ne/issues\n"
+"POT-Creation-Date: 2026-11-27 21:13+0200\n"
 "PO-Revision-Date: 2024-10-22 16:13+0300\n"
 "Last-Translator: Yuras Shumovich <shumovichy@gmail.com>\n"
 "Language-Team: Belarusian <i18n-bel-gnome@googlegroups.com>\n"
@@ -37,7 +37,7 @@ msgstr ""
 "music;sound;player;media;audio;playlist;музыка;гук;прайгравальнік;плэер;"
 "мультымедыя;аўдыя;спіс прайгравання;плэйліст;плэй-ліст;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:276 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:289 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -46,7 +46,10 @@ msgid ""
 "Gapless Neuro (Gapless_ne) is a fork of Gapless (G4Music) v4.6.2, a "
 "lightweight GTK4 music player focused on large music collections with "
 "extended playlist management."
-msgstr "Gapless Neuro (Gapless_ne) — форк Gapless (G4Music) v4.6.2, лёгкі музычны прайгравальнік на GTK4 для вялікіх калекцый музыкі з пашыраным кіраваннем плэйлістамі."
+msgstr ""
+"Gapless Neuro (Gapless_ne) — форк Gapless (G4Music) v4.6.2, лёгкі музычны "
+"прайгравальнік на GTK4 для вялікіх калекцый музыкі з пашыраным кіраваннем "
+"плэйлістамі."
 
 #: data/app.metainfo.xml.in:25
 msgid "Features"
@@ -215,8 +218,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr "Захаваць спіс"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:775
-#: src/ui/store-panel.vala:434
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:859
+#: src/ui/store-panel.vala:473
 msgid "Back"
 msgstr "Назад"
 
@@ -240,7 +243,7 @@ msgstr "Рэжым сеткі для выканаўцаў/альбомаў"
 msgid "Single click to activate item"
 msgstr "Актывацыя элемента адзінарным націсканнем мышы"
 
-#: src/gtk/preferences.ui:56 src/application.vala:527
+#: src/gtk/preferences.ui:56 src/application.vala:586
 msgid "Keep playing after window closed"
 msgstr "Працягваць прайграванне пасля закрыцця акна"
 
@@ -364,23 +367,19 @@ msgstr "Назва"
 msgid "Recent"
 msgstr "Нядаўнія"
 
-#: src/gtk/store-panel.ui:146
-msgid "Shuffle"
-msgstr "Выпадковы парадак"
-
-#: src/action-handles.vala:127
+#: src/action-handles.vala:124
 msgid "Image Files"
 msgstr "Файлы выяў"
 
-#: src/action-handles.vala:134
+#: src/action-handles.vala:131
 msgid "Export cover successfully"
 msgstr "Вокладка экспартавана"
 
-#: src/action-handles.vala:134
+#: src/action-handles.vala:131
 msgid "Export cover failed"
 msgstr "Не ўдалося экспартаваць вокладку"
 
-#: src/action-handles.vala:157 src/ui/known-playlists-dialog.vala:123
+#: src/action-handles.vala:146 src/ui/known-playlists-dialog.vala:123
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -389,23 +388,23 @@ msgstr ""
 "Перамясціць файл плэйліста «%s» у сметніцу?\n"
 "Аўдыяфайлы ў гэтым плэйлісце не будуць выдаленыя."
 
-#: src/action-handles.vala:162 src/ui/known-playlists-dialog.vala:128
+#: src/action-handles.vala:151 src/ui/known-playlists-dialog.vala:128
 msgid "Playlist deleted"
 msgstr "Плэйліст выдалены"
 
-#: src/action-handles.vala:169
+#: src/action-handles.vala:158
 msgid "Removed from known playlists"
 msgstr "Выдалена з вядомых плэйлістоў"
 
-#: src/application.vala:351 src/application.vala:647
+#: src/application.vala:391 src/application.vala:715
 msgid "Save playlist failed"
 msgstr "Не ўдалося захаваць спіс прайгравання"
 
-#: src/application.vala:415
+#: src/application.vala:459
 msgid "Playlist file not found"
 msgstr "Файл плэйліста не знойдзены"
 
-#: src/application.vala:484
+#: src/application.vala:515
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
@@ -413,20 +412,25 @@ msgstr[0] "Адкрыта плэйлістоў: %u (%u трэк)"
 msgstr[1] "Адкрыта плэйлістоў: %u (%u трэкі)"
 msgstr[2] "Адкрыта плэйлістоў: %u (%u трэкаў)"
 
-#: src/application.vala:566 src/ui/dialogs.vala:229
+#: src/application.vala:625 src/ui/dialogs.vala:229
 msgid "Playlist Files"
 msgstr "Файлы спісаў прайгравання"
 
-#: src/application.vala:581
+#: src/application.vala:640 src/ui/music-list.vala:378
 msgid "Save playlist successfully"
 msgstr "Спіс прайгравання захаваны"
 
-#: src/application.vala:601
+#: src/application.vala:656
+#, c-format
+msgid "Playlist file \"%s\" already exists. Overwrite it?"
+msgstr "Файл плэйліста «%s» ужо існуе. Перазапісаць яго?"
+
+#: src/application.vala:669
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Створаны плэйліст «%s»"
 
-#: src/application.vala:639
+#: src/application.vala:707
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -434,16 +438,15 @@ msgstr[0] "Дададзены %u трэк у «%s»"
 msgstr[1] "Дададзена %u трэкі ў «%s»"
 msgstr[2] "Дададзена %u трэкаў у «%s»"
 
-#: src/application.vala:643
+#: src/application.vala:711
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Ужо ёсць у «%s»"
 
-#: src/application.vala:782
+#: src/application.vala:866
 msgid "Keep playing"
 msgstr "Працягваць прайграванне"
 
-#. Translators: Replace "translator-credits" with your names, one name per line
 #: src/ui/dialogs.vala:52
 msgid "translator-credits"
 msgstr "Юрась Шумовіч <shumovichy@gmail.com>"
@@ -478,6 +481,14 @@ msgstr "Не"
 msgid "Yes"
 msgstr "Так"
 
+#: src/ui/dialogs.vala:241
+msgid "Audio Files"
+msgstr "Аўдыяфайлы"
+
+#: src/ui/dialogs.vala:248
+msgid "All Files"
+msgstr "Усе файлы"
+
 #: src/ui/known-playlists-dialog.vala:6
 msgid "No known playlists yet"
 msgstr "Пакуль няма вядомых плэйлістоў"
@@ -502,146 +513,144 @@ msgstr "Прыбраць з вядомых плэйлістоў"
 msgid "Delete Playlist File"
 msgstr "Выдаліць файл плэйліста"
 
-#: src/ui/music-list.vala:315
+#: src/ui/music-list.vala:352
+msgid "New playlist is not saved. Do you want to save it?"
+msgstr "Новы плэйліст не захаваны. Захаваць яго?"
+
+#: src/ui/music-list.vala:388
 msgid "Playlist is modified, save it?"
 msgstr "Спіс прайгравання зменены, захаваць яго?"
 
-#. Translators: Play this music at next position of current playing music
-#: src/ui/music-list.vala:471 src/ui/music-list.vala:494
-#: src/ui/music-widgets.vala:277 src/ui/music-widgets.vala:300
-msgid "Play at _Next"
-msgstr "Паставіць _наступнай"
-
-#: src/ui/music-list.vala:473 src/ui/music-list.vala:496
-#: src/ui/music-widgets.vala:278 src/ui/music-widgets.vala:301
-msgid "Add to _Queue"
-msgstr "Дадаць у _чаргу прайгравання"
-
-#: src/ui/music-list.vala:474
+#: src/ui/music-list.vala:546
 msgid "_Create Playlist…"
 msgstr "_Стварыць плэйліст…"
 
-#: src/ui/music-list.vala:477
+#: src/ui/music-list.vala:549
 msgid "Add to _Known Playlist"
 msgstr "Дадаць у _вядомы плэйліст"
 
-#: src/ui/music-list.vala:478 src/ui/music-widgets.vala:279
-#: src/ui/music-widgets.vala:302 src/ui/music-widgets.vala:321
+#: src/ui/music-list.vala:550
 msgid "Add to _Playlist…"
 msgstr "Дадаць у _спіс прайгравання…"
 
-#: src/ui/music-list.vala:480
+#: src/ui/music-list.vala:552
 msgid "_Remove from Playlist"
 msgstr "_Прыбраць з плэйліста"
 
-#: src/ui/music-list.vala:480
+#: src/ui/music-list.vala:552
 msgid "_Remove from Queue"
 msgstr "_Прыбраць з чаргі"
 
-#: src/ui/music-list.vala:500
+#: src/ui/music-list.vala:566
 msgid "_Remove"
 msgstr "_Выдаліць"
 
-#: src/ui/music-list.vala:501
+#: src/ui/music-list.vala:567
 msgid "_Move to Trash"
 msgstr "_Перамясціць у сметніцу"
 
-#: src/ui/music-list.vala:779
+#: src/ui/music-list.vala:843
+msgid "Add _Files…"
+msgstr "Дадаць _файлы…"
+
+#: src/ui/music-list.vala:863
 msgid "Select All"
 msgstr "Выбраць усе"
 
-#: src/ui/music-list.vala:796
-msgid "Play at Next"
-msgstr "Паставіць наступнай"
-
-#: src/ui/music-list.vala:803
-msgid "Add to Queue"
-msgstr "Дадаць у чаргу прайгравання"
-
-#: src/ui/music-list.vala:810
+#: src/ui/music-list.vala:880
 msgid "Create Playlist…"
 msgstr "Стварыць плэйліст…"
 
-#: src/ui/music-list.vala:816 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:886 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Дадаць у спіс прайгравання"
 
-#: src/ui/music-list.vala:823
+#: src/ui/music-list.vala:893
 msgid "Remove from Playlist"
 msgstr "Прыбраць з плэйліста"
 
-#: src/ui/music-list.vala:823
+#: src/ui/music-list.vala:893
 msgid "Remove from Queue"
 msgstr "Прыбраць з чаргі"
 
-#: src/ui/music-widgets.vala:274 src/ui/music-widgets.vala:297
-#: src/ui/store-panel.vala:442
+#: src/ui/music-widgets.vala:283 src/ui/music-widgets.vala:301
+#: src/ui/store-panel.vala:487
 msgid "Play"
 msgstr "Прайграць"
 
-#: src/ui/music-widgets.vala:275 src/ui/music-widgets.vala:298
+#: src/ui/music-widgets.vala:284 src/ui/music-widgets.vala:302
 msgid "_Random Play"
 msgstr "_Выпадковае прайграванне"
 
-#: src/ui/music-widgets.vala:285
+#: src/ui/music-widgets.vala:289
 msgid "Show List _File"
 msgstr "Паказаць _файл спіса"
 
-#: src/ui/music-widgets.vala:286
+#: src/ui/music-widgets.vala:290
 msgid "Remove from _Known Playlists"
 msgstr "Прыбраць з _вядомых плэйлістоў"
 
-#: src/ui/music-widgets.vala:287
+#: src/ui/music-widgets.vala:291
 msgid "_Delete Playlist File…"
 msgstr "_Выдаліць файл плэйліста…"
 
-#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:63
+#: src/ui/music-widgets.vala:308 src/ui/play-panel.vala:63
 msgid "Search Title"
 msgstr "Пошук па назве"
 
-#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:61
+#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:61
 msgid "Search Album"
 msgstr "Пошук па альбому"
 
-#: src/ui/music-widgets.vala:311 src/ui/play-panel.vala:62
+#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:62
 msgid "Search Artist"
 msgstr "Пошук па выканаўцу"
 
-#: src/ui/music-widgets.vala:315
+#: src/ui/music-widgets.vala:314
 msgid "Show Cover _File"
 msgstr "Паказаць файл _вокладкі"
 
-#: src/ui/music-widgets.vala:317
+#: src/ui/music-widgets.vala:316
 msgid "_Export Cover"
 msgstr "_Экспартаваць вокладку"
 
-#: src/ui/music-widgets.vala:318
+#: src/ui/music-widgets.vala:317
 msgid "Show _Tags…"
 msgstr "Паказаць _тэгі…"
 
-#: src/ui/music-widgets.vala:319
+#: src/ui/music-widgets.vala:318
 msgid "Show Music _File"
 msgstr "Паказаць размяшчэнне _файла"
 
-#. Translators: single loop the current music
-#: src/ui/play-bar.vala:72
-msgid "Single Loop"
-msgstr "Паўтор адной песні"
-
-#: src/ui/play-bar.vala:82
+#: src/ui/play-bar.vala:80
 msgid "Play Previous"
 msgstr "Папярэдняя дарожка"
 
-#. media-playback-pause-symbolic
-#: src/ui/play-bar.vala:88
+#: src/ui/play-bar.vala:86
 msgid "Play/Pause"
 msgstr "Прайграванне/паўза"
 
-#: src/ui/play-bar.vala:95
+#: src/ui/play-bar.vala:93
 msgid "Play Next"
 msgstr "Наступная дарожка"
 
-#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:88
+#: src/ui/play-bar.vala:141
+msgid "Repeat Playlist"
+msgstr "Паўтор плэйліста"
+
+#: src/ui/play-bar.vala:148
+msgid "Shuffle Playlist"
+msgstr "Выпадковы парадак"
+
+#: src/ui/play-bar.vala:155
+msgid "Repeat Single Track"
+msgstr "Паўтор адной кампазіцыі"
+
+#: src/ui/play-bar.vala:162
+msgid "Normal Playback"
+msgstr "Звычайнае прайграванне"
+
+#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:89
 msgid "Playing"
 msgstr "Прайграванне"
 
@@ -653,7 +662,8 @@ msgstr ""
 "Перацягніце сюды аўдыяфайлы або \n"
 "змяніце месца размяшчэння музыкі: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:788
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:720
+#: src/ui/store-panel.vala:879
 #, c-format
 msgid "No playlist found in %s"
 msgstr "У «%s» спісы прайгравання не знойдзены"
@@ -674,31 +684,35 @@ msgstr "Толькі з вокладкай"
 msgid "Track"
 msgstr "Дарожка"
 
-#: src/ui/store-panel.vala:93
+#: src/ui/store-panel.vala:94
 msgid "Artists"
 msgstr "Выканаўцы"
 
-#: src/ui/store-panel.vala:98
+#: src/ui/store-panel.vala:99
 msgid "Albums"
 msgstr "Альбомы"
 
-#: src/ui/store-panel.vala:103
+#: src/ui/store-panel.vala:104
 msgid "Playlists"
 msgstr "Спісы прайгравання"
 
-#: src/ui/store-panel.vala:143
+#: src/ui/store-panel.vala:144
 msgid "_Playlists"
 msgstr "_Плэйлісты"
 
-#: src/ui/store-panel.vala:644
+#: src/ui/store-panel.vala:731
 msgid "Main _Library"
 msgstr "Асноўная _бібліятэка"
 
-#: src/ui/store-panel.vala:664
+#: src/ui/store-panel.vala:751
+msgid "_New Playlist"
+msgstr "_Новы плэйліст"
+
+#: src/ui/store-panel.vala:752
 msgid "_Open Playlist File…"
 msgstr "_Адкрыць файл плэйліста…"
 
-#: src/ui/store-panel.vala:665
+#: src/ui/store-panel.vala:753
 msgid "_Manage Known Playlists…"
 msgstr "_Кіраванне вядомымі плэйлістамі…"
 
@@ -706,13 +720,12 @@ msgstr "_Кіраванне вядомымі плэйлістамі…"
 msgid "Copy"
 msgstr "Капіяваць"
 
-#. Translators: Current volume percent: 0~100%
 #: src/ui/volume-button.vala:33
 #, c-format
 msgid "Volume %d%%"
 msgstr "Гучнасць %d%%"
 
-#: src/ui/window.vala:128
+#: src/ui/window.vala:136
 msgid "Show"
 msgstr "Паказаць"
 
@@ -723,6 +736,24 @@ msgstr "Невядомы альбом"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Невядомы выканаўца"
+
+#~ msgid "Shuffle"
+#~ msgstr "Выпадковы парадак"
+
+#~ msgid "Play at _Next"
+#~ msgstr "Паставіць _наступнай"
+
+#~ msgid "Add to _Queue"
+#~ msgstr "Дадаць у _чаргу прайгравання"
+
+#~ msgid "Play at Next"
+#~ msgstr "Паставіць наступнай"
+
+#~ msgid "Add to Queue"
+#~ msgstr "Дадаць у чаргу прайгравання"
+
+#~ msgid "Single Loop"
+#~ msgstr "Паўтор адной песні"
 
 #~ msgid ""
 #~ "Gapless (AKA: G4Music) is a light weight music player written in GTK4, "

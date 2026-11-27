@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 19:16+0200\n"
+"Report-Msgid-Bugs-To: https://gitea.wired-mind.ru/ijin82/Gapless_ne/issues\n"
+"POT-Creation-Date: 2026-11-27 21:13+0200\n"
 "PO-Revision-Date: 2026-04-25 12:16+0200\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
@@ -34,7 +34,7 @@ msgstr "დაუკარით თქვენი მუსიკა ელე
 msgid "music;sound;player;media;audio;playlist;"
 msgstr "music;sound;player;media;audio;playlist;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:276 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:289 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -43,7 +43,10 @@ msgid ""
 "Gapless Neuro (Gapless_ne) is a fork of Gapless (G4Music) v4.6.2, a "
 "lightweight GTK4 music player focused on large music collections with "
 "extended playlist management."
-msgstr "Gapless Neuro (Gapless_ne) არის Gapless (G4Music) v4.6.2-ის ფორკი — მსუბუქი GTK4 მუსიკალური დამკვრელი დიდი კოლექციებისთვის და გაფართოებული დასაკრავი სიების მართვით."
+msgstr ""
+"Gapless Neuro (Gapless_ne) არის Gapless (G4Music) v4.6.2-ის ფორკი — მსუბუქი "
+"GTK4 მუსიკალური დამკვრელი დიდი კოლექციებისთვის და გაფართოებული დასაკრავი "
+"სიების მართვით."
 
 #: data/app.metainfo.xml.in:25
 msgid "Features"
@@ -210,8 +213,8 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr "სიის შენახვა"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:775
-#: src/ui/store-panel.vala:434
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:859
+#: src/ui/store-panel.vala:473
 msgid "Back"
 msgstr "უკან"
 
@@ -235,7 +238,7 @@ msgstr "ბადის ხედი შემსრულებლების�
 msgid "Single click to activate item"
 msgstr "ერთი წკაპი ელემენტის გასააქტიურებლად"
 
-#: src/gtk/preferences.ui:56 src/application.vala:527
+#: src/gtk/preferences.ui:56 src/application.vala:586
 msgid "Keep playing after window closed"
 msgstr "დაკვრის გაგრძელება ფანჯრის დახურვის შემდეგ"
 
@@ -359,23 +362,19 @@ msgstr "სათაური"
 msgid "Recent"
 msgstr "Ბოლო"
 
-#: src/gtk/store-panel.ui:146
-msgid "Shuffle"
-msgstr "შემთხვევით"
-
-#: src/action-handles.vala:127
+#: src/action-handles.vala:124
 msgid "Image Files"
 msgstr "გამოსახულების ფაილები"
 
-#: src/action-handles.vala:134
+#: src/action-handles.vala:131
 msgid "Export cover successfully"
 msgstr "ყდის გატანა წარმატებულია"
 
-#: src/action-handles.vala:134
+#: src/action-handles.vala:131
 msgid "Export cover failed"
 msgstr "ყდის გატანა ჩავარდა"
 
-#: src/action-handles.vala:157 src/ui/known-playlists-dialog.vala:123
+#: src/action-handles.vala:146 src/ui/known-playlists-dialog.vala:123
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -384,59 +383,63 @@ msgstr ""
 "გადავიტანო დასაკრავი სიის ფაილი „%s“ ნაგავში?\n"
 "ამ სიაში მყოფი აუდიოფაილები არ წაიშლება."
 
-#: src/action-handles.vala:162 src/ui/known-playlists-dialog.vala:128
+#: src/action-handles.vala:151 src/ui/known-playlists-dialog.vala:128
 msgid "Playlist deleted"
 msgstr "დასაკრავი სია წაიშალა"
 
-#: src/action-handles.vala:169
+#: src/action-handles.vala:158
 msgid "Removed from known playlists"
 msgstr "ამოშლილია ცნობილი სიებიდან"
 
-#: src/application.vala:351 src/application.vala:647
+#: src/application.vala:391 src/application.vala:715
 msgid "Save playlist failed"
 msgstr "დასაკრავი სიის შენახვა ჩავარდა"
 
-#: src/application.vala:415
+#: src/application.vala:459
 msgid "Playlist file not found"
 msgstr "დასაკრავი სიის ფაილი ვერ მოიძებნა"
 
-#: src/application.vala:484
+#: src/application.vala:515
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "გახსნილია %u სია (%u ტრეკი)"
 msgstr[1] "გახსნილია %u სია (%u ტრეკი)"
 
-#: src/application.vala:566 src/ui/dialogs.vala:229
+#: src/application.vala:625 src/ui/dialogs.vala:229
 msgid "Playlist Files"
 msgstr "დასაკრავი სიის ფაილები"
 
-#: src/application.vala:581
+#: src/application.vala:640 src/ui/music-list.vala:378
 msgid "Save playlist successfully"
 msgstr "დასაკრავი სიის შენახვა წარმატებულია"
 
-#: src/application.vala:601
+#: src/application.vala:656
+#, c-format
+msgid "Playlist file \"%s\" already exists. Overwrite it?"
+msgstr "დასაკრავი სიის ფაილი „%s“ უკვე არსებობს. გადავაწერო?"
+
+#: src/application.vala:669
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "შეიქმნა დასაკრავი სია „%s“"
 
-#: src/application.vala:639
+#: src/application.vala:707
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "დაემატა %u ტრეკი სიაში „%s“"
 msgstr[1] "დაემატა %u ტრეკი სიაში „%s“"
 
-#: src/application.vala:643
+#: src/application.vala:711
 #, c-format
 msgid "Already in \"%s\""
 msgstr "უკვე არის სიაში „%s“"
 
-#: src/application.vala:782
+#: src/application.vala:866
 msgid "Keep playing"
 msgstr "დაკვრის გაგრძელება"
 
-#. Translators: Replace "translator-credits" with your names, one name per line
 #: src/ui/dialogs.vala:52
 msgid "translator-credits"
 msgstr "თარგმანი-შესრულებულია"
@@ -471,6 +474,14 @@ msgstr "არა"
 msgid "Yes"
 msgstr "კი"
 
+#: src/ui/dialogs.vala:241
+msgid "Audio Files"
+msgstr "აუდიო ფაილები"
+
+#: src/ui/dialogs.vala:248
+msgid "All Files"
+msgstr "ყველა ფაილი"
+
 #: src/ui/known-playlists-dialog.vala:6
 msgid "No known playlists yet"
 msgstr "ცნობილი დასაკრავი სიები ჯერ არ არის"
@@ -495,146 +506,144 @@ msgstr "ამოშლა ცნობილი სიებიდან"
 msgid "Delete Playlist File"
 msgstr "დასაკრავი სიის ფაილის წაშლა"
 
-#: src/ui/music-list.vala:315
+#: src/ui/music-list.vala:352
+msgid "New playlist is not saved. Do you want to save it?"
+msgstr "ახალი დასაკრავი სია შენახული არ არის. გსურთ მისი შენახვა?"
+
+#: src/ui/music-list.vala:388
 msgid "Playlist is modified, save it?"
 msgstr "დასაკრავი სია შეცვლილია, შეინახავთ?"
 
-#. Translators: Play this music at next position of current playing music
-#: src/ui/music-list.vala:471 src/ui/music-list.vala:494
-#: src/ui/music-widgets.vala:277 src/ui/music-widgets.vala:300
-msgid "Play at _Next"
-msgstr "შემდეგზე დაკვრა"
-
-#: src/ui/music-list.vala:473 src/ui/music-list.vala:496
-#: src/ui/music-widgets.vala:278 src/ui/music-widgets.vala:301
-msgid "Add to _Queue"
-msgstr "_რიგში ჩამატება"
-
-#: src/ui/music-list.vala:474
+#: src/ui/music-list.vala:546
 msgid "_Create Playlist…"
 msgstr "_დასაკრავი სიის შექმნა…"
 
-#: src/ui/music-list.vala:477
+#: src/ui/music-list.vala:549
 msgid "Add to _Known Playlist"
 msgstr "დამატება _ცნობილ სიაში"
 
-#: src/ui/music-list.vala:478 src/ui/music-widgets.vala:279
-#: src/ui/music-widgets.vala:302 src/ui/music-widgets.vala:321
+#: src/ui/music-list.vala:550
 msgid "Add to _Playlist…"
 msgstr "_დასაკრავი სიაში დამატება…"
 
-#: src/ui/music-list.vala:480
+#: src/ui/music-list.vala:552
 msgid "_Remove from Playlist"
 msgstr "_ამოშლა სიიდან"
 
-#: src/ui/music-list.vala:480
+#: src/ui/music-list.vala:552
 msgid "_Remove from Queue"
 msgstr "_ამოშლა რიგიდან"
 
-#: src/ui/music-list.vala:500
+#: src/ui/music-list.vala:566
 msgid "_Remove"
 msgstr "_წაშლა"
 
-#: src/ui/music-list.vala:501
+#: src/ui/music-list.vala:567
 msgid "_Move to Trash"
 msgstr "_სანაგვე ყუთში გადატანა"
 
-#: src/ui/music-list.vala:779
+#: src/ui/music-list.vala:843
+msgid "Add _Files…"
+msgstr "_ფაილების დამატება…"
+
+#: src/ui/music-list.vala:863
 msgid "Select All"
 msgstr "ყველას მონიშვნა"
 
-#: src/ui/music-list.vala:796
-msgid "Play at Next"
-msgstr "შემდეგზე დაკვრა"
-
-#: src/ui/music-list.vala:803
-msgid "Add to Queue"
-msgstr "რიგში ჩამატება"
-
-#: src/ui/music-list.vala:810
+#: src/ui/music-list.vala:880
 msgid "Create Playlist…"
 msgstr "დასაკრავი სიის შექმნა…"
 
-#: src/ui/music-list.vala:816 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:886 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "დასაკრავი სიაში დამატება"
 
-#: src/ui/music-list.vala:823
+#: src/ui/music-list.vala:893
 msgid "Remove from Playlist"
 msgstr "ამოშლა სიიდან"
 
-#: src/ui/music-list.vala:823
+#: src/ui/music-list.vala:893
 msgid "Remove from Queue"
 msgstr "ამოშლა რიგიდან"
 
-#: src/ui/music-widgets.vala:274 src/ui/music-widgets.vala:297
-#: src/ui/store-panel.vala:442
+#: src/ui/music-widgets.vala:283 src/ui/music-widgets.vala:301
+#: src/ui/store-panel.vala:487
 msgid "Play"
 msgstr "თამაში"
 
-#: src/ui/music-widgets.vala:275 src/ui/music-widgets.vala:298
+#: src/ui/music-widgets.vala:284 src/ui/music-widgets.vala:302
 msgid "_Random Play"
 msgstr "შემთხვევითი დაკვ_რა"
 
-#: src/ui/music-widgets.vala:285
+#: src/ui/music-widgets.vala:289
 msgid "Show List _File"
 msgstr "სიის _ფაილის ჩვენება"
 
-#: src/ui/music-widgets.vala:286
+#: src/ui/music-widgets.vala:290
 msgid "Remove from _Known Playlists"
 msgstr "ამოშლა _ცნობილი სიებიდან"
 
-#: src/ui/music-widgets.vala:287
+#: src/ui/music-widgets.vala:291
 msgid "_Delete Playlist File…"
 msgstr "_დასაკრავი სიის ფაილის წაშლა…"
 
-#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:63
+#: src/ui/music-widgets.vala:308 src/ui/play-panel.vala:63
 msgid "Search Title"
 msgstr "სათაურის ძებნა"
 
-#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:61
+#: src/ui/music-widgets.vala:309 src/ui/play-panel.vala:61
 msgid "Search Album"
 msgstr "ალბომის ძებნა"
 
-#: src/ui/music-widgets.vala:311 src/ui/play-panel.vala:62
+#: src/ui/music-widgets.vala:310 src/ui/play-panel.vala:62
 msgid "Search Artist"
 msgstr "შემსრულებლის ძებნა"
 
-#: src/ui/music-widgets.vala:315
+#: src/ui/music-widgets.vala:314
 msgid "Show Cover _File"
 msgstr "ყდის _ფაილის ჩვენება"
 
-#: src/ui/music-widgets.vala:317
+#: src/ui/music-widgets.vala:316
 msgid "_Export Cover"
 msgstr "ყდის _ფაილის გატანა"
 
-#: src/ui/music-widgets.vala:318
+#: src/ui/music-widgets.vala:317
 msgid "Show _Tags…"
 msgstr "ჭ_დეების ჩვენება…"
 
-#: src/ui/music-widgets.vala:319
+#: src/ui/music-widgets.vala:318
 msgid "Show Music _File"
 msgstr "მ_უსიკის ფაილის ჩვენება"
 
-#. Translators: single loop the current music
-#: src/ui/play-bar.vala:72
-msgid "Single Loop"
-msgstr "ერთხელ გამეორება"
-
-#: src/ui/play-bar.vala:82
+#: src/ui/play-bar.vala:80
 msgid "Play Previous"
 msgstr "წინას დაკვრა"
 
-#. media-playback-pause-symbolic
-#: src/ui/play-bar.vala:88
+#: src/ui/play-bar.vala:86
 msgid "Play/Pause"
 msgstr "დაკვრა/პაუზა"
 
-#: src/ui/play-bar.vala:95
+#: src/ui/play-bar.vala:93
 msgid "Play Next"
 msgstr "შემდეგის დაკვრა"
 
-#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:88
+#: src/ui/play-bar.vala:141
+msgid "Repeat Playlist"
+msgstr "დასაკრავი სიის გამეორება"
+
+#: src/ui/play-bar.vala:148
+msgid "Shuffle Playlist"
+msgstr "შემთხვევითი თანმიმდევრობა"
+
+#: src/ui/play-bar.vala:155
+msgid "Repeat Single Track"
+msgstr "ერთი ტრეკის გამეორება"
+
+#: src/ui/play-bar.vala:162
+msgid "Normal Playback"
+msgstr "ჩვეულებრივი დაკვრა"
+
+#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:89
 msgid "Playing"
 msgstr "მიმდინარეობს დაკვრა"
 
@@ -646,7 +655,8 @@ msgstr ""
 "გადმოათრიეთ და დაყარეთ მუსიკის ფაილები აქ,\n"
 "ან შეცვალეთ მუსიკის მდებარეობა: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:788
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:720
+#: src/ui/store-panel.vala:879
 #, c-format
 msgid "No playlist found in %s"
 msgstr "%s-ში დასაკრავი სიები აღმოჩენილი არაა"
@@ -667,31 +677,35 @@ msgstr "მხოლოდ ყდა"
 msgid "Track"
 msgstr "ტრეკი"
 
-#: src/ui/store-panel.vala:93
+#: src/ui/store-panel.vala:94
 msgid "Artists"
 msgstr "შემსრულებლები"
 
-#: src/ui/store-panel.vala:98
+#: src/ui/store-panel.vala:99
 msgid "Albums"
 msgstr "ალბომები"
 
-#: src/ui/store-panel.vala:103
+#: src/ui/store-panel.vala:104
 msgid "Playlists"
 msgstr "დასაკრავი სიები"
 
-#: src/ui/store-panel.vala:143
+#: src/ui/store-panel.vala:144
 msgid "_Playlists"
 msgstr "_დასაკრავი სიები"
 
-#: src/ui/store-panel.vala:644
+#: src/ui/store-panel.vala:731
 msgid "Main _Library"
 msgstr "მთავარი _ბიბლიოთეკა"
 
-#: src/ui/store-panel.vala:664
+#: src/ui/store-panel.vala:751
+msgid "_New Playlist"
+msgstr "_ახალი დასაკრავი სია"
+
+#: src/ui/store-panel.vala:752
 msgid "_Open Playlist File…"
 msgstr "_დასაკრავი სიის ფაილის გახსნა…"
 
-#: src/ui/store-panel.vala:665
+#: src/ui/store-panel.vala:753
 msgid "_Manage Known Playlists…"
 msgstr "_ცნობილი სიების მართვა…"
 
@@ -699,13 +713,12 @@ msgstr "_ცნობილი სიების მართვა…"
 msgid "Copy"
 msgstr "კოპირება"
 
-#. Translators: Current volume percent: 0~100%
 #: src/ui/volume-button.vala:33
 #, c-format
 msgid "Volume %d%%"
 msgstr "ხმის სიმძლავრე %d%%"
 
-#: src/ui/window.vala:128
+#: src/ui/window.vala:136
 msgid "Show"
 msgstr "ჩვენება"
 
@@ -716,6 +729,24 @@ msgstr "უცნობი ალბომი"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "უცნობი შემსრულებელი"
+
+#~ msgid "Shuffle"
+#~ msgstr "შემთხვევით"
+
+#~ msgid "Play at _Next"
+#~ msgstr "შემდეგზე დაკვრა"
+
+#~ msgid "Add to _Queue"
+#~ msgstr "_რიგში ჩამატება"
+
+#~ msgid "Play at Next"
+#~ msgstr "შემდეგზე დაკვრა"
+
+#~ msgid "Add to Queue"
+#~ msgstr "რიგში ჩამატება"
+
+#~ msgid "Single Loop"
+#~ msgstr "ერთხელ გამეორება"
 
 #~ msgid ""
 #~ "Gapless (AKA: G4Music) is a light weight music player written in GTK4, "
