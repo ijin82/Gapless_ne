@@ -438,16 +438,22 @@ namespace G4 {
             if (known.length == 0)
                 return null;
 
-            var current_uri = (_music_node as Playlist)?.list_uri ?? "";
+            var current_uri = canonicalize_playlist_uri ((_music_node as Playlist)?.list_uri ?? "");
             var library = _app.loader.library;
+            var raw_titles = new HashTable<string, string> (str_hash, str_equal);
+            foreach (var uri in known) {
+                var playlist = library.get_playlist (uri);
+                raw_titles[uri] = playlist?.title ?? get_file_display_name (File.new_for_uri (uri));
+            }
+            var labels = build_disambiguated_playlist_labels (known, raw_titles);
+
             var submenu = new Menu ();
             uint count = 0;
             foreach (var uri in known) {
-                if (uri.length == 0 || uri == current_uri)
+                if (uri.length == 0 || canonicalize_playlist_uri (uri) == current_uri)
                     continue;
-                var playlist = library.get_playlist (uri);
-                var title = playlist?.title ?? get_file_display_name (File.new_for_uri (uri));
-                submenu.append_item (create_menu_item_for_uri (uri, title, ACTION_WIN + ACTION_ADD_TO_KNOWN));
+                var label = ((string?) labels.lookup (uri)) ?? ((string?) raw_titles.lookup (uri)) ?? uri;
+                submenu.append_item (create_menu_item_for_uri (uri, label, ACTION_WIN + ACTION_ADD_TO_KNOWN));
                 count++;
             }
             return count > 0 ? submenu : (Menu?) null;

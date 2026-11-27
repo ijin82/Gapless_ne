@@ -23,6 +23,11 @@ namespace G4 {
         return get_playlist_type (mimetype) != PlayListType.NONE;
     }
 
+    public bool is_playlist_uri (string uri) {
+        var lower = uri.ascii_down ();
+        return lower.has_suffix (".m3u") || lower.has_suffix (".m3u8") || lower.has_suffix (".pls");
+    }
+
     public bool is_valid_uri (string uri, UriFlags flags = UriFlags.NONE) {
         try {
             return Uri.is_valid (uri, flags);
@@ -65,7 +70,7 @@ namespace G4 {
                     title = text;
             } else if (length > 0 && line[0] != '#') {
                 var abs_uri = parse_relative_uri (line.strip (), parent);
-                if (abs_uri != null)
+                if (abs_uri != null && !is_playlist_uri ((!)abs_uri))
                     uris.add ((!)abs_uri);
             }
         }
@@ -85,7 +90,7 @@ namespace G4 {
                 if (line.has_prefix ("File")) {
                     var uri = line.substring (pos + 1).strip ();
                     var abs_uri = parse_relative_uri (uri, parent);
-                    if (abs_uri != null)
+                    if (abs_uri != null && !is_playlist_uri ((!)abs_uri))
                         uris.add ((!)abs_uri);
                 } else if (line.ascii_ncasecmp ("X-GNOME-Title", pos) == 0) {
                     var text = line.substring (pos + 1).strip ();

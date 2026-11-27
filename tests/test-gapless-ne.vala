@@ -39,7 +39,7 @@ namespace G4 {
     private void test_iter1_identity () {
         assert_cmpstr (Config.APP_ID, CompareOperator.EQ, "com.github.gapless_ne.GaplessNeuro");
         assert_cmpstr (Config.CODE_NAME, CompareOperator.EQ, "gapless_ne");
-        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "4.7.0-ne");
+        assert_cmpstr (Config.VERSION, CompareOperator.EQ, "4.8.0-ne");
     }
 
     private void test_iter1_gschema () {
@@ -200,7 +200,7 @@ namespace G4 {
         uint loaded_known = 0;
 
         var musics = new GenericArray<Music> (16);
-        loader.load_files_async.begin ({ music_dir }, musics, false, false, -1, (obj, res) => {
+        loader.load_files_async.begin ({ music_dir }, musics, false, false, -1, null, (obj, res) => {
             loader.load_files_async.end (res);
             loader.load_known_playlists_async.begin ({ ext_m3u.get_uri (), missing_uri }, (obj2, res2) => {
                 loaded_known = loader.load_known_playlists_async.end (res2);
@@ -529,6 +529,141 @@ namespace G4 {
         remove_dir_recursive (dir);
     }
 
+    // --- Iteration 8: Smart Open, Canonical URIs & Duplicate Name Disambiguation ---
+
+    private void test_iter8_canonical_uri_and_symlink_dedup () {
+        var tmp = make_temp_dir ("gapless-ne-canon");
+        var dir = File.new_for_path (tmp);
+        var sub = dir.get_child ("sub");
+        try {
+            sub.make_directory ();
+        } catch (Error e) {
+            error ("mkdir failed: %s", e.message);
+        }
+
+        var real_m3u = dir.get_child ("mix.m3u");
+        assert_true (save_playlist_file (real_m3u, new GenericArray<string> (0), "Mix"));
+
+        var link_path = Path.build_filename (sub.get_path () ?? "", "mix_link.m3u");
+        assert_cmpint (FileUtils.symlink (real_m3u.get_path () ?? "", link_path), CompareOperator.EQ, 0);
+        var link_uri = File.new_for_path (link_path).get_uri ();
+        var real_uri = real_m3u.get_uri ();
+
+        assert_cmpstr (canonicalize_playlist_uri (link_uri), CompareOperator.EQ, canonicalize_playlist_uri (real_uri));
+
+        var settings = new Settings (Config.APP_ID);
+        settings.set_strv ("known-playlists", {});
+        assert_true (remember_known_playlist_uri (settings, real_uri));
+        // Remembering the same physical file via symlink must be deduplicated
+        assert_false (remember_known_playlist_uri (settings, link_uri));
+        assert_cmpuint (get_known_playlist_uris (settings).length, CompareOperator.EQ, 1);
+        assert_true (is_known_playlist_uri (settings, link_uri));
+        // Forgetting via symlink removes the canonical entry
+        assert_true (forget_known_playlist_uri (settings, link_uri));
+        assert_cmpuint (get_known_playlist_uris (settings).length, CompareOperator.EQ, 0);
+
+        remove_dir_recursive (dir);
+    }
+
+    private void test_iter8_disambiguate_playlist_names () {
+        string[] uris = {
+            "file:///home/u/Music/chill.m3u",
+            "file:///home/u/Music/Rock/fav.m3u",
+            "file:///home/u/Music/Jazz/fav.m3u",
+            "file:///mnt/a/Pop/top.m3u",
+            "file:///mnt/b/Pop/top.m3u",
+            "file:///home/u/same/a.m3u",
+            "file:///home/u/same/b.m3u",
+        };
+        var titles = new HashTable<string, string> (str_hash, str_equal);
+        titles[uris[0]] = "Chill";
+        titles[uris[1]] = "Favorites";
+        titles[uris[2]] = "Favorites";
+        titles[uris[3]] = "Top";
+        titles[uris[4]] = "Top";
+        titles[uris[5]] = "Mix";
+        titles[uris[6]] = "Mix";
+
+        var labels = build_disambiguated_playlist_labels (uris, titles);
+        assert_cmpstr (labels[uris[0]], CompareOperator.EQ, "Chill");
+        assert_cmpstr (labels[uris[1]], CompareOperator.EQ, "Favorites (Rock)");
+        assert_cmpstr (labels[uris[2]], CompareOperator.EQ, "Favorites (Jazz)");
+        assert_cmpstr (labels[uris[3]], CompareOperator.EQ, "Top (a/Pop)");
+        assert_cmpstr (labels[uris[4]], CompareOperator.EQ, "Top (b/Pop)");
+        assert_cmpstr (labels[uris[5]], CompareOperator.EQ, "Mix (a.m3u)");
+        assert_cmpstr (labels[uris[6]], CompareOperator.EQ, "Mix (b.m3u)");
+    }
+
+    private void test_iter8_mixed_vs_playlists_only_open () {
+        var tmp = make_temp_dir ("gapless-ne-open");
+        var dir = File.new_for_path (tmp);
+
+        var s1 = dir.get_child ("s1.mp3");
+        var s2 = dir.get_child ("s2.mp3");
+        var s3 = dir.get_child ("s3.mp3");
+        write_dummy_file (s1);
+        write_dummy_file (s2);
+        write_dummy_file (s3);
+
+        // Parser ignores nested playlist links to prevent cycles
+        var nested_m3u = dir.get_child ("nested.m3u");
+        write_dummy_file (nested_m3u, "#EXTM3U\n#PLAYLIST:Nested\ns1.mp3\nother.m3u\ncycle.pls\n");
+        var parsed_uris = new GenericArray<string> (4);
+        assert_cmpstr (load_playlist_file (nested_m3u, parsed_uris), CompareOperator.EQ, "Nested");
+        assert_cmpuint (parsed_uris.length, CompareOperator.EQ, 1);
+        assert_cmpstr (parsed_uris[0], CompareOperator.EQ, s1.get_uri ());
+
+        // Create two playlists sharing s2.mp3
+        var p1_file = dir.get_child ("p1.m3u");
+        var p1_uris = new GenericArray<string> (2);
+        p1_uris.add (s1.get_uri ());
+        p1_uris.add (s2.get_uri ());
+        assert_true (save_playlist_file (p1_file, p1_uris, "P1"));
+
+        var p2_file = dir.get_child ("p2.m3u");
+        var p2_uris = new GenericArray<string> (2);
+        p2_uris.add (s2.get_uri ());
+        p2_uris.add (s3.get_uri ());
+        assert_true (save_playlist_file (p2_file, p2_uris, "P2"));
+
+        // Case A: Mixed open (audio file s1.mp3 + p2.m3u) -> p2.m3u ignored for playback list, but registered in loaded_playlists
+        var loader1 = new MusicLoader ();
+        loader1.load_tag_cache ();
+        var loop1 = new MainLoop ();
+        var mixed_musics = new GenericArray<Music> (8);
+        var mixed_playlists = new GenericArray<Playlist> (4);
+        loader1.load_files_async.begin ({ s1, p2_file }, mixed_musics, false, true, -1, mixed_playlists, (obj, res) => {
+            loader1.load_files_async.end (res);
+            loop1.quit ();
+        });
+        loop1.run ();
+
+        assert_cmpuint (mixed_musics.length, CompareOperator.EQ, 1);
+        assert_cmpstr (mixed_musics[0].uri, CompareOperator.EQ, s1.get_uri ());
+        assert_cmpuint (mixed_playlists.length, CompareOperator.EQ, 1);
+        assert_nonnull (loader1.library.get_playlist (canonicalize_playlist_uri (p2_file.get_uri ())));
+
+        // Case B: Playlists-only open (p1.m3u + p2.m3u) -> merged into 3 unique tracks [s1, s2, s3]
+        var loader2 = new MusicLoader ();
+        loader2.load_tag_cache ();
+        var loop2 = new MainLoop ();
+        var merged_musics = new GenericArray<Music> (8);
+        var opened_playlists = new GenericArray<Playlist> (4);
+        loader2.load_files_async.begin ({ p1_file, p2_file }, merged_musics, false, true, -1, opened_playlists, (obj, res) => {
+            loader2.load_files_async.end (res);
+            loop2.quit ();
+        });
+        loop2.run ();
+
+        assert_cmpuint (opened_playlists.length, CompareOperator.EQ, 2);
+        assert_cmpuint (merged_musics.length, CompareOperator.EQ, 3);
+        assert_cmpstr (merged_musics[0].uri, CompareOperator.EQ, s1.get_uri ());
+        assert_cmpstr (merged_musics[1].uri, CompareOperator.EQ, s2.get_uri ());
+        assert_cmpstr (merged_musics[2].uri, CompareOperator.EQ, s3.get_uri ());
+
+        remove_dir_recursive (dir);
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -552,6 +687,10 @@ namespace G4 {
         Test.add_func ("/iter6/remove_selected_tracks", test_iter6_remove_selected_tracks);
 
         Test.add_func ("/iter7/append_to_known_playlist_dedup", test_iter7_append_to_known_playlist_dedup);
+
+        Test.add_func ("/iter8/canonical_uri_and_symlink_dedup", test_iter8_canonical_uri_and_symlink_dedup);
+        Test.add_func ("/iter8/disambiguate_playlist_names", test_iter8_disambiguate_playlist_names);
+        Test.add_func ("/iter8/mixed_vs_playlists_only_open", test_iter8_mixed_vs_playlists_only_open);
 
         return Test.run ();
     }

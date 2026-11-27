@@ -121,7 +121,7 @@ namespace G4 {
             }
         }
 
-        public async void load_files_async (owned File[] files, GenericArray<Music> musics, bool ignore_exists = false, bool merge_lists = true, uint sort_mode = -1) {
+        public async void load_files_async (owned File[] files, GenericArray<Music> musics, bool ignore_exists = false, bool merge_lists = true, uint sort_mode = -1, GenericArray<Playlist>? loaded_playlists = null) {
             var dirs = new GenericArray<File> (128);
 
             _progress.reset ();
@@ -135,12 +135,22 @@ namespace G4 {
                 print ("Find %u files in %d folders in %lld ms\n", musics.length, dirs.length,
                     stop_watch.lap () / 1000);
 
+                // In mixed open (audio files + playlists), ignore playlists for the playback list
+                // to avoid duplicate/cyclic additions, while still registering them in the library.
+                // When only playlist files are opened (musics.length == 0), merge all of them
+                // into a single deduplicated playback list.
+                var should_merge_lists = merge_lists && musics.length == 0;
                 var playlists = new GenericArray<Playlist> (list_files.length);
-                load_playlists (musics, list_files, playlists, merge_lists);
+                load_playlists (musics, list_files, playlists, should_merge_lists);
                 load_tags_in_threads (musics);
                 print ("Load %u musics in %lld ms\n", musics.length,
                     stop_watch.lap () / 1000);
                 add_musics_to_library (musics, playlists, ignore_exists);
+                if (loaded_playlists != null) {
+                    foreach (var playlist in playlists) {
+                        ((!)loaded_playlists).add (playlist);
+                    }
+                }
                 if (sort_mode <= SortMode.MAX) {
                     sort_music_array (musics, sort_mode);
                 }
@@ -281,16 +291,29 @@ namespace G4 {
         }
 
         private void load_playlists (GenericArray<Music> musics, GenericArray<File> list_files, GenericArray<Playlist> playlists, bool merge_lists) {
+            GenericSet<string>? merged_uris = null;
+            if (merge_lists) {
+                merged_uris = new GenericSet<string> (str_hash, str_equal);
+                foreach (var music in musics) {
+                    ((!)merged_uris).add (music.uri);
+                }
+            }
             foreach (var file in list_files) {
                 if (file.is_native ()) {
                     var uris = new GenericArray<string> (1024);
                     var name = load_playlist_file (file, uris);
                     if (name != null) {
-                        var playlist = new Playlist ((!)name, file.get_uri ());
+                        var playlist = new Playlist ((!)name, canonicalize_playlist_uri (file.get_uri ()));
                         uris.foreach ((uri) => add_music_file (File.new_for_uri (uri), playlist.items));
                         playlists.add (playlist);
-                        if (merge_lists)
-                            musics.extend (playlist.items, (src) => src);
+                        if (merge_lists && merged_uris != null) {
+                            foreach (var item in playlist.items) {
+                                if (!((!)merged_uris).contains (item.uri)) {
+                                    ((!)merged_uris).add (item.uri);
+                                    musics.add (item);
+                                }
+                            }
+                        }
                     }
                 }
             }

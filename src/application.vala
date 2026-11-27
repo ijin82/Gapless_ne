@@ -468,15 +468,24 @@ namespace G4 {
 
         public async bool open_files_async (File[] files, uint position = -1, bool play_now = false) {
             var playlist = new Playlist ("");
-            yield _loader.load_files_async (files, playlist.items);
-            var playing_uri = get_playing_list_file ().get_uri ();
-            foreach (var file in files) {
-                var uri = file.get_uri ();
-                if (uri != playing_uri && _loader.library.get_playlist (uri) != null) {
+            var loaded_playlists = new GenericArray<Playlist> (4);
+            yield _loader.load_files_async (files, playlist.items, false, true, -1, loaded_playlists);
+            var playing_uri = canonicalize_playlist_uri (get_playing_list_file ().get_uri ());
+            uint external_playlists = 0;
+            foreach (var loaded in loaded_playlists) {
+                var uri = canonicalize_playlist_uri (loaded.list_uri);
+                if (uri.length > 0 && uri != playing_uri) {
                     remember_playlist (uri);
+                    external_playlists++;
                 }
             }
-            return playlist.length > 0 && insert_to_queue (playlist, position, play_now || _current_music == null);
+            var inserted = playlist.length > 0 && insert_to_queue (playlist, position, play_now || _current_music == null);
+            if (inserted && external_playlists > 1) {
+                var msg = ngettext ("Opened %u playlists (%u track)", "Opened %u playlists (%u tracks)", playlist.length)
+                    .printf (external_playlists, playlist.length);
+                Window.get_default ()?.show_toast (msg);
+            }
+            return inserted;
         }
 
         public void play_next () {

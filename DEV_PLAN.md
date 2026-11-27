@@ -11,7 +11,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - **Display Name / Launcher Name:** `Gapless Neuro` (`Gapless NE` in application menu launcher)
 - **Executable / Project Name:** `gapless_ne` (installed to `~/.local/bin/gapless_ne`, keeping upstream `g4music` untouched for side-by-side comparison)
 - **Application ID (`app_id`):** `com.github.gapless_ne.GaplessNeuro` (isolated GSettings, D-Bus, MPRIS, and cache directories)
-- **Version:** `4.7.0-ne` (forked from upstream `4.6.2`, minor bump for Iterations 1–7 playlist features)
+- **Version:** `4.8.0-ne` (forked from upstream `4.6.2`, minor bump for Iteration 8 smart open, canonical URIs, and duplicate name disambiguation)
 - **App Icon:** Original green vinyl disc with a clean `ne` badge placed to the right of the center spindle on the green vinyl background (`x=76`, `y=47`) for instant visual distinction.
 - **Hamburger → `Playlists` Click Behavior:** Opens the selected playlist as a library/browse view **without** interrupting or starting playback; if something is already playing, it continues playing. Must also provide a clear way to return to the main library (`Main Library`).
 - **Default Save Location for New Playlists:** Save new `.m3u` playlists in the user's `Music` folder (`UserDirectory.MUSIC`); if unavailable or non-existent, fall back to the user's home directory (`Environment.get_home_dir ()`).
@@ -28,6 +28,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 5** — Create Playlist from Selection (Req 2) (+ unit tests)
 - [x] **Iteration 6** — Remove Selected Tracks from Playlist (Req 3) (+ unit tests)
 - [x] **Iteration 7** — Add Selected Tracks to a Known Playlist (Req 4) (+ unit tests)
+- [x] **Iteration 8** — Smart Multi-File Open, Canonical URI Dedup & Duplicate Name Disambiguation (+ unit tests)
 
 ---
 
@@ -157,6 +158,18 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 **Verification:**
 - `./build.sh test`.
 - Select tracks with `Ctrl+Click` → add to a known playlist via context menu or toolbar button → verify tracks are appended without duplicates and persisted in the `.m3u` file.
+
+---
+
+## Iteration 8 — Smart Multi-File Open, Canonical URI Dedup & Duplicate Name Disambiguation (Completed)
+**Goal:** Handle mixed audio + playlist opening without cyclic/duplicate queue pollution, merge multiple opened playlists cleanly, deduplicate known playlists across symlinks/paths, and disambiguate identical playlist titles in menus.
+
+**Changes:**
+- [x] `src/utils/known-playlists.vala`: add `canonicalize_playlist_uri` (via `Posix.realpath`) for path/symlink deduplication in `known-playlists`, and `build_disambiguated_playlist_labels` to append minimal parent folder path (or filename) only when titles collide.
+- [x] `src/utils/playlist-file.vala`: add `is_playlist_uri` and ignore nested playlist references inside `.m3u`/`.pls` files to prevent cycles.
+- [x] `src/utils/music-loader.vala` & `src/application.vala`: when opening mixed audio + playlist files, skip playlists for the playback list while still registering & remembering them in `known-playlists`; when opening only playlist file(s), merge them into one deduplicated playback list with a summary toast for 2+ playlists.
+- [x] `src/ui/store-panel.vala` & `src/ui/music-list.vala`: display disambiguated labels in Hamburger → `Playlists` and `Add to Known Playlist` submenus.
+- [x] Add unit tests `/iter8/canonical_uri_and_symlink_dedup`, `/iter8/disambiguate_playlist_names`, `/iter8/mixed_vs_playlists_only_open` and update `MANUAL_TESTS.md`, `README.md`, `app.metainfo.xml.in` (`4.8.0-ne`).
 
 ---
 

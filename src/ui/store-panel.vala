@@ -622,11 +622,16 @@ namespace G4 {
 
             var known = _app.get_known_playlists ();
             if (known.length > 0) {
-                var list_section = new Menu ();
+                var raw_titles = new HashTable<string, string> (str_hash, str_equal);
                 foreach (var uri in known) {
                     var playlist = _library.get_playlist (uri);
-                    var title = playlist?.title ?? get_file_display_name (File.new_for_uri (uri));
-                    list_section.append_item (create_menu_item_for_uri (uri, title, ACTION_APP + ACTION_OPEN_PLAYLIST));
+                    raw_titles[uri] = playlist?.title ?? get_file_display_name (File.new_for_uri (uri));
+                }
+                var labels = build_disambiguated_playlist_labels (known, raw_titles);
+                var list_section = new Menu ();
+                foreach (var uri in known) {
+                    var label = ((string?) labels.lookup (uri)) ?? ((string?) raw_titles.lookup (uri)) ?? uri;
+                    list_section.append_item (create_menu_item_for_uri (uri, label, ACTION_APP + ACTION_OPEN_PLAYLIST));
                 }
                 _playlists_menu.append_section (null, list_section);
             }
