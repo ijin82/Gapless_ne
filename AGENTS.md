@@ -108,5 +108,8 @@ When bumping the version, always update:
 4. `DEV_PLAN.md` (current version header)
 5. Run `./build.sh test`, commit, and run `./build.sh install`.
 
-### Release Notes Shortcut
-- When the user says **"релизные заметки"** (or asks for release notes), prepare a concise, high-level list of notable changes **in English** (ready for a Git/Gitea release description, not overly detailed) covering commits since the latest git tag (or the specified tag).
+---
+
+## 6. Release Notes Shortcut
+
+- When the user says **"релизные заметки"** (release notes), prepare a concise (not overly detailed) list of notable user-facing changes **in English** since the previous release tag (or requested tag) and output it directly in the chat. Do **not** save it to any file.
