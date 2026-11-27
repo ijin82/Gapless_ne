@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="5.0.4-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Clicking the Playing icon (or track counter) now jumps directly to the playlist where the current track is playing and scrolls to it, instead of always switching to the full Main Library.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.0.3-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

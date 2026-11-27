@@ -117,6 +117,13 @@ namespace G4 {
             }
         }
 
+        public void open_main_library () {
+            _store_panel.open_main_library ();
+            if (_leaflet.folded) {
+                _leaflet.pop ();
+            }
+        }
+
         public void open_playing_page () {
             _store_panel.open_playing_page ();
             if (_leaflet.folded) {

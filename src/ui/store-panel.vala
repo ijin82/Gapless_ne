@@ -95,7 +95,7 @@ namespace G4 {
             top_revealer.child = _switcher_top;
             _switcher_top.stack = stack_view;
             fix_switcher_style (_switcher_top);
-            attach_playlists_switcher_click (_switcher_top);
+            attach_switcher_clicks (_switcher_top);
             header_bar.pack_end (top_revealer);
 
             var btm_revealer = new Gtk.Revealer ();
@@ -109,7 +109,7 @@ namespace G4 {
             _switcher_btm.margin_end = 6;
             _switcher_btm.stack = stack_view;
             fix_switcher_style (_switcher_btm);
-            attach_playlists_switcher_click (_switcher_btm);
+            attach_switcher_clicks (_switcher_btm);
 
             app.known_playlists_changed.connect (on_known_playlists_changed);
             app.music_changed.connect (on_music_changed);
@@ -503,11 +503,34 @@ namespace G4 {
             return false;
         }
 
-        public void open_playing_page () {
+        public void open_main_library () {
             if (stack_view.visible_child != _main_list)
                 stack_view.visible_child = _main_list;
             else
                 set_to_current_music ();
+        }
+
+        public void open_playing_page () {
+            if (_playing_playlist_uri != null && ((!)_playing_playlist_uri).length > 0) {
+                var playlist = _library.get_playlist ((!)_playing_playlist_uri);
+                if (playlist != null) {
+                    var target_uri = build_library_uri ((!)playlist);
+                    if ((_current_list.music_node as Playlist)?.list_uri == ((!)playlist).list_uri
+                            && stack_view.visible_child == _playlist_stack.widget) {
+                        set_to_current_music (true);
+                    } else if (_current_list.is_new_playlist || _current_list.modified) {
+                        save_if_modified (true, () => {
+                            open_page (target_uri, false);
+                            set_to_current_music (true);
+                        });
+                    } else {
+                        open_page (target_uri, false);
+                        set_to_current_music (true);
+                    }
+                    return;
+                }
+            }
+            open_main_library ();
         }
 
         public void open_new_playlist () {
@@ -547,7 +570,21 @@ namespace G4 {
             }
         }
 
-        private void attach_playlists_switcher_click (Gtk.StackSwitcher switcher) {
+        private void attach_switcher_clicks (Gtk.StackSwitcher switcher) {
+            var playing_btn = switcher.get_first_child ();
+            if (playing_btn != null) {
+                var gesture = new Gtk.GestureClick ();
+                gesture.button = Gdk.BUTTON_PRIMARY;
+                gesture.propagation_phase = Gtk.PropagationPhase.CAPTURE;
+                gesture.pressed.connect ((n_press, x, y) => {
+                    if (_playing_playlist_uri != null && ((!)_playing_playlist_uri).length > 0
+                            && _library.get_playlist ((!)_playing_playlist_uri) != null) {
+                        gesture.set_state (Gtk.EventSequenceState.CLAIMED);
+                        open_playing_page ();
+                    }
+                });
+                ((!)playing_btn).add_controller (gesture);
+            }
             var playlist_btn = switcher.get_last_child ();
             if (playlist_btn != null) {
                 var gesture = new Gtk.GestureClick ();
@@ -684,6 +721,7 @@ namespace G4 {
         }
 
         private string? _playlist_uri_of_list = null;
+        private string? _playing_playlist_uri = null;
 
         private void play_current_list (int index = 0) {
             if (_current_list.playable) {
@@ -697,6 +735,7 @@ namespace G4 {
             }
 
             _playlist_uri_of_list = (_current_list.music_node as Playlist)?.list_uri;
+            _playing_playlist_uri = (_current_list == _main_list) ? (string?) null : _playlist_uri_of_list;
         }
 
         private void pop_page_without_animation (Stack stack) {
