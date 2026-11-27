@@ -492,11 +492,16 @@ namespace G4 {
                             _app.remember_playlist ((!)pl);
                     }
                     var created = false;
-                    if (playlist != null && stack.get_child_by_name (((!)playlist).list_uri) == null) {
-                        if ((stack.visible_child as MusicList)?.playable ?? false)
-                            stack.pop ();
-                        create_stack_page ((!)playlist);
-                        created = true;
+                    if (playlist != null) {
+                        var existing = stack.get_child_by_name (((!)playlist).list_uri);
+                        if (existing == null) {
+                            if ((stack.visible_child as MusicList)?.playable ?? false)
+                                stack.pop ();
+                            create_stack_page ((!)playlist);
+                            created = true;
+                        } else if (stack.visible_child != existing) {
+                            stack.visible_child = (!)existing;
+                        }
                     }
                     stack.animate_transitions = true;
                     if (playlist != null) {

@@ -340,7 +340,14 @@ namespace G4 {
         }
 
         public static Window? get_default () {
-            return (GLib.Application.get_default () as Application)?.active_window as Window;
+            var app = GLib.Application.get_default () as Application;
+            if (app == null)
+                return null;
+            var win = ((!)app).active_window as Window;
+            if (win != null)
+                return win;
+            unowned var windows = ((!)app).get_windows ();
+            return windows.length () > 0 ? windows.nth_data (0) as Window : (Window?) null;
         }
     }
 
