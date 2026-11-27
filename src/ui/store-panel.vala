@@ -15,14 +15,6 @@ namespace G4 {
         "document-open-recent-symbolic",    // RECENT
     };
 
-    namespace StackFlags {
-        public const uint FIRST = 1;
-        public const uint ARTISTS = 1;
-        public const uint ALBUMS = 2;
-        public const uint PLAYLISTS = 3;
-        public const uint LAST = 4;
-    }
-
     [GtkTemplate (ui = "/com/github/gapless_ne/GaplessNeuro/gtk/store-panel.ui")]
     public class StorePanel : Gtk.Box, SizeWatcher {
         [GtkChild]
@@ -45,16 +37,12 @@ namespace G4 {
         private Menu _playlists_menu = new Menu ();
         private HashTable<string, string> _playlist_subtitles = new HashTable<string, string> (str_hash, str_equal);
 
-        private Stack _album_stack = new Stack ();
-        private Stack _artist_stack = new Stack ();
         private Stack _playlist_stack = new Stack ();
         private MiniBar _mini_bar = new MiniBar ();
         private Gtk.StackSwitcher _switcher_top = new Gtk.StackSwitcher ();
         private Gtk.StackSwitcher _switcher_btm = new Gtk.StackSwitcher ();
 
         private Application _app;
-        private MusicList _album_list;
-        private MusicList _artist_list;
         private MusicList _current_list;
         private MainMusicList _main_list;
         private MusicList _playlist_list;
@@ -65,7 +53,7 @@ namespace G4 {
         private string _search_text = "";
         private bool _size_allocated = false;
         private uint _sort_mode = -1;
-        private bool _updating_store = false;
+        private bool _playlists_changed = false;
 
         public StorePanel (Application app, Window win, Leaflet leaflet) {
             _app = app;
@@ -86,16 +74,6 @@ namespace G4 {
             _app.current_list = _main_list.filter_model;
             _current_list = _main_list;
             stack_view.add_titled (_main_list, PageName.PLAYING, _("Playing")).icon_name = "user-home-symbolic";
-
-            _artist_list = create_artist_list ();
-            _artist_stack.add (_artist_list, PageName.ARTIST);
-            _artist_stack.bind_property ("visible-child", this, "visible-child");
-            stack_view.add_titled (_artist_stack.widget, PageName.ARTIST, _("Artists")).icon_name = "system-users-symbolic";
-
-            _album_list = create_album_list ();
-            _album_stack.add (_album_list, PageName.ALBUM);
-            _album_stack.bind_property ("visible-child", this, "visible-child");
-            stack_view.add_titled (_album_stack.widget, PageName.ALBUM, _("Albums")).icon_name = "drive-multidisk-symbolic";
 
             _playlist_list = create_playlist_list ();
             _playlist_stack.add (_playlist_list, PageName.PLAYLIST);
@@ -255,16 +233,8 @@ namespace G4 {
         }
 
         public void start_search (string text, uint mode = SearchMode.ANY) {
-            switch (mode) {
-                case SearchMode.ALBUM:
-                    stack_view.visible_child = _album_stack.widget;
-                    break;
-                case SearchMode.ARTIST:
-                    stack_view.visible_child = _artist_stack.widget;
-                    break;
-                case SearchMode.TITLE:
-                    stack_view.visible_child = _main_list;
-                    break;
+            if (!_current_list.playable) {
+                stack_view.visible_child = _main_list;
             }
 
 #if GTK_4_10
@@ -292,55 +262,17 @@ namespace G4 {
                 list.bind_property ("modified", this, "modified");
         }
 
-        private MusicList create_album_list (Artist? artist = null) {
-            var list = new MusicList (_app, typeof (Album), artist);
-            list.item_activated.connect ((position, obj) => create_stack_page (artist, obj as Album));
-            list.item_binded.connect ((item) => {
-                var cell = (MusicWidget) item.child;
-                var album = (Album) item.item;
-                var album_artist = album.album_artist;
-                cell.music = album;
-                cell.paintable = _loading_paintable;
-                cell.title = album.album;
-                var subtitle = album.get_date_string ();
-                if (artist == null && album_artist.length > 0)
-                    subtitle = album_artist + " " + subtitle;
-                cell.subtitle = subtitle.length > 0 ? subtitle : " ";
-            });
-            bind_music_list_properties (list);
-            return list;
-        }
-
-        private MusicList create_artist_list () {
-            var list = new MusicList (_app, typeof (Artist));
-            list.item_activated.connect ((position, obj) => create_stack_page (obj as Artist));
-            list.item_binded.connect ((item) => {
-                var cell = (MusicWidget) item.child;
-                var artist = (Artist) item.item;
-                cell.cover.ratio = 0.5;
-                cell.music = artist;
-                cell.paintable = _loading_paintable;
-                cell.title = artist.artist;
-                cell.subtitle = "";
-            });
-            bind_music_list_properties (list);
-            return list;
-        }
-
-        private MusicList create_music_list (Album album, bool from_artist = false) {
-            var is_playlist = album is Playlist;
-            var is_artist_playlist = is_playlist && from_artist;
-            var editable = is_playlist && !is_artist_playlist;
-            var list = new MusicList (_app, typeof (Music), album, editable);
+        private MusicList create_music_list (Playlist playlist) {
+            var list = new MusicList (_app, typeof (Music), playlist, true);
             list.item_activated.connect ((position, obj) => play_current_list ((int) position));
             list.item_binded.connect ((item) => {
                 var entry = (MusicEntry) item.child;
                 var music = (Music) item.item;
                 entry.paintable = _loading_paintable;
-                var mode = is_artist_playlist ? SortMode.ALBUM : (_sort_mode <= SortMode.MAX ? _sort_mode : SortMode.TITLE);
+                var mode = _sort_mode <= SortMode.MAX ? _sort_mode : SortMode.TITLE;
                 entry.set_titles (music, mode);
             });
-            bind_music_list_properties (list, editable);
+            bind_music_list_properties (list, true);
             return list;
         }
 
@@ -359,7 +291,10 @@ namespace G4 {
 
         private MusicList create_playlist_list () {
             var list = new MusicList (_app, typeof (Playlist));
-            list.item_activated.connect ((position, obj) => create_stack_page (null, obj as Playlist));
+            list.item_activated.connect ((position, obj) => {
+                if (obj is Playlist)
+                    create_stack_page ((Playlist) obj);
+            });
             list.item_binded.connect ((item) => {
                 var cell = (MusicWidget) item.child;
                 var playlist = (Playlist) item.item;
@@ -446,24 +381,19 @@ namespace G4 {
 
         private GenericSet<unowned MusicList> _overlayed_lists = new GenericSet<unowned MusicList> (direct_hash, direct_equal);
 
-        private void create_stack_page (Artist? artist, Album? album = null, bool is_new = false) {
-            var album_mode = album != null;
-            var artist_mode = artist != null;
-            var playlist_mode = album is Playlist;
-            if (playlist_mode && (((Playlist) album).list_uri.length > 0)) {
-                _app.remember_playlist (((Playlist) album).list_uri);
+        private void create_stack_page (Playlist playlist, bool is_new = false) {
+            if (playlist.list_uri.length > 0) {
+                _app.remember_playlist (playlist.list_uri);
             }
-            var mlist = album_mode ? create_music_list ((!)album, artist_mode) : create_album_list (artist);
+            var mlist = create_music_list (playlist);
             if (is_new) {
                 mlist.is_new_playlist = true;
                 mlist.modified = true;
             }
             mlist.update_store ();
 
-            var icon_name = (album is Playlist) ? "x-office-document-symbolic" : (album_mode ? "media-optical-cd-audio-symbolic" : "avatar-default-symbolic");
-            var title = (album_mode ? album?.title : artist?.title) ?? "";
             Gtk.Label? title_label = null;
-            var header = create_title_bar (title, icon_name, album as Playlist, out title_label);
+            var header = create_title_bar (playlist.title, "x-office-document-symbolic", playlist, out title_label);
             if (is_new && title_label != null) {
                 var lbl = (!)title_label;
                 mlist.playlist_saved.connect ((saved_pls) => {
@@ -472,56 +402,43 @@ namespace G4 {
             }
             mlist.prepend (header);
 
-            var stack = artist_mode ? _artist_stack : playlist_mode ? _playlist_stack : _album_stack;
             var back_btn = new Gtk.Button.from_icon_name ("go-previous-symbolic");
             back_btn.tooltip_text = _("Back");
             back_btn.clicked.connect (() => {
                 if (mlist.is_new_playlist || mlist.modified) {
-                    save_if_modified (true, stack.pop);
+                    save_if_modified (true, _playlist_stack.pop);
                 } else {
-                    stack.pop ();
+                    _playlist_stack.pop ();
                 }
             });
             header.prepend (back_btn);
 
-            var key_length = album?.album_key?.length ?? 0;
-            if (artist_mode || key_length > 0) {
-                Menu? menu = null;
-                if (artist != null)
-                    menu = (album == null || album is Playlist) ? create_menu_for_artist ((!)artist) : create_menu_for_album ((!)album);
-                else if (album != null)
-                    menu = create_menu_for_album ((!)album);
-                menu?.remove (0); // Play
-                if (menu != null && ((!)menu).get_n_items () > 0) {
+            if (playlist.list_uri.length > 0) {
+                var menu = create_menu_for_playlist (playlist);
+                menu.remove (0); // Play
+                if (menu.get_n_items () > 0) {
                     var split_btn = new Adw.SplitButton ();
                     split_btn.icon_name = "media-playback-start-symbolic";
                     split_btn.tooltip_text = _("Play");
-                    split_btn.clicked.connect (() => open_page (build_library_uri (artist, album), true));
-                    split_btn.menu_model = (!)menu;
+                    split_btn.clicked.connect (() => open_page (build_library_uri (playlist), true));
+                    split_btn.menu_model = menu;
                     header.append (split_btn);
                 } else {
                     var play_btn = new Gtk.Button.from_icon_name ("media-playback-start-symbolic");
                     play_btn.tooltip_text = _("Play");
-                    play_btn.clicked.connect (() => open_page (build_library_uri (artist, album), true));
+                    play_btn.clicked.connect (() => open_page (build_library_uri (playlist), true));
                     header.append (play_btn);
                 }
             }
 
-            if (stack.animate_transitions && stack.visible_child == _current_list)
+            if (_playlist_stack.animate_transitions && _playlist_stack.visible_child == _current_list)
                 _overlayed_lists.add (_current_list);
-            var page_name = is_new ? "__new_playlist__" : (album_mode ? album?.album_key : artist?.artist_name);
-            stack.add (mlist, page_name);
+            var page_name = is_new ? "__new_playlist__" : playlist.list_uri;
+            _playlist_stack.add (mlist, page_name);
         }
 
         private Stack? get_current_stack () {
-            var child = stack_view.visible_child;
-            if (_artist_stack.widget == child)
-                return _artist_stack;
-            else if (_album_stack.widget == child)
-                return _album_stack;
-            else if (_playlist_stack.widget == child)
-                return _playlist_stack;
-            return null;
+            return stack_view.visible_child == _playlist_stack.widget ? _playlist_stack : (Stack?) null;
         }
 
         private void initialize_library_page () {
@@ -530,7 +447,7 @@ namespace G4 {
                 if (!_library.empty) {
                     _library_uri = null;
                     if (_current_list.playable)
-                        _album_key_of_list = _current_list.music_node?.album_key;
+                        _playlist_uri_of_list = (_current_list.music_node as Playlist)?.list_uri;
                     set_to_current_music ();
                 }
             }
@@ -548,49 +465,34 @@ namespace G4 {
             }
             var uri = build_library_uri_from_sa (paths.data);
             _app.settings.set_string ("library-uri", uri);
-            _album_key_of_list = _current_list.music_node?.album_key;
+            _playlist_uri_of_list = (_current_list.music_node as Playlist)?.list_uri;
         }
 
         public bool open_page (string uri, bool play_now = false) {
-            string? ar = null, al = null, pl = null, page = null;
-            if (parse_library_uri (uri, out ar, out al, out pl, out page)) {
+            string? pl = null, page = null;
+            if (parse_library_uri (uri, out pl, out page)) {
+                var target_page = (page == PageName.PLAYLIST) ? PageName.PLAYLIST : PageName.PLAYING;
                 stack_view.transition_type = Gtk.StackTransitionType.NONE;
-                stack_view.visible_child_name = (!)page;
+                stack_view.visible_child_name = target_page;
                 stack_view.transition_type = Gtk.StackTransitionType.SLIDE_LEFT_RIGHT;
                 var stk = get_current_stack ();
                 if (stk != null) {
                     var stack = (!)stk;
                     stack.animate_transitions = false;
-                    Artist? artist = null;
-                    Album? album = null;
-                    if (ar != null) {
-                        artist = _library.get_artist ((!)ar);
-                        if (artist != null) {
-                            if (stack.get_child_by_name (((!)artist).artist) == null) {
-                                create_stack_page (artist);
-                            }
-                            if (al != null) {
-                                if (((!)al).length > 0)
-                                    album = ((!)artist)[(!)al];
-                                else
-                                    album = ((!)artist).to_playlist ();
-                            }
-                        }
-                    } else if (al != null) {
-                        album = _library.get_album ((!)al);
-                    } else if (pl != null) {
-                        album = _library.get_playlist ((!)pl);
-                        if (album != null)
+                    Playlist? playlist = null;
+                    if (pl != null) {
+                        playlist = _library.get_playlist ((!)pl);
+                        if (playlist != null)
                             _app.remember_playlist ((!)pl);
                     }
-                    if (album != null && stack.get_child_by_name (((!)album).album_key) == null) {
+                    if (playlist != null && stack.get_child_by_name (((!)playlist).list_uri) == null) {
                         if ((stack.visible_child as MusicList)?.playable ?? false)
                             stack.pop ();
-                        create_stack_page (artist, album);
+                        create_stack_page ((!)playlist);
                     }
-                    ((!)stack).animate_transitions = true;
-                    if (album != null) {
-                        ((!)album).overwrite_to (_current_list.data_store);
+                    stack.animate_transitions = true;
+                    if (playlist != null) {
+                        ((!)playlist).overwrite_to (_current_list.data_store);
                         if (play_now) {
                             play_current_list ();
                         }
@@ -599,36 +501,6 @@ namespace G4 {
                 }
             }
             return false;
-        }
-
-        public int open_next_playable_page () {
-            var stk = get_current_stack ();
-            if (stk != null && !_updating_store) {
-                var stack = (!)stk;
-                if (_current_list.music_node is Playlist) {
-                    pop_page_without_animation (stack);
-                    if (_current_list.music_node is Artist)
-                        pop_page_without_animation (stack);
-                } else if (_current_list.set_to_current_item (false) >= (int) _current_list.visible_count - 1) {
-                    pop_page_without_animation (stack);
-                    if (_current_list.set_to_current_item (false) >= (int) _current_list.visible_count - 1) {
-                        pop_page_without_animation (stack);
-                    }
-                }
-                if (!_current_list.playable) {
-                    var index = _current_list.set_to_current_item ();
-                    _current_list.activate_item (index < (int) _current_list.visible_count - 1 ? index + 1 : 0);
-                    if (!_current_list.playable)
-                        _current_list.activate_item (0);
-                }
-                if (_current_list.playable) {
-                    var playlist = _current_list.get_as_playlist ();
-                    _app.insert_to_queue (playlist);
-                }
-            }
-
-            var index = _app.current_item + 1;
-            return index < (int) _app.current_list.get_n_items () ? index : 0;
         }
 
         public void open_playing_page () {
@@ -652,7 +524,7 @@ namespace G4 {
                 pop_page_without_animation (_playlist_stack);
             }
             var playlist = new Playlist ("NEW PLAYLIST", "");
-            create_stack_page (null, playlist, true);
+            create_stack_page (playlist, true);
         }
 
         public void open_playlists_list () {
@@ -691,16 +563,9 @@ namespace G4 {
         private void on_music_changed (Music? music) {
             if (_current_list.playable) {
                 _current_list.current_node = music;
-            } else if (_current_list.item_type == typeof (Artist)) {
-                var artist_name = music?.artist_name ?? "";
-                _current_list.current_node = _library.get_artist (artist_name);
-            } else if (_current_list.item_type == typeof (Album)) {
-                var album = music?.album_key ?? "";
-                var artist = _current_list.music_node as Artist;
-                _current_list.current_node = artist != null ? ((!)artist)[album] : _library.get_album (album);
             } else if (_current_list.item_type == typeof (Playlist)) {
-                if (_album_key_of_list != null)
-                    _current_list.current_node = _library.get_playlist ((!)_album_key_of_list);
+                if (_playlist_uri_of_list != null)
+                    _current_list.current_node = _library.get_playlist ((!)_playlist_uri_of_list);
             }
             _mini_bar.title = music?.title ?? "";
 
@@ -708,12 +573,10 @@ namespace G4 {
             _current_list.set_to_current_item (scroll);
         }
 
-        private Gtk.Bitset _changing_stacks = new Gtk.Bitset.empty ();
-
         private void on_music_library_changed (bool external) {
             _main_list.modified |= _app.list_modified;
             if (external) {
-                _changing_stacks.add_range (StackFlags.FIRST, StackFlags.LAST - StackFlags.FIRST);
+                _playlists_changed = true;
                 if (_size_allocated) {
                     update_visible_stack ();
                     initialize_library_page ();
@@ -724,13 +587,11 @@ namespace G4 {
 
         private void on_known_playlists_changed () {
             rebuild_playlists_menu ();
-            _updating_store = true;
             update_stack_pages (_playlist_stack);
             var text = _("No playlist found in %s").printf (get_display_name (_app.music_folder));
             _library.overwrite_playlists_to (_playlist_list.data_store);
             refresh_playlist_subtitles ();
             _playlist_list.set_empty_text (text);
-            _updating_store = false;
         }
 
         private void rebuild_playlists_menu () {
@@ -794,8 +655,7 @@ namespace G4 {
                     return text.match_string (music.album, true);
                 case SearchMode.ARTIST:
                     return text.match_string (music.artist, true)
-                        || text.match_string (music.album_artist, true)
-                        || ((music as Artist)?.find_by_partial_artist (text) != null);
+                        || text.match_string (music.album_artist, true);
                 case SearchMode.TITLE:
                     return text.match_string (music.title, true);
                 default:
@@ -809,11 +669,6 @@ namespace G4 {
         private void on_search_text_changed () {
             _search_text = search_entry.text;
             parse_search_mode (ref _search_text, ref _search_mode);
-            if (_current_list == _album_list) {
-                _search_mode = SearchMode.ALBUM;
-            } else if (_current_list == _artist_list) {
-                _search_mode = SearchMode.ARTIST;
-            }
 
             var model = _current_list.filter_model;
             if (search_btn.active && model.get_filter () == null) {
@@ -828,7 +683,7 @@ namespace G4 {
             _current_list.update_item_cover (music, paintable);
         }
 
-        private string? _album_key_of_list = null;
+        private string? _playlist_uri_of_list = null;
 
         private void play_current_list (int index = 0) {
             if (_current_list.playable) {
@@ -841,7 +696,7 @@ namespace G4 {
                 _app.player.play ();
             }
 
-            _album_key_of_list = _current_list.music_node?.album_key;
+            _playlist_uri_of_list = (_current_list.music_node as Playlist)?.list_uri;
         }
 
         private void pop_page_without_animation (Stack stack) {
@@ -868,29 +723,19 @@ namespace G4 {
                     mlist.update_store ();
                     if (plist.list_uri.length > 0 && _library.get_playlist (plist.list_uri) == null)
                         pop_page_without_animation (stack);
-                } else if (node != null && mlist.update_store () == 0) {
-                    pop_page_without_animation (stack);
                 }
             }
         }
 
         private void update_visible_stack () {
-            _updating_store = true;
-            var child = stack_view.visible_child;
-            if (child == _album_stack.widget && _changing_stacks.remove (StackFlags.ALBUMS)) {
-                update_stack_pages (_album_stack);
-                _library.overwrite_albums_to (_album_list.data_store);
-            } else if (child == _artist_stack.widget && _changing_stacks.remove (StackFlags.ARTISTS)) {
-                update_stack_pages (_artist_stack);
-                _library.overwrite_artists_to (_artist_list.data_store);
-            } else if (child == _playlist_stack.widget && _changing_stacks.remove (StackFlags.PLAYLISTS)) {
+            if (stack_view.visible_child == _playlist_stack.widget && _playlists_changed) {
+                _playlists_changed = false;
                 update_stack_pages (_playlist_stack);
                 var text = _("No playlist found in %s").printf (get_display_name (_app.music_folder));
                 _library.overwrite_playlists_to (_playlist_list.data_store);
                 refresh_playlist_subtitles ();
                 _playlist_list.set_empty_text (text);
             }
-            _updating_store = false;
         }
     }
 

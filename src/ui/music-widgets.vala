@@ -1,8 +1,6 @@
 namespace G4 {
 
     namespace PageName {
-        public const string ALBUM = "album";
-        public const string ARTIST = "artist";
         public const string PLAYING = "playing";
         public const string PLAYLIST = "playlist";
     }
@@ -200,26 +198,11 @@ namespace G4 {
         }
     }
 
-    public string[] build_action_target_for_album (Album album) {
-        unowned var album_artist = album.album_artist;
-        unowned var album_key = album.album_key;
-        var is_playlist = album is Playlist;
-        if (is_playlist)
-            return { PageName.PLAYLIST, album_key };
-        else if (album_artist.length > 0)
-            return { PageName.ARTIST, album_artist, album_key };
-        else
-            return { PageName.ALBUM, album_key };
-    }
-
     public const string LIBRARY_SCHEME = "library://";
 
-    public string build_library_uri (Artist? artist, Album? album) {
-        var album_key = album?.album_key ?? "";
-        var arr = (artist != null) ? new string[] { PageName.ARTIST, ((!)artist).artist_name, album_key }
-                    : (album is Playlist) ? new string[] { PageName.PLAYLIST, album_key }
-                        : (album != null) ? new string[] { PageName.ALBUM, album_key }
-                            : new string[] { PageName.PLAYING };
+    public string build_library_uri (Playlist? playlist) {
+        var arr = (playlist != null) ? new string[] { PageName.PLAYLIST, ((!)playlist).list_uri }
+                    : new string[] { PageName.PLAYING };
         return build_library_uri_from_sa (arr);
     }
 
@@ -235,29 +218,14 @@ namespace G4 {
         return sb.str;
     }
 
-    public bool parse_library_uri (string uri_str, out string? artist, out string? album, out string? playlist, out string? host = null) {
+    public bool parse_library_uri (string uri_str, out string? playlist, out string? host = null) {
         host = null;
-        artist = null;
-        album = null;
         playlist = null;
         if (uri_str.has_prefix (LIBRARY_SCHEME)) {
             var path = uri_str.substring (LIBRARY_SCHEME.length);
             var arr = path.split ("/");
-            if (arr.length > 1) {
-                var key = Uri.unescape_string (arr[1]) ?? "";
-                switch (arr[0]) {
-                    case PageName.ALBUM:
-                        album = key;
-                        break;
-                    case PageName.ARTIST:
-                        artist = key;
-                        if (arr.length > 2)
-                            album = Uri.unescape_string (arr[2]);
-                        break;
-                    case PageName.PLAYLIST:
-                        playlist = key;
-                        break;
-                }
+            if (arr.length > 1 && arr[0] == PageName.PLAYLIST) {
+                playlist = Uri.unescape_string (arr[1]) ?? "";
             }
             host = arr[0];
             return true;
@@ -277,27 +245,18 @@ namespace G4 {
         return item;
     }
 
-    public Menu create_menu_for_album (Album album) {
-        var uri = build_library_uri (null, album);
+    public Menu create_menu_for_playlist (Playlist playlist) {
+        var uri = build_library_uri (playlist);
         var menu = new Menu ();
         menu.append_item (create_menu_item_for_uri (uri, _("Play"), ACTION_APP + ACTION_PLAY));
-        if (album is Playlist) {
-            unowned var list_uri = ((Playlist) album).list_uri;
-            if (list_uri.length > 0) {
-                var section2 = new Menu ();
-                section2.append_item (create_menu_item_for_uri (list_uri, _("Show List _File"), ACTION_APP + ACTION_SHOW_FILE));
-                section2.append_item (create_menu_item_for_uri (list_uri, _("Remove from _Known Playlists"), ACTION_APP + ACTION_FORGET_PLAYLIST));
-                section2.append_item (create_menu_item_for_uri (list_uri, _("_Delete Playlist File…"), ACTION_APP + ACTION_DELETE_PLAYLIST));
-                menu.append_section (null, section2);
-            }
+        unowned var list_uri = playlist.list_uri;
+        if (list_uri.length > 0) {
+            var section = new Menu ();
+            section.append_item (create_menu_item_for_uri (list_uri, _("Show List _File"), ACTION_APP + ACTION_SHOW_FILE));
+            section.append_item (create_menu_item_for_uri (list_uri, _("Remove from _Known Playlists"), ACTION_APP + ACTION_FORGET_PLAYLIST));
+            section.append_item (create_menu_item_for_uri (list_uri, _("_Delete Playlist File…"), ACTION_APP + ACTION_DELETE_PLAYLIST));
+            menu.append_section (null, section);
         }
-        return menu;
-    }
-
-    public Menu create_menu_for_artist (Artist artist) {
-        var uri = build_library_uri (artist, null);
-        var menu = new Menu ();
-        menu.append_item (create_menu_item_for_uri (uri, _("Play"), ACTION_APP + ACTION_PLAY));
         return menu;
     }
 

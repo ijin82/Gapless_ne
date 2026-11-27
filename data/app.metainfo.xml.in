@@ -65,6 +65,14 @@
     </screenshots>
 
     <releases>
+        <release version="5.0.0-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Removed Artists and Albums views along with all associated Artist/Album grouping models, menus, and navigation code; streamlined the sidebar to Playing (Main Library) and Playlists.</li>
+                <li>Updated Preferences grid-view toggle label to "Grid view for playlists".</li>
+                </ul>
+            </description>
+        </release>
         <release version="4.10.5-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

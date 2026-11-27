@@ -116,3 +116,12 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Right-Click Add Files (New & Existing Playlist):** Right-click on the empty space inside `NEW PLAYLIST` or any existing playlist — a context menu with **Add Files…** appears, opens a multi-file chooser for supported audio files, and adds the chosen tracks to the playlist.
 - [ ] **Unsaved Exit Prompt (Discard):** Leave `NEW PLAYLIST` (Back button, switching tabs, or closing window) → click **No** in the confirmation dialog — playlist is discarded without writing a file.
 - [ ] **Unsaved Exit Prompt (Save):** Add files to `NEW PLAYLIST`, try to leave → click **Yes** → choose folder & filename in the Save File dialog — playlist is saved to disk and automatically appears in **Known Playlists** (hamburger menu and Playlists tab).
+
+---
+
+## Iteration 11 — Remove Artists & Albums Modes (`5.0.0-ne`)
+
+- [ ] **Two-Tab Sidebar:** Only **Playing** and **Playlists** icons appear in the top/bottom switcher (no Artists or Albums tabs).
+- [ ] **Sort By in Playlists:** Open any playlist — the **Sort By** button is visible and sorts the playlist tracks immediately.
+- [ ] **Search by Artist/Album/Title:** Right-click a track → **Search Artist** / **Search Album** / **Search Title** — filters tracks in the list cleanly without switching to removed tabs.
+- [ ] **Preferences Label:** Open Preferences — grid toggle says **Grid view for playlists** and controls the Playlists tab grid/list view.

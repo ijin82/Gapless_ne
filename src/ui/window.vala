@@ -110,10 +110,6 @@ namespace G4 {
             }
         }
 
-        public int open_next_playable_page () {
-            return _store_panel.open_next_playable_page ();
-        }
-
         public void open_new_playlist () {
             _store_panel.open_new_playlist ();
             if (_leaflet.folded) {

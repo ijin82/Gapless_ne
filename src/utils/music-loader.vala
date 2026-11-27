@@ -154,8 +154,8 @@ namespace G4 {
                 if (sort_mode <= SortMode.MAX) {
                     sort_music_array (musics, sort_mode);
                 }
-                print ("Group %u artists %u albums %u playlists in %lld ms\n",
-                    _library.artist_count, _library.album_count, _library.playlist_count,
+                print ("Loaded %u musics %u playlists in %lld ms\n",
+                    _library.music_count, _library.playlist_count,
                     stop_watch.lap () / 1000);
             });
             loading_changed (false);

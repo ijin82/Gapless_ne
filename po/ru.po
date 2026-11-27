@@ -237,7 +237,7 @@ msgid "Compact playlist view"
 msgstr "Компактный вид списка"
 
 #: src/gtk/preferences.ui:32
-msgid "Grid view for artists/albums"
+msgid "Grid view for playlists"
 msgstr "Вид сеткой для исполнителей/альбомов"
 
 #: src/gtk/preferences.ui:44

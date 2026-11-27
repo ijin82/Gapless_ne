@@ -375,7 +375,7 @@ namespace G4 {
                     is_new_playlist = false;
                     modified = false;
                     playlist_saved (node_pls);
-                    Window.get_default ()?.show_toast (_("Save playlist successfully"), build_library_uri (null, node_pls));
+                    Window.get_default ()?.show_toast (_("Save playlist successfully"), build_library_uri (node_pls));
                     result = Result.OK;
                 } else {
                     result = Result.FAILED;
@@ -500,10 +500,6 @@ namespace G4 {
         public uint update_store () {
             if (_music_node is Playlist) {
                 ((Playlist) _music_node).overwrite_to (_data_store);
-            } else if (_music_node is Album) {
-                ((Album) _music_node).overwrite_to (_data_store);
-            } else if (_music_node is Artist) {
-                ((Artist) _music_node).overwrite_store (_data_store);
             }
             return _data_store.get_n_items ();
         }
@@ -553,10 +549,8 @@ namespace G4 {
                     menu.append_item (create_menu_item_for_button (Button.REMOVE, remove_label, action));
                 }
                 return menu;
-            } else if (node is Album) {
-                return create_menu_for_album ((Album) node);
-            } else if (node is Artist) {
-                return create_menu_for_artist ((Artist) node);
+            } else if (node is Playlist) {
+                return create_menu_for_playlist ((Playlist) node);
             } else if (node is Music) {
                 var music = (Music) node;
                 unowned var uri = music.uri;

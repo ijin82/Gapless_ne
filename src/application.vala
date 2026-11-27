@@ -172,12 +172,8 @@ namespace G4 {
             }
             set {
                 var count = _current_list.get_n_items ();
-                if (value >= (int) count) {
-                    if (_playback_mode == PlaybackMode.NORMAL) {
-                        value = Window.get_default ()?.open_next_playable_page () ?? value;
-                    } else if (count > 0) {
-                        value = 0;
-                    }
+                if (value >= (int) count && count > 0) {
+                    value = 0;
                 }
                 current_music = _current_list.get_item (value) as Music;
                 _current_index = value;
@@ -453,7 +449,7 @@ namespace G4 {
             if (playlist != null) {
                 remember_playlist (uri);
                 playlist_added ((!)playlist);
-                Window.get_default ()?.open_page (build_library_uri (null, (!)playlist), false);
+                Window.get_default ()?.open_page (build_library_uri ((!)playlist), false);
                 return true;
             }
             Window.get_default ()?.show_toast (_("Playlist file not found"));
@@ -637,7 +633,7 @@ namespace G4 {
             }
             var saved = yield add_playlist_to_file_async (playlist, append);
             if (saved && append)
-                Window.get_default ()?.show_toast (_("Save playlist successfully"), build_library_uri (null, playlist));
+                Window.get_default ()?.show_toast (_("Save playlist successfully"), build_library_uri (playlist));
         }
 
         public async bool create_playlist_from_selection_async (Playlist playlist) {
@@ -667,7 +663,7 @@ namespace G4 {
             if (saved) {
                 Window.get_default ()?.show_toast (
                     _("Created playlist \"%s\"").printf (playlist.title),
-                    build_library_uri (null, playlist)
+                    build_library_uri (playlist)
                 );
             }
             return saved;
@@ -706,7 +702,7 @@ namespace G4 {
                 if (added_count > 0) {
                     var msg = ngettext ("Added %u track to \"%s\"", "Added %u tracks to \"%s\"", added_count)
                         .printf (added_count, updated.title);
-                    Window.get_default ()?.show_toast (msg, build_library_uri (null, updated));
+                    Window.get_default ()?.show_toast (msg, build_library_uri (updated));
                 } else {
                     Window.get_default ()?.show_toast (_("Already in \"%s\"").printf (updated.title));
                 }

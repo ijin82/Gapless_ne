@@ -9,162 +9,8 @@ namespace G4 {
         public const uint MAX = 4;
     }
 
-    public class Album : Music {
+    public class Playlist : Music {
         protected HashTable<unowned string, Music> _musics = new HashTable<unowned string, Music> (str_hash, str_equal);
-
-        public Album (Music music) {
-            base.titled (music.album, music.uri);
-            base.album = music.album;
-            base.artist = music.artist;
-            base._album_key = music._album_key;
-            base._artist_key = music._artist_key;
-            base.date = music.date;
-            base.track = music.track;
-            base.uri = music.uri;
-        }
-
-        public uint length {
-            get {
-                return _musics.length;
-            }
-        }
-
-        public bool add_music (Music music) {
-            if (music.has_cover && music.track < track) {
-                // For cover
-                has_cover = true;
-                uri = music.uri;
-            }
-#if VALA_56_10
-            return _musics.insert (music.uri, music);
-#else
-            return insert_music (music);
-#endif
-        }
-
-        protected bool insert_music (Music music) {
-            var count = _musics.length;
-            _musics.insert (music.uri, music);
-            return _musics.length > count;
-        }
-
-        public bool contains (string uri) {
-            return _musics.contains (uri);
-        }
-
-        public uint foreach_remove (HRFunc<unowned string, Music> func) {
-            return _musics.foreach_remove (func);
-        }
-
-        public virtual void get_sorted_musics (GenericArray<Music> musics) {
-            _musics.foreach ((name, music) => musics.add (music));
-            sort (musics);
-        }
-
-        public void overwrite_to (ListStore store) {
-            var musics = new GenericArray<Music> (_musics.length);
-            get_sorted_musics (musics);
-            store.splice (0, store.get_n_items (), (Object[]) musics.data);
-        }
-
-        public bool remove_music (Music music) {
-            return _musics.remove (music.uri);
-        }
-
-        protected virtual void sort (GenericArray<Music> arr) {
-            arr.sort (Music.compare_by_album);
-        }
-    }
-
-    public class Artist : Music {
-        protected HashTable<unowned string, Album> _albums = new HashTable<unowned string, Album> (str_hash, str_equal);
-
-        public Artist (Music music, string artist_name) {
-            base.titled (artist_name, music.uri);
-            base.artist = artist_name;
-            base.album_artist = music.album_artist;
-            base._artist_key = artist_name.collate_key_for_filename ();
-            base.date = music.date;
-            base.uri = music.uri;
-        }
-
-        public uint length {
-            get {
-                return _albums.length;
-            }
-        }
-
-        public override string get_abbreviation () {
-            return parse_abbreviation (artist);
-        }
-
-        public bool add_music (Music music) {
-            unowned string key;
-            unowned var album_key = music.album_key;
-            Album album;
-            if (!_albums.lookup_extended (album_key, out key, out album)) {
-                album = new Album (music);
-                album.album_artist = artist;
-                _albums[album_key] = album;
-            }
-            var added = album.add_music (music);
-            if (added && album.has_cover && !has_cover) {
-                has_cover = true;
-                uri = album.uri;
-            }
-            return added;
-        }
-
-        public Album? find_by_partial_artist (string artist) {
-            return _albums.find ((name, album) => artist.match_string (album.artist, true)) as Album;
-        }
-
-        public new Album? @get (string name) {
-            return _albums[name];
-        }
-
-        public void get_sorted_albums (GenericArray<Album> albums) {
-            _albums.foreach ((name, album) => albums.add (album));
-            albums.sort (compare_album);
-        }
-
-        public void get_sorted_musics (GenericArray<Music> musics) {
-            var arr = new GenericArray<Album> (_albums.length);
-            get_sorted_albums (arr);
-            arr.foreach ((album) => album.get_sorted_musics (musics));
-        }
-
-        public void overwrite_store (ListStore store) {
-            var arr = new GenericArray<Album> (_albums.length);
-            get_sorted_albums (arr);
-            store.splice (0, store.get_n_items (), (Object[]) arr.data);
-        }
-
-        public bool remove_music (Music music) {
-            unowned var album_key = music.album_key;
-            var album = _albums[album_key];
-            if (album is Album) {
-                var ret = album.remove_music (music);
-                if (album.length == 0)
-                    _albums.remove (album_key);
-                return ret;
-            }
-            return _albums.foreach_remove ((name, album) => album.remove_music (music) && album.length == 0) > 0;
-        }
-
-        public Playlist to_playlist () {
-            var playlist = new Playlist (title);
-            get_sorted_musics (playlist.items);
-            playlist.set_cover_uri ();
-            return playlist;
-        }
-
-        private static int compare_album (Music m1, Music m2) {
-            return (m1.date > 0 && m2.date > 0) ? (int) (m1.date - m2.date) : strcmp (m1._album_key, m2._album_key);
-        }
-    }
-
-    public class Playlist : Album {
         public GenericArray<Music> items = new GenericArray<Music> (128);
         public string list_uri;
 
@@ -174,17 +20,19 @@ namespace G4 {
             set_list_uri (uri);
         }
 
-        public new uint length {
+        public uint length {
             get {
                 return items.length;
             }
         }
 
-        public new bool add_music (Music music) {
+        public bool add_music (Music music) {
 #if VALA_56_10
             if (_musics.insert (music.uri, music)) {
 #else
-            if (insert_music (music)) {
+            var prev = _musics.length;
+            _musics.insert (music.uri, music);
+            if (_musics.length > prev) {
 #endif
                 var count = items.length;
                 items.add (music);
@@ -210,13 +58,19 @@ namespace G4 {
             items.extend (musics, (src) => src);
         }
 
-        public new bool remove_music (Music music) {
-            base.remove_music (music);
+        public bool remove_music (Music music) {
+            _musics.remove (music.uri);
             return items.remove (music);
         }
 
-        public override void get_sorted_musics (GenericArray<Music> musics) {
+        public void get_sorted_musics (GenericArray<Music> musics) {
             musics.extend (items, (src) => src);
+        }
+
+        public void overwrite_to (ListStore store) {
+            var musics = new GenericArray<Music> (items.length);
+            get_sorted_musics (musics);
+            store.splice (0, store.get_n_items (), (Object[]) musics.data);
         }
 
         public void insert_to_store (ListStore store, uint position = uint.MAX) {
@@ -238,14 +92,13 @@ namespace G4 {
                 }
             }
             if (!has_cover && items.length > 0) {
-                has_cover = true;
                 uri = items[0].uri;
             }
         }
 
         public void set_list_uri (string uri) {
-            _album_key = uri;
             list_uri = uri;
+            _album_key = uri;
         }
 
         public void set_title (string title) {
@@ -253,33 +106,21 @@ namespace G4 {
             this.title = title;
             _title_key = title.collate_key_for_filename ();
         }
-
-        protected override void sort (GenericArray<Music> arr) {
-            Music.original_order (items);
-            arr.sort (Music.compare_by_order);
-        }
     }
 
     public class MusicLibrary : Object {
-        private HashTable<unowned string, Album> _albums = new HashTable<unowned string, Album> (str_hash, str_equal);        
-        private HashTable<unowned string, Artist> _artists = new HashTable<unowned string, Artist> (str_hash, str_equal);        
-        private HashTable<unowned string, Playlist> _playlists = new HashTable<unowned string, Playlist> (str_hash, str_equal);        
+        private HashTable<unowned string, Music> _musics = new HashTable<unowned string, Music> (str_hash, str_equal);
+        private HashTable<unowned string, Playlist> _playlists = new HashTable<unowned string, Playlist> (str_hash, str_equal);
 
         public bool empty {
             get {
-                return _albums.length == 0 && _artists.length == 0 && _playlists.length == 0;
+                return _musics.length == 0 && _playlists.length == 0;
             }
         }
 
-        public uint album_count {
+        public uint music_count {
             get {
-                return _albums.length;
-            }
-        }
-
-        public uint artist_count {
-            get {
-                return _artists.length;
+                return _musics.length;
             }
         }
 
@@ -290,28 +131,15 @@ namespace G4 {
         }
 
         public bool add_music (Music music) {
-            unowned string key;
-            unowned var album_key = music.album_key;
-            Album album;
-            lock (_albums) {
-                if (!_albums.lookup_extended (album_key, out key, out album)) {
-                    album = new Album (music);
-                    album.album_artist = "";
-                    _albums[album_key] = album;
-                }
+            lock (_musics) {
+#if VALA_56_10
+                return _musics.insert (music.uri, music);
+#else
+                var prev = _musics.length;
+                _musics.insert (music.uri, music);
+                return _musics.length > prev;
+#endif
             }
-            var added = album.add_music (music);
-
-            unowned var artist_name = music.artist_name;
-            Artist artist;
-            lock (_artists) {
-                if (!_artists.lookup_extended (artist_name, out key, out artist)) {
-                    artist = new Artist (music, artist_name);
-                    _artists[artist_name] = artist;
-                }
-            }
-            added |= artist.add_music (music);
-            return added;
         }
 
         public Playlist add_playlist (Playlist playlist) {
@@ -329,40 +157,10 @@ namespace G4 {
             return playlist;
         }
 
-        public Album? get_album (string key) {
-            lock (_albums) {
-                return _albums[key];
-            }
-        }
-
-        public Artist? get_artist (string key) {
-            lock (_artists) {
-                return _artists[key];
-            }
-        }
-
         public Playlist? get_playlist (string key) {
             lock (_playlists) {
                 return _playlists[key];
             }
-        }
-
-        public void overwrite_albums_to (ListStore store) {
-            var arr = new GenericArray<Music> (_albums.length);
-            lock (_albums) {
-                _albums.foreach ((name, album) => arr.add (album));
-            }
-            arr.sort (Music.compare_by_album);
-            store.splice (0, store.get_n_items (), (Object[]) arr.data);
-        }
-
-        public void overwrite_artists_to (ListStore store) {
-            var arr = new GenericArray<Music> (_artists.length);
-            lock (_artists) {
-                _artists.foreach ((name, artist) => arr.add (artist));
-            }
-            arr.sort (Music.compare_by_artist);
-            store.splice (0, store.get_n_items (), (Object[]) arr.data);
         }
 
         public void overwrite_playlists_to (ListStore store) {
@@ -375,28 +173,8 @@ namespace G4 {
         }
 
         public void remove_music (Music music) {
-            unowned var album_key = music.album_key;
-            lock (_albums) {
-                var album = _albums[album_key];
-                if (album is Album) {
-                    album.remove_music (music);
-                    if (album.length == 0)
-                        _albums.remove (album_key);
-                } else {
-                    _albums.foreach_remove ((name, album) => album.remove_music (music) && album.length == 0);
-                }
-            }
-
-            unowned var artist_name = music.artist_name;
-            lock (_artists) {
-                var artist = _artists[artist_name];
-                if (artist is Artist) {
-                    artist.remove_music (music);
-                    if (artist.length == 0)
-                        _artists.remove (artist_name);
-                } else {
-                    _artists.foreach_remove ((name, artist) => artist.remove_music (music) && artist.length == 0);
-                }
+            lock (_musics) {
+                _musics.remove (music.uri);
             }
         }
 
@@ -418,33 +196,21 @@ namespace G4 {
 
             var prefix = uri + "/";
             uint n_removed = 0;
-            lock (_albums) {
-                n_removed = _albums.foreach_remove ((name, album) => {
-                    album.foreach_remove ((uri, music) => {
-                        unowned var uri2 = music.uri;
-                        if (uri2.has_prefix (prefix)/*|| uri2 == uri*/) {
-                            removed.add (music);
-                            return true;
-                        }
-                        return false;
-                    });
-                    return album.length == 0;
+            lock (_musics) {
+                n_removed = _musics.foreach_remove ((m_uri, music) => {
+                    if (m_uri.has_prefix (prefix)) {
+                        removed.add (music);
+                        return true;
+                    }
+                    return false;
                 });
             }
-            removed.foreach ((music) => {
-                lock (_artists) {
-                    _artists.foreach_remove ((name, artist) => artist.remove_music (music) && artist.length == 0);
-                }
-            });
             return n_removed != 0;
         }
 
         public void remove_all () {
-            lock (_albums) {
-                _albums.remove_all ();
-            }
-            lock (_artists) {
-                _artists.remove_all ();
+            lock (_musics) {
+                _musics.remove_all ();
             }
             lock (_playlists) {
                 _playlists.remove_all ();
@@ -539,10 +305,8 @@ namespace G4 {
         var count = musics.length;
         var arr = new GenericArray<Music> (count);
         foreach (var music in musics) {
-            if (music is Artist) {
-                ((Artist) music).get_sorted_musics (arr);
-            } else if (music is Album) {
-                ((Album) music).get_sorted_musics (arr);
+            if (music is Playlist) {
+                ((Playlist) music).get_sorted_musics (arr);
             } else {
                 arr.add (music);
             }
