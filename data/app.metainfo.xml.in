@@ -65,28 +65,7 @@
     </screenshots>
 
     <releases>
-        <release version="5.0.23-ne" date="2026-11-28">
-            <description translate="no">
-                <ul>
-                <li>Externally opened audio files now always open and append in an unsaved NEW PLAYLIST instead of polluting Main Library, and start playing immediately.</li>
-                </ul>
-            </description>
-        </release>
-        <release version="5.0.22-ne" date="2026-11-27">
-            <description translate="no">
-                <ul>
-                <li>Added a right-click context menu with "New Playlist" on empty space in the Playlists overview.</li>
-                </ul>
-            </description>
-        </release>
-        <release version="5.0.21-ne" date="2026-11-27">
-            <description translate="no">
-                <ul>
-                <li>Automatically remove deleted playlist files from Known Playlists (and the hamburger Playlists menu), including files deleted externally or inside symlinked folders.</li>
-                </ul>
-            </description>
-        </release>
-        <release version="5.0.20-ne" date="2026-11-27">
+        <release version="5.0.20" date="2026-11-27">
             <description translate="no">
                 <ul>
                 <li>Updated website and issue tracker URLs in the About dialog and AppStream metadata to the GitHub repository.</li>

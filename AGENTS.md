@@ -94,20 +94,23 @@ Use the repository build script `./build.sh`:
 
 ---
 
-## 5. Versioning Policy (`MAJOR.MINOR.PATCH-ne`)
+## 5. Versioning Policy (`MAJOR.MINOR.PATCH` / Git tags `vMAJOR.MINOR.PATCH`)
 
-The fork uses semantic versioning with the `-ne` suffix (`MAJOR.MINOR.PATCH-ne`, forked from upstream Gapless `4.6.2`). Three bump modes are supported:
+The project uses classic GitHub-style semantic versioning (`MAJOR.MINOR.PATCH` in metadata and `vMAJOR.MINOR.PATCH` for git tags, e.g. `5.0.20` / `v5.0.20`), **without** any `-ne` or `-pe` suffix.
 
-- **Major bump** (*мажорный бамп*): increment the 1st component (`MAJOR`) by 1 and reset `MINOR` and `PATCH` to `0` (e.g., `4.7.0-ne` → `5.0.0-ne`). Use for breaking architectural or UX changes.
-- **Minor bump** (*минорный бамп*): increment the 2nd component (`MINOR`) by 1 and reset `PATCH` to `0` (e.g., `4.6.2-ne` → `4.7.0-ne`). Use when adding new user-facing features.
-- **Patch / Fix bump** (*бамп фикс* or simply *бамп*): increment the 3rd component (`PATCH`) by 1 (e.g., `4.7.0-ne` → `4.7.1-ne`). Use for bug fixes, polish, and minor adjustments.
-
-When bumping the version, always update:
-1. `meson.build` (`version: '...'`)
-2. `data/app.metainfo.xml.in` (`<release version="..." date="...">`)
-3. `tests/test-gapless-ne.vala` (identity version assertion)
-4. `DEV_PLAN.md` (current version header)
-5. Run `./build.sh test`, commit, and run `./build.sh install`.
+- **Never bump the version automatically.** Regular fix/feature commits keep the current version untouched until the user explicitly commands a version bump (e.g. *"бамп"*, *"бамп версии"*, *"бамп фикс"*, *"минорный бамп"*, *"мажорный бамп"*).
+- When the user commands a version bump:
+  1. Review all changes since the latest git tag (`git log $(git describe --tags --abbrev=0)..HEAD`).
+  2. Select the bump level (using the user's explicit level if specified, or inferring it from the changes since the previous tag):
+     - **Major bump** (*мажорный бамп*): increment `MAJOR` and reset `MINOR.PATCH` to `0.0` (e.g., `5.0.20` → `6.0.0`) — breaking architectural or UX changes.
+     - **Minor / Feature bump** (*минорный бамп* / фича): increment `MINOR` and reset `PATCH` to `0` (e.g., `5.0.20` → `5.1.0`) — new user-facing features.
+     - **Patch / Fix bump** (*бамп фикс*): increment `PATCH` (e.g., `5.0.20` → `5.0.21`) — bug fixes, polish, and minor adjustments.
+  3. Update:
+     - `meson.build` (`version: 'MAJOR.MINOR.PATCH'`)
+     - `data/app.metainfo.xml.in` (add one `<release version="MAJOR.MINOR.PATCH" date="...">` summarizing changes since the previous tag)
+     - `tests/test-gapless-ne.vala` (identity version assertion)
+     - `DEV_PLAN.md` (current version header)
+  4. Run `./build.sh test`, create a clean commit in English, create the git tag `vMAJOR.MINOR.PATCH`, and run `./build.sh install`.
 
 ---
 
