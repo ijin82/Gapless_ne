@@ -72,7 +72,7 @@ Use the repository build script `./build.sh`:
 ./build.sh release    # Configure and compile release build
 ./build.sh test       # Compile and run Meson test suite (desktop, gschema, appstream)
 ./build.sh run        # Build and launch locally using compiled build/data GSettings schema
-./build.sh install    # Build release and install locally into ~/.local (bin, desktop, icons, schemas) + Desktop shortcut
+./build.sh install    # Build release and install locally into ~/.local (bin, desktop menu, icons, schemas)
 ./build.sh clean      # Remove the build/ directory
 ```
 

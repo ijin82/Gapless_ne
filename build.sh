@@ -62,23 +62,6 @@ install_desktop_and_icons() {
     if command -v glib-compile-schemas >/dev/null 2>&1 && [[ -d "$schemas_dir" ]]; then
         glib-compile-schemas "$schemas_dir" >/dev/null 2>&1 || true
     fi
-
-    # Create Desktop shortcut if the user Desktop directory exists
-    local desktop_dir=""
-    if command -v xdg-user-dir >/dev/null 2>&1; then
-        desktop_dir="$(xdg-user-dir DESKTOP 2>/dev/null || true)"
-    fi
-    if [[ -z "$desktop_dir" ]]; then
-        desktop_dir="$HOME/Desktop"
-    fi
-    if [[ -d "$desktop_dir" && "$desktop_dir" != "$HOME" && -f "$desktop_file" ]]; then
-        local shortcut="$desktop_dir/$APP_ID.desktop"
-        install -m 755 "$desktop_file" "$shortcut"
-        if command -v gio >/dev/null 2>&1; then
-            gio set "$shortcut" metadata::trusted true 2>/dev/null || true
-        fi
-        echo "Desktop shortcut installed: $shortcut"
-    fi
 }
 
 usage() {
@@ -90,7 +73,7 @@ Commands:
   release           Configure (release) and compile the project
   test              Compile and run meson tests (desktop, schema, appstream)
   run [args...]     Build and run the binary with local compiled GSettings schemas
-  install           Build release and install into \$PREFIX (default: ~/.local) + Desktop shortcut
+  install           Build release and install into \$PREFIX (default: ~/.local)
   clean             Remove the build directory
   help              Show this help message
 EOF

@@ -1,5 +1,5 @@
 [Desktop Entry]
-Name=Gapless Neuro
+Name=Gapless NE
 GenericName=Music Player
 Comment=Play your music elegantly
 Exec=@bindir@/gapless_ne %U
