@@ -254,8 +254,15 @@ namespace G4 {
                     break;
 
                 case Button.REMOVE:
-                    modified |= remove_items_from_store (_data_store, playlist.items) != 0;
-                    on_selection_changed (0, 0);
+                    if (_editable) {
+                        var removed = remove_items_from_store (_data_store, playlist.items);
+                        if (removed != 0) {
+                            modified = true;
+                            _selection.unselect_all ();
+                            _selection_anchor = -1;
+                            on_selection_changed (0, 0);
+                        }
+                    }
                     break;
             }
         }
@@ -280,9 +287,21 @@ namespace G4 {
             return playlist;
         }
 
+        public Playlist get_store_as_playlist () {
+            var pls = _music_node as Playlist;
+            var playlist = new Playlist (pls?.title ?? "", pls?.list_uri ?? "");
+            var items = playlist.items;
+            var count = _data_store.get_n_items ();
+            for (var i = 0; i < count; i++) {
+                var music = (Music) _data_store.get_item (i);
+                items.add (music);
+            }
+            return playlist;
+        }
+
         public virtual async Result save_if_modified (bool prompt = true) {
             if (_modified && _music_node is Playlist) {
-                var playlist = get_as_playlist ();
+                var playlist = get_store_as_playlist ();
                 var ret = !prompt || yield show_alert_dialog (_("Playlist is modified, save it?"), root as Gtk.Window);
                 if (ret) {
                     ret = yield _app.add_playlist_to_file_async (playlist, false);
@@ -418,8 +437,10 @@ namespace G4 {
                     menu.append_item (create_menu_item_for_button (Button.QUEUE, _("Add to _Queue"), action));
                 menu.append_item (create_menu_item_for_button (Button.CREATE, _("_Create Playlist…"), action));
                 menu.append_item (create_menu_item_for_button (Button.ADDTO, _("Add to _Playlist…"), action));
-                if (_editable)
-                    menu.append_item (create_menu_item_for_button (Button.REMOVE, _("_Remove"), action));
+                if (_editable) {
+                    var remove_label = (_music_node is Playlist) ? _("_Remove from Playlist") : _("_Remove from Queue");
+                    menu.append_item (create_menu_item_for_button (Button.REMOVE, remove_label, action));
+                }
                 return menu;
             } else if (node is Album) {
                 return create_menu_for_album ((Album) node);
@@ -611,6 +632,11 @@ namespace G4 {
                 exit_multi_selection ();
                 return true;
             }
+            if ((keyval == Gdk.Key.Delete || keyval == Gdk.Key.KP_Delete)
+                    && _editable && _multi_selection && _selection.get_selection ().get_size () > 0) {
+                button_command (Button.REMOVE);
+                return true;
+            }
             return false;
         }
 
@@ -754,8 +780,8 @@ namespace G4 {
             _action_buttons.add (addto_btn);
 
             if (_editable) {
-                var remove_btn = new Gtk.Button.from_icon_name ("user-trash-symbolic");
-                remove_btn.tooltip_text = _("Remove");
+                var remove_btn = new Gtk.Button.from_icon_name ("list-remove-symbolic");
+                remove_btn.tooltip_text = (_music_node is Playlist) ? _("Remove from Playlist") : _("Remove from Queue");
                 remove_btn.clicked.connect (() => button_command (Button.REMOVE));
                 remove_btn.name = Button.REMOVE;
                 _action_buttons.add (remove_btn);

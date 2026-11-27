@@ -26,7 +26,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 3** — Hamburger Menu `Playlists` Submenu, Switching & Management (Req 0, 0.1, 0.2, 0.3) (+ unit tests & `MANUAL_TESTS.md`)
 - [x] **Iteration 4** — `Ctrl+Click` / `Shift+Click` Multi-Selection (Req 1) (+ unit tests)
 - [x] **Iteration 5** — Create Playlist from Selection (Req 2) (+ unit tests)
-- [ ] **Iteration 6** — Remove Selected Tracks from Playlist (Req 3)
+- [x] **Iteration 6** — Remove Selected Tracks from Playlist (Req 3) (+ unit tests)
 - [ ] **Iteration 7** — Add Selected Tracks to a Known Playlist (Req 4)
 
 ---
@@ -128,15 +128,15 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 ---
 
-## Iteration 6 — Remove Selected Tracks from Playlist (Req 3)
+## Iteration 6 — Remove Selected Tracks from Playlist (Req 3) (Completed)
 **Goal:** Make removing selected tracks from an open playlist smooth, safe, and keyboard-accessible.
 
 **Changes:**
-- [ ] `src/ui/music-list.vala`: ensure `Button.REMOVE` in the selection toolbar and multi-selection context menu is enabled only when `_editable` (playlist / playing queue) and disabled in read-only album/artist views.
-- [ ] Support pressing `Delete` key while in `multi_selection` on an editable playlist to remove selected tracks.
-- [ ] Never delete audio files on disk — only remove entries from the playlist model and mark `modified = true`.
-- [ ] Verify removing the last track leaves the playlist open and editable (using Iteration 2's empty-playlist support).
-- [ ] Verify saving (`Ctrl+S` or switching away) persists the updated `.m3u` file and keeps `MusicLibrary` in sync.
+- [x] `src/ui/music-list.vala`: guard `Button.REMOVE` with `_editable`, clear selection & anchor after removal to prevent accidental shifted removals, and distinguish icon/label (`list-remove-symbolic`, *Remove from Playlist* / *Remove from Queue*) from destructive file deletion.
+- [x] Support pressing `Delete` / `KP_Delete` while in `multi_selection` on an editable playlist to remove selected tracks without touching audio files on disk.
+- [x] Add `get_store_as_playlist ()` and use it in `save_if_modified ()` so saving while a search filter is active never drops hidden tracks.
+- [x] Verify removing the last track leaves the playlist open and saves cleanly as an empty playlist.
+- [x] Add unit test `/iter6/remove_selected_tracks` in `tests/test-gapless-ne.vala` and checklist in `MANUAL_TESTS.md`.
 
 **Verification:**
 - `./build.sh test`.

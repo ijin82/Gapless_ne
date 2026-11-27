@@ -69,5 +69,15 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 
 ---
 
-## Iteration 6 — Remove Selected Tracks from Playlist *(Upcoming)*
-- [ ] *(Checklist will be populated upon completing Iteration 6.)*
+## Iteration 6 — Remove Selected Tracks from Playlist (Req 3)
+- [ ] **Remove via toolbar button:** Open a playlist → select 2+ tracks with `Ctrl+Click` → click **Remove from Playlist** (`-`) in the selection toolbar → selected tracks disappear from the playlist, selection resets cleanly, and the unsaved indicator (`•`) appears.
+- [ ] **Remove via `Delete` key:** In an open playlist with 1+ tracks selected, press `Delete` → selected tracks are removed from the playlist without deleting any audio files on disk.
+- [ ] **Remove via context menu:** Right-click selected tracks in an open playlist → **Remove from Playlist** works identically.
+- [ ] **Read-only views protected:** In *Albums* or *Artists* view, multi-selection toolbar and context menu do NOT show a Remove button/item, and pressing `Delete` does nothing.
+- [ ] **Empty playlist & persistence:** Remove all remaining tracks from a playlist, press `Ctrl+S` (or confirm save when exiting/switching) → the empty playlist remains open, persists across restart, and all audio files remain intact on disk.
+- [ ] **Safe save with active search:** Filter an open playlist via Search (`Ctrl+F`), remove a matching track, and save (`Ctrl+S`) → clear search and verify all non-matching tracks are still present in the playlist.
+
+---
+
+## Iteration 7 — Add Selected Tracks to a Known Playlist *(Upcoming)*
+- [ ] *(Checklist will be populated upon completing Iteration 7.)*

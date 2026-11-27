@@ -412,6 +412,71 @@ namespace G4 {
         remove_dir_recursive (dir);
     }
 
+    // --- Iteration 6: Remove Selected Tracks from Playlist ---
+
+    private void test_iter6_remove_selected_tracks () {
+        var tmp = make_temp_dir ("gapless-ne-remove");
+        var dir = File.new_for_path (tmp);
+
+        var f1 = dir.get_child ("track1.mp3");
+        var f2 = dir.get_child ("track2.mp3");
+        var f3 = dir.get_child ("track3.mp3");
+        write_dummy_file (f1);
+        write_dummy_file (f2);
+        write_dummy_file (f3);
+
+        var m1 = new Music (f1.get_uri (), "track1.mp3", 1);
+        var m2 = new Music (f2.get_uri (), "track2.mp3", 2);
+        var m3 = new Music (f3.get_uri (), "track3.mp3", 3);
+
+        var m3u_file = dir.get_child ("workout.m3u");
+        var playlist = new Playlist ("Workout", m3u_file.get_uri ());
+        playlist.add_music (m1);
+        playlist.add_music (m2);
+        playlist.add_music (m3);
+
+        var store = new ListStore (typeof (Music));
+        playlist.overwrite_to (store);
+        assert_cmpuint (store.get_n_items (), CompareOperator.EQ, 3);
+
+        // Remove 2 selected tracks from store
+        var to_remove = new GenericArray<Music> (2);
+        to_remove.add (m1);
+        to_remove.add (m3);
+        var removed = remove_items_from_store (store, to_remove);
+        assert_cmpint (removed, CompareOperator.EQ, 2);
+        assert_cmpuint (store.get_n_items (), CompareOperator.EQ, 1);
+        assert_true (store.get_item (0) == m2);
+
+        // Persist updated playlist and verify audio files remain on disk
+        var remain_uris = new GenericArray<string> (1);
+        remain_uris.add (((Music) store.get_item (0)).uri);
+        assert_true (save_playlist_file (m3u_file, remain_uris, "Workout"));
+
+        var reloaded = new GenericArray<string> (4);
+        var title = load_playlist_file (m3u_file, reloaded);
+        assert_cmpstr (title, CompareOperator.EQ, "Workout");
+        assert_cmpuint (reloaded.length, CompareOperator.EQ, 1);
+        assert_cmpstr (reloaded[0], CompareOperator.EQ, f2.get_uri ());
+        assert_true (f1.query_exists ());
+        assert_true (f2.query_exists ());
+        assert_true (f3.query_exists ());
+
+        // Remove the last remaining track -> empty playlist persists cleanly, audio intact
+        var last_remove = new GenericArray<Music> (1);
+        last_remove.add (m2);
+        assert_cmpint (remove_items_from_store (store, last_remove), CompareOperator.EQ, 1);
+        assert_cmpuint (store.get_n_items (), CompareOperator.EQ, 0);
+        assert_true (save_playlist_file (m3u_file, new GenericArray<string> (0), "Workout"));
+
+        var reloaded_empty = new GenericArray<string> (4);
+        assert_cmpstr (load_playlist_file (m3u_file, reloaded_empty), CompareOperator.EQ, "Workout");
+        assert_cmpuint (reloaded_empty.length, CompareOperator.EQ, 0);
+        assert_true (f2.query_exists ());
+
+        remove_dir_recursive (dir);
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -431,6 +496,8 @@ namespace G4 {
         Test.add_func ("/iter4/modifier_selection", test_iter4_modifier_selection);
 
         Test.add_func ("/iter5/create_playlist_from_selection", test_iter5_create_playlist_from_selection);
+
+        Test.add_func ("/iter6/remove_selected_tracks", test_iter6_remove_selected_tracks);
 
         return Test.run ();
     }
