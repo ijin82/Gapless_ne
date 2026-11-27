@@ -81,6 +81,9 @@ Use the repository build script `./build.sh`:
 2. `./build.sh test` passes all checks (`Validate desktop file`, `Validate schema file`, `Validate appstream file`).
 3. If `data/app.gschema.xml` was modified, verify schema compilation and test locally.
 4. Follow `DEV_PLAN.md` strictly: complete one iteration, run build/tests, verify behavior, fix any issues, and only then proceed to the next iteration.
-5. **After completing each iteration:**
+5. **Keep documentation and `DEV_PLAN.md` up to date:**
+   - Update `DEV_PLAN.md` checkboxes (`- [x]`) as tasks complete and record any added features, UX adjustments, or bug fixes under the relevant iteration.
+   - Document user-facing features and notable fixes in `README.md` and `data/app.metainfo.xml.in` as appropriate.
+6. **After completing each iteration:**
    - Create a clean git commit in English describing the iteration changes.
    - Immediately build and install the **release** build into the user's local system (`./build.sh install`, installing `~/.local/bin/gapless_ne`, local icons/schemas, and the desktop launcher) so the user can test right away alongside the original Gapless installation.
