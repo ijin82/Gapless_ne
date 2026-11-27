@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="5.0.13-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Added "(Ctrl+Click)" hint to the Multiple Select item in the main hamburger menu.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.0.12-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

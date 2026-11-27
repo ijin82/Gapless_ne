@@ -329,8 +329,8 @@ msgid "_Reload Library"
 msgstr "П_ерезагрузить библиотеку"
 
 #: src/gtk/store-panel.ui:94
-msgid "_Multiple Select"
-msgstr "_Выбрать несколько"
+msgid "_Multiple Select (Ctrl+Click)"
+msgstr "_Выбрать несколько (Ctrl+Click)"
 
 #: src/gtk/store-panel.ui:98
 msgid "_Save List"
