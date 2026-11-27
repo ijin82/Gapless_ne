@@ -63,7 +63,7 @@ namespace G4 {
 
     public class Thumbnailer : Object {
         public const int GRID_SIZE = 160;
-        public const int ICON_SIZE = 48;
+        public const int ICON_SIZE = 63;
 
         private HashTable<string, string> _album_covers = new HashTable<string, string> (str_hash, str_equal);
         private LruCache<Gdk.Pixbuf?> _album_pixbufs = new LruCache<Gdk.Pixbuf?> (1000);

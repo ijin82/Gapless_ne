@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="4.10.3-ne" date="2026-11-27">
+            <description translate="no">
+                <ul>
+                <li>Moved the playing indicator badge to the bottom-right corner of the track cover icon and enlarged playlist cover icons by 15px (51px compact / 63px normal).</li>
+                </ul>
+            </description>
+        </release>
         <release version="4.10.2-ne" date="2026-11-27">
             <description translate="no">
                 <ul>

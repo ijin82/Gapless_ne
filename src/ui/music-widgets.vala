@@ -21,12 +21,13 @@ namespace G4 {
 
         public MusicWidget () {
             _playing.halign = Gtk.Align.END;
-            _playing.valign = Gtk.Align.CENTER;
+            _playing.valign = Gtk.Align.END;
             _playing.icon_name = "media-playback-start-symbolic";
-            _playing.margin_end = 4;
+            _playing.margin_end = 3;
+            _playing.margin_bottom = 3;
             _playing.pixel_size = 10;
             _playing.visible = false;
-            _playing.add_css_class ("dim-label");
+            _playing.add_css_class ("playing-badge");
         }
 
         public RoundPaintable cover {
@@ -91,10 +92,15 @@ namespace G4 {
             width_request = 200;
 
             var overlay = new Gtk.Overlay ();
+            overlay.halign = Gtk.Align.CENTER;
             overlay.margin_bottom = 8;
             overlay.child = _image;
             overlay.add_overlay (_playing);
             append (overlay);
+
+            _playing.pixel_size = 14;
+            _playing.margin_end = 6;
+            _playing.margin_bottom = 6;
 
             _image.halign = Gtk.Align.CENTER;
             _image.pixel_size = 160;
@@ -126,14 +132,19 @@ namespace G4 {
             width_request = 324;
 
             var cover_margin = compact ? 3 : 4;
-            var cover_size = compact ? 36 : 48;
-            _image.margin_top = cover_margin;
-            _image.margin_bottom = cover_margin;
-            _image.margin_start = 4;
+            var cover_size = compact ? 51 : 63;
             _image.pixel_size = cover_size;
             _image.paintable = _paintable;
             _paintable.queue_draw.connect (_image.queue_draw);
-            append (_image);
+
+            var overlay = new Gtk.Overlay ();
+            overlay.margin_top = cover_margin;
+            overlay.margin_bottom = cover_margin;
+            overlay.margin_start = 4;
+            overlay.valign = Gtk.Align.CENTER;
+            overlay.child = _image;
+            overlay.add_overlay (_playing);
+            append (overlay);
 
             var spacing = compact ? 2 : 6;
             var vbox = new Gtk.Box (Gtk.Orientation.VERTICAL, spacing);
@@ -155,8 +166,6 @@ namespace G4 {
             var font_size = _subtitle.get_pango_context ().get_font_description ().get_size () / Pango.SCALE;
             if (font_size >= 13)
                 _subtitle.add_css_class ("title-secondly");
-
-            append (_playing);
         }
 
         public void set_titles (Music music, uint sort) {

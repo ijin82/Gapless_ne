@@ -12,6 +12,13 @@
     font-size: 92.5%;
 }
 
+.playing-badge {
+    background-color: rgba(0, 0, 0, 0.72);
+    color: #ffffff;
+    border-radius: 9999px;
+    padding: 3px;
+}
+
 gridview child {
     margin: 2px;
     padding: 0px;
