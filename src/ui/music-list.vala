@@ -620,7 +620,10 @@ namespace G4 {
             child.paintable = null;
             child.disconnect_first_draw ();
             item_unbinded (item);
-            _binding_items.remove ((Music) item.item);
+            var unbound_music = (Music) item.item;
+            if (_binding_items.lookup (unbound_music) == item) {
+                _binding_items.remove (unbound_music);
+            }
         }
 
         private void on_drag_begin (Gtk.DragSource source, Gdk.Drag drag, Gtk.Widget widget, Graphene.Point point) {
@@ -641,8 +644,8 @@ namespace G4 {
         private int _dropping_item = -1;
 
         private bool on_drop_done (Value value, double x, double y) {
-            if (_editable && _music_node is Playlist && value.holds (typeof (Playlist))) {
-                uint position = uint.min (_dropping_item, visible_count);
+            if (_editable && _music_node is Playlist && _dropping_item >= 0 && value.holds (typeof (Playlist))) {
+                uint position = uint.min ((uint) _dropping_item, visible_count);
                 var dst_obj = _filter_model.get_item (position);
                 if (dst_obj == null || !_data_store.find ((!)dst_obj, out position))
                     position = _data_store.get_n_items ();
@@ -785,7 +788,7 @@ namespace G4 {
             var target = new Gtk.DropTarget (typeof (Playlist), Gdk.DragAction.MOVE);
             target.accept.connect ((drop) => drop.formats.contain_gtype (typeof (Playlist)));
             target.motion.connect (on_drop_motion);
-            target.leave.connect (() => run_timeout_once (100, () => dropping_item = -1));
+            target.leave.connect (() => dropping_item = -1);
 #if GTK_4_10
             target.drop.connect (on_drop_done);
 #else
