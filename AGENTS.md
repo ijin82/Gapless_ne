@@ -74,6 +74,7 @@ Use the repository build script `./build.sh`:
 ./build.sh run        # Build and launch locally using compiled build/data GSettings schema
 ./build.sh install    # Build release and install locally into ~/.local (bin, desktop menu, icons, schemas)
 ./build.sh clean      # Remove the build/ directory
+./package-release.sh  # Build release tarball + SHA-256 in dist/ (with install.sh)
 ```
 
 ### Mandatory Checks & Release Workflow After Every Iteration

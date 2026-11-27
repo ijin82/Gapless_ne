@@ -48,10 +48,12 @@ It is written in Vala, simple and clean code, with few third-party dependencies:
 3. Use the included build script:
 
     ```bash
-    ./build.sh build    # Debug build
-    ./build.sh test     # Run validation tests
-    ./build.sh run      # Build and run locally with local GSettings schemas
-    ./build.sh install  # Release build and install
+    ./build.sh build       # Debug build
+    ./build.sh test        # Run validation and unit tests
+    ./build.sh run         # Build and run locally with local GSettings schemas
+    ./build.sh install     # Release build and install into ~/.local
+    ./package-release.sh   # Build release tarball + SHA-256 checksum in dist/
+    ./install.sh local     # Install from source or extracted release archive
     ```
 
    Or run Meson directly:
