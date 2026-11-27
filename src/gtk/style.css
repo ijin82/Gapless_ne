@@ -33,6 +33,11 @@ gridview child {
     padding: 0px;
 }
 
+gridview.playlist-reorder:drop(active) {
+    outline: none;
+    box-shadow: none;
+}
+
 searchbar revealer box {
     box-shadow: none;
     background-color: transparent;

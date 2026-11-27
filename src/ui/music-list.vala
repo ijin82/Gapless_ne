@@ -429,15 +429,11 @@ namespace G4 {
                 draw_outset_shadow (snapshot, rect);
             }
 
-            var rc_grid = Graphene.Rect ();
-            if (_editable && _columns > 0 && _dropping_item >= 0 && _grid_view.compute_bounds (this, out rc_grid)) {
-                var row = _dropping_item / _columns;
-                var col = _dropping_item - _columns * row;
-                var rc_cell = Graphene.Rect ();
-                rc_cell.init (_cell_size.width * col, _cell_size.height * row, _cell_size.width, _cell_size.height);
-                rc_cell.offset (rc_grid.origin.x, rc_grid.origin.y);
-                rc_cell.origin.y -= (float) (_scroll_view.vadjustment.value) - (_cell_size.height - _item_size.height);
-                rc_cell.size.height = 1;
+            base.snapshot (snapshot);
+
+            var rc_scroll = Graphene.Rect ();
+            if (_editable && _music_node is Playlist && _dropping_item >= 0
+                    && _scroll_view.compute_bounds (this, out rc_scroll)) {
 #if ADW_1_6
                 var color = Adw.StyleManager.get_default ().accent_color.to_rgba ();
 #elif GTK_4_10
@@ -445,9 +441,30 @@ namespace G4 {
 #else
                 var color = get_style_context ().get_color ();
 #endif
-                snapshot.append_color (color, rc_cell);
+                snapshot.push_clip (rc_scroll);
+                if (_dropping_item < (int) visible_count) {
+                    var target_music = _filter_model.get_item (_dropping_item) as Music;
+                    var target_widget = get_binding_widget (target_music);
+                    var rc_item = Graphene.Rect ();
+                    if (target_widget != null && ((!)target_widget).compute_bounds (this, out rc_item)) {
+                        var rounded = Gsk.RoundedRect ();
+                        rounded.init_from_rect (rc_item, 8);
+                        float[] widths = { 2, 2, 2, 2 };
+                        Gdk.RGBA[] colors = { color, color, color, color };
+                        snapshot.append_border (rounded, widths, colors);
+                    }
+                } else if (visible_count > 0) {
+                    var last_music = _filter_model.get_item (visible_count - 1) as Music;
+                    var last_widget = get_binding_widget (last_music);
+                    var rc_last = Graphene.Rect ();
+                    if (last_widget != null && ((!)last_widget).compute_bounds (this, out rc_last)) {
+                        var rc_bar = Graphene.Rect ();
+                        rc_bar.init (rc_last.origin.x, rc_last.origin.y + rc_last.size.height + 1, rc_last.size.width, 2);
+                        snapshot.append_color (color, rc_bar);
+                    }
+                }
+                snapshot.pop ();
             }
-            base.snapshot (snapshot);
         }
 
         private Gtk.Label? _empty_label = null;
@@ -741,6 +758,7 @@ namespace G4 {
         }
 
         private void create_drop_target (Gtk.Widget widget) {
+            widget.add_css_class ("playlist-reorder");
             var target = new Gtk.DropTarget (typeof (Playlist), Gdk.DragAction.MOVE);
             target.accept.connect ((drop) => drop.formats.contain_gtype (typeof (Playlist)));
             target.motion.connect (on_drop_motion);
