@@ -7,7 +7,6 @@ namespace G4 {
         public const uint TITLE = 3;
         public const uint RECENT = 4;
         public const uint MAX = 4;
-        public const uint SHUFFLE = 5;
     }
 
     public class Album : Music {
@@ -510,9 +509,6 @@ namespace G4 {
     }
 
     public void sort_music_array (GenericArray<Music> arr, uint sort_mode) {
-        if (sort_mode == SortMode.SHUFFLE)
-            Music.shuffle_order (arr);
-
         CompareFunc<Music> compare = Music.compare_by_order;
         switch (sort_mode) {
             case SortMode.ALBUM:

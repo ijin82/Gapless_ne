@@ -15,7 +15,6 @@ namespace G4 {
     public const string ACTION_PLAY_PAUSE = "play-pause";
     public const string ACTION_PREV = "prev";
     public const string ACTION_NEXT = "next";
-    public const string ACTION_RANDOM_PLAY = "random-play";
     public const string ACTION_RELOAD = "reload";
     public const string ACTION_REMOVE = "remove";
     public const string ACTION_SAVE_LIST = "save-list";
@@ -63,7 +62,6 @@ namespace G4 {
                 { ACTION_PLAY_PAUSE, () => _app.play_pause () },
                 { ACTION_PREV, () => _app.play_previous () },
                 { ACTION_PREFS, show_preferences },
-                { ACTION_RANDOM_PLAY, play_item, "s" },
                 { ACTION_RELOAD, () => _app.reload_library () },
                 { ACTION_SCHEME, scheme, "s", "'0'" },
                 { ACTION_SHOW_FILE, show_file, "s" },
@@ -193,7 +191,7 @@ namespace G4 {
         private void play_item (SimpleAction action, Variant? parameter) {
             var uri = parameter?.get_string ();
             if (uri != null) {
-                Window.get_default ()?.open_page ((!)uri, true, action.name.has_suffix (ACTION_RANDOM_PLAY));
+                Window.get_default ()?.open_page ((!)uri, true);
             }
         }
 

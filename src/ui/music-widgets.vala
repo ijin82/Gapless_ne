@@ -281,7 +281,6 @@ namespace G4 {
         var uri = build_library_uri (null, album);
         var menu = new Menu ();
         menu.append_item (create_menu_item_for_uri (uri, _("Play"), ACTION_APP + ACTION_PLAY));
-        menu.append_item (create_menu_item_for_uri (uri, _("_Random Play"), ACTION_APP + ACTION_RANDOM_PLAY));
         if (album is Playlist) {
             unowned var list_uri = ((Playlist) album).list_uri;
             if (list_uri.length > 0) {
@@ -299,7 +298,6 @@ namespace G4 {
         var uri = build_library_uri (artist, null);
         var menu = new Menu ();
         menu.append_item (create_menu_item_for_uri (uri, _("Play"), ACTION_APP + ACTION_PLAY));
-        menu.append_item (create_menu_item_for_uri (uri, _("_Random Play"), ACTION_APP + ACTION_RANDOM_PLAY));
         return menu;
     }
 

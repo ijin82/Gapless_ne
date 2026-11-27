@@ -13,7 +13,6 @@ namespace G4 {
         "avatar-default-symbolic",          // ARTIST_ALBUM
         "folder-music-symbolic",            // TITLE
         "document-open-recent-symbolic",    // RECENT
-        "media-playlist-shuffle-symbolic",  // SHUFFLE
     };
 
     namespace StackFlags {
@@ -176,6 +175,11 @@ namespace G4 {
                     sort_btn.set_icon_name (SORT_MODE_ICONS[value]);
                 if (_main_list.get_height () > 0)
                     _main_list.create_factory ();
+                if (_current_list != _main_list && _current_list.playable) {
+                    sort_music_store (_current_list.data_store, value);
+                    if (_current_list.get_height () > 0)
+                        _current_list.create_factory ();
+                }
             }
         }
 
@@ -194,7 +198,7 @@ namespace G4 {
                 if (value is MusicList) {
                     var list = _current_list = (MusicList) value;
                     indicator.visible = _current_list.modified;
-                    sort_btn.visible = _current_list == _main_list;
+                    sort_btn.visible = _current_list.playable;
                     _search_mode = SearchMode.ANY;
                     on_search_btn_toggled ();
 
@@ -327,14 +331,14 @@ namespace G4 {
             var is_playlist = album is Playlist;
             var is_artist_playlist = is_playlist && from_artist;
             var editable = is_playlist && !is_artist_playlist;
-            var sort_mode = is_artist_playlist ? SortMode.ALBUM : SortMode.TITLE;
             var list = new MusicList (_app, typeof (Music), album, editable);
             list.item_activated.connect ((position, obj) => play_current_list ((int) position));
             list.item_binded.connect ((item) => {
                 var entry = (MusicEntry) item.child;
                 var music = (Music) item.item;
                 entry.paintable = _loading_paintable;
-                entry.set_titles (music, sort_mode);
+                var mode = is_artist_playlist ? SortMode.ALBUM : (_sort_mode <= SortMode.MAX ? _sort_mode : SortMode.TITLE);
+                entry.set_titles (music, mode);
             });
             bind_music_list_properties (list, editable);
             return list;
@@ -482,16 +486,25 @@ namespace G4 {
 
             var key_length = album?.album_key?.length ?? 0;
             if (artist_mode || key_length > 0) {
-                var split_btn = new Adw.SplitButton ();
-                split_btn.icon_name = "media-playback-start-symbolic";
-                split_btn.tooltip_text = _("Play");
-                split_btn.clicked.connect (() => open_page (build_library_uri (artist, album), true));
+                Menu? menu = null;
                 if (artist != null)
-                    split_btn.menu_model = (album == null || album is Playlist) ? create_menu_for_artist ((!)artist) : create_menu_for_album ((!)album);
+                    menu = (album == null || album is Playlist) ? create_menu_for_artist ((!)artist) : create_menu_for_album ((!)album);
                 else if (album != null)
-                    split_btn.menu_model = create_menu_for_album ((!)album);
-                (split_btn.menu_model as Menu)?.remove (0); // Play
-                header.append (split_btn);
+                    menu = create_menu_for_album ((!)album);
+                menu?.remove (0); // Play
+                if (menu != null && ((!)menu).get_n_items () > 0) {
+                    var split_btn = new Adw.SplitButton ();
+                    split_btn.icon_name = "media-playback-start-symbolic";
+                    split_btn.tooltip_text = _("Play");
+                    split_btn.clicked.connect (() => open_page (build_library_uri (artist, album), true));
+                    split_btn.menu_model = (!)menu;
+                    header.append (split_btn);
+                } else {
+                    var play_btn = new Gtk.Button.from_icon_name ("media-playback-start-symbolic");
+                    play_btn.tooltip_text = _("Play");
+                    play_btn.clicked.connect (() => open_page (build_library_uri (artist, album), true));
+                    header.append (play_btn);
+                }
             }
 
             if (stack.animate_transitions && stack.visible_child == _current_list)
@@ -538,7 +551,7 @@ namespace G4 {
             _album_key_of_list = _current_list.music_node?.album_key;
         }
 
-        public bool open_page (string uri, bool play_now = false, bool shuffle = false) {
+        public bool open_page (string uri, bool play_now = false) {
             string? ar = null, al = null, pl = null, page = null;
             if (parse_library_uri (uri, out ar, out al, out pl, out page)) {
                 stack_view.transition_type = Gtk.StackTransitionType.NONE;
@@ -577,11 +590,7 @@ namespace G4 {
                     }
                     ((!)stack).animate_transitions = true;
                     if (album != null) {
-                        if (shuffle) {
-                            sort_music_store (_current_list.data_store, SortMode.SHUFFLE);
-                        } else {
-                            ((!)album).overwrite_to (_current_list.data_store);
-                        }
+                        ((!)album).overwrite_to (_current_list.data_store);
                         if (play_now) {
                             play_current_list ();
                         }

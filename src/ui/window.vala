@@ -103,8 +103,8 @@ namespace G4 {
             base.snapshot (snapshot);
         }
 
-        public void open_page (string uri, bool play_now = false, bool shuffle = false) {
-            _store_panel.open_page (uri, play_now, shuffle);
+        public void open_page (string uri, bool play_now = false) {
+            _store_panel.open_page (uri, play_now);
             if (_leaflet.folded) {
                 _leaflet.pop ();
             }
