@@ -219,6 +219,7 @@ namespace G4 {
             if (_current_list.data_store.find (music, out position)) {
                 _current_list.data_store.remove (position);
                 _current_list.modified = true;
+                _current_list.auto_save_if_existing_playlist ();
             }
         }
 

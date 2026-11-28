@@ -261,6 +261,13 @@ namespace G4 {
             if (to_add.length > 0) {
                 _data_store.splice (count, 0, (Object[]) to_add.data);
                 modified = true;
+                auto_save_if_existing_playlist ();
+            }
+        }
+
+        public void auto_save_if_existing_playlist () {
+            if (!is_new_playlist && _music_node is Playlist && ((Playlist) _music_node).list_uri.length > 0) {
+                save_if_modified.begin (false, (obj, res) => save_if_modified.end (res));
             }
         }
 
@@ -286,6 +293,7 @@ namespace G4 {
                             _selection.unselect_all ();
                             _selection_anchor = -1;
                             on_selection_changed (0, 0);
+                            auto_save_if_existing_playlist ();
                         }
                     }
                     break;
@@ -357,16 +365,11 @@ namespace G4 {
             }
             if (_modified && _music_node is Playlist) {
                 var playlist = get_store_as_playlist ();
-                var ret = !prompt || yield show_alert_dialog (_("Playlist is modified, save it?"), root as Gtk.Window);
-                if (ret) {
-                    ret = yield _app.add_playlist_to_file_async (playlist, false);
-                    if (ret)
-                        modified = false;
-                    _saving = false;
-                    return ret ? Result.OK : Result.FAILED;
-                }
-                update_store ();
-                modified = false;
+                var ret = yield _app.add_playlist_to_file_async (playlist, false);
+                if (ret)
+                    modified = false;
+                _saving = false;
+                return ret ? Result.OK : Result.FAILED;
             }
             _saving = false;
             return _modified ? Result.CANCEL : Result.OK;
@@ -649,9 +652,7 @@ namespace G4 {
                 var changed = merge_items_to_store (_data_store, playlist.items, ref position);
                 if (changed) {
                     modified = true;
-                    if (!is_new_playlist && ((Playlist) _music_node).list_uri.length > 0) {
-                        save_if_modified.begin (false, (obj, res) => save_if_modified.end (res));
-                    }
+                    auto_save_if_existing_playlist ();
                 }
             }
             dropping_item = -1;
