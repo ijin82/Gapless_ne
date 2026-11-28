@@ -53,8 +53,8 @@ namespace G4 {
         assert_true (((!)schema).has_key ("artist-font-size"));
 
         var settings = new Settings (Config.APP_ID);
-        assert_cmpuint (settings.get_uint ("title-font-size"), CompareOperator.EQ, 114);
-        assert_cmpuint (settings.get_uint ("artist-font-size"), CompareOperator.EQ, 93);
+        assert_cmpuint (settings.get_uint ("title-font-size"), CompareOperator.EQ, 120);
+        assert_cmpuint (settings.get_uint ("artist-font-size"), CompareOperator.EQ, 100);
         var known = get_known_playlist_uris (settings);
         assert_cmpuint (known.length, CompareOperator.EQ, 0);
         assert_cmpuint (settings.get_uint ("playback-mode"), CompareOperator.EQ, PlaybackMode.NORMAL);

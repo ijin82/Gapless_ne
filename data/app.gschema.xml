@@ -17,12 +17,12 @@
     </key>
     <key name="title-font-size" type="u">
       <range min="70" max="200"/>
-      <default>114</default>
+      <default>120</default>
       <summary>Track title font size in percent</summary>
     </key>
     <key name="artist-font-size" type="u">
       <range min="60" max="180"/>
-      <default>93</default>
+      <default>100</default>
       <summary>Artist font size in percent</summary>
     </key>
     <key name="monitor-changes" type="b">

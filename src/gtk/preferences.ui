@@ -44,7 +44,7 @@
                             <property name="upper">200</property>
                             <property name="step-increment">2</property>
                             <property name="page-increment">10</property>
-                            <property name="value">114</property>
+                            <property name="value">120</property>
                           </object>
                         </property>
                       </object>
@@ -80,7 +80,7 @@
                             <property name="upper">180</property>
                             <property name="step-increment">2</property>
                             <property name="page-increment">10</property>
-                            <property name="value">93</property>
+                            <property name="value">100</property>
                           </object>
                         </property>
                       </object>
