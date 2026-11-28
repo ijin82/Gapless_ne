@@ -645,17 +645,17 @@ namespace G4 {
 
         private bool on_drop_done (Value value, double x, double y) {
             if (_editable && _music_node is Playlist && _dropping_item >= 0 && value.holds (typeof (Playlist))) {
-                var count = visible_count;
-                uint position;
-                if (count > 0 && _dropping_item >= (int) count - 1) {
-                    position = _data_store.get_n_items ();
-                } else {
-                    position = uint.min ((uint) _dropping_item, count);
-                    var dst_obj = _filter_model.get_item (position);
-                    if (dst_obj == null || !_data_store.find ((!)dst_obj, out position))
-                        position = _data_store.get_n_items ();
-                }
                 var playlist = (Playlist) value.get_object ();
+                uint position = uint.min ((uint) _dropping_item, visible_count);
+                var dst_obj = _filter_model.get_item (position);
+                if (dst_obj == null || !_data_store.find ((!)dst_obj, out position)) {
+                    position = _data_store.get_n_items ();
+                } else if (playlist.length > 0) {
+                    uint src_pos = 0;
+                    if (_data_store.find (playlist.items[0], out src_pos) && position > src_pos) {
+                        position++;
+                    }
+                }
                 modified |= merge_items_to_store (_data_store, playlist.items, ref position);
             }
             dropping_item = -1;
