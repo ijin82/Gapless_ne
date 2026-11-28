@@ -143,3 +143,30 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Directional Reorder (3×3 grid & 1-col list):** Drag a track upward onto a higher track → lands **before** it; drag a track downward onto a lower or last track → lands **after** it; repeat 15+ times rapidly and verify highlighting stays accurate on every cell.
 - [ ] **Font Size Settings & Reset:** Open **Preferences** → adjust **Track title font size (%)** and **Artist font size (%)** → verify instant live update in the main window, persistence across restarts, and one-click Reset (`↺`) returning to `110%` / `100%`.
 - [ ] **Keyboard Shortcuts (`Ctrl+?`):** Verify `Delete` (Remove Selected Tracks) and `Escape` (Exit Multiple Select) appear under the Playlist group.
+
+---
+
+## Iteration 14 — Shuffle History, Auto-Save & Playing Badge (`5.3.0`)
+
+- [ ] **Shuffle History (Previous):** Start Shuffle Playlist with 6+ tracks, play several, then click Previous repeatedly → tracks replay in the exact reverse shuffled order.
+- [ ] **Shuffle History (Next):** After stepping back with Previous, click Next → forward history is replayed in order; a new random unplayed track is chosen only after the history is exhausted.
+- [ ] **No Repeats per Cycle:** Let a full playlist play in Shuffle → every track plays once before any repeats; after the cycle it reshuffles and avoids an immediate back-to-back repeat.
+- [ ] **Manual Selection:** Click a specific track while in Shuffle → a fresh cycle starts from that track without stale history.
+- [ ] **Playlist Edits Preserve Cycle:** Add/remove/reorder tracks while shuffling → playback continues without resetting the queue; deleted tracks are skipped by Previous/Next.
+- [ ] **Auto-Save Existing Playlists:** Add a file, remove a track, or reorder tracks in an existing playlist → the `.m3u` updates immediately with no confirmation prompt.
+- [ ] **Unsaved `NEW PLAYLIST` Still Prompts:** Leaving an unsaved `NEW PLAYLIST` still asks to save or discard.
+- [ ] **Playing Badge:** The playing badge in the cover's bottom-right corner is optically centered.
+- [ ] **Manual Next in Normal Mode:** In Normal mode, pressing Next on the last track wraps to the first track; letting a track end naturally on the last track stops playback.
+- [ ] **Single-Track Shuffle:** A one-track playlist in Shuffle mode keeps repeating that track.
+
+---
+
+## Iteration 15 — Installer, Build & Playlist Tags (`5.3.1`)
+
+- [ ] **Permission-Dropping Extraction:** Extract the release archive with a GUI archiver that drops executable bits → `./install.sh` may fail with "Permission denied"; run `bash install.sh local` instead → installation succeeds and prints `Restoring executable permission on bin/gapless_ne`.
+- [ ] **No nvm `PREFIX` Warning:** Run `./install.sh` with nvm loaded in the shell → the `nvm is not compatible with the "PREFIX" environment variable` message does not appear.
+- [ ] **Failed Configure Recovery:** Make `meson setup` fail (e.g. temporarily move a dependency), then fix it and rerun `./build.sh install` → the half-initialized `build/` directory is wiped and reconfigured automatically.
+- [ ] **Playlists Inside Music Folder:** Put a `.m3u` next to audio files in the music folder (including a symlinked `Music` folder) and restart → playlist rows show extracted artist/title, not file names.
+- [ ] **Mixed Open Still Tagged:** Open audio files together with a `.m3u` → the playlist view shows tags for its tracks.
+- [ ] **Deleted Playlist Reload Is a No-Op:** Delete a remembered playlist file externally, then try to open it → no stale library entry is created.
+- [ ] **Checks:** `./build.sh test` is green and `po/ru.po` has no fuzzy or untranslated messages.

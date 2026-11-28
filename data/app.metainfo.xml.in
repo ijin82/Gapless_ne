@@ -69,6 +69,7 @@
             <description translate="no">
                 <ul>
                 <li>Fixed the prebuilt release installer failing on archives extracted by tools that drop executable bits; the installer now restores the binary permission automatically.</li>
+                <li>Fixed playlist rows showing raw file names instead of artist/title when the playlist is located inside the music folder or opened together with audio files.</li>
                 <li>Fixed the build script to recover from a previously failed Meson configuration and to avoid clashing with tools that use the PREFIX environment variable, such as nvm.</li>
                 <li>Documented the gst-plugins1.0-devel build dependency for ALT Linux.</li>
                 </ul>

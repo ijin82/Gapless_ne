@@ -34,6 +34,8 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 11 (`5.0.0`)** — Remove Artists & Albums Modes, UI/Icon Polish & Symlink-Safe Playlists (+ unit tests)
 - [x] **Iteration 12 (`5.1.0`)** — External File `NEW PLAYLIST` Workflow, Playlist Lifecycle Fixes, Context Menus & Classic SemVer Policy (+ unit tests)
 - [x] **Iteration 13 (`5.2.0`)** — Playlist-Only Directional Drag-and-Drop, Track/Artist Font Size Settings, Layout-Independent Shortcuts & Cleanup (+ unit tests)
+- [x] **Iteration 14 (`5.3.0`)** — URI-Based Shuffle History, Auto-Save Existing Playlists & Playing Badge Polish (+ unit tests)
+- [x] **Iteration 15 (`5.3.1`)** — Installer/Build Robustness, In-Folder Playlist Tag Parsing, Test & i18n Coverage (+ unit tests)
 
 ---
 
@@ -237,6 +239,46 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] `src/gtk/preferences.ui`, `src/ui/preferences.vala`, `data/app.gschema.xml`, `src/ui/store-panel.vala`, `src/ui/music-list.vala`: removed legacy `grid-mode` setting (Playlists overview always uses card grid) and added live `title-font-size` (default `110%`) and `artist-font-size` (default `100%`) settings with one-click reset buttons (`edit-undo-symbolic`).
 - [x] `src/application.vala`: added live `Gtk.CssProvider` (`STYLE_PROVIDER_PRIORITY_USER`) updating `.title-leading` and `.title-secondly` immediately on change.
 - [x] `src/gtk/help-overlay.ui`, `src/gtk/style.css`, `src/ui/music-list.vala`: documented `Delete` / `Escape` playlist selection shortcuts in Keyboard Shortcuts, removed unused `tabbar` CSS rule and `_item_size` field, and refreshed all 36 `po/*.po` files.
+
+---
+
+---
+
+## Iteration 14 — URI-Based Shuffle History, Auto-Save Existing Playlists & Playing Badge Polish (`5.3.0`) (Completed)
+**Goal:** Make shuffled playback predictable by recording played URIs, replay them with Previous/Next, auto-save edited existing playlists without prompts, and optically center the playing badge.
+
+**Changes:**
+- [x] `src/utils/playback-mode.vala`: extended `PlaybackOrder` with a URI history and a played set — `advance_next` replays forward history after `advance_prev`, then picks a random unplayed track; `advance_prev` walks backward and skips deleted tracks; completing a cycle reshuffles while avoiding back-to-back repeats; manual track selection (`sync_manual_selection`) starts a fresh cycle; playlist add/remove/reorder edits are tolerated by resolving URIs at playback time.
+- [x] `src/application.vala`: wired `PlaybackOrder` into manual Next/Previous, end-of-stream gapless transitions, and MPRIS; documented that manual Next wraps around in `NORMAL` mode (via `REPEAT_ALL` order) while automatic end-of-stream playback stops at the last track.
+- [x] `src/ui/music-list.vala`: added `auto_save_if_existing_playlist` — existing playlists save immediately after adding files, removing tracks, and drag-and-drop reordering; unsaved `NEW PLAYLIST` still prompts.
+- [x] `src/gtk/style.css`: increased left padding of the playing badge icon by 3px for optical centering.
+- [x] Added unit tests `/playback/boundaries`, `/playback/shuffle_history`, `/playback/shuffle_peek_and_manual_selection`, `/playback/shuffle_deleted_and_invalid_index`, and documented manual shuffle/auto-save checks in `MANUAL_TESTS.md`.
+
+**Verification:**
+- `./build.sh test` (unit tests + desktop/schema validation).
+- Shuffle: Previous replays the exact reversed history; Next replays forward history before choosing a random unplayed track; deleted tracks are skipped.
+- Auto-save: editing an existing playlist persists immediately without a prompt; leaving an unsaved `NEW PLAYLIST` still asks to save.
+
+---
+
+## Iteration 15 — Installer/Build Robustness, In-Folder Playlist Tag Parsing, Test & i18n Coverage (`5.3.1`) (Completed)
+**Goal:** Make source and prebuilt installation resilient to missing executable bits and stale build directories, fix playlist rows that showed file names instead of tags, and close the test/documentation/i18n gaps.
+
+**Changes:**
+- [x] `install.sh`: accept a prebuilt binary when the file exists but is not executable (GUI archivers drop the mode), restore the mode explicitly, and report it; run the source build with `GAPLESS_NE_PREFIX` instead of `PREFIX` to avoid clashing with nvm and other tools.
+- [x] `build.sh`: recover from a half-initialized Meson directory (`build.ninja` missing) and re-run `meson configure` for release/install.
+- [x] `src/utils/music-loader.vala`: parse tags for playlist items that are not merged into the playback list, so playlists discovered inside the music folder (or opened together with audio files) show artist/title instead of file names.
+- [x] `README.md`: documented `gst-plugins1.0-devel` for ALT Linux and the executable-bit caveat for prebuilt archives.
+- [x] Added regression tests `/playlist/items_inside_music_folder_tags`, `/iter12/deleted_playlist_signal`, `/iter13/playlist_order_roundtrip`, and `/iter13/font_settings_and_schema`; tests now write `TagCache` to `build/test-cache` (`XDG_CACHE_HOME`) instead of the user cache.
+- [x] Hardened `PlaybackOrder` string comparisons with an explicit null-safe `uri_equal` helper.
+- [x] `po/POTFILES.in`: registered `src/ui/mini-bar.vala` and `src/utils/music-library.vala`; regenerated `po/gapless_ne.pot` and all 36 `po/*.po` files, and translated the new `Untitled` string in `po/ru.po`.
+- [x] Updated `DEV_PLAN.md`, `MANUAL_TESTS.md`, `README.md`, and `data/app.metainfo.xml.in`.
+
+**Verification:**
+- `./build.sh test` (`Validate desktop file`, `Validate schema file`, and unit tests).
+- `./build.sh install` succeeds without nvm `PREFIX` warnings.
+- Opening a playlist stored inside a symlinked `Music` folder shows extracted artist/title tags, not file names.
+- Extracting a release archive with a permissions-dropping GUI archiver still installs via `./install.sh` or `bash install.sh`.
 
 ---
 
