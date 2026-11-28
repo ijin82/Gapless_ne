@@ -58,6 +58,7 @@ namespace G4 {
 
             setup_drop_target ();
             setup_focus_controller ();
+            setup_key_controller ();
 
             var settings = app.settings;
             settings.bind ("leaflet-mode", _leaflet, "visible-mode", SettingsBindFlags.DEFAULT);
@@ -278,6 +279,86 @@ namespace G4 {
             this.content.add_controller (controller);
             this.bind_property ("focus_visible", this, "focused_visible");
             this.bind_property ("focus_widget", this, "focused_widget");
+        }
+
+        private static uint to_latin_keyval (uint keyval, uint keycode) {
+            if (keyval >= 0xFF00)
+                return keyval;
+            var display = Gdk.Display.get_default ();
+            if (display != null) {
+                uint latin_keyval = 0;
+                int effective_group = 0;
+                int level = 0;
+                Gdk.ModifierType consumed;
+                if (((!)display).translate_key (keycode, 0, 0, out latin_keyval, out effective_group, out level, out consumed)
+                        && latin_keyval > 0) {
+                    return Gdk.keyval_to_lower (latin_keyval);
+                }
+            }
+            return Gdk.keyval_to_lower (keyval);
+        }
+
+        private void setup_key_controller () {
+            var controller = new Gtk.EventControllerKey ();
+            controller.propagation_phase = Gtk.PropagationPhase.CAPTURE;
+            controller.key_pressed.connect ((keyval, keycode, state) => {
+                var mods = state & Gtk.accelerator_get_default_mod_mask ();
+                var ctrl = (mods & Gdk.ModifierType.CONTROL_MASK) != 0;
+                var alt = (mods & Gdk.ModifierType.ALT_MASK) != 0;
+                if (!ctrl || alt)
+                    return false;
+
+                var shift = (mods & Gdk.ModifierType.SHIFT_MASK) != 0;
+                var latin = to_latin_keyval (keyval, keycode);
+
+                if (keyval == Gdk.Key.question || latin == Gdk.Key.question || latin == Gdk.Key.slash) {
+                    this.activate_action (ACTION_WIN + "show-help-overlay", null);
+                    return true;
+                }
+                if (shift)
+                    return false;
+
+                switch (latin) {
+                    case Gdk.Key.comma:
+                        application.activate_action (ACTION_PREFS, null);
+                        return true;
+                    case Gdk.Key.p:
+                        application.activate_action (ACTION_PLAY_PAUSE, null);
+                        return true;
+                    case Gdk.Key.r:
+                        application.activate_action (ACTION_RELOAD, null);
+                        return true;
+                    case Gdk.Key.t:
+                        application.activate_action (ACTION_SHOW_TAGS_CURRENT, null);
+                        return true;
+                    case Gdk.Key.m:
+                        application.activate_action (ACTION_TOGGLE_SORT, null);
+                        return true;
+                    case Gdk.Key.q:
+                        application.activate_action (ACTION_QUIT, null);
+                        return true;
+                    case Gdk.Key.s:
+                        this.activate_action (ACTION_WIN + ACTION_SAVE_LIST, null);
+                        return true;
+                    case Gdk.Key.f:
+                        this.activate_action (ACTION_WIN + ACTION_TOGGLE_SEARCH, null);
+                        return true;
+                    case Gdk.Key.Left:
+                        if (!(focus_widget is Gtk.Editable)) {
+                            application.activate_action (ACTION_PREV, null);
+                            return true;
+                        }
+                        break;
+                    case Gdk.Key.Right:
+                        if (!(focus_widget is Gtk.Editable)) {
+                            application.activate_action (ACTION_NEXT, null);
+                            return true;
+                        }
+                        break;
+                }
+                return false;
+            });
+            ((Gtk.Widget) this).add_controller (controller);
         }
 
         private void add_files_to_list () {

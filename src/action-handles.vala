@@ -95,6 +95,7 @@ namespace G4 {
             foreach (var item in win_keys) {
                 app.set_accels_for_action (ACTION_WIN + item.name, {item.key});
             }
+            app.set_accels_for_action (ACTION_WIN + "show-help-overlay", { "<primary>question", "<primary>slash" });
         }
 
         public Portal portal {
