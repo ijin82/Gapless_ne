@@ -53,6 +53,9 @@ cd gapless_ne-v*-linux-x86_64
 sudo ./install.sh system   # Install system-wide (/usr)
 ```
 
+> [!NOTE]
+> Prefer extracting with `tar -xzf`. Some GUI archivers drop executable bits from files, so `./install.sh` itself may fail with "Permission denied". In that case run `bash install.sh local` (or `chmod +x install.sh` first). The installer always restores the executable bit on the bundled `bin/gapless_ne` before installing it.
+
 ### Runtime Dependencies (Prebuilt Binary)
 No compilers, Meson, Vala, or `-devel`/`-dev` packages are required. You only need standard desktop runtime libraries (`x86_64`, `glibc >= 2.34`, `GTK >= 4.12`, `Libadwaita >= 1.6`), GStreamer audio plugins, and `glib-compile-schemas`:
 

@@ -46,6 +46,10 @@ install_prebuilt() {
         warn "Prebuilt binary bin/${APP_NAME} not found."
         exit 1
     }
+    if [ ! -x "bin/${APP_NAME}" ]; then
+        info "Restoring executable permission on bin/${APP_NAME}"
+        chmod +x "bin/${APP_NAME}"
+    fi
 
     install -Dm755 "bin/${APP_NAME}" "${bin_path}"
 
