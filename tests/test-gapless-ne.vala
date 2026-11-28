@@ -896,6 +896,54 @@ namespace G4 {
         remove_dir_recursive (root_dir);
     }
 
+    // --- Regression: playlists located inside the music folder must get tags ---
+
+    private void test_playlist_items_inside_music_folder_tags () {
+        var tmp = make_temp_dir ("gapless-ne-pls-tags");
+        var root_dir = File.new_for_path (tmp);
+        try {
+            // "Artist - Title.mp3" lets the filename fallback produce deterministic
+            // artist/title values even if GStreamer cannot parse the dummy content.
+            var song = root_dir.get_child ("Artist - Title.mp3");
+            write_dummy_file (song);
+
+            var pls = root_dir.get_child ("Inside.m3u");
+            var uris = new GenericArray<string> (1);
+            uris.add (song.get_uri ());
+            assert_true (save_playlist_file (pls, uris, "Inside"));
+
+            var loader = new MusicLoader ();
+            loader.load_tag_cache ();
+
+            var musics = new GenericArray<Music> (8);
+            var loop = new MainLoop ();
+            var loaded = false;
+            loader.load_files_async.begin (new File[] { root_dir }, musics, false, false, -1, null, (obj, res) => {
+                loader.load_files_async.end (res);
+                // merge_lists == false: the playlist is registered in the library
+                // without its items being merged into `musics`.
+                var playlist = loader.library.get_playlist (canonicalize_playlist_uri (pls.get_uri ()));
+                assert_nonnull (playlist);
+                assert_cmpuint (((!)playlist).items.length, CompareOperator.EQ, 1);
+                var music = ((!)playlist).items[0];
+                assert_cmpstr (music.artist, CompareOperator.EQ, "Artist");
+                assert_cmpstr (music.title, CompareOperator.EQ, "Title");
+                loaded = true;
+                loop.quit ();
+            });
+            var timeout_id = Timeout.add_seconds (15, () => {
+                loop.quit ();
+                return false;
+            });
+            loop.run ();
+            Source.remove (timeout_id);
+            assert_true (loaded);
+        } catch (Error e) {
+            error ("Playlist tags inside music folder test failed: %s", e.message);
+        }
+        remove_dir_recursive (root_dir);
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -928,6 +976,7 @@ namespace G4 {
 
         Test.add_func ("/iter10/new_playlist_extension_and_save", test_iter10_new_playlist_extension_and_save);
         Test.add_func ("/iter11/symlink_music_dir_playlist_paths", test_iter11_symlink_music_dir_playlist_paths);
+        Test.add_func ("/playlist/items_inside_music_folder_tags", test_playlist_items_inside_music_folder_tags);
 
         return Test.run ();
     }

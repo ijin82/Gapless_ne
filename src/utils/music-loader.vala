@@ -144,6 +144,13 @@ namespace G4 {
                 var playlists = new GenericArray<Playlist> (list_files.length);
                 load_playlists (musics, list_files, playlists, should_merge_lists);
                 load_tags_in_threads (musics);
+                // Playlist items that were not merged into the playback list still
+                // have to be parsed, otherwise playlists found inside the music
+                // folder (or opened alongside audio files) keep file names instead
+                // of artist/title tags.
+                var unparsed_playlist_items = collect_unparsed_playlist_items (playlists, musics);
+                if (unparsed_playlist_items.length > 0)
+                    load_tags_in_threads (unparsed_playlist_items);
                 print ("Load %u musics in %lld ms\n", musics.length,
                     stop_watch.lap () / 1000);
                 add_musics_to_library (musics, playlists, ignore_exists);
@@ -318,6 +325,25 @@ namespace G4 {
                     }
                 }
             }
+        }
+
+        // Returns playlist items whose tags are not parsed yet, skipping URIs
+        // already present in `parsed` and duplicates shared by several playlists.
+        private static GenericArray<Music> collect_unparsed_playlist_items (GenericArray<Playlist> playlists, GenericArray<Music> parsed) {
+            var seen = new GenericSet<string> (str_hash, str_equal);
+            foreach (var music in parsed) {
+                seen.add (music.uri);
+            }
+            var items = new GenericArray<Music> (128);
+            foreach (var playlist in playlists) {
+                foreach (var music in playlist.items) {
+                    if (!seen.contains (music.uri)) {
+                        seen.add (music.uri);
+                        items.add (music);
+                    }
+                }
+            }
+            return items;
         }
 
         public async uint load_known_playlists_async (owned string[] uris) {
