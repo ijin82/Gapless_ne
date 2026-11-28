@@ -65,11 +65,19 @@
     </screenshots>
 
     <releases>
+        <release version="5.3.2" date="2026-11-28">
+            <description translate="no">
+                <ul>
+                <li>Fixed playlist rows showing raw file names instead of artist/title when the playlist is located inside the music folder or opened together with audio files.</li>
+                <li>Hardened Shuffle Previous/Next history handling when tracks are removed, and expanded unit coverage for playback modes, playlist cleanup, font settings and in-folder playlists.</li>
+                <li>Refreshed the translation template and all 36 translations, and documented the 5.3.0/5.3.1 behavior and manual test checklists.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.3.1" date="2026-11-28">
             <description translate="no">
                 <ul>
                 <li>Fixed the prebuilt release installer failing on archives extracted by tools that drop executable bits; the installer now restores the binary permission automatically.</li>
-                <li>Fixed playlist rows showing raw file names instead of artist/title when the playlist is located inside the music folder or opened together with audio files.</li>
                 <li>Fixed the build script to recover from a previously failed Meson configuration and to avoid clashing with tools that use the PREFIX environment variable, such as nvm.</li>
                 <li>Documented the gst-plugins1.0-devel build dependency for ALT Linux.</li>
                 </ul>
