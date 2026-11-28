@@ -384,15 +384,20 @@ namespace G4 {
     }
 
     public Gdk.Paintable? create_widget_paintable (Gtk.Widget widget, ref Graphene.Point point, string? title = null, int max_size = 64) {
-        float width = widget.get_width ();
-        float height = widget.get_height ();
-        var scale = (width > max_size || height > max_size) ? max_size / float.max (width, height) : 1;
-        width *= scale;
-        height *= scale;
+        float raw_width = widget.get_width ();
+        float raw_height = widget.get_height ();
+        if (raw_width <= 0 || raw_height <= 0) {
+            raw_width = max_size;
+            raw_height = max_size;
+        }
+        var scale = (raw_width > max_size || raw_height > max_size) ? max_size / float.max (raw_width, raw_height) : 1;
+        var width = raw_width * scale;
+        var height = raw_height * scale;
         point.x *= scale;
         point.y *= scale;
 
-        var paintable = new Gtk.WidgetPaintable (widget);
+        Gdk.Paintable? img_paintable = (widget is Gtk.Image) ? ((Gtk.Image) widget).get_paintable () : (Gdk.Paintable?) null;
+        Gdk.Paintable paintable = img_paintable ?? new Gtk.WidgetPaintable (widget);
         var snapshot = new Gtk.Snapshot ();
         if (title != null) {
             var text = (!)title;
@@ -408,7 +413,7 @@ namespace G4 {
             point.y += pt.y;
             snapshot.translate (pt);
             snapshot.scale (scale, scale);
-            paintable.snapshot (snapshot, widget.get_width (), widget.get_height ());
+            paintable.snapshot (snapshot, raw_width, raw_height);
             snapshot.scale (1 / scale, 1 / scale);
             pt.y = -pt.y;
             snapshot.translate (pt);
@@ -445,12 +450,15 @@ namespace G4 {
             color.alpha = 0.2f;
             color.red = color.green = color.blue = 0;
             snapshot.append_outset_shadow (bounds, color, 1, 1, 1, 5);
+            return snapshot.free_to_paintable (null);
         } else {
             snapshot.scale (scale, scale);
-            paintable.snapshot (snapshot, widget.get_width (), widget.get_height ());
-            snapshot.scale (1 / scale, 1 / scale);    
+            paintable.snapshot (snapshot, raw_width, raw_height);
+            snapshot.scale (1 / scale, 1 / scale);
+            var out_size = Graphene.Size ();
+            out_size.init (width, height);
+            return snapshot.free_to_paintable (out_size);
         }
-        return snapshot.free_to_paintable (null);
     }
 
     public void draw_outset_shadow (Gtk.Snapshot snapshot, Graphene.Rect rect, float radius = 5) {
