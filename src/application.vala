@@ -23,6 +23,7 @@ namespace G4 {
         private uint _sort_mode = SortMode.TITLE;
         private bool _store_external_changed = false;
         private Thumbnailer _thumbnailer = new Thumbnailer ();
+        private Gtk.CssProvider _font_css_provider = new Gtk.CssProvider ();
         private bool _window_inited = false;
 
         public signal void index_changed (int index, uint size);
@@ -83,6 +84,25 @@ namespace G4 {
             settings.bind ("replay-gain", _player, "replay-gain", SettingsBindFlags.DEFAULT);
             settings.bind ("audio-sink", _player, "audio-sink", SettingsBindFlags.DEFAULT);
             settings.bind ("volume", _player, "volume", SettingsBindFlags.DEFAULT);
+
+            var display = Gdk.Display.get_default ();
+            if (display != null) {
+                Gtk.StyleContext.add_provider_for_display ((!)display, _font_css_provider, Gtk.STYLE_PROVIDER_PRIORITY_USER);
+            }
+            settings.changed["title-font-size"].connect (update_font_css);
+            settings.changed["artist-font-size"].connect (update_font_css);
+            update_font_css ();
+        }
+
+        private void update_font_css () {
+            var title_pct = _settings.get_uint ("title-font-size").clamp (70, 200);
+            var artist_pct = _settings.get_uint ("artist-font-size").clamp (60, 180);
+            var css = ".title-leading { font-size: %u%%; } .title-secondly { font-size: %u%%; }".printf (title_pct, artist_pct);
+#if GTK_4_12
+            _font_css_provider.load_from_string (css);
+#else
+            _font_css_provider.load_from_data (css.data);
+#endif
         }
 
         public override void activate () {

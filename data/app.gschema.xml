@@ -15,6 +15,16 @@
       <default>false</default>
       <summary>Compact playlist view</summary>
     </key>
+    <key name="title-font-size" type="u">
+      <range min="70" max="200"/>
+      <default>114</default>
+      <summary>Track title font size in percent</summary>
+    </key>
+    <key name="artist-font-size" type="u">
+      <range min="60" max="180"/>
+      <default>93</default>
+      <summary>Artist font size in percent</summary>
+    </key>
     <key name="monitor-changes" type="b">
       <default>false</default>
       <summary>Monitor local file changes</summary>

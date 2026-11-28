@@ -12,6 +12,10 @@ namespace G4 {
         [GtkChild]
         unowned Gtk.Switch compact_btn;
         [GtkChild]
+        unowned Gtk.SpinButton title_font_spin;
+        [GtkChild]
+        unowned Gtk.SpinButton artist_font_spin;
+        [GtkChild]
         unowned Gtk.Switch single_btn;
         [GtkChild]
         unowned Gtk.Button music_dir_btn;
@@ -43,6 +47,14 @@ namespace G4 {
             settings.bind ("blur-mode", blur_row, "selected", SettingsBindFlags.DEFAULT);
 
             settings.bind ("compact-playlist", compact_btn, "active", SettingsBindFlags.DEFAULT);
+            title_font_spin.value = settings.get_uint ("title-font-size");
+            title_font_spin.value_changed.connect (() => {
+                settings.set_uint ("title-font-size", (uint) title_font_spin.value);
+            });
+            artist_font_spin.value = settings.get_uint ("artist-font-size");
+            artist_font_spin.value_changed.connect (() => {
+                settings.set_uint ("artist-font-size", (uint) artist_font_spin.value);
+            });
             settings.bind ("single-click-activate", single_btn, "active", SettingsBindFlags.DEFAULT);
 
             music_dir_btn.label = get_display_name (app.music_folder);

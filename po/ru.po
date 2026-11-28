@@ -718,6 +718,14 @@ msgstr "Громкость %d%%"
 msgid "Show"
 msgstr "Показать"
 
+#: src/gtk/preferences.ui:32
+msgid "Track title font size (%)"
+msgstr "Размер шрифта названия песни (%)"
+
+#: src/gtk/preferences.ui:54
+msgid "Artist font size (%)"
+msgstr "Размер шрифта исполнителя (%)"
+
 #: src/utils/music.vala:2
 msgid "Unknown Album"
 msgstr "Неизвестный альбом"
