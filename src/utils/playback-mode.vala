@@ -9,112 +9,162 @@ namespace G4 {
     }
 
     public class PlaybackOrder : Object {
-        private uint[] _deck = {};
-        private uint[] _next_deck = {};
-        private int _deck_pos = -1;
-        private uint _deck_count = 0;
+        private GenericArray<string> _history = new GenericArray<string> (64);
+        private GenericSet<string> _played = new GenericSet<string> (str_hash, str_equal);
+        private int _history_pos = -1;
+        private string? _peeked_next_uri = null;
 
         public void reset () {
-            _deck = {};
-            _next_deck = {};
-            _deck_pos = -1;
-            _deck_count = 0;
+            _history.remove_range (0, _history.length);
+            _played.remove_all ();
+            _history_pos = -1;
+            _peeked_next_uri = null;
         }
 
-        public void sync_manual_index (int current_index, uint count) {
-            if (count == 0 || current_index < 0 || current_index >= (int) count) {
-                reset ();
-                return;
+        public void sync_manual_selection (string? current_uri) {
+            reset ();
+            if (current_uri != null && ((!)current_uri).length > 0) {
+                var uri = (!)current_uri;
+                _history.add (uri);
+                _played.add (uri);
+                _history_pos = 0;
             }
-            if (_deck_count != count || _deck.length != (int) count || _deck_pos < 0 || _deck_pos >= _deck.length) {
-                rebuild_deck (count, (uint) current_index);
-                return;
-            }
-            for (var i = 0; i < _deck.length; i++) {
-                if (_deck[i] == (uint) current_index) {
-                    if (i > _deck_pos) {
-                        // Mark this unplayed track as played in the current iteration
-                        _deck_pos++;
-                        var tmp = _deck[_deck_pos];
-                        _deck[_deck_pos] = _deck[i];
-                        _deck[i] = tmp;
-                        _next_deck = {};
-                    }
-                    return;
-                }
-            }
-            rebuild_deck (count, (uint) current_index);
         }
 
-        public int peek_next (int current_index, uint count, uint mode) {
-            if (count == 0 || current_index < 0 || current_index >= (int) count)
+        public int peek_next (ListModel model, int current_index, uint mode) {
+            var count = model.get_n_items ();
+            if (count == 0)
                 return -1;
 
             switch (mode) {
                 case PlaybackMode.REPEAT_ONE:
-                    return current_index;
+                    return (current_index >= 0 && current_index < (int) count) ? current_index : -1;
 
                 case PlaybackMode.NORMAL:
-                    return current_index + 1 < (int) count ? current_index + 1 : -1;
+                    return (current_index >= 0 && current_index + 1 < (int) count) ? current_index + 1 : -1;
 
                 case PlaybackMode.REPEAT_ALL:
-                    return (current_index + 1) % (int) count;
+                    return current_index >= 0 ? (current_index + 1) % (int) count : 0;
 
                 case PlaybackMode.SHUFFLE:
-                    ensure_deck (count, (uint) current_index);
-                    if (_deck_pos + 1 < _deck.length) {
-                        return (int) _deck[_deck_pos + 1];
+                    ensure_initialized (model, current_index);
+
+                    // 1. If we stepped backward in shuffle history, replay the next existing history track
+                    var fwd_hist = find_next_history_slot (model);
+                    if (fwd_hist != -1) {
+                        return find_uri_in_model (model, _history[fwd_hist]);
                     }
-                    if (_next_deck.length != (int) count) {
-                        _next_deck = generate_shuffled_deck (count, (int) _deck[_deck_pos]);
+
+                    // 2. Otherwise pick from remaining unplayed tracks (reusing cached peek if still valid)
+                    var unplayed = collect_unplayed (model);
+                    if (unplayed.length > 0) {
+                        if (_peeked_next_uri != null) {
+                            var cached_idx = find_uri_in_indices (model, unplayed, (!)_peeked_next_uri);
+                            if (cached_idx != -1)
+                                return cached_idx;
+                        }
+                        var chosen = unplayed[Random.int_range (0, (int) unplayed.length)];
+                        _peeked_next_uri = get_uri_at (model, chosen);
+                        return chosen;
                     }
-                    return _next_deck.length > 0 ? (int) _next_deck[0] : -1;
+
+                    // 3. All tracks in the playlist have been played -> preview first track of next cycle
+                    var avoid_uri = get_current_uri (model, current_index);
+                    if (_peeked_next_uri != null) {
+                        var cached_idx = find_uri_in_model (model, (!)_peeked_next_uri);
+                        if (cached_idx != -1 && (count == 1 || strcmp ((!)_peeked_next_uri, avoid_uri) != 0))
+                            return cached_idx;
+                    }
+                    var next_idx = pick_random_avoiding (model, avoid_uri);
+                    _peeked_next_uri = next_idx >= 0 ? get_uri_at (model, next_idx) : (string?) null;
+                    return next_idx;
 
                 default:
                     return -1;
             }
         }
 
-        public int advance_next (int current_index, uint count, uint mode) {
-            if (count == 0 || current_index < 0 || current_index >= (int) count)
+        public int advance_next (ListModel model, int current_index, uint mode) {
+            var count = model.get_n_items ();
+            if (count == 0)
                 return -1;
 
             switch (mode) {
                 case PlaybackMode.REPEAT_ONE:
-                    return current_index;
+                    return (current_index >= 0 && current_index < (int) count) ? current_index : -1;
 
                 case PlaybackMode.NORMAL:
-                    return current_index + 1 < (int) count ? current_index + 1 : -1;
+                    return (current_index >= 0 && current_index + 1 < (int) count) ? current_index + 1 : -1;
 
                 case PlaybackMode.REPEAT_ALL:
-                    return (current_index + 1) % (int) count;
+                    return current_index >= 0 ? (current_index + 1) % (int) count : 0;
 
                 case PlaybackMode.SHUFFLE:
-                    ensure_deck (count, (uint) current_index);
-                    if (_deck_pos + 1 < _deck.length) {
-                        _deck_pos++;
-                        return (int) _deck[_deck_pos];
+                    ensure_initialized (model, current_index);
+
+                    // 1. Replay recorded forward history if available (skipping deleted tracks)
+                    var fwd_hist = find_next_history_slot (model);
+                    if (fwd_hist != -1) {
+                        _history_pos = fwd_hist;
+                        _peeked_next_uri = null;
+                        return find_uri_in_model (model, _history[fwd_hist]);
                     }
-                    if (_next_deck.length != (int) count) {
-                        _next_deck = generate_shuffled_deck (count, (int) _deck[_deck_pos]);
+
+                    // 2. Pick a random unplayed track from the current playlist
+                    var unplayed = collect_unplayed (model);
+                    if (unplayed.length > 0) {
+                        int chosen = -1;
+                        if (_peeked_next_uri != null) {
+                            chosen = find_uri_in_indices (model, unplayed, (!)_peeked_next_uri);
+                        }
+                        if (chosen == -1) {
+                            chosen = unplayed[Random.int_range (0, (int) unplayed.length)];
+                        }
+                        var uri = get_uri_at (model, chosen);
+                        if (uri != null) {
+                            _history.add ((!)uri);
+                            _played.add ((!)uri);
+                            _history_pos = (int) _history.length - 1;
+                        }
+                        _peeked_next_uri = null;
+                        return chosen;
                     }
-                    _deck = _next_deck;
-                    _next_deck = {};
-                    _deck_pos = 0;
-                    return _deck.length > 0 ? (int) _deck[0] : -1;
+
+                    // 3. All tracks have been played -> reset flags and history, start a fresh shuffle cycle
+                    var avoid_uri = get_current_uri (model, current_index);
+                    var cached_peek = _peeked_next_uri;
+                    reset ();
+
+                    int next_idx = -1;
+                    if (cached_peek != null) {
+                        var idx = find_uri_in_model (model, (!)cached_peek);
+                        if (idx != -1 && (count == 1 || strcmp ((!)cached_peek, avoid_uri) != 0))
+                            next_idx = idx;
+                    }
+                    if (next_idx == -1) {
+                        next_idx = pick_random_avoiding (model, avoid_uri);
+                    }
+                    var next_uri = next_idx >= 0 ? get_uri_at (model, next_idx) : (string?) null;
+                    if (next_uri != null) {
+                        _history.add ((!)next_uri);
+                        _played.add ((!)next_uri);
+                        _history_pos = 0;
+                    }
+                    return next_idx;
 
                 default:
                     return -1;
             }
         }
 
-        public int advance_prev (int current_index, uint count, uint mode) {
-            if (count == 0 || current_index < 0 || current_index >= (int) count)
+        public int advance_prev (ListModel model, int current_index, uint mode) {
+            var count = model.get_n_items ();
+            if (count == 0)
                 return -1;
 
             switch (mode) {
                 case PlaybackMode.REPEAT_ONE:
-                    return current_index;
+                    return (current_index >= 0 && current_index < (int) count) ? current_index : -1;
 
                 case PlaybackMode.NORMAL:
                     return current_index > 0 ? current_index - 1 : 0;
@@ -123,56 +173,109 @@ namespace G4 {
                     return current_index > 0 ? current_index - 1 : (int) count - 1;
 
                 case PlaybackMode.SHUFFLE:
-                    // In shuffle mode, both Next and Previous pick the next unplayed random track
-                    return advance_next (current_index, count, PlaybackMode.SHUFFLE);
+                    ensure_initialized (model, current_index);
+
+                    // Walk backward through played shuffle history, skipping any deleted tracks
+                    for (var i = _history_pos - 1; i >= 0; i--) {
+                        var idx = find_uri_in_model (model, _history[i]);
+                        if (idx != -1) {
+                            _history_pos = i;
+                            _peeked_next_uri = null;
+                            return idx;
+                        }
+                    }
+
+                    // Already at the start of the shuffle history: restart current track if still present
+                    return (current_index >= 0 && current_index < (int) count) ? current_index : -1;
 
                 default:
                     return current_index;
             }
         }
 
-        private void ensure_deck (uint count, uint current_index) {
-            if (_deck_count != count || _deck.length != (int) count || _deck_pos < 0 || _deck_pos >= _deck.length) {
-                rebuild_deck (count, current_index);
-            }
-        }
-
-        private void rebuild_deck (uint count, uint current_index) {
-            _deck = generate_shuffled_deck (count, -1);
-            // Place current_index at position 0 so it is not repeated in this cycle
-            for (var i = 0; i < _deck.length; i++) {
-                if (_deck[i] == current_index) {
-                    var tmp = _deck[0];
-                    _deck[0] = _deck[i];
-                    _deck[i] = tmp;
-                    break;
+        private void ensure_initialized (ListModel model, int current_index) {
+            if (_history.length == 0) {
+                var uri = get_uri_at (model, current_index);
+                if (uri != null && ((!)uri).length > 0) {
+                    _history.add ((!)uri);
+                    _played.add ((!)uri);
+                    _history_pos = 0;
                 }
             }
-            _next_deck = {};
-            _deck_pos = 0;
-            _deck_count = count;
         }
 
-        private static uint[] generate_shuffled_deck (uint count, int avoid_first) {
-            var arr = new uint[count];
+        private int find_next_history_slot (ListModel model) {
+            for (var i = _history_pos + 1; i < (int) _history.length; i++) {
+                if (find_uri_in_model (model, _history[i]) != -1)
+                    return i;
+            }
+            return -1;
+        }
+
+        private GenericArray<int> collect_unplayed (ListModel model) {
+            var count = model.get_n_items ();
+            var unplayed = new GenericArray<int> (count);
             for (uint i = 0; i < count; i++) {
-                arr[i] = i;
+                var music = model.get_item (i) as Music;
+                if (music != null && !_played.contains (((!)music).uri)) {
+                    unplayed.add ((int) i);
+                }
             }
-            // Fisher-Yates shuffle
-            for (int i = (int) count - 1; i > 0; i--) {
-                var j = Random.int_range (0, i + 1);
-                var tmp = arr[i];
-                arr[i] = arr[j];
-                arr[j] = tmp;
+            return unplayed;
+        }
+
+        private string? get_current_uri (ListModel model, int current_index) {
+            var uri = get_uri_at (model, current_index);
+            if (uri != null)
+                return uri;
+            if (_history_pos >= 0 && _history_pos < (int) _history.length)
+                return _history[_history_pos];
+            return null;
+        }
+
+        private static string? get_uri_at (ListModel model, int index) {
+            if (index < 0 || index >= (int) model.get_n_items ())
+                return null;
+            var music = model.get_item ((uint) index) as Music;
+            return music?.uri;
+        }
+
+        private static int find_uri_in_model (ListModel model, string uri) {
+            var count = model.get_n_items ();
+            for (uint i = 0; i < count; i++) {
+                var music = model.get_item (i) as Music;
+                if (music != null && ((!)music).uri == uri)
+                    return (int) i;
             }
-            // Avoid playing the same track twice in a row across cycle boundaries
-            if (count > 1 && avoid_first >= 0 && arr[0] == (uint) avoid_first) {
-                var swap_idx = Random.int_range (1, (int) count);
-                var tmp = arr[0];
-                arr[0] = arr[swap_idx];
-                arr[swap_idx] = tmp;
+            return -1;
+        }
+
+        private static int find_uri_in_indices (ListModel model, GenericArray<int> indices, string uri) {
+            for (var i = 0; i < indices.length; i++) {
+                var idx = indices[i];
+                var u = get_uri_at (model, idx);
+                if (u != null && (!)u == uri)
+                    return idx;
             }
-            return arr;
+            return -1;
+        }
+
+        private static int pick_random_avoiding (ListModel model, string? avoid_uri) {
+            var count = (int) model.get_n_items ();
+            if (count == 0)
+                return -1;
+            if (count == 1 || avoid_uri == null)
+                return Random.int_range (0, count);
+
+            var candidates = new GenericArray<int> (count);
+            for (var i = 0; i < count; i++) {
+                var u = get_uri_at (model, i);
+                if (strcmp (u, avoid_uri) != 0)
+                    candidates.add (i);
+            }
+            if (candidates.length == 0)
+                return Random.int_range (0, count);
+            return candidates[Random.int_range (0, (int) candidates.length)];
         }
     }
 }

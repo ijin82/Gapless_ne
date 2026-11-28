@@ -200,7 +200,7 @@ namespace G4 {
                 _current_index = value;
                 _current_list_size = _current_list.get_n_items ();
                 if (!_advancing_playback) {
-                    _playback_order.sync_manual_index (_current_index, _current_list_size);
+                    _playback_order.sync_manual_selection (_current_music?.uri);
                 }
                 index_changed (value, _current_list_size);
                 update_next_item ();
@@ -328,8 +328,7 @@ namespace G4 {
                 if (_playback_mode != clamped) {
                     _playback_mode = clamped;
                     if (clamped == PlaybackMode.SHUFFLE) {
-                        _playback_order.reset ();
-                        _playback_order.sync_manual_index (_current_index, _current_list.get_n_items ());
+                        _playback_order.sync_manual_selection (_current_music?.uri);
                     }
                     update_next_item ();
                     index_changed (_current_index, _current_list.get_n_items ());
@@ -552,7 +551,7 @@ namespace G4 {
                 return;
             }
             var mode = _playback_mode == PlaybackMode.SHUFFLE ? PlaybackMode.SHUFFLE : PlaybackMode.REPEAT_ALL;
-            var next_idx = _playback_order.advance_next (_current_index, count, mode);
+            var next_idx = _playback_order.advance_next (_current_list, _current_index, mode);
             if (next_idx >= 0) {
                 _advancing_playback = true;
                 current_item = next_idx;
@@ -575,11 +574,15 @@ namespace G4 {
                 return;
             }
             var mode = _playback_mode == PlaybackMode.SHUFFLE ? PlaybackMode.SHUFFLE : PlaybackMode.REPEAT_ALL;
-            var prev_idx = _playback_order.advance_prev (_current_index, count, mode);
+            var prev_idx = _playback_order.advance_prev (_current_list, _current_index, mode);
             if (prev_idx >= 0) {
-                _advancing_playback = true;
-                current_item = prev_idx;
-                _advancing_playback = false;
+                if (prev_idx == _current_index) {
+                    _player.seek (0);
+                } else {
+                    _advancing_playback = true;
+                    current_item = prev_idx;
+                    _advancing_playback = false;
+                }
                 _player.play ();
             }
         }
@@ -817,8 +820,7 @@ namespace G4 {
                 _player.seek (0);
                 _player.play ();
             } else {
-                var count = _current_list.get_n_items ();
-                var next_idx = _playback_order.advance_next (_current_index, count, _playback_mode);
+                var next_idx = _playback_order.advance_next (_current_list, _current_index, _playback_mode);
                 if (next_idx >= 0) {
                     _advancing_playback = true;
                     current_item = next_idx;
@@ -960,8 +962,7 @@ namespace G4 {
         }
 
         private void update_next_item () {
-            var count = _current_list.get_n_items ();
-            var next_idx = _playback_order.peek_next (_current_index, count, _playback_mode);
+            var next_idx = _playback_order.peek_next (_current_list, _current_index, _playback_mode);
             var next_music = next_idx >= 0 ? (Music?) _current_list.get_item (next_idx) : null;
             lock (_next_uri) {
                 _next_uri.assign (next_music?.uri ?? "");

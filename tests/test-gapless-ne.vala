@@ -696,55 +696,118 @@ namespace G4 {
 
     // --- Iteration 9: 4-State Playback Modes & Non-Repeating Shuffle ---
 
+    private ListStore make_music_store (uint count) {
+        var store = new ListStore (typeof (Music));
+        for (uint i = 0; i < count; i++) {
+            store.append (new Music (@"file:///tmp/track_$i.mp3", @"Track $i", 0));
+        }
+        return store;
+    }
+
     private void test_iter9_playback_modes_and_shuffle_cycle () {
         var order = new PlaybackOrder ();
+        var small = make_music_store (3);
 
         // NORMAL: 0 -> 1 -> 2 -> -1 (stop at end)
-        assert_cmpint (order.peek_next (0, 3, PlaybackMode.NORMAL), CompareOperator.EQ, 1);
-        assert_cmpint (order.advance_next (0, 3, PlaybackMode.NORMAL), CompareOperator.EQ, 1);
-        assert_cmpint (order.advance_next (1, 3, PlaybackMode.NORMAL), CompareOperator.EQ, 2);
-        assert_cmpint (order.peek_next (2, 3, PlaybackMode.NORMAL), CompareOperator.EQ, -1);
-        assert_cmpint (order.advance_next (2, 3, PlaybackMode.NORMAL), CompareOperator.EQ, -1);
+        assert_cmpint (order.peek_next (small, 0, PlaybackMode.NORMAL), CompareOperator.EQ, 1);
+        assert_cmpint (order.advance_next (small, 0, PlaybackMode.NORMAL), CompareOperator.EQ, 1);
+        assert_cmpint (order.advance_next (small, 1, PlaybackMode.NORMAL), CompareOperator.EQ, 2);
+        assert_cmpint (order.peek_next (small, 2, PlaybackMode.NORMAL), CompareOperator.EQ, -1);
+        assert_cmpint (order.advance_next (small, 2, PlaybackMode.NORMAL), CompareOperator.EQ, -1);
 
         // REPEAT_ALL: loops 0 -> 1 -> 2 -> 0 forever, prev wraps 0 -> 2
-        assert_cmpint (order.advance_next (2, 3, PlaybackMode.REPEAT_ALL), CompareOperator.EQ, 0);
-        assert_cmpint (order.advance_prev (0, 3, PlaybackMode.REPEAT_ALL), CompareOperator.EQ, 2);
+        assert_cmpint (order.advance_next (small, 2, PlaybackMode.REPEAT_ALL), CompareOperator.EQ, 0);
+        assert_cmpint (order.advance_prev (small, 0, PlaybackMode.REPEAT_ALL), CompareOperator.EQ, 2);
 
         // REPEAT_ONE: always stays on current track (both Next and Prev)
-        assert_cmpint (order.peek_next (1, 3, PlaybackMode.REPEAT_ONE), CompareOperator.EQ, 1);
-        assert_cmpint (order.advance_next (1, 3, PlaybackMode.REPEAT_ONE), CompareOperator.EQ, 1);
-        assert_cmpint (order.advance_prev (1, 3, PlaybackMode.REPEAT_ONE), CompareOperator.EQ, 1);
+        assert_cmpint (order.peek_next (small, 1, PlaybackMode.REPEAT_ONE), CompareOperator.EQ, 1);
+        assert_cmpint (order.advance_next (small, 1, PlaybackMode.REPEAT_ONE), CompareOperator.EQ, 1);
+        assert_cmpint (order.advance_prev (small, 1, PlaybackMode.REPEAT_ONE), CompareOperator.EQ, 1);
 
-        // SHUFFLE: 10 tracks across 3 full cycles -> zero repeats within each cycle (both Next and Prev advance through unplayed tracks),
-        // no back-to-back repeat across cycle boundaries
+        // SHUFFLE: 10 tracks across 3 full cycles -> zero repeats within each cycle,
+        // Prev walks back through exact played order, Next replays forward history before picking new unplayed tracks
         uint n = 10;
+        var store = make_music_store (n);
         order.reset ();
         int cur = 3;
-        order.sync_manual_index (cur, n);
+        order.sync_manual_selection (((Music) store.get_item ((uint) cur)).uri);
 
         for (int cycle = 0; cycle < 3; cycle++) {
             var seen = new GenericSet<int> (direct_hash, direct_equal);
+            var history = new GenericArray<int> (n);
             seen.add (cur);
+            history.add (cur);
+
             for (uint step = 1; step < n; step++) {
-                var peeked = order.peek_next (cur, n, PlaybackMode.SHUFFLE);
-                // Alternate Next and Prev to verify both pick the next unplayed random track
-                var next = (step % 2 == 0)
-                    ? order.advance_prev (cur, n, PlaybackMode.SHUFFLE)
-                    : order.advance_next (cur, n, PlaybackMode.SHUFFLE);
+                var peeked = order.peek_next (store, cur, PlaybackMode.SHUFFLE);
+                var next = order.advance_next (store, cur, PlaybackMode.SHUFFLE);
                 assert_cmpint (next, CompareOperator.EQ, peeked);
                 assert_true (next >= 0 && next < (int) n);
                 assert_false (seen.contains (next));
                 seen.add (next);
+                history.add (next);
                 cur = next;
+
+                // Mid-cycle: step backward 2 tracks and forward 2 tracks -> must replay exact history!
+                if (step == 4) {
+                    var b1 = order.advance_prev (store, cur, PlaybackMode.SHUFFLE);
+                    assert_cmpint (b1, CompareOperator.EQ, history[3]);
+                    var b2 = order.advance_prev (store, b1, PlaybackMode.SHUFFLE);
+                    assert_cmpint (b2, CompareOperator.EQ, history[2]);
+                    assert_cmpint (order.peek_next (store, b2, PlaybackMode.SHUFFLE), CompareOperator.EQ, history[3]);
+                    var f1 = order.advance_next (store, b2, PlaybackMode.SHUFFLE);
+                    assert_cmpint (f1, CompareOperator.EQ, history[3]);
+                    var f2 = order.advance_next (store, f1, PlaybackMode.SHUFFLE);
+                    assert_cmpint (f2, CompareOperator.EQ, history[4]);
+                    cur = f2;
+                }
             }
             assert_cmpuint (seen.length, CompareOperator.EQ, n);
 
             // Transition into the next reshuffled cycle must not repeat `cur` immediately
-            var next_cycle_first = order.advance_next (cur, n, PlaybackMode.SHUFFLE);
+            var next_cycle_first = order.advance_next (store, cur, PlaybackMode.SHUFFLE);
             assert_true (next_cycle_first >= 0 && next_cycle_first < (int) n);
             assert_cmpint (next_cycle_first, CompareOperator.NE, cur);
             cur = next_cycle_first;
         }
+
+        // Edge case 1: Manual track selection resets shuffle iteration and starts fresh from the chosen track
+        order.sync_manual_selection (((Music) store.get_item (5)).uri);
+        assert_cmpint (order.advance_prev (store, 5, PlaybackMode.SHUFFLE), CompareOperator.EQ, 5);
+
+        // Edge case 2: Deleting a track from history skips it cleanly on Prev/Next, adding a track includes it in current cycle
+        var dyn = make_music_store (4);
+        order.reset ();
+        var u0 = ((Music) dyn.get_item (0)).uri;
+        order.sync_manual_selection (u0);
+        var idx1 = order.advance_next (dyn, 0, PlaybackMode.SHUFFLE);
+        var u1 = ((Music) dyn.get_item ((uint) idx1)).uri;
+        var idx2 = order.advance_next (dyn, idx1, PlaybackMode.SHUFFLE);
+        var u2 = ((Music) dyn.get_item ((uint) idx2)).uri;
+
+        // Delete track u1 from playlist -> Prev from u2 must skip deleted u1 and land on u0!
+        for (uint i = 0; i < dyn.get_n_items (); i++) {
+            if (((Music) dyn.get_item (i)).uri == u1) {
+                dyn.remove (i);
+                break;
+            }
+        }
+        int u2_pos = -1;
+        for (uint i = 0; i < dyn.get_n_items (); i++) {
+            if (((Music) dyn.get_item (i)).uri == u2)
+                u2_pos = (int) i;
+        }
+        var prev_after_del = order.advance_prev (dyn, u2_pos, PlaybackMode.SHUFFLE);
+        assert_cmpstr (((Music) dyn.get_item ((uint) prev_after_del)).uri, CompareOperator.EQ, u0);
+
+        // Next from u0 must skip deleted u1 and land back on u2!
+        var next_after_del = order.advance_next (dyn, prev_after_del, PlaybackMode.SHUFFLE);
+        assert_cmpstr (((Music) dyn.get_item ((uint) next_after_del)).uri, CompareOperator.EQ, u2);
+
+        // Empty playlist stops cleanly (-1)
+        dyn.remove_all ();
+        assert_cmpint (order.advance_next (dyn, -1, PlaybackMode.SHUFFLE), CompareOperator.EQ, -1);
+        assert_cmpint (order.advance_prev (dyn, -1, PlaybackMode.SHUFFLE), CompareOperator.EQ, -1);
     }
 
     // --- Iteration 10: New Playlist, Add Files & Menu Cleanup ---
