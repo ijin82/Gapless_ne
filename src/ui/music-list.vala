@@ -646,7 +646,13 @@ namespace G4 {
                         position++;
                     }
                 }
-                modified |= merge_items_to_store (_data_store, playlist.items, ref position);
+                var changed = merge_items_to_store (_data_store, playlist.items, ref position);
+                if (changed) {
+                    modified = true;
+                    if (!is_new_playlist && ((Playlist) _music_node).list_uri.length > 0) {
+                        save_if_modified.begin (false, (obj, res) => save_if_modified.end (res));
+                    }
+                }
             }
             dropping_item = -1;
             return true;
