@@ -3,7 +3,9 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BUILD_DIR="$ROOT_DIR/build"
-PREFIX="${PREFIX:-$HOME/.local}"
+# Read the install prefix from GAPLESS_NE_PREFIX first: exporting "PREFIX"
+# breaks nvm and other tools that use it for their own purposes.
+PREFIX="${GAPLESS_NE_PREFIX:-${PREFIX:-$HOME/.local}}"
 APP_ID="com.github.gapless_ne.GaplessNeuro"
 ICON_SIZES=(16 24 32 48 64 128 256)
 
@@ -19,8 +21,15 @@ detect_binary_name() {
 
 ensure_setup() {
     local buildtype="${1:-debug}"
+    # A previous "meson setup" may have failed (e.g. missing dependency) and
+    # left a half-initialized directory without build.ninja: wipe and retry.
+    if [[ -d "$BUILD_DIR" && ! -f "$BUILD_DIR/build.ninja" ]]; then
+        rm -rf "$BUILD_DIR"
+    fi
     if [[ ! -d "$BUILD_DIR" ]]; then
         meson setup "$BUILD_DIR" "$ROOT_DIR" --buildtype="$buildtype" --prefix="$PREFIX"
+    elif [[ "$buildtype" == "release" ]]; then
+        meson configure "$BUILD_DIR" --buildtype=release --prefix="$PREFIX"
     fi
 }
 
@@ -73,7 +82,7 @@ Commands:
   release           Configure (release) and compile the project
   test              Compile and run meson tests (desktop, schema, appstream)
   run [args...]     Build and run the binary with local compiled GSettings schemas
-  install           Build release and install into \$PREFIX (default: ~/.local)
+  install           Build release and install into GAPLESS_NE_PREFIX (default: ~/.local)
   clean             Remove the build directory
   help              Show this help message
 EOF
@@ -89,11 +98,7 @@ case "$CMD" in
         compile_local_schemas
         ;;
     release)
-        if [[ -d "$BUILD_DIR" ]]; then
-            meson configure "$BUILD_DIR" --buildtype=release --prefix="$PREFIX"
-        else
-            meson setup "$BUILD_DIR" "$ROOT_DIR" --buildtype=release --prefix="$PREFIX"
-        fi
+        ensure_setup release
         meson compile -C "$BUILD_DIR"
         compile_local_schemas
         ;;
@@ -111,11 +116,7 @@ case "$CMD" in
         GSETTINGS_SCHEMA_DIR="$BUILD_DIR/data" exec "$BUILD_DIR/src/$BIN_NAME" "$@"
         ;;
     install)
-        if [[ -d "$BUILD_DIR" ]]; then
-            meson configure "$BUILD_DIR" --buildtype=release --prefix="$PREFIX"
-        else
-            meson setup "$BUILD_DIR" "$ROOT_DIR" --buildtype=release --prefix="$PREFIX"
-        fi
+        ensure_setup release
         meson compile -C "$BUILD_DIR"
         meson install -C "$BUILD_DIR" --no-rebuild
         install_desktop_and_icons

@@ -40,7 +40,9 @@ install_prebuilt() {
     local prefix="$1"
     local bin_path="${prefix}/bin/${APP_NAME}"
 
-    [ -x "bin/${APP_NAME}" ] || {
+    # Some extractors (GUI archivers) drop the executable bit, so only require
+    # the file to exist; "install -Dm755" below sets the mode explicitly.
+    [ -f "bin/${APP_NAME}" ] || {
         warn "Prebuilt binary bin/${APP_NAME} not found."
         exit 1
     }
@@ -111,7 +113,7 @@ install_local() {
     local prefix="${HOME}/.local"
     info "Installing Gapless NE for ${USER} into ${prefix}"
     if [ -f "meson.build" ] && [ -x "./build.sh" ]; then
-        PREFIX="${prefix}" ./build.sh install
+        GAPLESS_NE_PREFIX="${prefix}" ./build.sh install
     else
         install_prebuilt "${prefix}"
     fi
@@ -130,7 +132,7 @@ install_system() {
     fi
     info "Installing Gapless NE system-wide under /usr"
     if [ -f "meson.build" ] && [ -x "./build.sh" ]; then
-        PREFIX="/usr" ./build.sh install
+        GAPLESS_NE_PREFIX="/usr" ./build.sh install
     else
         install_prebuilt "/usr"
     fi
