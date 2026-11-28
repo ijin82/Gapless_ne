@@ -70,6 +70,7 @@
                 <ul>
                 <li>Fixed playlist rows showing raw file names instead of artist/title when the playlist is located inside the music folder or opened together with audio files.</li>
                 <li>Hardened Shuffle Previous/Next history handling when tracks are removed, and expanded unit coverage for playback modes, playlist cleanup, font settings and in-folder playlists.</li>
+                <li>Fixed "Remove File to Trash" leaving the deleted track in the open playlist; it is now removed from the view and the playlist file is auto-saved.</li>
                 <li>Refreshed the translation template and all 36 translations, and documented the 5.3.0/5.3.1 behavior and manual test checklists.</li>
                 </ul>
             </description>

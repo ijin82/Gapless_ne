@@ -168,5 +168,6 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Failed Configure Recovery:** Make `meson setup` fail (e.g. temporarily move a dependency), then fix it and rerun `./build.sh install` → the half-initialized `build/` directory is wiped and reconfigured automatically.
 - [ ] **Playlists Inside Music Folder:** Put a `.m3u` next to audio files in the music folder (including a symlinked `Music` folder) and restart → playlist rows show extracted artist/title, not file names.
 - [ ] **Mixed Open Still Tagged:** Open audio files together with a `.m3u` → the playlist view shows tags for its tracks.
+- [ ] **Remove File to Trash from Playlist:** Right-click a track inside a saved playlist → **Remove File to _Trash** → the track disappears from the playlist view immediately, the `.m3u` is auto-saved without it, and the same track is removed from any other open playlist that contained it.
 - [ ] **Deleted Playlist Reload Is a No-Op:** Delete a remembered playlist file externally, then try to open it → no stale library entry is created.
 - [ ] **Checks:** `./build.sh test` is green and `po/ru.po` has no fuzzy or untranslated messages.

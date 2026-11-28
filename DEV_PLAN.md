@@ -271,6 +271,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] `README.md`: documented `gst-plugins1.0-devel` for ALT Linux and the executable-bit caveat for prebuilt archives.
 - [x] Added regression tests `/playlist/items_inside_music_folder_tags`, `/iter12/deleted_playlist_signal`, `/iter13/playlist_order_roundtrip`, and `/iter13/font_settings_and_schema`; tests now write `TagCache` to `build/test-cache` (`XDG_CACHE_HOME`) instead of the user cache.
 - [x] Hardened `PlaybackOrder` string comparisons with an explicit null-safe `uri_equal` helper.
+- [x] `src/ui/music-list.vala`: removed tracks from open playlist pages (and their `.m3u` files) when the file is deleted outside the page via **Remove File to _Trash** or an external deletion, instead of leaving a dead entry.
 - [x] `po/POTFILES.in`: registered `src/ui/mini-bar.vala` and `src/utils/music-library.vala`; regenerated `po/gapless_ne.pot` and all 36 `po/*.po` files, and translated the new `Untitled` string in `po/ru.po`.
 - [x] Updated `DEV_PLAN.md`, `MANUAL_TESTS.md`, `README.md`, and `data/app.metainfo.xml.in`.
 

@@ -27,6 +27,7 @@ namespace G4 {
         private Thumbnailer _thmbnailer;
 
         private uint _columns = 0;
+        private bool _music_lost_connected = false;
         private Graphene.Size _cell_size = Graphene.Size ();
         private int _scrolling_item = -1;
 
@@ -70,6 +71,8 @@ namespace G4 {
             if (editable && node is Playlist) {
                 create_drop_target (_grid_view);
                 setup_empty_area_menu (_("Add _Files…"), ACTION_WIN + ACTION_ADD_FILES);
+                app.loader.music_lost.connect (on_music_lost);
+                _music_lost_connected = true;
             } else if (item_type == typeof (Playlist)) {
                 setup_empty_area_menu (_("_New Playlist"), ACTION_APP + ACTION_NEW_PLAYLIST);
             }
@@ -269,6 +272,40 @@ namespace G4 {
             if (!is_new_playlist && _music_node is Playlist && ((Playlist) _music_node).list_uri.length > 0) {
                 save_if_modified.begin (false, (obj, res) => save_if_modified.end (res));
             }
+        }
+
+        // Tracks removed outside this page (e.g. "Remove File to Trash" or an
+        // external file deletion) must leave open playlists as well, otherwise
+        // the playlist keeps showing a dead entry with a raw file name.
+        private void on_music_lost (GenericSet<Music> removed) {
+            var playlist = _music_node as Playlist;
+            if (!_editable || playlist == null || removed.length == 0)
+                return;
+
+            // Match by URI as the playlist page may hold objects that are not
+            // identical to the tag-cache instances reported by the loader.
+            var lost_uris = new GenericSet<string> (str_hash, str_equal);
+            removed.foreach ((music) => lost_uris.add (music.uri));
+            var matches = new GenericArray<Music> (lost_uris.length);
+            var count = (int) _data_store.get_n_items ();
+            for (var i = 0; i < count; i++) {
+                var music = (Music) _data_store.get_item ((uint) i);
+                if (lost_uris.contains (music.uri))
+                    matches.add (music);
+            }
+            if (matches.length == 0)
+                return;
+
+            remove_items_from_store (_data_store, matches);
+            foreach (var music in matches) {
+                ((!)playlist).remove_music (music);
+            }
+            ((!)playlist).set_cover_uri ();
+            modified = true;
+            _selection.unselect_all ();
+            _selection_anchor = -1;
+            on_selection_changed (0, 0);
+            auto_save_if_existing_playlist ();
         }
 
         public void button_command (string name) {
@@ -837,6 +874,10 @@ namespace G4 {
         private Gtk.PopoverMenu? _empty_popover = null;
 
         public override void dispose () {
+            if (_music_lost_connected) {
+                _app.loader.music_lost.disconnect (on_music_lost);
+                _music_lost_connected = false;
+            }
             _empty_popover?.unparent ();
             _empty_popover = null;
             base.dispose ();
