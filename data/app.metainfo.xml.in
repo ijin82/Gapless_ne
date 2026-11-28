@@ -65,6 +65,17 @@
     </screenshots>
 
     <releases>
+        <release version="5.2.0" date="2026-11-28">
+            <description translate="no">
+                <ul>
+                <li>Restricted track drag-and-drop to reordering within editable playlists with directional insertion, exact multi-column hit testing, and rounded accent border highlighting on the target track block.</li>
+                <li>Added live Track Title (default 110%) and Artist (default 100%) font size settings in Preferences with one-click reset buttons.</li>
+                <li>Removed the legacy Grid view for playlists toggle (Playlists overview always uses the card grid).</li>
+                <li>Added layout-independent keyboard shortcut handling (including Ctrl+? and Ctrl+/ for Keyboard Shortcuts) and documented Delete/Escape playlist selection shortcuts.</li>
+                <li>Updated README, development plan, manual test checklist, and refreshed translations across all 36 languages.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.1.0" date="2026-11-28">
             <description translate="no">
                 <ul>

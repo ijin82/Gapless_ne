@@ -11,28 +11,30 @@ Play your music elegantly — with extended playlist management.
 > Special thanks to the author and all contributors of the original Gapless project for their tremendous work and for creating such an extraordinarily refined and aesthetically pleasing application.
 
 <img src="data/images/window.png" width="1134"/>
-<img src="data/images/albums.png" width="1134"/>
 <img src="data/images/playing.png" width="462"/>
 <img src="data/images/playlist.png" width="466"/>
 
-Gapless (AKA: G4Music) is a light weight music player written in GTK4, focuses on large music collection.
+Gapless_ne (Gapless Neuro) is a lightweight GTK4/Libadwaita music player focused on large music collections and fast, effortless playlist management.
 
 ## Features
-- **Gapless_ne playlist extensions:**
-  - Known playlists list persisted in GSettings and accessible from the top-left hamburger menu (`Playlists`) for instant switching without interrupting playback, plus `Main Library` return.
-  - Auto-remember opened/created playlists, open arbitrary `.m3u`/`.pls` files, forget from known list (keep file), or delete playlist file safely (never deletes audio files).
-  - Desktop multi-selection via `Ctrl+Click`, `Shift+Click` (range), `Ctrl+Shift+Click`, and `Escape` to exit.
-  - Create a new `.m3u` playlist from selected tracks (saved in `Music` or `$HOME`), remove selected tracks with `Delete` or toolbar button, and add selected tracks directly to any known playlist with deduplication.
-  - Smart multi-file opening: mixed audio + playlist opens ignore playlists for the queue (while still remembering them), whereas opening multiple playlists merges them into one deduplicated playback list; symlink-safe canonical URI deduplication and automatic parent-folder disambiguation for duplicate playlist names.
+- **Gapless_ne extensions & improvements:**
+  - Streamlined two-tab sidebar (**Playing** / Main Library and **Playlists**) with a card-grid Playlists overview.
+  - Known playlists list persisted in GSettings and accessible from the top-left hamburger menu (`Playlists`) for instant switching without interrupting playback, plus `Main Library` return and automatic cleanup when playlist files are deleted (internally or externally, including symlinked folders).
+  - Unsaved `NEW PLAYLIST` workflow: create via Hamburger → `Playlists` → `New Playlist` or right-click on empty space in the Playlists overview, add audio files via right-click `Add Files…`, and save on exit or discard cleanly.
+  - Externally opened audio files (file manager, CLI, or drag-and-drop) always open and append in an unsaved `NEW PLAYLIST` and start playing immediately without polluting Main Library; opening a `.m3u` / `.pls` playlist file remembers it, opens its playlist view, and starts playback.
+  - Desktop multi-selection via `Ctrl+Click`, `Shift+Click` (range), `Ctrl+Shift+Click`, `Delete` to remove selected tracks from a playlist, and `Escape` to exit selection.
+  - Create a new `.m3u` playlist from selected tracks (saved in `Music` or `$HOME`), append selected tracks to any known playlist with deduplication, and reorder tracks inside playlists via directional drag-and-drop with target-block highlighting.
   - 4-state playback mode button: Normal (stop at end), Repeat Playlist (loop forever), Shuffle Playlist (non-repeating random cycle, reshuffled forever), and Repeat Single Track.
+  - Live track title (`110%`) and artist (`100%`) font size settings in Preferences with one-click reset.
+  - Layout-independent keyboard shortcuts (working on any keyboard layout, including `Ctrl+?` / `Ctrl+/` for Keyboard Shortcuts).
+  - Single-click the Playing counter (e.g. `6/10`) in the header bar to jump to the active playing playlist and scroll to the current track; double-click to toggle compact mode.
+  - Symlink-safe canonical URI deduplication and automatic parent-folder disambiguation for duplicate playlist names.
 - Supports most music file types, Samba and any other remote protocols (depends on GIO and GStreamer).
 - Fast loading and parsing thousands of music files in very few seconds, monitor local changes.
 - Low memory usage for large music collection with album covers (embedded and external), no thumbnail caches to store.
-- Group and sorts by album/artist/title, shuffle list, full-text searching.
-- Fluent adaptive user interface for different screen (Desktop, Tablet, Mobile).
+- Sorts by album/artist/title/recent, full-text searching (including `artist:`, `album:`, `title:` filters).
+- Fluent adaptive user interface for different screens (Desktop, Tablet, Mobile).
 - Gaussian blurred cover as background, follows GNOME light/dark mode.
-- Supports creating and editing playlists, drag cover to change order or add to another playlist.
-- Supports drag and drop with other apps.
 - Supports audio peaks visualizer.
 - Supports gapless playback.
 - Supports normalizing volume with ReplayGain.
