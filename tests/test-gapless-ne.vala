@@ -944,6 +944,251 @@ namespace G4 {
         remove_dir_recursive (root_dir);
     }
 
+    // --- Iteration 12: deleted playlist cleanup ---
+
+    private void test_iter12_deleted_playlist_signal () {
+        var tmp = make_temp_dir ("gapless-ne-deleted-signal");
+        var dir = File.new_for_path (tmp);
+        var song = dir.get_child ("song.mp3");
+        write_dummy_file (song);
+        var pls = dir.get_child ("Gone.m3u");
+        var uris = new GenericArray<string> (1);
+        uris.add (song.get_uri ());
+        assert_true (save_playlist_file (pls, uris, "Gone"));
+
+        var loader = new MusicLoader ();
+        loader.load_tag_cache ();
+        var loop = new MainLoop ();
+        string removed_uri = "";
+        loader.playlist_removed.connect ((uri) => removed_uri = uri);
+
+        var musics = new GenericArray<Music> (8);
+        loader.load_files_async.begin ({ dir }, musics, false, false, -1, null, (obj, res) => {
+            loader.load_files_async.end (res);
+            assert_nonnull (loader.library.get_playlist (canonicalize_playlist_uri (pls.get_uri ())));
+            try {
+                pls.delete ();
+            } catch (Error e) {
+                error ("Failed to delete test playlist file: %s", e.message);
+            }
+            loader.on_file_removed.begin (pls, (obj2, res2) => {
+                loader.on_file_removed.end (res2);
+                loop.quit ();
+            });
+        });
+        loop.run ();
+
+        var canonical = canonicalize_playlist_uri (pls.get_uri ());
+        assert_cmpstr (removed_uri, CompareOperator.EQ, canonical);
+        assert_null (loader.library.get_playlist (canonical));
+
+        // Reloading a deleted playlist file is a clean no-op.
+        var loop2 = new MainLoop ();
+        uint reloaded = 1;
+        loader.load_known_playlists_async.begin ({ canonical }, (obj, res) => {
+            reloaded = loader.load_known_playlists_async.end (res);
+            loop2.quit ();
+        });
+        loop2.run ();
+        assert_cmpuint (reloaded, CompareOperator.EQ, 0);
+        assert_null (loader.library.get_playlist (canonical));
+
+        remove_dir_recursive (dir);
+    }
+
+    // --- Iteration 13: playlist order and font size settings ---
+
+    private void test_iter13_playlist_order_roundtrip () {
+        var tmp = make_temp_dir ("gapless-ne-order");
+        var dir = File.new_for_path (tmp);
+        var uris = new GenericArray<string> (4);
+        for (var i = 0; i < 4; i++) {
+            var file = dir.get_child (@"track-$i.mp3");
+            write_dummy_file (file);
+            uris.add (file.get_uri ());
+        }
+
+        // Represents the order produced by directional drag-and-drop reordering.
+        var ordered = new GenericArray<string> (4);
+        ordered.add (uris[3]);
+        ordered.add (uris[1]);
+        ordered.add (uris[0]);
+        ordered.add (uris[2]);
+
+        var pls = dir.get_child ("Ordered.m3u");
+        assert_true (save_playlist_file (pls, ordered, "Ordered"));
+
+        var loaded = new GenericArray<string> (4);
+        assert_cmpstr (load_playlist_file (pls, loaded), CompareOperator.EQ, "Ordered");
+        assert_cmpuint (loaded.length, CompareOperator.EQ, 4);
+        for (var i = 0; i < 4; i++) {
+            assert_cmpstr (loaded[i], CompareOperator.EQ, ordered[i]);
+        }
+
+        remove_dir_recursive (dir);
+    }
+
+    private void test_iter13_font_settings_and_schema () {
+        var source = SettingsSchemaSource.get_default ();
+        assert_nonnull (source);
+        var schema = ((!)source).lookup (Config.APP_ID, true);
+        assert_nonnull (schema);
+        assert_false (((!)schema).has_key ("grid-mode"));
+
+        var settings = new Settings (Config.APP_ID);
+        settings.set_uint ("title-font-size", 150);
+        settings.set_uint ("artist-font-size", 130);
+        assert_cmpuint (settings.get_uint ("title-font-size"), CompareOperator.EQ, 150);
+        assert_cmpuint (settings.get_uint ("artist-font-size"), CompareOperator.EQ, 130);
+
+        settings.reset ("title-font-size");
+        settings.reset ("artist-font-size");
+        assert_cmpuint (settings.get_uint ("title-font-size"), CompareOperator.EQ, 110);
+        assert_cmpuint (settings.get_uint ("artist-font-size"), CompareOperator.EQ, 100);
+    }
+
+    // --- PlaybackOrder: shuffle history, boundaries and null safety ---
+
+    private ListStore make_playback_store (out GenericArray<Music> musics, uint count = 6) {
+        var store = new ListStore (typeof (Music));
+        musics = new GenericArray<Music> (count);
+        for (uint i = 0; i < count; i++) {
+            var music = new Music.titled (@"Track $i", @"file:///track-$i.mp3");
+            musics.add (music);
+            store.append (music);
+        }
+        return store;
+    }
+
+    private void assert_store_music (ListStore store, int index, Music expected) {
+        assert_true (index >= 0 && index < (int) store.get_n_items ());
+        assert_cmpstr (((Music) store.get_item ((uint) index)).uri, CompareOperator.EQ, expected.uri);
+    }
+
+    private void test_playback_boundaries () {
+        GenericArray<Music> musics;
+        var store = make_playback_store (out musics, 6);
+        var order = new PlaybackOrder ();
+
+        assert_cmpint (order.advance_next (store, 5, PlaybackMode.NORMAL), CompareOperator.EQ, -1);
+        assert_cmpint (order.advance_next (store, 0, PlaybackMode.NORMAL), CompareOperator.EQ, 1);
+        assert_cmpint (order.advance_prev (store, 0, PlaybackMode.NORMAL), CompareOperator.EQ, 0);
+        assert_cmpint (order.advance_prev (store, 5, PlaybackMode.NORMAL), CompareOperator.EQ, 4);
+        assert_cmpint (order.advance_next (store, 5, PlaybackMode.REPEAT_ONE), CompareOperator.EQ, 5);
+
+        // Manual Next in NORMAL mode uses the REPEAT_ALL order and wraps around,
+        // while automatic end-of-stream playback stops at the last track.
+        assert_cmpint (order.advance_next (store, 5, PlaybackMode.REPEAT_ALL), CompareOperator.EQ, 0);
+
+        var empty = new ListStore (typeof (Music));
+        assert_cmpint (order.advance_next (empty, 0, PlaybackMode.SHUFFLE), CompareOperator.EQ, -1);
+        assert_cmpint (order.peek_next (empty, 0, PlaybackMode.NORMAL), CompareOperator.EQ, -1);
+    }
+
+    private void test_playback_shuffle_history () {
+        GenericArray<Music> musics;
+        var store = make_playback_store (out musics, 6);
+        var order = new PlaybackOrder ();
+
+        var seq = new GenericArray<int> (6);
+        seq.add (0);
+        var pos = 0;
+        for (var i = 1; i < 6; i++) {
+            pos = order.advance_next (store, pos, PlaybackMode.SHUFFLE);
+            assert_cmpint (pos, CompareOperator.GE, 0);
+            assert_cmpint (pos, CompareOperator.NE, seq[seq.length - 1]);
+            seq.add (pos);
+        }
+
+        var seen = new bool[6];
+        for (var i = 0; i < seq.length; i++) {
+            var index = seq[i];
+            assert_false (seen[index]);
+            seen[index] = true;
+        }
+
+        // Previous walks backward through the shuffle history.
+        for (var i = 5; i > 0; i--) {
+            pos = order.advance_prev (store, pos, PlaybackMode.SHUFFLE);
+            assert_cmpint (pos, CompareOperator.EQ, seq[i - 1]);
+        }
+
+        // Next replays the forward history before picking anything new.
+        for (var i = 1; i < 6; i++) {
+            pos = order.advance_next (store, pos, PlaybackMode.SHUFFLE);
+            assert_cmpint (pos, CompareOperator.EQ, seq[i]);
+        }
+
+        // A full cycle is done: the next call reshuffles instead of stopping.
+        var next = order.advance_next (store, pos, PlaybackMode.SHUFFLE);
+        assert_true (next >= 0 && next < 6);
+        assert_cmpint (next, CompareOperator.NE, seq[5]);
+    }
+
+    private void test_playback_shuffle_peek_and_manual_selection () {
+        GenericArray<Music> musics;
+        var store = make_playback_store (out musics, 8);
+        var order = new PlaybackOrder ();
+
+        // Peek must be stable and match the following advance.
+        var peek = order.peek_next (store, 0, PlaybackMode.SHUFFLE);
+        assert_cmpint (order.peek_next (store, 0, PlaybackMode.SHUFFLE), CompareOperator.EQ, peek);
+        assert_cmpint (order.advance_next (store, 0, PlaybackMode.SHUFFLE), CompareOperator.EQ, peek);
+
+        // Manual selection starts a fresh shuffle cycle from the chosen track.
+        order.sync_manual_selection (musics[3].uri);
+        assert_cmpint (order.advance_prev (store, 3, PlaybackMode.SHUFFLE), CompareOperator.EQ, 3);
+        order.sync_manual_selection (musics[3].uri);
+        var next = order.advance_next (store, 3, PlaybackMode.SHUFFLE);
+        assert_true (next >= 0 && next < 8);
+        assert_cmpint (next, CompareOperator.NE, 3);
+
+        // Null manual selection and a reset order still operate safely.
+        order.sync_manual_selection (null);
+        assert_cmpint (order.advance_prev (store, 4, PlaybackMode.SHUFFLE), CompareOperator.EQ, 4);
+        order.reset ();
+        assert_cmpint (order.advance_prev (store, 4, PlaybackMode.SHUFFLE), CompareOperator.EQ, 4);
+    }
+
+    private void test_playback_shuffle_deleted_and_invalid_index () {
+        GenericArray<Music> musics;
+        var store = make_playback_store (out musics, 6);
+        var order = new PlaybackOrder ();
+
+        // An invalid starting index must not crash and must return a real track.
+        var pos = order.advance_next (store, -1, PlaybackMode.SHUFFLE);
+        assert_true (pos >= 0 && pos < 6);
+
+        var seq = new GenericArray<int> (6);
+        seq.add (pos);
+        for (var i = 1; i < 6; i++) {
+            pos = order.advance_next (store, pos, PlaybackMode.SHUFFLE);
+            seq.add (pos);
+        }
+
+        // Delete a track from the middle of the recorded history.
+        var deleted = musics[seq[2]];
+        uint del_index = 0;
+        assert_true (store.find (deleted, out del_index));
+        store.remove (del_index);
+
+        uint current = 0;
+        assert_true (store.find (musics[seq[5]], out current));
+        pos = (int) current;
+
+        // Previous skips the deleted track: seq[4] -> seq[3] -> seq[1].
+        pos = order.advance_prev (store, pos, PlaybackMode.SHUFFLE);
+        assert_store_music (store, pos, musics[seq[4]]);
+        pos = order.advance_prev (store, pos, PlaybackMode.SHUFFLE);
+        assert_store_music (store, pos, musics[seq[3]]);
+        pos = order.advance_prev (store, pos, PlaybackMode.SHUFFLE);
+        assert_store_music (store, pos, musics[seq[1]]);
+
+        // An out-of-range current index is also handled safely.
+        var recovered = order.advance_next (store, 999, PlaybackMode.SHUFFLE);
+        assert_true (recovered >= 0 && recovered < 5);
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -977,6 +1222,13 @@ namespace G4 {
         Test.add_func ("/iter10/new_playlist_extension_and_save", test_iter10_new_playlist_extension_and_save);
         Test.add_func ("/iter11/symlink_music_dir_playlist_paths", test_iter11_symlink_music_dir_playlist_paths);
         Test.add_func ("/playlist/items_inside_music_folder_tags", test_playlist_items_inside_music_folder_tags);
+        Test.add_func ("/iter12/deleted_playlist_signal", test_iter12_deleted_playlist_signal);
+        Test.add_func ("/iter13/playlist_order_roundtrip", test_iter13_playlist_order_roundtrip);
+        Test.add_func ("/iter13/font_settings_and_schema", test_iter13_font_settings_and_schema);
+        Test.add_func ("/playback/boundaries", test_playback_boundaries);
+        Test.add_func ("/playback/shuffle_history", test_playback_shuffle_history);
+        Test.add_func ("/playback/shuffle_peek_and_manual_selection", test_playback_shuffle_peek_and_manual_selection);
+        Test.add_func ("/playback/shuffle_deleted_and_invalid_index", test_playback_shuffle_deleted_and_invalid_index);
 
         return Test.run ();
     }

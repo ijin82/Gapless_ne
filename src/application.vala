@@ -550,6 +550,8 @@ namespace G4 {
                 _player.play ();
                 return;
             }
+            // Manual Next wraps around even in NORMAL mode (REPEAT_ALL order),
+            // unlike automatic end-of-stream playback, which stops in NORMAL mode.
             var mode = _playback_mode == PlaybackMode.SHUFFLE ? PlaybackMode.SHUFFLE : PlaybackMode.REPEAT_ALL;
             var next_idx = _playback_order.advance_next (_current_list, _current_index, mode);
             if (next_idx >= 0) {

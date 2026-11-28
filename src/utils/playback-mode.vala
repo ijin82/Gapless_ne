@@ -72,7 +72,7 @@ namespace G4 {
                     var avoid_uri = get_current_uri (model, current_index);
                     if (_peeked_next_uri != null) {
                         var cached_idx = find_uri_in_model (model, (!)_peeked_next_uri);
-                        if (cached_idx != -1 && (count == 1 || strcmp ((!)_peeked_next_uri, avoid_uri) != 0))
+                        if (cached_idx != -1 && (count == 1 || !uri_equal (_peeked_next_uri, avoid_uri)))
                             return cached_idx;
                     }
                     var next_idx = pick_random_avoiding (model, avoid_uri);
@@ -138,7 +138,7 @@ namespace G4 {
                     int next_idx = -1;
                     if (cached_peek != null) {
                         var idx = find_uri_in_model (model, (!)cached_peek);
-                        if (idx != -1 && (count == 1 || strcmp ((!)cached_peek, avoid_uri) != 0))
+                        if (idx != -1 && (count == 1 || !uri_equal (cached_peek, avoid_uri)))
                             next_idx = idx;
                     }
                     if (next_idx == -1) {
@@ -260,6 +260,14 @@ namespace G4 {
             return -1;
         }
 
+        private static bool uri_equal (string? a, string? b) {
+            if (a == null)
+                return b == null;
+            if (b == null)
+                return false;
+            return strcmp ((!)a, (!)b) == 0;
+        }
+
         private static int pick_random_avoiding (ListModel model, string? avoid_uri) {
             var count = (int) model.get_n_items ();
             if (count == 0)
@@ -270,7 +278,7 @@ namespace G4 {
             var candidates = new GenericArray<int> (count);
             for (var i = 0; i < count; i++) {
                 var u = get_uri_at (model, i);
-                if (strcmp (u, avoid_uri) != 0)
+                if (!uri_equal (u, avoid_uri))
                     candidates.add (i);
             }
             if (candidates.length == 0)
