@@ -28,7 +28,6 @@ namespace G4 {
 
         private uint _columns = 0;
         private Graphene.Size _cell_size = Graphene.Size ();
-        private Graphene.Size _item_size = Graphene.Size ();
         private int _scrolling_item = -1;
 
         public signal void item_activated (uint position, Object? obj);
@@ -379,7 +378,8 @@ namespace G4 {
             var adj = _scroll_view.vadjustment;
             var list_height = _grid_view.get_height ();
             var scroll_done = false;
-            _columns = get_grid_view_item_size (_grid_view, ref _item_size, ref _cell_size);
+            var item_size = Graphene.Size ();
+            _columns = get_grid_view_item_size (_grid_view, ref item_size, ref _cell_size);
             if (smoothly && _columns > 0 && _cell_size.height > 0 && adj.upper - adj.lower > list_height) {
                 var from = adj.value;
                 var row = index / _columns;

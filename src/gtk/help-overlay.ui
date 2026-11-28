@@ -85,6 +85,18 @@
                 <property name="action-name">win.save-list</property>
               </object>
             </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
+                <property name="title" translatable="yes" context="shortcut window">Remove Selected Tracks</property>
+                <property name="accelerator">Delete</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
+                <property name="title" translatable="yes" context="shortcut window">Exit Multiple Select</property>
+                <property name="accelerator">Escape</property>
+              </object>
+            </child>
           </object>
         </child>
       </object>

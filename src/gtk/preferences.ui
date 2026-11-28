@@ -32,18 +32,32 @@
                 <property name="title" translatable="yes">Track title font size (%)</property>
                 <property name="activatable_widget">title_font_spin</property>
                 <child>
-                  <object class="GtkSpinButton" id="title_font_spin">
+                  <object class="GtkBox">
+                    <property name="spacing">6</property>
                     <property name="valign">center</property>
-                    <property name="numeric">true</property>
-                    <property name="adjustment">
-                      <object class="GtkAdjustment">
-                        <property name="lower">70</property>
-                        <property name="upper">200</property>
-                        <property name="step-increment">2</property>
-                        <property name="page-increment">10</property>
-                        <property name="value">114</property>
+                    <child>
+                      <object class="GtkSpinButton" id="title_font_spin">
+                        <property name="numeric">true</property>
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="lower">70</property>
+                            <property name="upper">200</property>
+                            <property name="step-increment">2</property>
+                            <property name="page-increment">10</property>
+                            <property name="value">114</property>
+                          </object>
+                        </property>
                       </object>
-                    </property>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="title_font_reset">
+                        <property name="icon-name">edit-undo-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">Reset to default</property>
+                        <style>
+                          <class name="flat"/>
+                        </style>
+                      </object>
+                    </child>
                   </object>
                 </child>
               </object>
@@ -54,18 +68,32 @@
                 <property name="title" translatable="yes">Artist font size (%)</property>
                 <property name="activatable_widget">artist_font_spin</property>
                 <child>
-                  <object class="GtkSpinButton" id="artist_font_spin">
+                  <object class="GtkBox">
+                    <property name="spacing">6</property>
                     <property name="valign">center</property>
-                    <property name="numeric">true</property>
-                    <property name="adjustment">
-                      <object class="GtkAdjustment">
-                        <property name="lower">60</property>
-                        <property name="upper">180</property>
-                        <property name="step-increment">2</property>
-                        <property name="page-increment">10</property>
-                        <property name="value">93</property>
+                    <child>
+                      <object class="GtkSpinButton" id="artist_font_spin">
+                        <property name="numeric">true</property>
+                        <property name="adjustment">
+                          <object class="GtkAdjustment">
+                            <property name="lower">60</property>
+                            <property name="upper">180</property>
+                            <property name="step-increment">2</property>
+                            <property name="page-increment">10</property>
+                            <property name="value">93</property>
+                          </object>
+                        </property>
                       </object>
-                    </property>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="artist_font_reset">
+                        <property name="icon-name">edit-undo-symbolic</property>
+                        <property name="tooltip-text" translatable="yes">Reset to default</property>
+                        <style>
+                          <class name="flat"/>
+                        </style>
+                      </object>
+                    </child>
                   </object>
                 </child>
               </object>

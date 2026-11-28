@@ -124,4 +124,22 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Two-Tab Sidebar:** Only **Playing** and **Playlists** icons appear in the top/bottom switcher (no Artists or Albums tabs).
 - [ ] **Sort By in Playlists:** Open any playlist — the **Sort By** button is visible and sorts the playlist tracks immediately.
 - [ ] **Search by Artist/Album/Title:** Right-click a track → **Search Artist** / **Search Album** / **Search Title** — filters tracks in the list cleanly without switching to removed tabs.
-- [ ] **Preferences Label:** Open Preferences — grid toggle says **Grid view for playlists** and controls the Playlists tab grid/list view.
+
+---
+
+## Iteration 12 — External File `NEW PLAYLIST`, Playing Counter & Playlist Lifecycle (`5.1.0`)
+
+- [ ] **Open `.m3u` from File Manager:** Double-click a `.m3u` file in Nautilus (both cold start and while running) → opens the playlist view, remembers it in Known Playlists, and starts playing track 1.
+- [ ] **Open `.mp3` from File Manager:** Open an `.mp3` file from Nautilus (cold start or while another playlist is playing) → opens an unsaved `NEW PLAYLIST`, starts playing it, and does NOT pollute Main Library; opening a 2nd/3rd `.mp3` appends them to the same `NEW PLAYLIST`.
+- [ ] **Playing Counter Single vs. Double Click:** Play a track from a playlist → click Home (`🏠`) to view Main Library → single-click `6/10` ("Playing") → jumps back to the playing playlist and scrolls to the active track; double-click still toggles compact mode.
+- [ ] **Deleted Playlist Auto-Cleanup:** Delete a playlist file (in-app or in Nautilus, including symlinked `Music` folder) → disappears immediately from Known Playlists and the hamburger **Playlists** submenu.
+- [ ] **Right-Click `New Playlist`:** Open the Playlists overview → right-click empty space → click **New Playlist** → opens unsaved `NEW PLAYLIST`.
+
+---
+
+## Iteration 13 — Playlist Drag-and-Drop & Font Size Settings
+
+- [ ] **Playlist-Only Drag-and-Drop:** Verify dragging tracks works ONLY inside playlists (disabled in Main Library and Playlists overview); no big outer border appears around the whole list, only a rounded accent border on the target track block.
+- [ ] **Directional Reorder (3×3 grid & 1-col list):** Drag a track upward onto a higher track → lands **before** it; drag a track downward onto a lower or last track → lands **after** it; repeat 15+ times rapidly and verify highlighting stays accurate on every cell.
+- [ ] **Font Size Settings & Reset:** Open **Preferences** → adjust **Track title font size (%)** and **Artist font size (%)** → verify instant live update in the main window, persistence across restarts, and one-click Reset (`↺`) returning to `114%` / `93%`.
+- [ ] **Keyboard Shortcuts (`Ctrl+?`):** Verify `Delete` (Remove Selected Tracks) and `Escape` (Exit Multiple Select) appear under the Playlist group.

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 00:40+0200\n"
+"POT-Creation-Date: 2026-11-28 02:24+0200\n"
 "PO-Revision-Date: 2025-07-16 12:00+0600\n"
 "Last-Translator: AnmiTaliDev <anmitalli198@gmail.com>\n"
 "Language-Team: Kazakh <kk@li.org>\n"
@@ -33,7 +33,7 @@ msgstr "Музыканы сәнді түрде ойнатыңыз"
 msgid "music;sound;player;media;audio;playlist;"
 msgstr "музыка;дыбыс;ойнатқыш;медиа;аудио;плейлист;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:286 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:306 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -213,8 +213,20 @@ msgctxt "shortcut window"
 msgid "Save List"
 msgstr "Тізімді сақтау"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:860
-#: src/ui/store-panel.vala:428
+#: src/gtk/help-overlay.ui:90
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Remove Selected Tracks"
+msgstr "Файлды _қоқыс шелегіне жіберу"
+
+#: src/gtk/help-overlay.ui:96
+#, fuzzy
+msgctxt "shortcut window"
+msgid "Exit Multiple Select"
+msgstr "_Бірнешеуін таңдау"
+
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:879
+#: src/ui/store-panel.vala:426
 msgid "Back"
 msgstr "Артқа"
 
@@ -231,62 +243,70 @@ msgid "Compact playlist view"
 msgstr "Ықшам плейлист көрінісі"
 
 #: src/gtk/preferences.ui:32
-msgid "Grid view for playlists"
-msgstr "Ойнату тізімдері үшін тор көрінісі"
+msgid "Track title font size (%)"
+msgstr ""
 
-#: src/gtk/preferences.ui:44
+#: src/gtk/preferences.ui:55 src/gtk/preferences.ui:91
+msgid "Reset to default"
+msgstr ""
+
+#: src/gtk/preferences.ui:68
+msgid "Artist font size (%)"
+msgstr ""
+
+#: src/gtk/preferences.ui:104
 msgid "Single click to activate item"
 msgstr "Элементті белсендіру үшін бір рет басу"
 
-#: src/gtk/preferences.ui:56 src/application.vala:590
+#: src/gtk/preferences.ui:116 src/application.vala:610
 msgid "Keep playing after window closed"
 msgstr "Терезе жабылғаннан кейін ойнатуды жалғастыру"
 
-#: src/gtk/preferences.ui:69
+#: src/gtk/preferences.ui:129
 msgid "Library"
 msgstr "Кітапхана"
 
-#: src/gtk/preferences.ui:73
+#: src/gtk/preferences.ui:133
 msgid "Load music from folder"
 msgstr "Қалтадан музыка жүктеу"
 
-#: src/gtk/preferences.ui:85
+#: src/gtk/preferences.ui:145
 msgid "Monitor local file changes"
 msgstr "Жергілікті файл өзгерістерін бақылау"
 
-#: src/gtk/preferences.ui:97
+#: src/gtk/preferences.ui:157
 msgid "Load thumbnails for non-local files"
 msgstr "Жергілікті емес файлдар үшін кішірейтілген суреттерді жүктеу"
 
-#: src/gtk/preferences.ui:98
+#: src/gtk/preferences.ui:158
 msgid "May cause slowdowns and excess network usage"
 msgstr "Баяулауға және желі трафигінің артық қолданылуына әкелуі мүмкін"
 
-#: src/gtk/preferences.ui:111
+#: src/gtk/preferences.ui:171
 msgid "Playback"
 msgstr "Ойнату"
 
-#: src/gtk/preferences.ui:115
+#: src/gtk/preferences.ui:175
 msgid "Show audio peak level"
 msgstr "Аудио шыңының деңгейін көрсету"
 
-#: src/gtk/preferences.ui:119
+#: src/gtk/preferences.ui:179
 msgid "Display characters"
 msgstr "Таңбаларды көрсету"
 
-#: src/gtk/preferences.ui:134
+#: src/gtk/preferences.ui:194
 msgid "Rotate album cover"
 msgstr "Альбом мұқабасын бұру"
 
-#: src/gtk/preferences.ui:146
+#: src/gtk/preferences.ui:206
 msgid "Enable gapless playback"
 msgstr "Үзіліссіз ойнатуды қосу"
 
-#: src/gtk/preferences.ui:158
+#: src/gtk/preferences.ui:218
 msgid "Normalize volume with ReplayGain"
 msgstr "ReplayGain арқылы дыбыс деңгейін қалыпқа келтіру"
 
-#: src/gtk/preferences.ui:164
+#: src/gtk/preferences.ui:224
 msgid "Prefer audio sink of GStreamer"
 msgstr "GStreamer аудио шығысын таңдау"
 
@@ -338,7 +358,7 @@ msgstr "_Пернетақта жылдам пернелері"
 msgid "_About"
 msgstr "_Туралы"
 
-#: src/gtk/store-panel.ui:120 src/ui/preferences.vala:66
+#: src/gtk/store-panel.ui:120 src/ui/preferences.vala:92
 msgid "Album"
 msgstr "Альбом"
 
@@ -387,44 +407,44 @@ msgstr "Ойнату тізімі өшірілді"
 msgid "Removed from known playlists"
 msgstr "Белгілі ойнату тізімдерінен алынды"
 
-#: src/application.vala:379 src/application.vala:695
+#: src/application.vala:399 src/application.vala:715
 msgid "Save playlist failed"
 msgstr "Плейлистті сақтау сәтсіз аяқталды"
 
-#: src/application.vala:446
+#: src/application.vala:466
 msgid "Playlist file not found"
 msgstr "Ойнату тізімі файлы табылмады"
 
-#: src/application.vala:513
+#: src/application.vala:533
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u ойнату тізімі ашылды (%u трек)"
 msgstr[1] "%u ойнату тізімі ашылды (%u трек)"
 
-#: src/application.vala:636
+#: src/application.vala:656
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "«%s» ойнату тізімі файлы бұрыннан бар. Үстінен жазу керек пе?"
 
-#: src/application.vala:649
+#: src/application.vala:669
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "«%s» ойнату тізімі жасалды"
 
-#: src/application.vala:687
+#: src/application.vala:707
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "«%2$s» тізіміне %1$u трек қосылды"
 msgstr[1] "«%2$s» тізіміне %1$u трек қосылды"
 
-#: src/application.vala:691
+#: src/application.vala:711
 #, c-format
 msgid "Already in \"%s\""
 msgstr "«%s» тізімінде бар"
 
-#: src/application.vala:846
+#: src/application.vala:866
 msgid "Keep playing"
 msgstr "Ойнатуды жалғастыру"
 
@@ -499,72 +519,72 @@ msgstr "Белгілі тізімдерден алу"
 msgid "Delete Playlist File"
 msgstr "Ойнату тізімі файлын өшіру"
 
-#: src/ui/music-list.vala:74
+#: src/ui/music-list.vala:72
 msgid "Add _Files…"
 msgstr "_Файлдарды қосу…"
 
-#: src/ui/music-list.vala:76 src/ui/store-panel.vala:729
+#: src/ui/music-list.vala:74 src/ui/store-panel.vala:727
 msgid "_New Playlist"
 msgstr "_Жаңа ойнату тізімі"
 
-#: src/ui/music-list.vala:339
+#: src/ui/music-list.vala:324
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Жаңа ойнату тізімі сақталмаған. Оны сақтағыңыз келе ме?"
 
-#: src/ui/music-list.vala:365
+#: src/ui/music-list.vala:350
 msgid "Save playlist successfully"
 msgstr "Плейлист сәтті сақталды"
 
-#: src/ui/music-list.vala:375
+#: src/ui/music-list.vala:360
 msgid "Playlist is modified, save it?"
 msgstr "Плейлист өзгертілді, сақтау керек пе?"
 
-#: src/ui/music-list.vala:529
+#: src/ui/music-list.vala:532
 msgid "_Create Playlist…"
 msgstr "Ойнату тізімін _жасау…"
 
-#: src/ui/music-list.vala:532
+#: src/ui/music-list.vala:535
 msgid "Add to _Known Playlist"
 msgstr "_Белгілі тізімге қосу"
 
-#: src/ui/music-list.vala:533
+#: src/ui/music-list.vala:536
 msgid "Add to _Playlist…"
 msgstr "_Плейлистке қосу…"
 
-#: src/ui/music-list.vala:535 src/ui/music-list.vala:548
+#: src/ui/music-list.vala:538 src/ui/music-list.vala:551
 msgid "_Remove from Playlist"
 msgstr "Тізімнен _алу"
 
-#: src/ui/music-list.vala:535
+#: src/ui/music-list.vala:538
 msgid "_Remove from Queue"
 msgstr "Кезектен _алу"
 
-#: src/ui/music-list.vala:549
+#: src/ui/music-list.vala:552
 msgid "Remove File to _Trash"
 msgstr "Файлды _қоқыс шелегіне жіберу"
 
-#: src/ui/music-list.vala:864
+#: src/ui/music-list.vala:883
 msgid "Select All"
 msgstr "Барлығын таңдау"
 
-#: src/ui/music-list.vala:881
+#: src/ui/music-list.vala:900
 msgid "Create Playlist…"
 msgstr "Ойнату тізімін жасау…"
 
-#: src/ui/music-list.vala:887 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:906 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Плейлистке қосу"
 
-#: src/ui/music-list.vala:894
+#: src/ui/music-list.vala:913
 msgid "Remove from Playlist"
 msgstr "Тізімнен алу"
 
-#: src/ui/music-list.vala:894
+#: src/ui/music-list.vala:913
 msgid "Remove from Queue"
 msgstr "Кезектен алу"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:444
-#: src/ui/store-panel.vala:450
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:442
+#: src/ui/store-panel.vala:448
 msgid "Play"
 msgstr "Ойнату"
 
@@ -650,25 +670,25 @@ msgstr ""
 "Музыка файлдарын осында сүйреп тастаңыз,\n"
 "немесе музыка орнын өзгертіңіз: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:699
-#: src/ui/store-panel.vala:844
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:697
+#: src/ui/store-panel.vala:842
 #, c-format
 msgid "No playlist found in %s"
 msgstr "%s ішінде плейлист табылмады"
 
-#: src/ui/preferences.vala:44 src/ui/preferences.vala:66
+#: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
 msgstr "Ешқашан"
 
-#: src/ui/preferences.vala:44
+#: src/ui/preferences.vala:50
 msgid "Always"
 msgstr "Әрқашан"
 
-#: src/ui/preferences.vala:44
+#: src/ui/preferences.vala:50
 msgid "Art Only"
 msgstr "Тек сурет"
 
-#: src/ui/preferences.vala:66
+#: src/ui/preferences.vala:92
 msgid "Track"
 msgstr "Трек"
 
@@ -684,15 +704,15 @@ msgstr "_Ойнату тізімдері"
 msgid "_Multiple Select"
 msgstr "_Бірнешеуін таңдау"
 
-#: src/ui/store-panel.vala:709
+#: src/ui/store-panel.vala:707
 msgid "Main _Library"
 msgstr "Негізгі _кітапхана"
 
-#: src/ui/store-panel.vala:730
+#: src/ui/store-panel.vala:728
 msgid "_Open Playlist File…"
 msgstr "Тізім файлын _ашу…"
 
-#: src/ui/store-panel.vala:731
+#: src/ui/store-panel.vala:729
 msgid "_Manage Known Playlists…"
 msgstr "Белгілі тізімдерді _басқару…"
 
@@ -717,6 +737,9 @@ msgstr "Белгісіз альбом"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Белгісіз орындаушы"
+
+#~ msgid "Grid view for playlists"
+#~ msgstr "Ойнату тізімдері үшін тор көрінісі"
 
 #~ msgid "Grid view for artists/albums"
 #~ msgstr "Орындаушылар/альбомдар үшін тор көрінісі"

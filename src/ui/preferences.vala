@@ -14,7 +14,11 @@ namespace G4 {
         [GtkChild]
         unowned Gtk.SpinButton title_font_spin;
         [GtkChild]
+        unowned Gtk.Button title_font_reset;
+        [GtkChild]
         unowned Gtk.SpinButton artist_font_spin;
+        [GtkChild]
+        unowned Gtk.Button artist_font_reset;
         [GtkChild]
         unowned Gtk.Switch single_btn;
         [GtkChild]
@@ -48,12 +52,25 @@ namespace G4 {
 
             settings.bind ("compact-playlist", compact_btn, "active", SettingsBindFlags.DEFAULT);
             title_font_spin.value = settings.get_uint ("title-font-size");
+            title_font_reset.sensitive = (uint) title_font_spin.value != 114;
             title_font_spin.value_changed.connect (() => {
-                settings.set_uint ("title-font-size", (uint) title_font_spin.value);
+                var val = (uint) title_font_spin.value;
+                settings.set_uint ("title-font-size", val);
+                title_font_reset.sensitive = val != 114;
             });
+            title_font_reset.clicked.connect (() => {
+                title_font_spin.value = 114;
+            });
+
             artist_font_spin.value = settings.get_uint ("artist-font-size");
+            artist_font_reset.sensitive = (uint) artist_font_spin.value != 93;
             artist_font_spin.value_changed.connect (() => {
-                settings.set_uint ("artist-font-size", (uint) artist_font_spin.value);
+                var val = (uint) artist_font_spin.value;
+                settings.set_uint ("artist-font-size", val);
+                artist_font_reset.sensitive = val != 93;
+            });
+            artist_font_reset.clicked.connect (() => {
+                artist_font_spin.value = 93;
             });
             settings.bind ("single-click-activate", single_btn, "active", SettingsBindFlags.DEFAULT);
 
