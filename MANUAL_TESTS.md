@@ -141,5 +141,5 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 
 - [ ] **Playlist-Only Drag-and-Drop:** Verify dragging tracks works ONLY inside playlists (disabled in Main Library and Playlists overview); no big outer border appears around the whole list, only a rounded accent border on the target track block.
 - [ ] **Directional Reorder (3×3 grid & 1-col list):** Drag a track upward onto a higher track → lands **before** it; drag a track downward onto a lower or last track → lands **after** it; repeat 15+ times rapidly and verify highlighting stays accurate on every cell.
-- [ ] **Font Size Settings & Reset:** Open **Preferences** → adjust **Track title font size (%)** and **Artist font size (%)** → verify instant live update in the main window, persistence across restarts, and one-click Reset (`↺`) returning to `120%` / `100%`.
+- [ ] **Font Size Settings & Reset:** Open **Preferences** → adjust **Track title font size (%)** and **Artist font size (%)** → verify instant live update in the main window, persistence across restarts, and one-click Reset (`↺`) returning to `110%` / `100%`.
 - [ ] **Keyboard Shortcuts (`Ctrl+?`):** Verify `Delete` (Remove Selected Tracks) and `Escape` (Exit Multiple Select) appear under the Playlist group.

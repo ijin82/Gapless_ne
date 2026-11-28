@@ -234,7 +234,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 **Changes:**
 - [x] `src/ui/music-list.vala` & `src/gtk/style.css`: restricted drag-and-drop strictly to editable playlists (`_editable && _music_node is Playlist`), replaced approximate cell math with exact `Gtk.Widget.pick ()` hit-testing, fixed `_binding_items` out-of-order `bind`/`unbind` corruption, implemented directional insertion (before target when dragging up, after target when dragging down), suppressed the outer `:drop(active)` outline, and drew a crisp 2px rounded accent border around only the target track block.
-- [x] `src/gtk/preferences.ui`, `src/ui/preferences.vala`, `data/app.gschema.xml`, `src/ui/store-panel.vala`, `src/ui/music-list.vala`: removed legacy `grid-mode` setting (Playlists overview always uses card grid) and added live `title-font-size` (default `120%`) and `artist-font-size` (default `100%`) settings with one-click reset buttons (`edit-undo-symbolic`).
+- [x] `src/gtk/preferences.ui`, `src/ui/preferences.vala`, `data/app.gschema.xml`, `src/ui/store-panel.vala`, `src/ui/music-list.vala`: removed legacy `grid-mode` setting (Playlists overview always uses card grid) and added live `title-font-size` (default `110%`) and `artist-font-size` (default `100%`) settings with one-click reset buttons (`edit-undo-symbolic`).
 - [x] `src/application.vala`: added live `Gtk.CssProvider` (`STYLE_PROVIDER_PRIORITY_USER`) updating `.title-leading` and `.title-secondly` immediately on change.
 - [x] `src/gtk/help-overlay.ui`, `src/gtk/style.css`, `src/ui/music-list.vala`: documented `Delete` / `Escape` playlist selection shortcuts in Keyboard Shortcuts, removed unused `tabbar` CSS rule and `_item_size` field, and refreshed all 36 `po/*.po` files.
 

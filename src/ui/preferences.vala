@@ -52,14 +52,14 @@ namespace G4 {
 
             settings.bind ("compact-playlist", compact_btn, "active", SettingsBindFlags.DEFAULT);
             title_font_spin.value = settings.get_uint ("title-font-size");
-            title_font_reset.sensitive = (uint) title_font_spin.value != 120;
+            title_font_reset.sensitive = (uint) title_font_spin.value != 110;
             title_font_spin.value_changed.connect (() => {
                 var val = (uint) title_font_spin.value;
                 settings.set_uint ("title-font-size", val);
-                title_font_reset.sensitive = val != 120;
+                title_font_reset.sensitive = val != 110;
             });
             title_font_reset.clicked.connect (() => {
-                title_font_spin.value = 120;
+                title_font_spin.value = 110;
             });
 
             artist_font_spin.value = settings.get_uint ("artist-font-size");
