@@ -615,16 +615,17 @@ namespace G4 {
             }
         }
 
-        private void on_drag_begin (Gtk.DragSource source, Gdk.Drag drag, Gtk.Widget widget, Graphene.Point point) {
-            var size = _selection.get_selection ().get_size ();
-            var title = size > 1 ? size.to_string () : (string) null;
-            source.set_icon (create_widget_paintable (widget, ref point, title), (int) point.x, (int) point.y);
-        }
-
-        private Gdk.ContentProvider? on_drag_prepare (Music? music) {
+        private Gdk.ContentProvider? on_drag_prepare (Gtk.DragSource source, Gtk.Widget icon_widget, Music? music) {
             var position = find_item_in_model (_filter_model, music);
             if (position != -1)
                 _selection.select_item (position, false);
+
+            var size = _selection.get_selection ().get_size ();
+            var title = size > 1 ? size.to_string () : (string) null;
+            var icon_pt = Graphene.Point ();
+            icon_pt.init (icon_widget.get_width () / 2f, icon_widget.get_height () / 2f);
+            var icon = create_widget_paintable (icon_widget, ref icon_pt, title);
+            source.set_icon (icon, (int) icon_pt.x, (int) icon_pt.y);
 
             var playlist = create_playlist_for_selection ();
             return create_content_provider (playlist);
@@ -765,15 +766,9 @@ namespace G4 {
             //  Hack: don't use `this` directly, because it will not be destroyed when detach???
             var source = new Gtk.DragSource ();
             source.actions = Gdk.DragAction.MOVE;
-            source.drag_begin.connect ((drag) => {
-                var list = find_ancestry_with_type (widget, typeof (MusicList));
-                var icon_pt = Graphene.Point ();
-                icon_pt.init (icon_widget.get_width () / 2f, icon_widget.get_height () / 2f);
-                (list as MusicList)?.on_drag_begin (source, drag, icon_widget, icon_pt);
-            });
             source.prepare.connect ((x, y) => {
                 var list = find_ancestry_with_type (widget, typeof (MusicList));
-                return (list as MusicList)?.on_drag_prepare (item.item as Music);
+                return (list as MusicList)?.on_drag_prepare (source, icon_widget, item.item as Music);
             });
             widget.add_controller (source);
         }
