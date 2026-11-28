@@ -65,6 +65,15 @@
     </screenshots>
 
     <releases>
+        <release version="5.3.0" date="2026-11-28">
+            <description translate="no">
+                <ul>
+                <li>Added URI-based shuffle history: Previous replays previously played tracks in exact shuffled order, Next walks forward through visited history before picking a random unplayed track, manual track selection starts a fresh shuffle cycle, and playlist edits (add/remove/reorder) preserve the active cycle gracefully.</li>
+                <li>Auto-saved existing playlists immediately on adding files, removing tracks, and drag-and-drop reordering without confirmation prompts (save prompt remains for unsaved NEW PLAYLIST).</li>
+                <li>Optically centered the playing-track badge icon by increasing its left padding by 3px.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.2.0" date="2026-11-28">
             <description translate="no">
                 <ul>
