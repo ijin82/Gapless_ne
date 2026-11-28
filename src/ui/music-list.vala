@@ -45,6 +45,8 @@ namespace G4 {
             _editable = editable;
             _filter_model.model = _data_store;
             _item_type = item_type;
+            _grid_mode = item_type == typeof (Playlist);
+            _image_size = _grid_mode ? Thumbnailer.GRID_SIZE : Thumbnailer.ICON_SIZE;
             _music_node = node;
             _selectable = selectable;
             _thmbnailer = app.thumbnailer;
@@ -129,19 +131,6 @@ namespace G4 {
         public Gtk.FilterListModel filter_model {
             get {
                 return _filter_model;
-            }
-        }
-
-        public bool grid_mode {
-            get {
-                return _grid_mode;
-            }
-            set {
-                _image_size = value ? Thumbnailer.GRID_SIZE : Thumbnailer.ICON_SIZE;
-                if (_grid_mode != value) {
-                    _grid_mode = value;
-                    create_factory ();
-                }
             }
         }
 

@@ -26,18 +26,6 @@
                 </child>
               </object>
             </child>
-            <child>
-              <object class="AdwActionRow">
-                <property name="icon-name">view-grid-symbolic</property>
-                <property name="title" translatable="yes">Grid view for playlists</property>
-                <property name="activatable_widget">grid_btn</property>
-                <child>
-                  <object class="GtkSwitch" id="grid_btn">
-                    <property name="valign">center</property>
-                  </object>
-                </child>
-              </object>
-            </child>
              <child>
               <object class="AdwActionRow">
                 <property name="icon-name">input-mouse-symbolic</property>
