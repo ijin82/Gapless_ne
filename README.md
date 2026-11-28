@@ -85,7 +85,7 @@ In addition to the runtime libraries above, building from source requires `meson
 
 - **ALT Linux:**
   ```bash
-  sudo apt-get install meson ninja-build vala gcc gettext-tools libgtk4-devel libadwaita-devel gstreamer1.0-devel gst-plugins-base1.0-devel
+  sudo apt-get install meson ninja-build vala gcc gettext-tools libgtk4-devel libadwaita-devel gstreamer1.0-devel gst-plugins1.0-devel
   ```
 - **Ubuntu / Debian:**
   ```bash
