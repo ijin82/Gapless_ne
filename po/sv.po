@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 02:24+0200\n"
+"POT-Creation-Date: 2026-11-28 22:38+0200\n"
 "PO-Revision-Date: 2024-11-10 13:22+0100\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
@@ -146,6 +146,80 @@ msgstr "Uppspelningsvy"
 msgid "Playlist view"
 msgstr "Spellistevy"
 
+#: src/action-handles.vala:123
+msgid "Image Files"
+msgstr "Bildfiler"
+
+#: src/action-handles.vala:130
+msgid "Export cover successfully"
+msgstr "Omslag exporterades"
+
+#: src/action-handles.vala:130
+msgid "Export cover failed"
+msgstr "Omslagsexport misslyckades"
+
+#: src/action-handles.vala:145 src/ui/known-playlists-dialog.vala:123
+#, c-format
+msgid ""
+"Move playlist file \"%s\" to Trash?\n"
+"Audio files inside this playlist will not be deleted."
+msgstr ""
+"Flytta spellistefilen ”%s” till papperskorgen?\n"
+"Ljudfiler i denna spellista kommer inte att tas bort."
+
+#: src/action-handles.vala:150 src/ui/known-playlists-dialog.vala:128
+msgid "Playlist deleted"
+msgstr "Spellista borttagen"
+
+#: src/action-handles.vala:157
+msgid "Removed from known playlists"
+msgstr "Borttagen från kända spellistor"
+
+#: src/application.vala:398 src/application.vala:720
+msgid "Save playlist failed"
+msgstr "Sparning av spellista misslyckades"
+
+#: src/application.vala:465
+msgid "Playlist file not found"
+msgstr "Spellistefilen hittades inte"
+
+#: src/application.vala:532
+#, c-format
+msgid "Opened %u playlists (%u track)"
+msgid_plural "Opened %u playlists (%u tracks)"
+msgstr[0] "Öppnade %u spellistor (%u spår)"
+msgstr[1] "Öppnade %u spellistor (%u spår)"
+
+#: src/application.vala:615 src/gtk/preferences.ui:116
+msgid "Keep playing after window closed"
+msgstr "Fortsätt spela efter att fönstret har stängts"
+
+#: src/application.vala:661
+#, c-format
+msgid "Playlist file \"%s\" already exists. Overwrite it?"
+msgstr "Spellistefilen ”%s” finns redan. Skriva över den?"
+
+#: src/application.vala:674
+#, c-format
+msgid "Created playlist \"%s\""
+msgstr "Skapade spellistan ”%s”"
+
+#: src/application.vala:712
+#, c-format
+msgid "Added %u track to \"%s\""
+msgid_plural "Added %u tracks to \"%s\""
+msgstr[0] "Lade till %u spår i ”%s”"
+msgstr[1] "Lade till %u spår i ”%s”"
+
+#: src/application.vala:716
+#, c-format
+msgid "Already in \"%s\""
+msgstr "Finns redan i ”%s”"
+
+#: src/application.vala:870
+msgid "Keep playing"
+msgstr "Fortsätt spela"
+
 #: src/gtk/help-overlay.ui:11
 msgctxt "shortcut window"
 msgid "General"
@@ -228,8 +302,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "_Flerval"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:879
-#: src/ui/store-panel.vala:426
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:881
+#: src/ui/store-panel.vala:427
 msgid "Back"
 msgstr "Bakåt"
 
@@ -260,10 +334,6 @@ msgstr ""
 #: src/gtk/preferences.ui:104
 msgid "Single click to activate item"
 msgstr "Enkelklick för att aktivera objekt"
-
-#: src/gtk/preferences.ui:116 src/application.vala:610
-msgid "Keep playing after window closed"
-msgstr "Fortsätt spela efter att fönstret har stängts"
 
 #: src/gtk/preferences.ui:129
 msgid "Library"
@@ -381,76 +451,6 @@ msgstr "Titel"
 msgid "Recent"
 msgstr "Senaste"
 
-#: src/action-handles.vala:122
-msgid "Image Files"
-msgstr "Bildfiler"
-
-#: src/action-handles.vala:129
-msgid "Export cover successfully"
-msgstr "Omslag exporterades"
-
-#: src/action-handles.vala:129
-msgid "Export cover failed"
-msgstr "Omslagsexport misslyckades"
-
-#: src/action-handles.vala:144 src/ui/known-playlists-dialog.vala:123
-#, c-format
-msgid ""
-"Move playlist file \"%s\" to Trash?\n"
-"Audio files inside this playlist will not be deleted."
-msgstr ""
-"Flytta spellistefilen ”%s” till papperskorgen?\n"
-"Ljudfiler i denna spellista kommer inte att tas bort."
-
-#: src/action-handles.vala:149 src/ui/known-playlists-dialog.vala:128
-msgid "Playlist deleted"
-msgstr "Spellista borttagen"
-
-#: src/action-handles.vala:156
-msgid "Removed from known playlists"
-msgstr "Borttagen från kända spellistor"
-
-#: src/application.vala:399 src/application.vala:715
-msgid "Save playlist failed"
-msgstr "Sparning av spellista misslyckades"
-
-#: src/application.vala:466
-msgid "Playlist file not found"
-msgstr "Spellistefilen hittades inte"
-
-#: src/application.vala:533
-#, c-format
-msgid "Opened %u playlists (%u track)"
-msgid_plural "Opened %u playlists (%u tracks)"
-msgstr[0] "Öppnade %u spellistor (%u spår)"
-msgstr[1] "Öppnade %u spellistor (%u spår)"
-
-#: src/application.vala:656
-#, c-format
-msgid "Playlist file \"%s\" already exists. Overwrite it?"
-msgstr "Spellistefilen ”%s” finns redan. Skriva över den?"
-
-#: src/application.vala:669
-#, c-format
-msgid "Created playlist \"%s\""
-msgstr "Skapade spellistan ”%s”"
-
-#: src/application.vala:707
-#, c-format
-msgid "Added %u track to \"%s\""
-msgid_plural "Added %u tracks to \"%s\""
-msgstr[0] "Lade till %u spår i ”%s”"
-msgstr[1] "Lade till %u spår i ”%s”"
-
-#: src/application.vala:711
-#, c-format
-msgid "Already in \"%s\""
-msgstr "Finns redan i ”%s”"
-
-#: src/application.vala:866
-msgid "Keep playing"
-msgstr "Fortsätt spela"
-
 #. Translators: Replace "translator-credits" with your names, one name per line
 #: src/ui/dialogs.vala:56
 msgid "translator-credits"
@@ -522,72 +522,81 @@ msgstr "Ta bort från kända spellistor"
 msgid "Delete Playlist File"
 msgstr "Ta bort spellistefil"
 
+#: src/ui/mini-bar.vala:60 src/ui/play-bar.vala:80
+msgid "Play Previous"
+msgstr "Spela förra"
+
+#. media-playback-pause-symbolic
+#: src/ui/mini-bar.vala:68 src/ui/play-bar.vala:86
+msgid "Play/Pause"
+msgstr "Spela/Pausa"
+
+#: src/ui/mini-bar.vala:76 src/ui/play-bar.vala:93
+msgid "Play Next"
+msgstr "Spela nästa"
+
 #: src/ui/music-list.vala:72
 msgid "Add _Files…"
 msgstr "Lägg till _filer…"
 
-#: src/ui/music-list.vala:74 src/ui/store-panel.vala:727
+#: src/ui/music-list.vala:74 src/ui/store-panel.vala:728
 msgid "_New Playlist"
 msgstr "_Ny spellista"
 
-#: src/ui/music-list.vala:324
+#: src/ui/music-list.vala:332
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Den nya spellistan är inte sparad. Vill du spara den?"
 
-#: src/ui/music-list.vala:350
+#: src/ui/music-list.vala:358
 msgid "Save playlist successfully"
 msgstr "Spellistan sparades"
 
-#: src/ui/music-list.vala:360
-msgid "Playlist is modified, save it?"
-msgstr "Spellistan är ändrad, spara den?"
-
-#: src/ui/music-list.vala:532
+#: src/ui/music-list.vala:535
 msgid "_Create Playlist…"
 msgstr "_Skapa spellista…"
 
-#: src/ui/music-list.vala:535
+#: src/ui/music-list.vala:538
 msgid "Add to _Known Playlist"
 msgstr "Lägg till i _känd spellista"
 
-#: src/ui/music-list.vala:536
+#: src/ui/music-list.vala:539
 msgid "Add to _Playlist…"
 msgstr "Lägg till i _spellista…"
 
-#: src/ui/music-list.vala:538 src/ui/music-list.vala:551
+#: src/ui/music-list.vala:541 src/ui/music-list.vala:554
 msgid "_Remove from Playlist"
 msgstr "_Ta bort från spellista"
 
-#: src/ui/music-list.vala:538
+#: src/ui/music-list.vala:541
 msgid "_Remove from Queue"
 msgstr "_Ta bort från kö"
 
-#: src/ui/music-list.vala:552
+#: src/ui/music-list.vala:555
 msgid "Remove File to _Trash"
 msgstr "Flytta fil till _papperskorgen"
 
-#: src/ui/music-list.vala:883
+#: src/ui/music-list.vala:885
 msgid "Select All"
 msgstr "Markera alla"
 
-#: src/ui/music-list.vala:900
+#: src/ui/music-list.vala:902
 msgid "Create Playlist…"
 msgstr "Skapa spellista…"
 
-#: src/ui/music-list.vala:906 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:908 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Lägg till i spellista"
 
-#: src/ui/music-list.vala:913
+#: src/ui/music-list.vala:915
 msgid "Remove from Playlist"
 msgstr "Ta bort från spellista"
 
-#: src/ui/music-list.vala:913
+#: src/ui/music-list.vala:915
 msgid "Remove from Queue"
 msgstr "Ta bort från kö"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:442
-#: src/ui/store-panel.vala:448
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:443
+#: src/ui/store-panel.vala:449
 msgid "Play"
 msgstr "Spela"
 
@@ -631,19 +640,6 @@ msgstr "Visa _taggar…"
 msgid "Show Music _File"
 msgstr "Visa musik_fil"
 
-#: src/ui/play-bar.vala:80
-msgid "Play Previous"
-msgstr "Spela förra"
-
-#. media-playback-pause-symbolic
-#: src/ui/play-bar.vala:86
-msgid "Play/Pause"
-msgstr "Spela/Pausa"
-
-#: src/ui/play-bar.vala:93
-msgid "Play Next"
-msgstr "Spela nästa"
-
 #: src/ui/play-bar.vala:141
 msgid "Repeat Playlist"
 msgstr "Upprepa spellista"
@@ -673,8 +669,8 @@ msgstr ""
 "Dra och släpp musikfiler här,\n"
 "eller ändra musikplats: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:697
-#: src/ui/store-panel.vala:842
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:698
+#: src/ui/store-panel.vala:843
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Ingen spellista hittades i %s"
@@ -707,15 +703,15 @@ msgstr "_Spellistor"
 msgid "_Multiple Select"
 msgstr "_Flerval"
 
-#: src/ui/store-panel.vala:707
+#: src/ui/store-panel.vala:708
 msgid "Main _Library"
 msgstr "Huvud_bibliotek"
 
-#: src/ui/store-panel.vala:728
+#: src/ui/store-panel.vala:729
 msgid "_Open Playlist File…"
 msgstr "_Öppna spellistefil…"
 
-#: src/ui/store-panel.vala:729
+#: src/ui/store-panel.vala:730
 msgid "_Manage Known Playlists…"
 msgstr "_Hantera kända spellistor…"
 
@@ -729,9 +725,14 @@ msgstr "Kopiera"
 msgid "Volume %d%%"
 msgstr "Volym %d%%"
 
-#: src/ui/window.vala:146
+#: src/ui/window.vala:147
 msgid "Show"
 msgstr "Visa"
+
+#: src/utils/music-library.vala:308
+#, fuzzy
+msgid "Untitled"
+msgstr "Titel"
 
 #: src/utils/music.vala:2
 msgid "Unknown Album"
@@ -740,6 +741,9 @@ msgstr "Okänt album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Okänd artist"
+
+#~ msgid "Playlist is modified, save it?"
+#~ msgstr "Spellistan är ändrad, spara den?"
 
 #~ msgid "Grid view for playlists"
 #~ msgstr "Rutnätsvy för spellistor"

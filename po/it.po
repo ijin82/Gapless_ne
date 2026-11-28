@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 02:24+0200\n"
+"POT-Creation-Date: 2026-11-28 22:38+0200\n"
 "PO-Revision-Date: 2026-06-19 12:52+0200\n"
 "Last-Translator: Davide Ferracin <davide.ferracin@icloud.com>\n"
 "Language-Team: Italian <gnome-it-list@gnome.org>\n"
@@ -140,6 +140,80 @@ msgstr "Vista< riproduzione"
 msgid "Playlist view"
 msgstr "Vista scalette"
 
+#: src/action-handles.vala:123
+msgid "Image Files"
+msgstr "File immagine"
+
+#: src/action-handles.vala:130
+msgid "Export cover successfully"
+msgstr "Copertina esportata con successo"
+
+#: src/action-handles.vala:130
+msgid "Export cover failed"
+msgstr "Esportazione della copertina non riuscita"
+
+#: src/action-handles.vala:145 src/ui/known-playlists-dialog.vala:123
+#, c-format
+msgid ""
+"Move playlist file \"%s\" to Trash?\n"
+"Audio files inside this playlist will not be deleted."
+msgstr ""
+"Spostare il file della playlist «%s» nel cestino?\n"
+"I file audio contenuti in questa playlist non verranno eliminati."
+
+#: src/action-handles.vala:150 src/ui/known-playlists-dialog.vala:128
+msgid "Playlist deleted"
+msgstr "Playlist eliminata"
+
+#: src/action-handles.vala:157
+msgid "Removed from known playlists"
+msgstr "Rimossa dalle playlist conosciute"
+
+#: src/application.vala:398 src/application.vala:720
+msgid "Save playlist failed"
+msgstr "Salvataggio della scaletta non riuscito"
+
+#: src/application.vala:465
+msgid "Playlist file not found"
+msgstr "File della playlist non trovato"
+
+#: src/application.vala:532
+#, c-format
+msgid "Opened %u playlists (%u track)"
+msgid_plural "Opened %u playlists (%u tracks)"
+msgstr[0] "Aperte %u playlist (%u brano)"
+msgstr[1] "Aperte %u playlist (%u brani)"
+
+#: src/application.vala:615 src/gtk/preferences.ui:116
+msgid "Keep playing after window closed"
+msgstr "Continuare la riproduzione alla chiusura"
+
+#: src/application.vala:661
+#, c-format
+msgid "Playlist file \"%s\" already exists. Overwrite it?"
+msgstr "Il file della scaletta «%s» esiste già. Sovrascriverlo?"
+
+#: src/application.vala:674
+#, c-format
+msgid "Created playlist \"%s\""
+msgstr "Playlist «%s» creata"
+
+#: src/application.vala:712
+#, c-format
+msgid "Added %u track to \"%s\""
+msgid_plural "Added %u tracks to \"%s\""
+msgstr[0] "Aggiunto %u brano a «%s»"
+msgstr[1] "Aggiunti %u brani a «%s»"
+
+#: src/application.vala:716
+#, c-format
+msgid "Already in \"%s\""
+msgstr "Già presente in «%s»"
+
+#: src/application.vala:870
+msgid "Keep playing"
+msgstr "Continua la riproduzione"
+
 #: src/gtk/help-overlay.ui:11
 msgctxt "shortcut window"
 msgid "General"
@@ -222,8 +296,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Selezione _multipla"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:879
-#: src/ui/store-panel.vala:426
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:881
+#: src/ui/store-panel.vala:427
 msgid "Back"
 msgstr "Indietro"
 
@@ -254,10 +328,6 @@ msgstr ""
 #: src/gtk/preferences.ui:104
 msgid "Single click to activate item"
 msgstr "Clic singolo per attivare gli oggetti"
-
-#: src/gtk/preferences.ui:116 src/application.vala:610
-msgid "Keep playing after window closed"
-msgstr "Continuare la riproduzione alla chiusura"
 
 #: src/gtk/preferences.ui:129
 msgid "Library"
@@ -376,76 +446,6 @@ msgstr "Titolo"
 msgid "Recent"
 msgstr "Recenti"
 
-#: src/action-handles.vala:122
-msgid "Image Files"
-msgstr "File immagine"
-
-#: src/action-handles.vala:129
-msgid "Export cover successfully"
-msgstr "Copertina esportata con successo"
-
-#: src/action-handles.vala:129
-msgid "Export cover failed"
-msgstr "Esportazione della copertina non riuscita"
-
-#: src/action-handles.vala:144 src/ui/known-playlists-dialog.vala:123
-#, c-format
-msgid ""
-"Move playlist file \"%s\" to Trash?\n"
-"Audio files inside this playlist will not be deleted."
-msgstr ""
-"Spostare il file della playlist «%s» nel cestino?\n"
-"I file audio contenuti in questa playlist non verranno eliminati."
-
-#: src/action-handles.vala:149 src/ui/known-playlists-dialog.vala:128
-msgid "Playlist deleted"
-msgstr "Playlist eliminata"
-
-#: src/action-handles.vala:156
-msgid "Removed from known playlists"
-msgstr "Rimossa dalle playlist conosciute"
-
-#: src/application.vala:399 src/application.vala:715
-msgid "Save playlist failed"
-msgstr "Salvataggio della scaletta non riuscito"
-
-#: src/application.vala:466
-msgid "Playlist file not found"
-msgstr "File della playlist non trovato"
-
-#: src/application.vala:533
-#, c-format
-msgid "Opened %u playlists (%u track)"
-msgid_plural "Opened %u playlists (%u tracks)"
-msgstr[0] "Aperte %u playlist (%u brano)"
-msgstr[1] "Aperte %u playlist (%u brani)"
-
-#: src/application.vala:656
-#, c-format
-msgid "Playlist file \"%s\" already exists. Overwrite it?"
-msgstr "Il file della scaletta «%s» esiste già. Sovrascriverlo?"
-
-#: src/application.vala:669
-#, c-format
-msgid "Created playlist \"%s\""
-msgstr "Playlist «%s» creata"
-
-#: src/application.vala:707
-#, c-format
-msgid "Added %u track to \"%s\""
-msgid_plural "Added %u tracks to \"%s\""
-msgstr[0] "Aggiunto %u brano a «%s»"
-msgstr[1] "Aggiunti %u brani a «%s»"
-
-#: src/application.vala:711
-#, c-format
-msgid "Already in \"%s\""
-msgstr "Già presente in «%s»"
-
-#: src/application.vala:866
-msgid "Keep playing"
-msgstr "Continua la riproduzione"
-
 #. Translators: Replace "translator-credits" with your names, one name per line
 #: src/ui/dialogs.vala:56
 msgid "translator-credits"
@@ -517,72 +517,81 @@ msgstr "Rimuovi dalle playlist conosciute"
 msgid "Delete Playlist File"
 msgstr "Elimina file playlist"
 
+#: src/ui/mini-bar.vala:60 src/ui/play-bar.vala:80
+msgid "Play Previous"
+msgstr "Precedente"
+
+#. media-playback-pause-symbolic
+#: src/ui/mini-bar.vala:68 src/ui/play-bar.vala:86
+msgid "Play/Pause"
+msgstr "Riproduci/Pausa"
+
+#: src/ui/mini-bar.vala:76 src/ui/play-bar.vala:93
+msgid "Play Next"
+msgstr "Successivo"
+
 #: src/ui/music-list.vala:72
 msgid "Add _Files…"
 msgstr "Aggiungi _file…"
 
-#: src/ui/music-list.vala:74 src/ui/store-panel.vala:727
+#: src/ui/music-list.vala:74 src/ui/store-panel.vala:728
 msgid "_New Playlist"
 msgstr "_Nuova scaletta"
 
-#: src/ui/music-list.vala:324
+#: src/ui/music-list.vala:332
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "La nuova scaletta non è stata salvata. Salvarla?"
 
-#: src/ui/music-list.vala:350
+#: src/ui/music-list.vala:358
 msgid "Save playlist successfully"
 msgstr "Scaletta salvata con successo"
 
-#: src/ui/music-list.vala:360
-msgid "Playlist is modified, save it?"
-msgstr "Salvare le modifiche alla scaletta?"
-
-#: src/ui/music-list.vala:532
+#: src/ui/music-list.vala:535
 msgid "_Create Playlist…"
 msgstr "_Crea playlist…"
 
-#: src/ui/music-list.vala:535
+#: src/ui/music-list.vala:538
 msgid "Add to _Known Playlist"
 msgstr "Aggiungi a playlist _conosciuta"
 
-#: src/ui/music-list.vala:536
+#: src/ui/music-list.vala:539
 msgid "Add to _Playlist…"
 msgstr "Aggiungi alla _scaletta…"
 
-#: src/ui/music-list.vala:538 src/ui/music-list.vala:551
+#: src/ui/music-list.vala:541 src/ui/music-list.vala:554
 msgid "_Remove from Playlist"
 msgstr "_Rimuovi dalla playlist"
 
-#: src/ui/music-list.vala:538
+#: src/ui/music-list.vala:541
 msgid "_Remove from Queue"
 msgstr "_Rimuovi dalla coda"
 
-#: src/ui/music-list.vala:552
+#: src/ui/music-list.vala:555
 msgid "Remove File to _Trash"
 msgstr "Sposta file nel _cestino"
 
-#: src/ui/music-list.vala:883
+#: src/ui/music-list.vala:885
 msgid "Select All"
 msgstr "Seleziona tutto"
 
-#: src/ui/music-list.vala:900
+#: src/ui/music-list.vala:902
 msgid "Create Playlist…"
 msgstr "Crea playlist…"
 
-#: src/ui/music-list.vala:906 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:908 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Aggiungi alla scaletta"
 
-#: src/ui/music-list.vala:913
+#: src/ui/music-list.vala:915
 msgid "Remove from Playlist"
 msgstr "Rimuovi dalla playlist"
 
-#: src/ui/music-list.vala:913
+#: src/ui/music-list.vala:915
 msgid "Remove from Queue"
 msgstr "Rimuovi dalla coda"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:442
-#: src/ui/store-panel.vala:448
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:443
+#: src/ui/store-panel.vala:449
 msgid "Play"
 msgstr "Riproduci"
 
@@ -626,19 +635,6 @@ msgstr "Mostra me_tadati…"
 msgid "Show Music _File"
 msgstr "Mostra _file brano"
 
-#: src/ui/play-bar.vala:80
-msgid "Play Previous"
-msgstr "Precedente"
-
-#. media-playback-pause-symbolic
-#: src/ui/play-bar.vala:86
-msgid "Play/Pause"
-msgstr "Riproduci/Pausa"
-
-#: src/ui/play-bar.vala:93
-msgid "Play Next"
-msgstr "Successivo"
-
 #: src/ui/play-bar.vala:141
 msgid "Repeat Playlist"
 msgstr "Ripeti scaletta"
@@ -668,8 +664,8 @@ msgstr ""
 "Trascinare e rilasciare qui i file delle canzoni qui,\n"
 "oppure cambiare la posizione della libreria: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:697
-#: src/ui/store-panel.vala:842
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:698
+#: src/ui/store-panel.vala:843
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Nessuna scaletta trovata in %s"
@@ -702,15 +698,15 @@ msgstr "_Playlist"
 msgid "_Multiple Select"
 msgstr "Selezione _multipla"
 
-#: src/ui/store-panel.vala:707
+#: src/ui/store-panel.vala:708
 msgid "Main _Library"
 msgstr "_Libreria principale"
 
-#: src/ui/store-panel.vala:728
+#: src/ui/store-panel.vala:729
 msgid "_Open Playlist File…"
 msgstr "_Apri file playlist…"
 
-#: src/ui/store-panel.vala:729
+#: src/ui/store-panel.vala:730
 msgid "_Manage Known Playlists…"
 msgstr "_Gestisci playlist conosciute…"
 
@@ -724,9 +720,14 @@ msgstr "Copia"
 msgid "Volume %d%%"
 msgstr "Volume al %d%%"
 
-#: src/ui/window.vala:146
+#: src/ui/window.vala:147
 msgid "Show"
 msgstr "Mostra"
+
+#: src/utils/music-library.vala:308
+#, fuzzy
+msgid "Untitled"
+msgstr "Titolo"
 
 #: src/utils/music.vala:2
 msgid "Unknown Album"
@@ -735,6 +736,9 @@ msgstr "Album sconosciuto"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Artista sconosciuto"
+
+#~ msgid "Playlist is modified, save it?"
+#~ msgstr "Salvare le modifiche alla scaletta?"
 
 #~ msgid "Grid view for playlists"
 #~ msgstr "Vista a griglia per le scalette"

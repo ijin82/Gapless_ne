@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 02:24+0200\n"
+"POT-Creation-Date: 2026-11-28 22:38+0200\n"
 "PO-Revision-Date: 2026-03-25 21:32+0100\n"
 "Last-Translator: Марко М. Костић <marko.m.kostic@gmail.com>\n"
 "Language-Team: Serbian <Serbian>\n"
@@ -147,6 +147,84 @@ msgstr "Преглед пуштања"
 msgid "Playlist view"
 msgstr "Преглед списка песама"
 
+#: src/action-handles.vala:123
+msgid "Image Files"
+msgstr "Слике"
+
+#: src/action-handles.vala:130
+msgid "Export cover successfully"
+msgstr "Извоз омота је успео"
+
+#: src/action-handles.vala:130
+msgid "Export cover failed"
+msgstr "Извоз омота није успео"
+
+#: src/action-handles.vala:145 src/ui/known-playlists-dialog.vala:123
+#, c-format
+msgid ""
+"Move playlist file \"%s\" to Trash?\n"
+"Audio files inside this playlist will not be deleted."
+msgstr ""
+"Преместити датотеку листе „%s“ у смеће?\n"
+"Аудио датотеке у овој листи неће бити обрисане."
+
+#: src/action-handles.vala:150 src/ui/known-playlists-dialog.vala:128
+msgid "Playlist deleted"
+msgstr "Листа нумера је обрисана"
+
+#: src/action-handles.vala:157
+msgid "Removed from known playlists"
+msgstr "Уклоњено са познатих листа"
+
+#: src/application.vala:398 src/application.vala:720
+msgid "Save playlist failed"
+msgstr "Чување списка песама није успело"
+
+#: src/application.vala:465
+msgid "Playlist file not found"
+msgstr "Датотека листе није пронађена"
+
+#: src/application.vala:532
+#, c-format
+msgid "Opened %u playlists (%u track)"
+msgid_plural "Opened %u playlists (%u tracks)"
+msgstr[0] "Отворено %u листа (%u нумера)"
+msgstr[1] "Отворено %u листа (%u нумере)"
+msgstr[2] "Отворено %u листа (%u нумера)"
+msgstr[3] "Отворено %u листа (%u нумера)"
+
+#: src/application.vala:615 src/gtk/preferences.ui:116
+msgid "Keep playing after window closed"
+msgstr "Настави репродукцију након затварања прозора"
+
+#: src/application.vala:661
+#, c-format
+msgid "Playlist file \"%s\" already exists. Overwrite it?"
+msgstr "Датотека листе нумера „%s“ већ постоји. Да је препишем?"
+
+#: src/application.vala:674
+#, c-format
+msgid "Created playlist \"%s\""
+msgstr "Направљена листа „%s“"
+
+#: src/application.vala:712
+#, c-format
+msgid "Added %u track to \"%s\""
+msgid_plural "Added %u tracks to \"%s\""
+msgstr[0] "Додата %u нумера у „%s“"
+msgstr[1] "Додате %u нумере у „%s“"
+msgstr[2] "Додато %u нумера у „%s“"
+msgstr[3] "Додата %u нумера у „%s“"
+
+#: src/application.vala:716
+#, c-format
+msgid "Already in \"%s\""
+msgstr "Већ је у „%s“"
+
+#: src/application.vala:870
+msgid "Keep playing"
+msgstr "Настави пуштање"
+
 #: src/gtk/help-overlay.ui:11
 msgctxt "shortcut window"
 msgid "General"
@@ -229,8 +307,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "_Вишеструки избор"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:879
-#: src/ui/store-panel.vala:426
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:881
+#: src/ui/store-panel.vala:427
 msgid "Back"
 msgstr "Назад"
 
@@ -261,10 +339,6 @@ msgstr ""
 #: src/gtk/preferences.ui:104
 msgid "Single click to activate item"
 msgstr "Једноструки клик за активирање ставке"
-
-#: src/gtk/preferences.ui:116 src/application.vala:610
-msgid "Keep playing after window closed"
-msgstr "Настави репродукцију након затварања прозора"
 
 #: src/gtk/preferences.ui:129
 msgid "Library"
@@ -382,80 +456,6 @@ msgstr "Наслов"
 msgid "Recent"
 msgstr "Скорашње"
 
-#: src/action-handles.vala:122
-msgid "Image Files"
-msgstr "Слике"
-
-#: src/action-handles.vala:129
-msgid "Export cover successfully"
-msgstr "Извоз омота је успео"
-
-#: src/action-handles.vala:129
-msgid "Export cover failed"
-msgstr "Извоз омота није успео"
-
-#: src/action-handles.vala:144 src/ui/known-playlists-dialog.vala:123
-#, c-format
-msgid ""
-"Move playlist file \"%s\" to Trash?\n"
-"Audio files inside this playlist will not be deleted."
-msgstr ""
-"Преместити датотеку листе „%s“ у смеће?\n"
-"Аудио датотеке у овој листи неће бити обрисане."
-
-#: src/action-handles.vala:149 src/ui/known-playlists-dialog.vala:128
-msgid "Playlist deleted"
-msgstr "Листа нумера је обрисана"
-
-#: src/action-handles.vala:156
-msgid "Removed from known playlists"
-msgstr "Уклоњено са познатих листа"
-
-#: src/application.vala:399 src/application.vala:715
-msgid "Save playlist failed"
-msgstr "Чување списка песама није успело"
-
-#: src/application.vala:466
-msgid "Playlist file not found"
-msgstr "Датотека листе није пронађена"
-
-#: src/application.vala:533
-#, c-format
-msgid "Opened %u playlists (%u track)"
-msgid_plural "Opened %u playlists (%u tracks)"
-msgstr[0] "Отворено %u листа (%u нумера)"
-msgstr[1] "Отворено %u листа (%u нумере)"
-msgstr[2] "Отворено %u листа (%u нумера)"
-msgstr[3] "Отворено %u листа (%u нумера)"
-
-#: src/application.vala:656
-#, c-format
-msgid "Playlist file \"%s\" already exists. Overwrite it?"
-msgstr "Датотека листе нумера „%s“ већ постоји. Да је препишем?"
-
-#: src/application.vala:669
-#, c-format
-msgid "Created playlist \"%s\""
-msgstr "Направљена листа „%s“"
-
-#: src/application.vala:707
-#, c-format
-msgid "Added %u track to \"%s\""
-msgid_plural "Added %u tracks to \"%s\""
-msgstr[0] "Додата %u нумера у „%s“"
-msgstr[1] "Додате %u нумере у „%s“"
-msgstr[2] "Додато %u нумера у „%s“"
-msgstr[3] "Додата %u нумера у „%s“"
-
-#: src/application.vala:711
-#, c-format
-msgid "Already in \"%s\""
-msgstr "Већ је у „%s“"
-
-#: src/application.vala:866
-msgid "Keep playing"
-msgstr "Настави пуштање"
-
 #. Translators: Replace "translator-credits" with your names, one name per line
 #: src/ui/dialogs.vala:56
 msgid "translator-credits"
@@ -529,72 +529,81 @@ msgstr "Уклони са познатих листа"
 msgid "Delete Playlist File"
 msgstr "Обриши датотеку листе"
 
+#: src/ui/mini-bar.vala:60 src/ui/play-bar.vala:80
+msgid "Play Previous"
+msgstr "Пусти претходно"
+
+#. media-playback-pause-symbolic
+#: src/ui/mini-bar.vala:68 src/ui/play-bar.vala:86
+msgid "Play/Pause"
+msgstr "Пушта/паузира"
+
+#: src/ui/mini-bar.vala:76 src/ui/play-bar.vala:93
+msgid "Play Next"
+msgstr "Пусти следеће"
+
 #: src/ui/music-list.vala:72
 msgid "Add _Files…"
 msgstr "Додај _датотеке…"
 
-#: src/ui/music-list.vala:74 src/ui/store-panel.vala:727
+#: src/ui/music-list.vala:74 src/ui/store-panel.vala:728
 msgid "_New Playlist"
 msgstr "_Нова листа нумера"
 
-#: src/ui/music-list.vala:324
+#: src/ui/music-list.vala:332
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Нова листа нумера није сачувана. Желите ли да је сачувате?"
 
-#: src/ui/music-list.vala:350
+#: src/ui/music-list.vala:358
 msgid "Save playlist successfully"
 msgstr "Списак песама је успешно сачуван"
 
-#: src/ui/music-list.vala:360
-msgid "Playlist is modified, save it?"
-msgstr "Списак песама је измењен, да ли да га сачувам?"
-
-#: src/ui/music-list.vala:532
+#: src/ui/music-list.vala:535
 msgid "_Create Playlist…"
 msgstr "_Направи листу…"
 
-#: src/ui/music-list.vala:535
+#: src/ui/music-list.vala:538
 msgid "Add to _Known Playlist"
 msgstr "Додај на _познату листу"
 
-#: src/ui/music-list.vala:536
+#: src/ui/music-list.vala:539
 msgid "Add to _Playlist…"
 msgstr "Додај на _списак песама…"
 
-#: src/ui/music-list.vala:538 src/ui/music-list.vala:551
+#: src/ui/music-list.vala:541 src/ui/music-list.vala:554
 msgid "_Remove from Playlist"
 msgstr "_Уклони са листе"
 
-#: src/ui/music-list.vala:538
+#: src/ui/music-list.vala:541
 msgid "_Remove from Queue"
 msgstr "_Уклони из реда"
 
-#: src/ui/music-list.vala:552
+#: src/ui/music-list.vala:555
 msgid "Remove File to _Trash"
 msgstr "Премести датотеку у _смеће"
 
-#: src/ui/music-list.vala:883
+#: src/ui/music-list.vala:885
 msgid "Select All"
 msgstr "Изабери све"
 
-#: src/ui/music-list.vala:900
+#: src/ui/music-list.vala:902
 msgid "Create Playlist…"
 msgstr "Направи листу…"
 
-#: src/ui/music-list.vala:906 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:908 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Додај на списак нумера"
 
-#: src/ui/music-list.vala:913
+#: src/ui/music-list.vala:915
 msgid "Remove from Playlist"
 msgstr "Уклони са листе"
 
-#: src/ui/music-list.vala:913
+#: src/ui/music-list.vala:915
 msgid "Remove from Queue"
 msgstr "Уклони из реда"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:442
-#: src/ui/store-panel.vala:448
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:443
+#: src/ui/store-panel.vala:449
 msgid "Play"
 msgstr "Репродукуј"
 
@@ -638,19 +647,6 @@ msgstr "Прикажи _ознаке…"
 msgid "Show Music _File"
 msgstr "Прикажи музичку _датотеку"
 
-#: src/ui/play-bar.vala:80
-msgid "Play Previous"
-msgstr "Пусти претходно"
-
-#. media-playback-pause-symbolic
-#: src/ui/play-bar.vala:86
-msgid "Play/Pause"
-msgstr "Пушта/паузира"
-
-#: src/ui/play-bar.vala:93
-msgid "Play Next"
-msgstr "Пусти следеће"
-
 #: src/ui/play-bar.vala:141
 msgid "Repeat Playlist"
 msgstr "Понављање листе нумера"
@@ -680,8 +676,8 @@ msgstr ""
 "Превуците и спустите музичке датотеке овде,\n"
 "или промените место музике: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:697
-#: src/ui/store-panel.vala:842
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:698
+#: src/ui/store-panel.vala:843
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Није пронађен списак песама у %s"
@@ -714,15 +710,15 @@ msgstr "_Листе нумера"
 msgid "_Multiple Select"
 msgstr "_Вишеструки избор"
 
-#: src/ui/store-panel.vala:707
+#: src/ui/store-panel.vala:708
 msgid "Main _Library"
 msgstr "Главна _библиотека"
 
-#: src/ui/store-panel.vala:728
+#: src/ui/store-panel.vala:729
 msgid "_Open Playlist File…"
 msgstr "_Отвори датотеку листе…"
 
-#: src/ui/store-panel.vala:729
+#: src/ui/store-panel.vala:730
 msgid "_Manage Known Playlists…"
 msgstr "_Управљај познатим листама…"
 
@@ -736,9 +732,14 @@ msgstr "Копирај"
 msgid "Volume %d%%"
 msgstr "Јачина звука %d%%"
 
-#: src/ui/window.vala:146
+#: src/ui/window.vala:147
 msgid "Show"
 msgstr "Прикажи"
+
+#: src/utils/music-library.vala:308
+#, fuzzy
+msgid "Untitled"
+msgstr "Наслов"
 
 #: src/utils/music.vala:2
 msgid "Unknown Album"
@@ -747,6 +748,9 @@ msgstr "Непознат албум"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Непознат извођач"
+
+#~ msgid "Playlist is modified, save it?"
+#~ msgstr "Списак песама је измењен, да ли да га сачувам?"
 
 #~ msgid "Grid view for playlists"
 #~ msgstr "Мрежни приказ за листе нумера"
