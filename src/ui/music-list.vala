@@ -801,7 +801,9 @@ namespace G4 {
         private static void create_modifier_click_controller (Gtk.Widget widget, Gtk.ListItem item) {
             var gesture = new Gtk.GestureClick ();
             gesture.button = Gdk.BUTTON_PRIMARY;
-            gesture.propagation_phase = Gtk.PropagationPhase.CAPTURE;
+            // Bubble so plain clicks reach Gtk.GridView activation; modifier
+            // clicks are claimed here before the grid handles selection.
+            gesture.propagation_phase = Gtk.PropagationPhase.BUBBLE;
             gesture.pressed.connect ((n_press, x, y) => {
                 var state = gesture.get_current_event_state ();
                 var ctrl = (state & Gdk.ModifierType.CONTROL_MASK) != 0;
