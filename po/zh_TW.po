@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2024-10-11 09:36+0800\n"
 "Last-Translator: Nanling <neithern@outlook.com>\n"
 "Language-Team: Chinese - China <i18n-zh@googlegroups.com>\n"
@@ -167,17 +167,18 @@ msgstr "已刪除播放清單"
 msgid "Removed from known playlists"
 msgstr "已從已知播放清單移除"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "封面已儲存"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "無法更換封面"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "儲存播放清單失敗"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "無法更換封面"
 
 #: src/application.vala:550
 #, c-format
@@ -633,6 +634,11 @@ msgstr "單曲循環"
 msgid "Normal Playback"
 msgstr "依序播放"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "在 %s 中找不到播放清單"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "正在播放"
@@ -656,11 +662,6 @@ msgid ""
 msgstr ""
 "將音樂拖曳至這裡，\n"
 "或者修改音樂庫位置："
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "在 %s 中找不到播放清單"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -723,6 +724,10 @@ msgstr "音量 %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "顯示"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "封面必須至少為 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

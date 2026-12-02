@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2025-09-11 09:31+0200\n"
 "Last-Translator: Balázs Úr <ur.balazs at fsf dot hu>\n"
 "Language-Team: Hungarian <openscope at fsf dot hu>\n"
@@ -175,17 +175,18 @@ msgstr "Lejátszási lista törölve"
 msgid "Removed from known playlists"
 msgstr "Eltávolítva az ismert lejátszási listák közül"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Borító mentve"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "A borító módosítása nem sikerült"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Nem sikerült a lejátszási lista mentése"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "A borító módosítása nem sikerült"
 
 #: src/application.vala:550
 #, c-format
@@ -641,6 +642,11 @@ msgstr "Egy szám ismétlése"
 msgid "Normal Playback"
 msgstr "Normál lejátszás"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "Nem található lejátszási lista ebben: %s"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Lejátszás"
@@ -664,11 +670,6 @@ msgid ""
 msgstr ""
 "Fogjon meg és ejtsen ide zenefájlokat,\n"
 "vagy változtassa meg a zenék helyét: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "Nem található lejátszási lista ebben: %s"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -731,6 +732,10 @@ msgstr "Hangerő %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Megjelenítés"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "A borítónak legalább 200×200-asnak kell lennie"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

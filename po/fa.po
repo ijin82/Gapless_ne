@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2025-01-13 16:21+0330\n"
 "Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
 "Language-Team: Persian <kde-i18n-doc@kde.org>\n"
@@ -171,17 +171,18 @@ msgstr "فهرست پخش حذف شد"
 msgid "Removed from known playlists"
 msgstr "از فهرست‌های پخش شناخته‌شده حذف شد"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "جلد ذخیره شد"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "تغییر جلد ناموفق بود"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "ذخیرهٔ سیاههٔ پخش شکست خورد"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "تغییر جلد ناموفق بود"
 
 #: src/application.vala:550
 #, c-format
@@ -639,6 +640,11 @@ msgstr "تکرار یک قطعه"
 msgid "Normal Playback"
 msgstr "پخش عادی"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "هیچ سیاههٔ پخشی در %s پیدا نشد."
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "پخش کردن"
@@ -662,11 +668,6 @@ msgid ""
 msgstr ""
 "کشیدن و رها سازی پرونده‌های آهنگ‌ها در این‌جا،\n"
 "یا تغییر مکان آهنگ‌ها: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "هیچ سیاههٔ پخشی در %s پیدا نشد."
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -729,6 +730,10 @@ msgstr "حجم صدا %d٪"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "نمایش"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "جلد باید حداقل ۲۰۰×۲۰۰ باشد"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

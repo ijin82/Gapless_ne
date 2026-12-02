@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2025-02-18 15:06+0100\n"
 "Last-Translator: Alan Mortensen <alanmortensen.am@gmail.com>\n"
 "Language-Team: Danish <dansk@dansk-gruppen.dk>\n"
@@ -172,17 +172,18 @@ msgstr "Spilleliste slettet"
 msgid "Removed from known playlists"
 msgstr "Fjernet fra kendte spillelister"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Cover gemt"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Kunne ikke skifte cover"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Afspilningsliste kunne ikke gemmes"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Kunne ikke skifte cover"
 
 #: src/application.vala:550
 #, c-format
@@ -643,6 +644,11 @@ msgstr "Gentag enkelt spor"
 msgid "Normal Playback"
 msgstr "Normal afspilning"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "Fandt ingen afspilningsliste i %s"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Afspiller"
@@ -666,11 +672,6 @@ msgid ""
 msgstr ""
 "Træk og slip musikfiler her,\n"
 "eller ændr musikplacering: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "Fandt ingen afspilningsliste i %s"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -733,6 +734,10 @@ msgstr "Lydstyrke %d %%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Vis"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Cover skal være mindst 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2024-10-22 16:13+0300\n"
 "Last-Translator: Yuras Shumovich <shumovichy@gmail.com>\n"
 "Language-Team: Belarusian <i18n-bel-gnome@googlegroups.com>\n"
@@ -177,17 +177,18 @@ msgstr "Плэйліст выдалены"
 msgid "Removed from known playlists"
 msgstr "Выдалена з вядомых плэйлістоў"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Вокладка захавана"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Не ўдалося змяніць вокладку"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Не ўдалося захаваць спіс прайгравання"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Не ўдалося змяніць вокладку"
 
 #: src/application.vala:550
 #, c-format
@@ -645,6 +646,11 @@ msgstr "Паўтор адной кампазіцыі"
 msgid "Normal Playback"
 msgstr "Звычайнае прайграванне"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "У «%s» спісы прайгравання не знойдзены"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Прайграванне"
@@ -668,11 +674,6 @@ msgid ""
 msgstr ""
 "Перацягніце сюды аўдыяфайлы або \n"
 "змяніце месца размяшчэння музыкі: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "У «%s» спісы прайгравання не знойдзены"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -735,6 +736,10 @@ msgstr "Гучнасць %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Паказаць"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Вокладка павінна быць не менш за 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

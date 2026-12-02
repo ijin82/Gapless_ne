@@ -398,8 +398,8 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 **Changes:**
 - [x] `src/gst/tag-cover.{h,cpp,vapi}`: C++ bridge that removes existing ID3v2 APIC frames and writes the new Front Cover picture via TagLib's C++ API.
-- [x] `src/utils/image-utils.vala`: center-crop to the largest square, downscale only when larger than 320×320, encode PNG for alpha images and JPEG q90 for opaque ones.
-- [x] `src/application.vala`: `change_cover_async()` loads/encodes the image, writes the APIC frame, refreshes the mtime/tag cache/`cover_key`, and notifies the UI.
+- [x] `src/utils/image-utils.vala`: center-crop to the largest square, flatten transparency onto white, downscale only when larger than 320×320, encode JPEG q90, and reject source images smaller than 200×200.
+- [x] `src/application.vala`: `change_cover_async()` loads/encodes the image, writes the APIC frame, refreshes the mtime/tag cache/`cover_key`, and reports validation errors to the UI.
 - [x] `src/action-handles.vala`, `src/ui/music-widgets.vala`, `src/ui/dialogs.vala`: **Change Cover…** for MP3 with an image file filter.
 - [x] `meson.build`: added the C++ language and TagLib C++ dependency (with `taglib`/`taglib-0` fallbacks).
 - [x] Added unit tests `/iter21/cover_processing` and `/iter21/cover_writing`.
@@ -407,7 +407,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 **Verification:**
 - `./build.sh test`.
 - Change Cover on an MP3 → the row and play panel show the new cover immediately and after restart.
-- Wide/tall images are center-cropped; images ≤320 are not upscaled; PNG transparency is preserved.
+- Wide/tall images are center-cropped; images ≤320 are not upscaled; transparency is flattened onto white; images <200×200 are rejected with an error.
 - Non-MP3 files do not offer the menu item.
 
 ---

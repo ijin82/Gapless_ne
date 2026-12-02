@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2025-01-09 09:25+0200\n"
 "Last-Translator: Yosef Or Boczko <yoseforb@gmail.com>\n"
 "Language-Team: Hebrew <yoseforb@gmail.com>\n"
@@ -172,17 +172,18 @@ msgstr "רשימת ההשמעה נמחקה"
 msgid "Removed from known playlists"
 msgstr "הוסר מרשימות ההשמעה המוכרות"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "העטיפה נשמרה"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "שינוי העטיפה נכשל"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "שמירת רשימת הנגינה נכשלה"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "שינוי העטיפה נכשל"
 
 #: src/application.vala:550
 #, c-format
@@ -656,6 +657,11 @@ msgstr "חזרה על רצועה בודדת"
 msgid "Normal Playback"
 msgstr "ניגון רגיל"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "לא נמצאו רשימות נגינה ב־%s"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "נגינה"
@@ -679,11 +685,6 @@ msgid ""
 msgstr ""
 "יש לגרור ולשחרר לכאן קובצי מוזיקה,\n"
 "או לשנות את מיקום המוזיקה: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "לא נמצאו רשימות נגינה ב־%s"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -746,6 +747,10 @@ msgstr "עצמת שמע ‎%d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "הצגה"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "העטיפה חייבת להיות בגודל 200×200 לפחות"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

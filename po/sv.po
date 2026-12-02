@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2024-11-10 13:22+0100\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
@@ -175,17 +175,18 @@ msgstr "Spellista borttagen"
 msgid "Removed from known playlists"
 msgstr "Borttagen från kända spellistor"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Omslag sparat"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Det gick inte att byta omslag"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Sparning av spellista misslyckades"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Det gick inte att byta omslag"
 
 #: src/application.vala:550
 #, c-format
@@ -641,6 +642,11 @@ msgstr "Upprepa ett spår"
 msgid "Normal Playback"
 msgstr "Normal uppspelning"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "Ingen spellista hittades i %s"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Spelar"
@@ -664,11 +670,6 @@ msgid ""
 msgstr ""
 "Dra och släpp musikfiler här,\n"
 "eller ändra musikplats: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "Ingen spellista hittades i %s"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -731,6 +732,10 @@ msgstr "Volym %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Visa"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Omslaget måste vara minst 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

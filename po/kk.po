@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2025-07-16 12:00+0600\n"
 "Last-Translator: AnmiTaliDev <anmitalli198@gmail.com>\n"
 "Language-Team: Kazakh <kk@li.org>\n"
@@ -172,17 +172,18 @@ msgstr "Ойнату тізімі өшірілді"
 msgid "Removed from known playlists"
 msgstr "Белгілі ойнату тізімдерінен алынды"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Мұқаба сақталды"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Мұқабаны өзгерту сәтсіз аяқталды"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Плейлистті сақтау сәтсіз аяқталды"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Мұқабаны өзгерту сәтсіз аяқталды"
 
 #: src/application.vala:550
 #, c-format
@@ -638,6 +639,11 @@ msgstr "Бір тректі қайталау"
 msgid "Normal Playback"
 msgstr "Қалыпты ойнату"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "%s ішінде плейлист табылмады"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Ойнатылуда"
@@ -661,11 +667,6 @@ msgid ""
 msgstr ""
 "Музыка файлдарын осында сүйреп тастаңыз,\n"
 "немесе музыка орнын өзгертіңіз: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "%s ішінде плейлист табылмады"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -728,6 +729,10 @@ msgstr "Дыбыс деңгейі %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Көрсету"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Мұқаба кемінде 200×200 болуы керек"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

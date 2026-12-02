@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gapless_ne\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -155,16 +155,17 @@ msgstr ""
 msgid "Removed from known playlists"
 msgstr ""
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
-msgstr ""
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
 msgstr ""
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
+msgstr ""
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
 msgstr ""
 
 #: src/application.vala:550
@@ -621,6 +622,11 @@ msgstr ""
 msgid "Normal Playback"
 msgstr ""
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr ""
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr ""
@@ -641,11 +647,6 @@ msgstr ""
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
-msgstr ""
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
 msgstr ""
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
@@ -708,6 +709,10 @@ msgstr ""
 
 #: src/ui/window.vala:151
 msgid "Show"
+msgstr ""
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
 msgstr ""
 
 #: src/utils/music-library.vala:353

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2024-10-28 10:35+0100\n"
 "Last-Translator: Jürgen Benvenuti <gastornis@posteo.org>\n"
 "Language-Team: German <gnome-de@gnome.org>\n"
@@ -177,17 +177,18 @@ msgstr "Wiedergabeliste gelöscht"
 msgid "Removed from known playlists"
 msgstr "Aus bekannten Wiedergabelisten entfernt"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Cover gespeichert"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Cover konnte nicht geändert werden"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Speichern der Wiedergabeliste fehlgeschlagen"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Cover konnte nicht geändert werden"
 
 #: src/application.vala:550
 #, c-format
@@ -644,6 +645,11 @@ msgstr "Einzelnen Titel wiederholen"
 msgid "Normal Playback"
 msgstr "Normale Wiedergabe"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "Keine Wiedergabeliste gefunden in %s"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Aktuelle Wiedergabe"
@@ -667,11 +673,6 @@ msgid ""
 msgstr ""
 "Musikdateien hierher ziehen und ablegen,\n"
 "oder den Musikspeicherort ändern: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "Keine Wiedergabeliste gefunden in %s"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -734,6 +735,10 @@ msgstr "Lautstärke %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Anzeigen"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Cover muss mindestens 200×200 groß sein"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

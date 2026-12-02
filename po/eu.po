@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2023-08-18 18:04+0000\n"
 "Last-Translator: Asier Sarasua Garmendia <asiersarasua@ni.eus>\n"
 "Language-Team: Basque <librezale@librezale.eus>\n"
@@ -168,18 +168,19 @@ msgstr "Erreprodukzio-zerrenda ezabatuta"
 msgid "Removed from known playlists"
 msgstr "Zerrenda ezagunetatik kenduta"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Azala gordeta"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Ezin izan da azala aldatu"
 
 #: src/application.vala:367 src/application.vala:716
 #, fuzzy
 msgid "Save playlist failed"
 msgstr "Erreprodukzio-zerrendaren ikuspegi trinkoa"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Ezin izan da azala aldatu"
 
 #: src/application.vala:550
 #, c-format
@@ -642,6 +643,11 @@ msgstr "Errepikatu pista bakarra"
 msgid "Normal Playback"
 msgstr "Erreprodukzio arrunta"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr ""
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Erreproduzitzen"
@@ -665,11 +671,6 @@ msgid ""
 msgstr ""
 "Arrastatu eta jaregin musika-fitxategiak hemen,\n"
 "edo aldatu musikaren kokalekua: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr ""
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -732,6 +733,10 @@ msgstr "%d. bolumena"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr ""
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Azalak gutxienez 200×200 izan behar du"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

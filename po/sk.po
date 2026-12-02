@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2024-11-04 09:02+0100\n"
 "Last-Translator: Patrik Tapušík <2tapusik00patrik6@gmail.com>\n"
 "Language-Team: Slovak <Slovak>\n"
@@ -172,17 +172,18 @@ msgstr "Zoznam skladieb bol odstránený"
 msgid "Removed from known playlists"
 msgstr "Odobraté zo známych zoznamov skladieb"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Obal uložený"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Obal sa nepodarilo zmeniť"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Uloženie zoznamu zlyhalo"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Obal sa nepodarilo zmeniť"
 
 #: src/application.vala:550
 #, c-format
@@ -640,6 +641,11 @@ msgstr "Opakovať jednu skladbu"
 msgid "Normal Playback"
 msgstr "Bežné prehrávanie"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "Nebol nájdený žiadny zoznam v %s"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Práve hrá"
@@ -663,11 +669,6 @@ msgid ""
 msgstr ""
 "Sem pretiahnite a pustite hudobné súbory,\n"
 "alebo zmeňte umiestnenie hudby: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "Nebol nájdený žiadny zoznam v %s"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -730,6 +731,10 @@ msgstr "Hlasitosť %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Zobraziť"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Obal musí mať aspoň 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

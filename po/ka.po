@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2026-04-25 12:16+0200\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
@@ -172,17 +172,18 @@ msgstr "დასაკრავი სია წაიშალა"
 msgid "Removed from known playlists"
 msgstr "ამოშლილია ცნობილი სიებიდან"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "ყდა შენახულია"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "ყდის შეცვლა ვერ მოხერხდა"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "დასაკრავი სიის შენახვა ჩავარდა"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "ყდის შეცვლა ვერ მოხერხდა"
 
 #: src/application.vala:550
 #, c-format
@@ -638,6 +639,11 @@ msgstr "ერთი ტრეკის გამეორება"
 msgid "Normal Playback"
 msgstr "ჩვეულებრივი დაკვრა"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "%s-ში დასაკრავი სიები აღმოჩენილი არაა"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "მიმდინარეობს დაკვრა"
@@ -661,11 +667,6 @@ msgid ""
 msgstr ""
 "გადმოათრიეთ და დაყარეთ მუსიკის ფაილები აქ,\n"
 "ან შეცვალეთ მუსიკის მდებარეობა: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "%s-ში დასაკრავი სიები აღმოჩენილი არაა"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -728,6 +729,10 @@ msgstr "ხმის სიმძლავრე %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "ჩვენება"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "ყდა უნდა იყოს მინიმუმ 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

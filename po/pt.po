@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2026-03-23 14:57+0000\n"
 "Last-Translator: Hugo Carvalho <hugokarvalho@hotmail.com>\n"
 "Language-Team: Portuguese <pt@li.org>\n"
@@ -175,17 +175,18 @@ msgstr "Lista de reprodução eliminada"
 msgid "Removed from known playlists"
 msgstr "Removida das listas conhecidas"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Capa guardada"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Falha ao alterar a capa"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Falha ao guardar lista de reprodução"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Falha ao alterar a capa"
 
 #: src/application.vala:550
 #, c-format
@@ -643,6 +644,11 @@ msgstr "Repetir uma faixa"
 msgid "Normal Playback"
 msgstr "Reprodução normal"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "Nenhuma lista de reprodução encontrada em %s"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "A reproduzir"
@@ -666,11 +672,6 @@ msgid ""
 msgstr ""
 "Arraste e largue ficheiros de música aqui,\n"
 "ou altere a localização da música: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "Nenhuma lista de reprodução encontrada em %s"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -733,6 +734,10 @@ msgstr "Volume %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Mostrar"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "A capa deve ter pelo menos 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

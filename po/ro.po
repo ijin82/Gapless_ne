@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2026-04-03 13:20+0200\n"
 "Last-Translator: Antonio Marin <gnmer.6qxyg@slmail.me>\n"
 "Language-Team: Romanian <gnomero-list@lists.sourceforge.net>\n"
@@ -177,17 +177,18 @@ msgstr "Listă de redare ștearsă"
 msgid "Removed from known playlists"
 msgstr "Eliminată din listele cunoscute"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Coperta salvată"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Schimbarea copertei a eșuat"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Nu s-a putut salva lista de redare"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Schimbarea copertei a eșuat"
 
 #: src/application.vala:550
 #, c-format
@@ -647,6 +648,11 @@ msgstr "Repetare o singură piesă"
 msgid "Normal Playback"
 msgstr "Redare normală"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "Nicio listă de redare în %s"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Redare"
@@ -670,11 +676,6 @@ msgid ""
 msgstr ""
 "Trage și așează aici fișierele,\n"
 "sau schimbă locul muzicii: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "Nicio listă de redare în %s"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -737,6 +738,10 @@ msgstr "Volum %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Arată"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Coperta trebuie să aibă cel puțin 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

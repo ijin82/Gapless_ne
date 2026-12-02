@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2024-10-11 23:39+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -179,17 +179,18 @@ msgstr "Список відтворення видалено"
 msgid "Removed from known playlists"
 msgstr "Вилучено з відомих списків відтворення"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Обкладинку збережено"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Не вдалося змінити обкладинку"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Не вдалося зберегти список відтворення"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Не вдалося змінити обкладинку"
 
 #: src/application.vala:550
 #, c-format
@@ -649,6 +650,11 @@ msgstr "Повторювати одну композицію"
 msgid "Normal Playback"
 msgstr "Звичайне відтворення"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "У %s не виявлено списку відтворення"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Відтворення"
@@ -672,11 +678,6 @@ msgid ""
 msgstr ""
 "Перетягніть і скиньте музику сюди\n"
 "або змініть розташування музики: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "У %s не виявлено списку відтворення"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -739,6 +740,10 @@ msgstr "Гучність %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Показати"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Обкладинка має бути не менше 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

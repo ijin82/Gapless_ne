@@ -465,31 +465,31 @@ namespace G4 {
             return true;
         }
 
-        public async bool change_cover_async (Music music, File image) {
+        public async bool change_cover_async (Music music, File image) throws Error {
             var file = File.new_for_uri (music.uri);
             var path = file.get_path ();
             if (path == null || ((! )path).length == 0)
                 return false;
 
-            CoverPayload? payload = null;
-            try {
-                payload = yield run_async<CoverPayload?> (() => {
-                    try {
-                        return create_cover_payload (image);
-                    } catch (Error e) {
-                        return null;
-                    }
-                }, false, true);
-            } catch (Error e) {
+            string? error_message = null;
+            var payload = yield run_async<CoverPayload?> (() => {
+                try {
+                    return create_cover_payload (image);
+                } catch (Error e) {
+                    error_message = e.message;
+                    return null;
+                }
+            }, false, true);
+            if (payload == null) {
+                var message = error_message != null ? (!)error_message : _("Failed to change cover");
+                throw new IOError.FAILED (message);
             }
-            if (payload == null)
-                return false;
 
             var data = ((! )payload).data;
             var mime = ((! )payload).mime;
             var saved = yield run_async<bool> (() => TagCover.write_mp3_cover ((! )path, data, data.length, mime), false, true);
             if (!saved)
-                return false;
+                throw new IOError.FAILED (_("Failed to change cover"));
 
             try {
                 var info = file.query_info (FileAttribute.TIME_MODIFIED, FileQueryInfoFlags.NONE);

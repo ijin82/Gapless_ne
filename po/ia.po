@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2025-09-23 16:19-0300\n"
 "Last-Translator: Emilio Sepúlveda <emism.translations@gmail.com>\n"
 "Language-Team: Interlingua <softinterlingua@gmail.com>\n"
@@ -166,17 +166,18 @@ msgstr "Lista de reproduction delite"
 msgid "Removed from known playlists"
 msgstr "Removite del listas cognoscite"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Coperta salvate"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Non esse possibile cambiar le coperta"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr ""
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Non esse possibile cambiar le coperta"
 
 #: src/application.vala:550
 #, c-format
@@ -632,6 +633,11 @@ msgstr "Repeter un sol tracia"
 msgid "Normal Playback"
 msgstr "Reproduction normal"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr ""
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr ""
@@ -652,11 +658,6 @@ msgstr ""
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
-msgstr ""
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
 msgstr ""
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
@@ -720,6 +721,10 @@ msgstr "Volumine %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Monstrar"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Le coperta debe esser al minus 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

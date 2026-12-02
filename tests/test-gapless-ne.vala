@@ -1382,13 +1382,27 @@ namespace G4 {
 
         var alpha = new Gdk.Pixbuf (Gdk.Colorspace.RGB, true, 8, 100, 100);
         alpha.fill (0xffffffffu);
+        var flattened = center_crop_square (alpha);
+        assert_false (flattened.get_has_alpha ());
         string mime;
         try {
-            pixbuf_to_cover_bytes (alpha, out mime);
+            pixbuf_to_cover_bytes (flattened, out mime);
         } catch (Error e) {
-            error ("Failed to encode transparent cover: %s", e.message);
+            error ("Failed to encode flattened cover: %s", e.message);
         }
-        assert_cmpstr (mime, CompareOperator.EQ, "image/png");
+        assert_cmpstr (mime, CompareOperator.EQ, "image/jpeg");
+        assert_cmpint (COVER_MIN_SIZE, CompareOperator.EQ, 200);
+
+        var src_dir = Environment.get_variable ("GAPLESS_NE_SRC_DIR");
+        assert_nonnull (src_dir);
+        var cover_file = File.new_for_path (Path.build_filename ((! )src_dir, "tests", "data", "cover.png"));
+        var rejected = false;
+        try {
+            create_cover_payload (cover_file);
+        } catch (Error e) {
+            rejected = true;
+        }
+        assert_true (rejected);
     }
 
     private void test_iter21_cover_writing () {

@@ -254,8 +254,9 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Persistence:** Restart → the new embedded cover is still shown.
 - [ ] **Center crop:** Use a wide image → the visible cover is a centered square, not stretched.
 - [ ] **Downscale:** Use an image larger than 320×320 → the stored cover is 320×320.
-- [ ] **No upscale:** Use an image smaller than 320×320 → it stays at its original size.
-- [ ] **Transparency:** Use a PNG with transparency → the cover keeps transparency (stored as PNG).
+- [ ] **No upscale:** Use an image between 200×200 and 320×320 → it stays at its original size.
+- [ ] **Too small:** Use an image smaller than 200×200 → an error is shown and the MP3 cover is unchanged.
+- [ ] **Transparency:** Use a PNG with transparency → transparent areas become white in the stored JPEG.
 - [ ] **Cancel:** Cancel the file chooser → the current cover is unchanged.
 - [ ] **Invalid file:** Pick a non-image file → an error/dialog path does not corrupt the MP3.
 - [ ] **Other tags survive:** After changing the cover, title/artist/album/year remain intact.

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2024-07-21 09:56+0530\n"
 "Last-Translator: Scrambled777 <weblate.scrambled777@simplelogin.com>\n"
 "Language-Team: Hindi <indlinux-hindi@lists.sourceforge.net>\n"
@@ -172,18 +172,19 @@ msgstr "प्लेलिस्ट हटाई गई"
 msgid "Removed from known playlists"
 msgstr "ज्ञात प्लेलिस्ट से हटाया गया"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "कवर सहेजा गया"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "कवर बदलने में विफल"
 
 #: src/application.vala:367 src/application.vala:716
 #, fuzzy
 msgid "Save playlist failed"
 msgstr "सघन प्लेलिस्ट दृश्य"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "कवर बदलने में विफल"
 
 #: src/application.vala:550
 #, c-format
@@ -645,6 +646,11 @@ msgstr "एक ट्रैक दोहराएँ"
 msgid "Normal Playback"
 msgstr "सामान्य प्लेबैक"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr ""
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "बज रहा है"
@@ -668,11 +674,6 @@ msgid ""
 msgstr ""
 "संगीत फाइलों को यहां खींचें और छोड़ें,\n"
 "या संगीत स्थान बदलें: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr ""
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -735,6 +736,10 @@ msgstr "आवाज़ %d%% "
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr ""
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "कवर कम से कम 200×200 होना चाहिए"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

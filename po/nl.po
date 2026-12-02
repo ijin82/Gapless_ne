@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2024-10-30 18:08+0100\n"
 "Last-Translator: Nathan Follens <nfollens@gnome.org>\n"
 "Language-Team: GNOME-NL https://matrix.to/#/#nl:gnome.org\n"
@@ -176,17 +176,18 @@ msgstr "Afspeellijst verwijderd"
 msgid "Removed from known playlists"
 msgstr "Verwijderd uit bekende afspeellijsten"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Hoes opgeslagen"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Hoes wijzigen mislukt"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Opslaan van afspeellijst mislukt"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Hoes wijzigen mislukt"
 
 #: src/application.vala:550
 #, c-format
@@ -645,6 +646,11 @@ msgstr "Eén nummer herhalen"
 msgid "Normal Playback"
 msgstr "Normaal afspelen"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "Geen afspeellijst gevonden in %s"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "U luistert naar"
@@ -668,11 +674,6 @@ msgid ""
 msgstr ""
 "Sleep bestanden hierheen\n"
 "of wijzig de muzieklocatie: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "Geen afspeellijst gevonden in %s"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -735,6 +736,10 @@ msgstr "Volume %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Tonen"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Hoes moet minimaal 200×200 zijn"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

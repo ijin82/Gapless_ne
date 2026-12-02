@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2023-08-01 16:05+0900\n"
 "Last-Translator: Gnuey56 <gnuey56@proton.me>\n"
 "Language-Team: Japanese\n"
@@ -172,18 +172,19 @@ msgstr "プレイリストを削除しました"
 msgid "Removed from known playlists"
 msgstr "登録済みプレイリストから削除しました"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "カバーを保存しました"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "カバーを変更できませんでした"
 
 #: src/application.vala:367 src/application.vala:716
 #, fuzzy
 msgid "Save playlist failed"
 msgstr "プレイリストをコンパクトにする"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "カバーを変更できませんでした"
 
 #: src/application.vala:550
 #, c-format
@@ -644,6 +645,11 @@ msgstr "1曲リピート"
 msgid "Normal Playback"
 msgstr "通常再生"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr ""
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "再生"
@@ -667,11 +673,6 @@ msgid ""
 msgstr ""
 "音源ファイルをここにドラッグアンドドロップ、\n"
 "または音源の場所を変更: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr ""
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -735,6 +736,10 @@ msgstr "音量: "
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr ""
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "カバーは200×200以上である必要があります"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

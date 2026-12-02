@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2024-01-30 09:43+0100\n"
 "Last-Translator: Daniel Mustieles <daniel.mustieles@gmail.com>\n"
 "Language-Team: Spanish - Spain <gnome-es-list@gnome.org>\n"
@@ -169,18 +169,19 @@ msgstr "Lista de reproducción eliminada"
 msgid "Removed from known playlists"
 msgstr "Eliminada de las listas conocidas"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Portada guardada"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "No se pudo cambiar la portada"
 
 #: src/application.vala:367 src/application.vala:716
 #, fuzzy
 msgid "Save playlist failed"
 msgstr "Playlist compacta"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "No se pudo cambiar la portada"
 
 #: src/application.vala:550
 #, c-format
@@ -643,6 +644,11 @@ msgstr "Repetir una pista"
 msgid "Normal Playback"
 msgstr "Reproducción normal"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr ""
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Reproduciendo Ahora"
@@ -666,11 +672,6 @@ msgid ""
 msgstr ""
 "Arrastra y suelta las canciones aqui,\n"
 "o cambia la ubicacion de la musica"
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr ""
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -733,6 +734,10 @@ msgstr "Volumen %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr ""
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "La portada debe ser de al menos 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

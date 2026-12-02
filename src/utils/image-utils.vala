@@ -1,5 +1,8 @@
 namespace G4 {
 
+    public const int COVER_MIN_SIZE = 200;
+    public const int COVER_MAX_SIZE = 320;
+
     public class CoverPayload : Object {
         public uint8[] data;
         public string mime;
@@ -10,17 +13,19 @@ namespace G4 {
         }
     }
 
-    // Crops the largest centered square and shrinks it to at most max_size.
-    // Images smaller than max_size are not upscaled.
-    public Gdk.Pixbuf center_crop_square (Gdk.Pixbuf pixbuf, int max_size = 320) {
+    // Crops the largest centered square, flattens transparency onto white,
+    // and shrinks it to at most COVER_MAX_SIZE. Smaller images are not
+    // upscaled; callers must enforce COVER_MIN_SIZE beforehand.
+    public Gdk.Pixbuf center_crop_square (Gdk.Pixbuf pixbuf, int max_size = COVER_MAX_SIZE) {
         var width = pixbuf.get_width ();
         var height = pixbuf.get_height ();
         var side = int.min (width, height);
         var x = (width - side) / 2;
         var y = (height - side) / 2;
 
-        var square = new Gdk.Pixbuf (Gdk.Colorspace.RGB, pixbuf.get_has_alpha (), 8, side, side);
-        pixbuf.copy_area (x, y, side, side, square, 0, 0);
+        var square = new Gdk.Pixbuf (Gdk.Colorspace.RGB, false, 8, side, side);
+        square.fill (0xffffffffu);
+        pixbuf.composite (square, 0, 0, side, side, x, y, 1, 1, Gdk.InterpType.NEAREST, 255);
 
         if (side > max_size) {
             var scaled = square.scale_simple (max_size, max_size, Gdk.InterpType.BILINEAR);
@@ -30,18 +35,11 @@ namespace G4 {
         return square;
     }
 
-    // Keeps transparency as PNG; opaque images are encoded as JPEG q90.
     public uint8[] pixbuf_to_cover_bytes (Gdk.Pixbuf pixbuf, out string mime) throws Error {
         uint8[] buffer;
-        if (pixbuf.get_has_alpha ()) {
-            if (!pixbuf.save_to_bufferv (out buffer, "png", null, null))
-                throw new IOError.FAILED ("Failed to encode PNG cover");
-            mime = "image/png";
-        } else {
-            if (!pixbuf.save_to_bufferv (out buffer, "jpeg", { "quality" }, { "90" }))
-                throw new IOError.FAILED ("Failed to encode JPEG cover");
-            mime = "image/jpeg";
-        }
+        if (!pixbuf.save_to_bufferv (out buffer, "jpeg", { "quality" }, { "90" }))
+            throw new IOError.FAILED (_("Failed to change cover"));
+        mime = "image/jpeg";
         return buffer;
     }
 
@@ -51,6 +49,9 @@ namespace G4 {
             throw new IOError.INVALID_ARGUMENT ("Cover image must be a local file");
 
         var pixbuf = new Gdk.Pixbuf.from_file ((! )path);
+        if (int.min (pixbuf.get_width (), pixbuf.get_height ()) < COVER_MIN_SIZE)
+            throw new IOError.INVALID_ARGUMENT (_("Cover image must be at least 200×200"));
+
         var square = center_crop_square (pixbuf);
         string mime;
         var data = pixbuf_to_cover_bytes (square, out mime);

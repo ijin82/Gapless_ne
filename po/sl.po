@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2024-10-11 14:31+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <gnome-si@googlegroups.com>\n"
@@ -176,17 +176,18 @@ msgstr "Seznam predvajanja je izbrisan"
 msgid "Removed from known playlists"
 msgstr "Odstranjeno s poznanih seznamov"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Ovitka shranjen"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Ovitka ni bilo mogoče spremeniti"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Shranjevanje seznama predvajanja je spodletelo"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Ovitka ni bilo mogoče spremeniti"
 
 #: src/application.vala:550
 #, c-format
@@ -646,6 +647,11 @@ msgstr "Ponavljaj eno skladbo"
 msgid "Normal Playback"
 msgstr "Običajno predvajanje"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "V %s ni mogoče najti seznama predvajanja"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Trenutno se predvaja"
@@ -669,11 +675,6 @@ msgid ""
 msgstr ""
 "Povlecite in spustite glasbene datoteke semkaj\n"
 "ali spremenite mesto glasbe: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "V %s ni mogoče najti seznama predvajanja"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -736,6 +737,10 @@ msgstr "Glasnost %d %%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Pokaži"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Ovitek mora biti velik vsaj 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

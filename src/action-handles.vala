@@ -236,8 +236,13 @@ namespace G4 {
             var image = yield show_open_file_dialog (Window.get_default (), null, { create_image_file_filter () });
             if (image == null)
                 return;
-            var saved = yield _app.change_cover_async (music, (! )image);
-            Window.get_default ()?.show_toast (saved ? _("Cover saved") : _("Failed to change cover"));
+            try {
+                var saved = yield _app.change_cover_async (music, (! )image);
+                if (saved)
+                    Window.get_default ()?.show_toast (_("Cover saved"));
+            } catch (Error e) {
+                Window.get_default ()?.show_toast (e.message);
+            }
         }
 
         private void edit_tags (SimpleAction action, Variant? parameter) {

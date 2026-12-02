@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2024-12-25 18:49+0100\n"
 "Last-Translator: twlvnn kraftwerk <kraft_werk@tutanota.com>\n"
 "Language-Team: Bulgarian <dict-notifications@fsa-bg.org>\n"
@@ -176,17 +176,18 @@ msgstr "Плейлистът е изтрит"
 msgid "Removed from known playlists"
 msgstr "Премахнат от известните плейлисти"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Обложката е запазена"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Неуспешна смяна на обложката"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Списъкът не може да бъде запазен"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Неуспешна смяна на обложката"
 
 #: src/application.vala:550
 #, c-format
@@ -652,6 +653,11 @@ msgstr "Повтаряне на една песен"
 msgid "Normal Playback"
 msgstr "Нормално възпроизвеждане"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "Няма намерен списък за песни в %s"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "В момента слушате"
@@ -675,11 +681,6 @@ msgid ""
 msgstr ""
 "Изтеглете и пуснете музикални файлове тук,\n"
 "или променете местоположението на музиката: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "Няма намерен списък за песни в %s"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -742,6 +743,10 @@ msgstr "Сила на звука %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Показване"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Обложката трябва да е поне 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

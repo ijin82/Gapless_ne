@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2025-09-13 00:09+0300\n"
 "Last-Translator: Dimitris Spentzos <jimspentzos2000@gmail.com>\n"
 "Language-Team: \n"
@@ -178,17 +178,18 @@ msgstr "Η λίστα αναπαραγωγής διαγράφηκε"
 msgid "Removed from known playlists"
 msgstr "Αφαιρέθηκε από τις γνωστές λίστες"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Το εξώφυλλο αποθηκεύτηκε"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Αποτυχία αλλαγής εξωφύλλου"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Αποτυχία αποθήκευσης λίστας αναπαραγωγής"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Αποτυχία αλλαγής εξωφύλλου"
 
 #: src/application.vala:550
 #, c-format
@@ -647,6 +648,11 @@ msgstr "Επανάληψη ενός κομματιού"
 msgid "Normal Playback"
 msgstr "Κανονική αναπαραγωγή"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "Δεν βρέθηκε λίστα αναπαραγωγής στον φάκελο «%s»"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Αναπαραγωγή"
@@ -670,11 +676,6 @@ msgid ""
 msgstr ""
 "Σύρετε και αποθέστε αρχεία μουσικής εδώ\n"
 "ή αλλάξτε την τοποθεσία μουσικής: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "Δεν βρέθηκε λίστα αναπαραγωγής στον φάκελο «%s»"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -737,6 +738,10 @@ msgstr "Ένταση: %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Εμφάνιση"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Το εξώφυλλο πρέπει να είναι τουλάχιστον 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

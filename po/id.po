@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2023-08-17 17:18+0700\n"
 "Last-Translator: Andika Triwidada <andika@gmail.com>\n"
 "Language-Team: Indonesian <gnome-l10n-id@googlegroups.com>\n"
@@ -168,18 +168,19 @@ msgstr "Daftar putar dihapus"
 msgid "Removed from known playlists"
 msgstr "Dihapus dari daftar putar dikenal"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Sampul disimpan"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Gagal mengganti sampul"
 
 #: src/application.vala:367 src/application.vala:716
 #, fuzzy
 msgid "Save playlist failed"
 msgstr "Tampilan daftar putar ringkas"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Gagal mengganti sampul"
 
 #: src/application.vala:550
 #, c-format
@@ -639,6 +640,11 @@ msgstr "Ulangi Satu Trek"
 msgid "Normal Playback"
 msgstr "Pemutaran Normal"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr ""
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Memutar"
@@ -662,11 +668,6 @@ msgid ""
 msgstr ""
 "Seret dan jatuhkan berkas musik di sini,\n"
 "atau ubah lokasi musik: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr ""
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -729,6 +730,10 @@ msgstr "Volume %d"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr ""
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Sampul harus minimal 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

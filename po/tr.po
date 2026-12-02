@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2024-10-23 22:55+0300\n"
 "Last-Translator: Sabri Ünal <yakushabb@gmail.com>\n"
 "Language-Team: Turkish <takim@gnome.org.tr>\n"
@@ -176,17 +176,18 @@ msgstr "Oynatma listesi silindi"
 msgid "Removed from known playlists"
 msgstr "Bilinen oynatma listelerinden kaldırıldı"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Kapak kaydedildi"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Kapak değiştirilemedi"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Oynatma listesi kaydedilemedi"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Kapak değiştirilemedi"
 
 #: src/application.vala:550
 #, c-format
@@ -640,6 +641,11 @@ msgstr "Tek Parçayı Yinele"
 msgid "Normal Playback"
 msgstr "Normal Oynatma"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "%s içinde oynatma listesi bulunamadı"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Çalıyor"
@@ -663,11 +669,6 @@ msgid ""
 msgstr ""
 "Şarkı dosyalarını sürükleyip buraya bırakın\n"
 "veya müzik konumunu değiştirin: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "%s içinde oynatma listesi bulunamadı"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -730,6 +731,10 @@ msgstr "Ses %%%d"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Göster"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Kapak en az 200×200 olmalıdır"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

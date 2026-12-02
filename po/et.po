@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2022-08-01 18:49+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -170,17 +170,18 @@ msgstr "Esitusloend kustutatud"
 msgid "Removed from known playlists"
 msgstr "Eemaldatud teadaolevatest esitusloenditest"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Kaanepilt salvestatud"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Kaanepildi muutmine ebaõnnestus"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr ""
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Kaanepildi muutmine ebaõnnestus"
 
 #: src/application.vala:550
 #, c-format
@@ -652,6 +653,11 @@ msgstr "Korda ühte lugu"
 msgid "Normal Playback"
 msgstr "Tavaline esitus"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr ""
+
 #: src/ui/play-panel.vala:56
 #, fuzzy
 msgid "Playing"
@@ -679,11 +685,6 @@ msgid ""
 msgstr ""
 "Lohista muusikafail siia,\n"
 "või muuda muusika asukoht: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr ""
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -747,6 +748,10 @@ msgstr ""
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr ""
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "Kaanepilt peab olema vähemalt 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"

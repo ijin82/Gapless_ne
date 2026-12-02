@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:21+0200\n"
+"POT-Creation-Date: 2026-12-02 17:23+0200\n"
 "PO-Revision-Date: 2026-06-19 12:52+0200\n"
 "Last-Translator: Davide Ferracin <davide.ferracin@icloud.com>\n"
 "Language-Team: Italian <gnome-it-list@gnome.org>\n"
@@ -169,17 +169,18 @@ msgstr "Playlist eliminata"
 msgid "Removed from known playlists"
 msgstr "Rimossa dalle playlist conosciute"
 
-#: src/action-handles.vala:240
+#: src/action-handles.vala:242
 msgid "Cover saved"
 msgstr "Copertina salvata"
-
-#: src/action-handles.vala:240
-msgid "Failed to change cover"
-msgstr "Impossibile cambiare la copertina"
 
 #: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Salvataggio della scaletta non riuscito"
+
+#: src/application.vala:484 src/application.vala:492
+#: src/utils/image-utils.vala:41
+msgid "Failed to change cover"
+msgstr "Impossibile cambiare la copertina"
 
 #: src/application.vala:550
 #, c-format
@@ -636,6 +637,11 @@ msgstr "Ripeti singola traccia"
 msgid "Normal Playback"
 msgstr "Riproduzione normale"
 
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#, c-format
+msgid "No playlist found in %s"
+msgstr "Nessuna scaletta trovata in %s"
+
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Riproduzione"
@@ -659,11 +665,6 @@ msgid ""
 msgstr ""
 "Trascinare e rilasciare qui i file delle canzoni qui,\n"
 "oppure cambiare la posizione della libreria: "
-
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
-#, c-format
-msgid "No playlist found in %s"
-msgstr "Nessuna scaletta trovata in %s"
 
 #: src/ui/preferences.vala:50 src/ui/preferences.vala:92
 msgid "Never"
@@ -726,6 +727,10 @@ msgstr "Volume al %d%%"
 #: src/ui/window.vala:151
 msgid "Show"
 msgstr "Mostra"
+
+#: src/utils/image-utils.vala:53
+msgid "Cover image must be at least 200×200"
+msgstr "La copertina deve essere almeno 200×200"
 
 #: src/utils/music-library.vala:353
 msgid "Untitled"
