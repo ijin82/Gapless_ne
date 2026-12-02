@@ -7,16 +7,34 @@ namespace G4 {
         public const string BING = "bing";
     }
 
-    public string build_cover_search_url (Music music, string engine) {
+    public enum CoverSearchMode {
+        ARTIST_ALBUM,
+        ARTIST_TITLE,
+    }
+
+    public string build_cover_search_url (Music music, string engine, CoverSearchMode mode = CoverSearchMode.ARTIST_ALBUM) {
+        var has_artist = music.artist.length > 0 && strcmp (music.artist, UNKNOWN_ARTIST) != 0;
+        var has_album = music.album.length > 0 && strcmp (music.album, UNKNOWN_ALBUM) != 0;
+        var has_title = music.title.length > 0;
+
         var query = new StringBuilder ();
-        if (music.artist.length > 0 && strcmp (music.artist, UNKNOWN_ARTIST) != 0) {
+        if (has_artist)
             query.append (music.artist);
-        }
-        if (music.album.length > 0 && strcmp (music.album, UNKNOWN_ALBUM) != 0) {
+        if (mode == CoverSearchMode.ARTIST_TITLE) {
+            if (has_title) {
+                if (query.len > 0)
+                    query.append_c (' ');
+                query.append (music.title);
+            } else if (has_album) {
+                if (query.len > 0)
+                    query.append_c (' ');
+                query.append (music.album);
+            }
+        } else if (has_album) {
             if (query.len > 0)
                 query.append_c (' ');
             query.append (music.album);
-        } else if (music.title.length > 0 && query.len == 0) {
+        } else if (has_title && query.len == 0) {
             query.append (music.title);
         }
         if (query.len > 0)

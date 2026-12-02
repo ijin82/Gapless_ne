@@ -267,10 +267,18 @@ namespace G4 {
             section2.append_item (create_menu_item_for_uri (uri, _("Change Cover…"), ACTION_APP + ACTION_CHANGE_COVER));
         }
         var cover_menu = new Menu ();
-        cover_menu.append_item (create_menu_item_for_uri (uri, "Google Images", ACTION_APP + ACTION_SEARCH_COVER_GOOGLE));
-        cover_menu.append_item (create_menu_item_for_uri (uri, "Yandex Images", ACTION_APP + ACTION_SEARCH_COVER_YANDEX));
-        cover_menu.append_item (create_menu_item_for_uri (uri, "DuckDuckGo Images", ACTION_APP + ACTION_SEARCH_COVER_DUCKDUCKGO));
-        cover_menu.append_item (create_menu_item_for_uri (uri, "Bing Images", ACTION_APP + ACTION_SEARCH_COVER_BING));
+        var album_query_menu = new Menu ();
+        album_query_menu.append_item (create_menu_item_for_uri (uri, "Google Images", ACTION_APP + ACTION_SEARCH_COVER_GOOGLE));
+        album_query_menu.append_item (create_menu_item_for_uri (uri, "Yandex Images", ACTION_APP + ACTION_SEARCH_COVER_YANDEX));
+        album_query_menu.append_item (create_menu_item_for_uri (uri, "DuckDuckGo Images", ACTION_APP + ACTION_SEARCH_COVER_DUCKDUCKGO));
+        album_query_menu.append_item (create_menu_item_for_uri (uri, "Bing Images", ACTION_APP + ACTION_SEARCH_COVER_BING));
+        cover_menu.append_submenu (_("Artist + Album"), album_query_menu);
+        var title_query_menu = new Menu ();
+        title_query_menu.append_item (create_menu_item_for_uri (uri, "Google Images", ACTION_APP + ACTION_SEARCH_COVER_TITLE_GOOGLE));
+        title_query_menu.append_item (create_menu_item_for_uri (uri, "Yandex Images", ACTION_APP + ACTION_SEARCH_COVER_TITLE_YANDEX));
+        title_query_menu.append_item (create_menu_item_for_uri (uri, "DuckDuckGo Images", ACTION_APP + ACTION_SEARCH_COVER_TITLE_DUCKDUCKGO));
+        title_query_menu.append_item (create_menu_item_for_uri (uri, "Bing Images", ACTION_APP + ACTION_SEARCH_COVER_TITLE_BING));
+        cover_menu.append_submenu (_("Artist + Title"), title_query_menu);
         section2.append_submenu (_("Search Cover"), cover_menu);
         section2.append_item (create_menu_item_for_uri (uri, _("Show _Tags…"), ACTION_APP + ACTION_SHOW_TAGS));
         section2.append_item (create_menu_item_for_uri (uri, _("Show Music _File"), ACTION_APP + ACTION_SHOW_FILE));

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:49+0200\n"
+"POT-Creation-Date: 2026-12-03 01:22+0200\n"
 "PO-Revision-Date: 2024-10-11 23:39+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -150,19 +150,19 @@ msgstr "Перегляд «Відтворення»"
 msgid "Playlist view"
 msgstr "Перегляд «Список відтворення»"
 
-#: src/action-handles.vala:128 src/ui/dialogs.vala:316
+#: src/action-handles.vala:136 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr "файли зображень"
 
-#: src/action-handles.vala:135
+#: src/action-handles.vala:143
 msgid "Export cover successfully"
 msgstr "Обкладинку успішно експортовано"
 
-#: src/action-handles.vala:135
+#: src/action-handles.vala:143
 msgid "Export cover failed"
 msgstr "Не вдалося експортувати обкладинку"
 
-#: src/action-handles.vala:150
+#: src/action-handles.vala:158
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -171,28 +171,28 @@ msgstr ""
 "Перемістити файл списку відтворення «%s» до смітника?\n"
 "Аудіофайли в цьому списку не будуть видалені."
 
-#: src/action-handles.vala:155
+#: src/action-handles.vala:163
 msgid "Playlist deleted"
 msgstr "Список відтворення видалено"
 
-#: src/action-handles.vala:162
+#: src/action-handles.vala:170
 msgid "Removed from known playlists"
 msgstr "Вилучено з відомих списків відтворення"
 
-#: src/action-handles.vala:241
+#: src/action-handles.vala:249
 msgid "Cover saved"
 msgstr "Обкладинку збережено"
 
-#: src/action-handles.vala:339
+#: src/action-handles.vala:350
 msgid "Move to Trash?"
 msgstr "Перемістити до кошика?"
 
-#: src/action-handles.vala:340
+#: src/action-handles.vala:351
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Перемістити «%s» до кошика?"
 
-#: src/action-handles.vala:341
+#: src/action-handles.vala:352
 msgid "Move to Trash"
 msgstr "До кошика"
 
@@ -628,15 +628,23 @@ msgstr "Редагувати теги"
 msgid "Change Cover…"
 msgstr "Змінити обкладинку…"
 
-#: src/ui/music-widgets.vala:274
+#: src/ui/music-widgets.vala:275
+msgid "Artist + Album"
+msgstr "Виконавець + Альбом"
+
+#: src/ui/music-widgets.vala:281
+msgid "Artist + Title"
+msgstr "Виконавець + Назва"
+
+#: src/ui/music-widgets.vala:282
 msgid "Search Cover"
 msgstr "Пошук обкладинки"
 
-#: src/ui/music-widgets.vala:275
+#: src/ui/music-widgets.vala:283
 msgid "Show _Tags…"
 msgstr "Показати _мітки…"
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:284
 msgid "Show Music _File"
 msgstr "Показати файл _музики"
 

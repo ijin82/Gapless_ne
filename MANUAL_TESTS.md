@@ -307,3 +307,14 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Confirm trashes:** Press Move to Trash → file goes to Trash and disappears from lists/playlists.
 - [ ] **Playlist removal is immediate:** Remove from Playlist does not show the confirmation dialog.
 - [ ] **Default is Cancel:** Press Enter without choosing → the file is not deleted.
+
+---
+
+## Iteration 26 — Cover Search by Artist + Album or Artist + Title
+
+- [ ] **Nested menu:** Right-click a track → Search Cover → submenus `Artist + Album` and `Artist + Title`, each with Google, Yandex, DuckDuckGo and Bing.
+- [ ] **Artist + Album:** Choose Google/Yandex/DuckDuckGo/Bing → the browser opens an image search for `<artist> <album> cover`.
+- [ ] **Artist + Title:** Choose any engine → the browser opens an image search for `<artist> <title> cover`.
+- [ ] **Missing title fallback:** For a track without a title, `Artist + Title` falls back to `<artist> <album> cover`.
+- [ ] **Missing artist fallback:** For a track without an artist, both modes search by the remaining tag(s) plus `cover`.
+- [ ] **Other menu items intact:** Edit Tags, Change Cover…, Show Tags…, Show Music File and the playback-panel search still work.

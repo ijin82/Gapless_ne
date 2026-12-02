@@ -46,6 +46,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 23** — Playlist Dedup and Reliable Auto-Save (+ unit test)
 - [x] **Iteration 24** — Duplicate-Friendly Playlists, Add Files Everywhere, Thumbnail Broadcast (+ tests)
 - [x] **Iteration 25** — Confirmation Before Moving Files to Trash
+- [x] **Iteration 26** — Cover Search by Artist + Album or Artist + Title (+ unit test)
 
 ---
 
@@ -493,6 +494,23 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - `./build.sh test`.
 - Cancel keeps the file; confirming moves it to Trash and removes its playlist entries.
 - Remove from Playlist does not show a confirmation dialog.
+
+---
+
+## Iteration 26 — Cover Search by Artist + Album or Artist + Title (Completed)
+**Goal:** Let the user choose which metadata is used for a cover search, then pick the image search engine.
+
+**Changes:**
+- [x] `src/utils/web-search.vala`: added `CoverSearchMode` and an optional mode argument to `build_cover_search_url()`; `ARTIST_TITLE` builds `<artist> <title> cover`, falling back to the album when the title is empty.
+- [x] `src/action-handles.vala`: added `search-cover-title-*` actions alongside the existing `search-cover-*` actions; `search_cover()` selects both the engine and the query mode from the action name.
+- [x] `src/ui/music-widgets.vala`: **Search Cover** now contains **Artist + Album** and **Artist + Title** submenus, each with Google, Yandex, DuckDuckGo and Bing.
+- [x] Added `/iter26/cover_search_modes` covering both query modes, all engines, and missing title/artist fallbacks.
+- [x] Updated `README.md` and `MANUAL_TESTS.md`.
+
+**Verification:**
+- `./build.sh test`.
+- Right-click a track → **Search Cover** → **Artist + Album** / **Artist + Title** → choose an engine; the browser opens the matching query.
+- Tracks without a title or artist fall back to the remaining tags.
 
 ---
 

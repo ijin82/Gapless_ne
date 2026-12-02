@@ -1530,6 +1530,36 @@ namespace G4 {
         assert_true (playlist.items[0] == music && playlist.items[1] == music && playlist.items[2] == music);
     }
 
+    // --- Iteration 26: artist + album and artist + title cover searches ---
+
+    private void test_iter26_cover_search_modes () {
+        var music = new Music.titled ("Song", "file:///song.mp3");
+        music.artist = "Artist";
+        music.album = "Album";
+
+        var album_url = build_cover_search_url (music, CoverSearchEngine.GOOGLE, CoverSearchMode.ARTIST_ALBUM);
+        assert_true ("Artist%20Album%20cover" in album_url);
+
+        var title_url = build_cover_search_url (music, CoverSearchEngine.GOOGLE, CoverSearchMode.ARTIST_TITLE);
+        assert_true ("Artist%20Song%20cover" in title_url);
+        assert_false ("Album" in title_url);
+        assert_true (build_cover_search_url (music, CoverSearchEngine.YANDEX, CoverSearchMode.ARTIST_TITLE)
+            .has_prefix ("https://yandex.ru/images/search?text="));
+        assert_true (build_cover_search_url (music, CoverSearchEngine.DUCKDUCKGO, CoverSearchMode.ARTIST_TITLE)
+            .has_prefix ("https://duckduckgo.com/?q="));
+        assert_true (build_cover_search_url (music, CoverSearchEngine.BING, CoverSearchMode.ARTIST_TITLE)
+            .has_prefix ("https://www.bing.com/images/search?q="));
+
+        var no_title = new Music.titled ("", "file:///no-title.mp3");
+        no_title.artist = "Artist";
+        no_title.album = "Album";
+        assert_true ("Artist%20Album%20cover" in build_cover_search_url (no_title, CoverSearchEngine.GOOGLE, CoverSearchMode.ARTIST_TITLE));
+
+        var no_artist = new Music.titled ("Song", "file:///no-artist.mp3");
+        no_artist.album = "Album";
+        assert_true ("Song%20cover" in build_cover_search_url (no_artist, CoverSearchEngine.GOOGLE, CoverSearchMode.ARTIST_TITLE));
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1575,6 +1605,7 @@ namespace G4 {
         Test.add_func ("/iter21/cover_fixtures", test_iter21_cover_fixtures);
         Test.add_func ("/iter22/deduplicate_playlist", test_iter22_deduplicate_playlist);
         Test.add_func ("/iter23/allow_duplicate_playlist_items", test_iter23_allow_duplicate_playlist_items);
+        Test.add_func ("/iter26/cover_search_modes", test_iter26_cover_search_modes);
         Test.add_func ("/playback/boundaries", test_playback_boundaries);
         Test.add_func ("/playback/shuffle_history", test_playback_shuffle_history);
         Test.add_func ("/playback/shuffle_peek_and_manual_selection", test_playback_shuffle_peek_and_manual_selection);

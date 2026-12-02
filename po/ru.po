@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:49+0200\n"
+"POT-Creation-Date: 2026-12-03 01:22+0200\n"
 "PO-Revision-Date: 2024-10-11 13:49+0300\n"
 "Last-Translator: Artur So <arturios2005@mail.ru>\n"
 "Language-Team: \n"
@@ -149,19 +149,19 @@ msgstr "Играет сейчас"
 msgid "Playlist view"
 msgstr "Список воспроизведения"
 
-#: src/action-handles.vala:128 src/ui/dialogs.vala:316
+#: src/action-handles.vala:136 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr "Файлы изображения"
 
-#: src/action-handles.vala:135
+#: src/action-handles.vala:143
 msgid "Export cover successfully"
 msgstr "Обложка успешно экспортирована"
 
-#: src/action-handles.vala:135
+#: src/action-handles.vala:143
 msgid "Export cover failed"
 msgstr "Экспортировать обложку не удалось"
 
-#: src/action-handles.vala:150
+#: src/action-handles.vala:158
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -170,28 +170,28 @@ msgstr ""
 "Переместить файл плейлиста «%s» в корзину?\n"
 "Аудиофайлы внутри этого плейлиста не будут удалены."
 
-#: src/action-handles.vala:155
+#: src/action-handles.vala:163
 msgid "Playlist deleted"
 msgstr "Плейлист удалён"
 
-#: src/action-handles.vala:162
+#: src/action-handles.vala:170
 msgid "Removed from known playlists"
 msgstr "Удалено из известных плейлистов"
 
-#: src/action-handles.vala:241
+#: src/action-handles.vala:249
 msgid "Cover saved"
 msgstr "Обложка сохранена"
 
-#: src/action-handles.vala:339
+#: src/action-handles.vala:350
 msgid "Move to Trash?"
 msgstr "Переместить в корзину?"
 
-#: src/action-handles.vala:340
+#: src/action-handles.vala:351
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Переместить «%s» в корзину?"
 
-#: src/action-handles.vala:341
+#: src/action-handles.vala:352
 msgid "Move to Trash"
 msgstr "В корзину"
 
@@ -625,15 +625,23 @@ msgstr "Редактировать теги"
 msgid "Change Cover…"
 msgstr "Сменить обложку…"
 
-#: src/ui/music-widgets.vala:274
+#: src/ui/music-widgets.vala:275
+msgid "Artist + Album"
+msgstr "Исполнитель + Альбом"
+
+#: src/ui/music-widgets.vala:281
+msgid "Artist + Title"
+msgstr "Исполнитель + Название"
+
+#: src/ui/music-widgets.vala:282
 msgid "Search Cover"
 msgstr "Поиск обложки"
 
-#: src/ui/music-widgets.vala:275
+#: src/ui/music-widgets.vala:283
 msgid "Show _Tags…"
 msgstr "Показать _метки…"
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:284
 msgid "Show Music _File"
 msgstr "_Показать музыкальный файл"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:49+0200\n"
+"POT-Creation-Date: 2026-12-03 01:22+0200\n"
 "PO-Revision-Date: 2026-04-25 12:16+0200\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
@@ -143,19 +143,19 @@ msgstr "დაკვრის ხედი"
 msgid "Playlist view"
 msgstr "დასაკრავი სიის ხედი"
 
-#: src/action-handles.vala:128 src/ui/dialogs.vala:316
+#: src/action-handles.vala:136 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr "გამოსახულების ფაილები"
 
-#: src/action-handles.vala:135
+#: src/action-handles.vala:143
 msgid "Export cover successfully"
 msgstr "ყდის გატანა წარმატებულია"
 
-#: src/action-handles.vala:135
+#: src/action-handles.vala:143
 msgid "Export cover failed"
 msgstr "ყდის გატანა ჩავარდა"
 
-#: src/action-handles.vala:150
+#: src/action-handles.vala:158
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -164,28 +164,28 @@ msgstr ""
 "გადავიტანო დასაკრავი სიის ფაილი „%s“ ნაგავში?\n"
 "ამ სიაში მყოფი აუდიოფაილები არ წაიშლება."
 
-#: src/action-handles.vala:155
+#: src/action-handles.vala:163
 msgid "Playlist deleted"
 msgstr "დასაკრავი სია წაიშალა"
 
-#: src/action-handles.vala:162
+#: src/action-handles.vala:170
 msgid "Removed from known playlists"
 msgstr "ამოშლილია ცნობილი სიებიდან"
 
-#: src/action-handles.vala:241
+#: src/action-handles.vala:249
 msgid "Cover saved"
 msgstr "ყდა შენახულია"
 
-#: src/action-handles.vala:339
+#: src/action-handles.vala:350
 msgid "Move to Trash?"
 msgstr "ნაგავში გადატანა?"
 
-#: src/action-handles.vala:340
+#: src/action-handles.vala:351
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "გადაიტანოს „%s“ ნაგავში?"
 
-#: src/action-handles.vala:341
+#: src/action-handles.vala:352
 msgid "Move to Trash"
 msgstr "ნაგავში"
 
@@ -617,15 +617,23 @@ msgstr "ტეგების რედაქტირება"
 msgid "Change Cover…"
 msgstr "ყდის შეცვლა…"
 
-#: src/ui/music-widgets.vala:274
+#: src/ui/music-widgets.vala:275
+msgid "Artist + Album"
+msgstr "შემსრულებელი + ალბომი"
+
+#: src/ui/music-widgets.vala:281
+msgid "Artist + Title"
+msgstr "შემსრულებელი + სათაური"
+
+#: src/ui/music-widgets.vala:282
 msgid "Search Cover"
 msgstr "ყდის ძიება"
 
-#: src/ui/music-widgets.vala:275
+#: src/ui/music-widgets.vala:283
 msgid "Show _Tags…"
 msgstr "ჭ_დეების ჩვენება…"
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:284
 msgid "Show Music _File"
 msgstr "მ_უსიკის ფაილის ჩვენება"
 

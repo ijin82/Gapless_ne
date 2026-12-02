@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:49+0200\n"
+"POT-Creation-Date: 2026-12-03 01:22+0200\n"
 "PO-Revision-Date: 2024-10-11 09:36+0800\n"
 "Last-Translator: Nanling <neithern@outlook.com>\n"
 "Language-Team: Chinese - China <i18n-zh@googlegroups.com>\n"
@@ -138,19 +138,19 @@ msgstr "正在播放檢視"
 msgid "Playlist view"
 msgstr "播放清單檢視"
 
-#: src/action-handles.vala:128 src/ui/dialogs.vala:316
+#: src/action-handles.vala:136 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr "圖像檔案"
 
-#: src/action-handles.vala:135
+#: src/action-handles.vala:143
 msgid "Export cover successfully"
 msgstr "輸出封面成功"
 
-#: src/action-handles.vala:135
+#: src/action-handles.vala:143
 msgid "Export cover failed"
 msgstr "輸出封面失败"
 
-#: src/action-handles.vala:150
+#: src/action-handles.vala:158
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -159,28 +159,28 @@ msgstr ""
 "要將播放清單檔案「%s」移至垃圾桶嗎？\n"
 "此播放清單內的音訊檔案不會被刪除。"
 
-#: src/action-handles.vala:155
+#: src/action-handles.vala:163
 msgid "Playlist deleted"
 msgstr "已刪除播放清單"
 
-#: src/action-handles.vala:162
+#: src/action-handles.vala:170
 msgid "Removed from known playlists"
 msgstr "已從已知播放清單移除"
 
-#: src/action-handles.vala:241
+#: src/action-handles.vala:249
 msgid "Cover saved"
 msgstr "封面已儲存"
 
-#: src/action-handles.vala:339
+#: src/action-handles.vala:350
 msgid "Move to Trash?"
 msgstr "移到回收站？"
 
-#: src/action-handles.vala:340
+#: src/action-handles.vala:351
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "將「%s」移到回收站？"
 
-#: src/action-handles.vala:341
+#: src/action-handles.vala:352
 msgid "Move to Trash"
 msgstr "移到回收站"
 
@@ -612,15 +612,23 @@ msgstr "編輯標籤"
 msgid "Change Cover…"
 msgstr "更換封面…"
 
-#: src/ui/music-widgets.vala:274
+#: src/ui/music-widgets.vala:275
+msgid "Artist + Album"
+msgstr "藝術家 + 專輯"
+
+#: src/ui/music-widgets.vala:281
+msgid "Artist + Title"
+msgstr "藝術家 + 歌名"
+
+#: src/ui/music-widgets.vala:282
 msgid "Search Cover"
 msgstr "搜尋封面"
 
-#: src/ui/music-widgets.vala:275
+#: src/ui/music-widgets.vala:283
 msgid "Show _Tags…"
 msgstr "顯示標籤(_T)..."
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:284
 msgid "Show Music _File"
 msgstr "顯示音樂檔案(_F)"
 

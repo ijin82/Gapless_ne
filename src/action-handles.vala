@@ -26,6 +26,10 @@ namespace G4 {
     public const string ACTION_SEARCH_COVER_YANDEX = "search-cover-yandex";
     public const string ACTION_SEARCH_COVER_DUCKDUCKGO = "search-cover-duckduckgo";
     public const string ACTION_SEARCH_COVER_BING = "search-cover-bing";
+    public const string ACTION_SEARCH_COVER_TITLE_GOOGLE = "search-cover-title-google";
+    public const string ACTION_SEARCH_COVER_TITLE_YANDEX = "search-cover-title-yandex";
+    public const string ACTION_SEARCH_COVER_TITLE_DUCKDUCKGO = "search-cover-title-duckduckgo";
+    public const string ACTION_SEARCH_COVER_TITLE_BING = "search-cover-title-bing";
     public const string ACTION_TOGGLE_SORT = "toggle-sort";
     public const string ACTION_TRASH_FILE = "trash-file";
     public const string ACTION_QUIT = "quit";
@@ -68,6 +72,10 @@ namespace G4 {
                 { ACTION_SEARCH_COVER_YANDEX, search_cover, "s" },
                 { ACTION_SEARCH_COVER_DUCKDUCKGO, search_cover, "s" },
                 { ACTION_SEARCH_COVER_BING, search_cover, "s" },
+                { ACTION_SEARCH_COVER_TITLE_GOOGLE, search_cover, "s" },
+                { ACTION_SEARCH_COVER_TITLE_YANDEX, search_cover, "s" },
+                { ACTION_SEARCH_COVER_TITLE_DUCKDUCKGO, search_cover, "s" },
+                { ACTION_SEARCH_COVER_TITLE_BING, search_cover, "s" },
                 { ACTION_SCHEME, scheme, "s", "'0'" },
                 { ACTION_SHOW_FILE, show_file, "s" },
                 { ACTION_SHOW_TAGS, show_tags, "s" },
@@ -271,14 +279,17 @@ namespace G4 {
                 return;
 
             var engine = CoverSearchEngine.GOOGLE;
-            if (strcmp (action.name, ACTION_SEARCH_COVER_YANDEX) == 0)
+            if (action.name.has_suffix ("yandex"))
                 engine = CoverSearchEngine.YANDEX;
-            else if (strcmp (action.name, ACTION_SEARCH_COVER_DUCKDUCKGO) == 0)
+            else if (action.name.has_suffix ("duckduckgo"))
                 engine = CoverSearchEngine.DUCKDUCKGO;
-            else if (strcmp (action.name, ACTION_SEARCH_COVER_BING) == 0)
+            else if (action.name.has_suffix ("bing"))
                 engine = CoverSearchEngine.BING;
 
-            var url = build_cover_search_url ((! )music, engine);
+            var mode = action.name.has_prefix ("search-cover-title-")
+                ? CoverSearchMode.ARTIST_TITLE
+                : CoverSearchMode.ARTIST_ALBUM;
+            var url = build_cover_search_url ((! )music, engine, mode);
             try {
                 AppInfo.launch_default_for_uri (url, null);
             } catch (Error e) {

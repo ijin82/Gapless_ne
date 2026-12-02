@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:49+0200\n"
+"POT-Creation-Date: 2026-12-03 01:22+0200\n"
 "PO-Revision-Date: 2024-12-27 18:48+0100\n"
 "Last-Translator: Irénée THIRION <irenee.thirion@e.email>\n"
 "Language-Team: French\n"
@@ -154,19 +154,19 @@ msgstr "Vue de la lecture"
 msgid "Playlist view"
 msgstr "Vue de la liste de lecture"
 
-#: src/action-handles.vala:128 src/ui/dialogs.vala:316
+#: src/action-handles.vala:136 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr "Fichiers d’images"
 
-#: src/action-handles.vala:135
+#: src/action-handles.vala:143
 msgid "Export cover successfully"
 msgstr "Pochette exportée avec succès"
 
-#: src/action-handles.vala:135
+#: src/action-handles.vala:143
 msgid "Export cover failed"
 msgstr "Échec lors de l’export de la pochette"
 
-#: src/action-handles.vala:150
+#: src/action-handles.vala:158
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -175,28 +175,28 @@ msgstr ""
 "Déplacer le fichier de liste « %s » vers la corbeille ?\n"
 "Les fichiers audio de cette liste ne seront pas supprimés."
 
-#: src/action-handles.vala:155
+#: src/action-handles.vala:163
 msgid "Playlist deleted"
 msgstr "Liste de lecture supprimée"
 
-#: src/action-handles.vala:162
+#: src/action-handles.vala:170
 msgid "Removed from known playlists"
 msgstr "Retirée des listes connues"
 
-#: src/action-handles.vala:241
+#: src/action-handles.vala:249
 msgid "Cover saved"
 msgstr "Pochette enregistrée"
 
-#: src/action-handles.vala:339
+#: src/action-handles.vala:350
 msgid "Move to Trash?"
 msgstr "Déplacer vers la corbeille ?"
 
-#: src/action-handles.vala:340
+#: src/action-handles.vala:351
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Déplacer « %s » vers la corbeille ?"
 
-#: src/action-handles.vala:341
+#: src/action-handles.vala:352
 msgid "Move to Trash"
 msgstr "Vers la corbeille"
 
@@ -634,15 +634,23 @@ msgstr "Modifier les étiquettes"
 msgid "Change Cover…"
 msgstr "Changer la pochette…"
 
-#: src/ui/music-widgets.vala:274
+#: src/ui/music-widgets.vala:275
+msgid "Artist + Album"
+msgstr "Artiste + Album"
+
+#: src/ui/music-widgets.vala:281
+msgid "Artist + Title"
+msgstr "Artiste + Titre"
+
+#: src/ui/music-widgets.vala:282
 msgid "Search Cover"
 msgstr "Rechercher une pochette"
 
-#: src/ui/music-widgets.vala:275
+#: src/ui/music-widgets.vala:283
 msgid "Show _Tags…"
 msgstr "Afficher les é_tiquettes"
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:284
 msgid "Show Music _File"
 msgstr "Afficher le _fichier musique"
 
