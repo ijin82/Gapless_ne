@@ -29,7 +29,7 @@ Gapless_ne (Gapless Neuro) is a lightweight GTK4/Libadwaita music player focused
   - Create a new `.m3u` playlist from selected tracks (saved in `Music` or `$HOME`), append selected tracks to any playlist with deduplication, and reorder tracks inside playlists via directional drag-and-drop with target-block highlighting.
   - Existing playlists auto-save immediately after adding files, removing tracks, or drag-and-drop reordering; an unsaved `NEW PLAYLIST` still prompts before closing.
   - 4-state playback mode button: Normal (stop at end; manual Next still wraps to the first track), Repeat Playlist (loop forever), Shuffle Playlist (non-repeating random cycle with URI-based history — Previous/Next replay the exact shuffled order, then reshuffle forever), and Repeat Single Track.
-  - Edit basic track tags (title, artist, album, year) from the track context menu via TagLib; changes appear immediately and are written back to the file.
+  - Edit basic track tags (title, artist, album, year) from the track context menu via TagLib; changes appear immediately and are written back to the file. MP3/ID3v2 is the primary target; other TagLib-supported formats are best-effort.
   - Live track title (`110%`) and artist (`100%`) font size settings in Preferences with one-click reset.
   - Layout-independent keyboard shortcuts (working on any keyboard layout, including `Ctrl+?` / `Ctrl+/` for Keyboard Shortcuts).
   - Single-click the Playing counter (e.g. `6/10`) in the header bar to jump to the active playing playlist and scroll to the current track; double-click to toggle compact mode.

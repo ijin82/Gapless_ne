@@ -1288,6 +1288,8 @@ namespace G4 {
         assert_nonnull (src_dir);
         var source = File.new_for_path (Path.build_filename ((! )src_dir, "tests", "data", "sample.mp3"));
         assert_true (source.query_exists ());
+        var source_cover = File.new_for_path (Path.build_filename ((! )src_dir, "tests", "data", "sample_cover.mp3"));
+        assert_true (source_cover.query_exists ());
 
         var tmp = make_temp_dir ("gapless-ne-tags");
         var dest = File.new_for_path (tmp).get_child ("sample.mp3");
@@ -1305,6 +1307,25 @@ namespace G4 {
         assert_cmpstr (music.artist, CompareOperator.EQ, "My Artist");
         assert_cmpstr (music.album, CompareOperator.EQ, "My Album");
         assert_cmpuint (music.date / 400, CompareOperator.EQ, 2024);
+
+        // Cyrillic tags and an existing embedded cover must survive a write.
+        var cover_dest = File.new_for_path (tmp).get_child ("sample_cover.mp3");
+        try {
+            source_cover.copy (cover_dest, FileCopyFlags.OVERWRITE, null, null);
+        } catch (Error e) {
+            error ("Failed to copy cover fixture: %s", e.message);
+        }
+        assert_true (write_basic_tags (cover_dest.get_path () ?? "", "Название", "Исполнитель", "Альбом", 2025));
+        var cover_music = new Music (cover_dest.get_uri (), "sample_cover.mp3", 0);
+        cover_music.parse_tags ();
+        assert_cmpstr (cover_music.title, CompareOperator.EQ, "Название");
+        assert_cmpstr (cover_music.artist, CompareOperator.EQ, "Исполнитель");
+        assert_cmpstr (cover_music.album, CompareOperator.EQ, "Альбом");
+        assert_cmpuint (cover_music.date / 400, CompareOperator.EQ, 2025);
+        assert_true (cover_music.has_cover);
+        var cover_tags = parse_gst_tags (cover_dest);
+        assert_nonnull (cover_tags);
+        assert_nonnull (parse_image_from_tag_list ((! )cover_tags));
 
         remove_dir_recursive (File.new_for_path (tmp));
     }
