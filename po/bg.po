@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:23+0200\n"
+"POT-Creation-Date: 2026-12-02 17:39+0200\n"
 "PO-Revision-Date: 2024-12-25 18:49+0100\n"
 "Last-Translator: twlvnn kraftwerk <kraft_werk@tutanota.com>\n"
 "Language-Team: Bulgarian <dict-notifications@fsa-bg.org>\n"
@@ -185,7 +185,7 @@ msgid "Save playlist failed"
 msgstr "Списъкът не може да бъде запазен"
 
 #: src/application.vala:484 src/application.vala:492
-#: src/utils/image-utils.vala:41
+#: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "Неуспешна смяна на обложката"
 
@@ -307,7 +307,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Изход от множественото избиране"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1007
 #: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "Назад"
@@ -559,37 +559,29 @@ msgstr "Добавяне към _известен плейлист"
 msgid "Add to _Playlist…"
 msgstr "Добавяне в _списък…"
 
-#: src/ui/music-list.vala:604 src/ui/music-list.vala:617
+#: src/ui/music-list.vala:604 src/ui/music-list.vala:616
 msgid "_Remove from Playlist"
 msgstr "_Премахване от плейлиста"
 
-#: src/ui/music-list.vala:604
-msgid "_Remove from Queue"
-msgstr "_Премахване от опашката"
-
-#: src/ui/music-list.vala:618
+#: src/ui/music-list.vala:617
 msgid "Remove File to _Trash"
 msgstr "Премахване на файла в _кошчето"
 
-#: src/ui/music-list.vala:1012
+#: src/ui/music-list.vala:1011
 msgid "Select All"
 msgstr "Избор на всички"
 
-#: src/ui/music-list.vala:1029
+#: src/ui/music-list.vala:1028
 msgid "Create Playlist…"
 msgstr "Създаване на плейлист…"
 
-#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1034 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Добавяне в списък"
 
-#: src/ui/music-list.vala:1042
+#: src/ui/music-list.vala:1041
 msgid "Remove from Playlist"
 msgstr "Премахване от плейлиста"
-
-#: src/ui/music-list.vala:1042
-msgid "Remove from Queue"
-msgstr "Премахване от опашката"
 
 #: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
@@ -744,7 +736,7 @@ msgstr "Сила на звука %d%%"
 msgid "Show"
 msgstr "Показване"
 
-#: src/utils/image-utils.vala:53
+#: src/utils/image-utils.vala:62
 msgid "Cover image must be at least 200×200"
 msgstr "Обложката трябва да е поне 200×200"
 
@@ -759,6 +751,12 @@ msgstr "Неизвестен албум"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Неизвестен автор"
+
+#~ msgid "_Remove from Queue"
+#~ msgstr "_Премахване от опашката"
+
+#~ msgid "Remove from Queue"
+#~ msgstr "Премахване от опашката"
 
 #, fuzzy
 #~ msgid "_Edit Tags…"

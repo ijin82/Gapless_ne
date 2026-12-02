@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:23+0200\n"
+"POT-Creation-Date: 2026-12-02 17:39+0200\n"
 "PO-Revision-Date: 2024-01-30 09:43+0100\n"
 "Last-Translator: Daniel Mustieles <daniel.mustieles@gmail.com>\n"
 "Language-Team: Spanish - Spain <gnome-es-list@gnome.org>\n"
@@ -179,7 +179,7 @@ msgid "Save playlist failed"
 msgstr "Playlist compacta"
 
 #: src/application.vala:484 src/application.vala:492
-#: src/utils/image-utils.vala:41
+#: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "No se pudo cambiar la portada"
 
@@ -301,7 +301,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Salir de la selección múltiple"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1007
 #: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "Atras"
@@ -546,38 +546,30 @@ msgstr "Añadir a lista _conocida"
 msgid "Add to _Playlist…"
 msgstr ""
 
-#: src/ui/music-list.vala:604 src/ui/music-list.vala:617
+#: src/ui/music-list.vala:604 src/ui/music-list.vala:616
 msgid "_Remove from Playlist"
 msgstr "_Quitar de la lista"
 
-#: src/ui/music-list.vala:604
-msgid "_Remove from Queue"
-msgstr "_Quitar de la cola"
-
-#: src/ui/music-list.vala:618
+#: src/ui/music-list.vala:617
 msgid "Remove File to _Trash"
 msgstr "Mover archivo a la _papelera"
 
-#: src/ui/music-list.vala:1012
+#: src/ui/music-list.vala:1011
 msgid "Select All"
 msgstr ""
 
-#: src/ui/music-list.vala:1029
+#: src/ui/music-list.vala:1028
 msgid "Create Playlist…"
 msgstr "Crear lista…"
 
-#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1034 src/ui/playlist-dialog.vala:19
 #, fuzzy
 msgid "Add to Playlist"
 msgstr "Lista de Reproduccion"
 
-#: src/ui/music-list.vala:1042
+#: src/ui/music-list.vala:1041
 msgid "Remove from Playlist"
 msgstr "Quitar de la lista"
-
-#: src/ui/music-list.vala:1042
-msgid "Remove from Queue"
-msgstr "Quitar de la cola"
 
 #: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
@@ -735,7 +727,7 @@ msgstr "Volumen %d%%"
 msgid "Show"
 msgstr ""
 
-#: src/utils/image-utils.vala:53
+#: src/utils/image-utils.vala:62
 msgid "Cover image must be at least 200×200"
 msgstr "La portada debe ser de al menos 200×200"
 
@@ -750,6 +742,12 @@ msgstr "Album Desconocido"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Artista Desconocido"
+
+#~ msgid "_Remove from Queue"
+#~ msgstr "_Quitar de la cola"
+
+#~ msgid "Remove from Queue"
+#~ msgstr "Quitar de la cola"
 
 #~ msgid "No known playlists yet"
 #~ msgstr "Aún no hay listas conocidas"

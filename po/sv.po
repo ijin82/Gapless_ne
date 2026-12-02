@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:23+0200\n"
+"POT-Creation-Date: 2026-12-02 17:39+0200\n"
 "PO-Revision-Date: 2024-11-10 13:22+0100\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
@@ -184,7 +184,7 @@ msgid "Save playlist failed"
 msgstr "Sparning av spellista misslyckades"
 
 #: src/application.vala:484 src/application.vala:492
-#: src/utils/image-utils.vala:41
+#: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "Det gick inte att byta omslag"
 
@@ -305,7 +305,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Avsluta flerurval"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1007
 #: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "Bakåt"
@@ -548,37 +548,29 @@ msgstr "Lägg till i _känd spellista"
 msgid "Add to _Playlist…"
 msgstr "Lägg till i _spellista…"
 
-#: src/ui/music-list.vala:604 src/ui/music-list.vala:617
+#: src/ui/music-list.vala:604 src/ui/music-list.vala:616
 msgid "_Remove from Playlist"
 msgstr "_Ta bort från spellista"
 
-#: src/ui/music-list.vala:604
-msgid "_Remove from Queue"
-msgstr "_Ta bort från kö"
-
-#: src/ui/music-list.vala:618
+#: src/ui/music-list.vala:617
 msgid "Remove File to _Trash"
 msgstr "Flytta fil till _papperskorgen"
 
-#: src/ui/music-list.vala:1012
+#: src/ui/music-list.vala:1011
 msgid "Select All"
 msgstr "Markera alla"
 
-#: src/ui/music-list.vala:1029
+#: src/ui/music-list.vala:1028
 msgid "Create Playlist…"
 msgstr "Skapa spellista…"
 
-#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1034 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Lägg till i spellista"
 
-#: src/ui/music-list.vala:1042
+#: src/ui/music-list.vala:1041
 msgid "Remove from Playlist"
 msgstr "Ta bort från spellista"
-
-#: src/ui/music-list.vala:1042
-msgid "Remove from Queue"
-msgstr "Ta bort från kö"
 
 #: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
@@ -733,7 +725,7 @@ msgstr "Volym %d%%"
 msgid "Show"
 msgstr "Visa"
 
-#: src/utils/image-utils.vala:53
+#: src/utils/image-utils.vala:62
 msgid "Cover image must be at least 200×200"
 msgstr "Omslaget måste vara minst 200×200"
 
@@ -748,6 +740,12 @@ msgstr "Okänt album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Okänd artist"
+
+#~ msgid "_Remove from Queue"
+#~ msgstr "_Ta bort från kö"
+
+#~ msgid "Remove from Queue"
+#~ msgstr "Ta bort från kö"
 
 #, fuzzy
 #~ msgid "_Edit Tags…"

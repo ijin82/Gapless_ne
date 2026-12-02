@@ -261,3 +261,12 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Cancel:** Cancel the file chooser → the current cover is unchanged.
 - [ ] **Invalid file:** Pick a non-image file → an error/dialog path does not corrupt the MP3.
 - [ ] **Other tags survive:** After changing the cover, title/artist/album/year remain intact.
+
+---
+
+## Iteration 22 — Dead-Code Cleanup
+
+- [ ] **Home has no Remove:** In Home, select one or more tracks → context/header has no `Remove from Queue`/`Remove`; Delete does not remove rows.
+- [ ] **Home still trashes:** Right-click a Home track → `Remove File to Trash` is still available.
+- [ ] **Playlist Remove works:** Open a playlist, select tracks → `Remove from Playlist` and Delete still work; save state updates.
+- [ ] **No queue wording:** Search the UI for `Queue`; only unrelated GStreamer/GTK wording remains.

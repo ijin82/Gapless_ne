@@ -42,6 +42,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 19** — Manual Tag Editing (Title, Artist, Album, Year) via TagLib (+ unit test)
 - [x] **Iteration 20** — Search Cover via Browser & Context-Menu Cleanup (+ unit test)
 - [x] **Iteration 21** — MP3 Cover Editing with Center Crop/Resize via TagLib C++ Bridge (+ unit tests)
+- [x] **Iteration 22** — Dead-Code Cleanup after Queue/Playlist Refactors (+ manual checks)
 
 ---
 
@@ -411,6 +412,24 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - Change Cover on an MP3 → the row and play panel show the new cover immediately and after restart.
 - Wide/tall images are center-cropped; images ≤320 are not upscaled; transparency is flattened onto white; images <200×200 are rejected with an error.
 - Non-MP3 files do not offer the menu item.
+
+---
+
+---
+
+## Iteration 22 — Dead-Code Cleanup after Queue/Playlist Refactors (Completed)
+**Goal:** Remove leftovers from the removed playback-queue and old context-menu concepts.
+
+**Changes:**
+- [x] `src/ui/music-list.vala`: removed the Home "Remove from Queue" action, header button and Delete-key path. Removal now exists only for editable playlist pages; Home still offers Trash in the context menu.
+- [x] Renamed `Application.music_queue`/`_music_queue` to `music_store`/`_music_store` to match the Home-as-folder model.
+- [x] Removed unused `Music.get_date_string()`.
+- [x] Refreshed POT/PO files; obsolete "Remove from Queue" strings are gone from the source.
+
+**Verification:**
+- `./build.sh test`.
+- Home multi-selection shows Create/Add but no Remove; playlist pages still show Remove and respond to Delete.
+- Trash remains available from the Home track context menu.
 
 ---
 

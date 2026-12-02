@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:23+0200\n"
+"POT-Creation-Date: 2026-12-02 17:39+0200\n"
 "PO-Revision-Date: 2025-01-09 09:25+0200\n"
 "Last-Translator: Yosef Or Boczko <yoseforb@gmail.com>\n"
 "Language-Team: Hebrew <yoseforb@gmail.com>\n"
@@ -181,7 +181,7 @@ msgid "Save playlist failed"
 msgstr "שמירת רשימת הנגינה נכשלה"
 
 #: src/application.vala:484 src/application.vala:492
-#: src/utils/image-utils.vala:41
+#: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "שינוי העטיפה נכשל"
 
@@ -306,7 +306,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "יציאה מבחירה מרובה"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1007
 #: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "אחורה"
@@ -559,40 +559,32 @@ msgid "Add to _Playlist…"
 msgstr "הוספה לרשימת _נגינה…"
 
 # msgctxt "shortcut window"
-#: src/ui/music-list.vala:604 src/ui/music-list.vala:617
+#: src/ui/music-list.vala:604 src/ui/music-list.vala:616
 msgid "_Remove from Playlist"
 msgstr "_הסרה מהרשימה"
 
-#: src/ui/music-list.vala:604
-msgid "_Remove from Queue"
-msgstr "_הסרה מהתור"
-
-#: src/ui/music-list.vala:618
+#: src/ui/music-list.vala:617
 msgid "Remove File to _Trash"
 msgstr "העברת הקובץ ל_אשפה"
 
-#: src/ui/music-list.vala:1012
+#: src/ui/music-list.vala:1011
 msgid "Select All"
 msgstr "בחירת הכול"
 
 # msgctxt "shortcut window"
-#: src/ui/music-list.vala:1029
+#: src/ui/music-list.vala:1028
 msgid "Create Playlist…"
 msgstr "יצירת רשימת השמעה…"
 
 # msgctxt "shortcut window"
-#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1034 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "הוספה לרשימת נגינה"
 
 # msgctxt "shortcut window"
-#: src/ui/music-list.vala:1042
+#: src/ui/music-list.vala:1041
 msgid "Remove from Playlist"
 msgstr "הסרה מהרשימה"
-
-#: src/ui/music-list.vala:1042
-msgid "Remove from Queue"
-msgstr "הסרה מהתור"
 
 #: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
@@ -748,7 +740,7 @@ msgstr "עצמת שמע ‎%d%%"
 msgid "Show"
 msgstr "הצגה"
 
-#: src/utils/image-utils.vala:53
+#: src/utils/image-utils.vala:62
 msgid "Cover image must be at least 200×200"
 msgstr "העטיפה חייבת להיות בגודל 200×200 לפחות"
 
@@ -763,6 +755,12 @@ msgstr "אלבום לא ידוע"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "אומן לא ידוע"
+
+#~ msgid "_Remove from Queue"
+#~ msgstr "_הסרה מהתור"
+
+#~ msgid "Remove from Queue"
+#~ msgstr "הסרה מהתור"
 
 #, fuzzy
 #~ msgid "_Edit Tags…"

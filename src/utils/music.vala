@@ -63,19 +63,6 @@ namespace G4 {
             return parse_abbreviation (album);
         }
 
-        public inline string get_date_string () {
-            var year = date / 400;
-            if (year > 0) {
-                var month = (date - year * 400) / 32;
-                if (month > 0) {
-                    var d = date % 32;
-                    return d > 0 ? @"$year-$month-$d" : @"$year-$month";
-                }
-                return year.to_string ();
-            }
-            return "";
-        }
-
         public void apply_basic_tags (string title, string artist, string album, uint year) {
             this.title = title;
             this.artist = artist.length > 0 ? artist : UNKNOWN_ARTIST;

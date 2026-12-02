@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:23+0200\n"
+"POT-Creation-Date: 2026-12-02 17:39+0200\n"
 "PO-Revision-Date: 2024-11-04 09:02+0100\n"
 "Last-Translator: Patrik Tapušík <2tapusik00patrik6@gmail.com>\n"
 "Language-Team: Slovak <Slovak>\n"
@@ -181,7 +181,7 @@ msgid "Save playlist failed"
 msgstr "Uloženie zoznamu zlyhalo"
 
 #: src/application.vala:484 src/application.vala:492
-#: src/utils/image-utils.vala:41
+#: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "Obal sa nepodarilo zmeniť"
 
@@ -304,7 +304,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Ukončiť viacnásobný výber"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1007
 #: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "Späť"
@@ -547,37 +547,29 @@ msgstr "Pridať do _známeho zoznamu"
 msgid "Add to _Playlist…"
 msgstr "Pridať do _zoznamu…"
 
-#: src/ui/music-list.vala:604 src/ui/music-list.vala:617
+#: src/ui/music-list.vala:604 src/ui/music-list.vala:616
 msgid "_Remove from Playlist"
 msgstr "_Odobrať zo zoznamu"
 
-#: src/ui/music-list.vala:604
-msgid "_Remove from Queue"
-msgstr "_Odobrať z frontu"
-
-#: src/ui/music-list.vala:618
+#: src/ui/music-list.vala:617
 msgid "Remove File to _Trash"
 msgstr "Presunúť súbor do _koša"
 
-#: src/ui/music-list.vala:1012
+#: src/ui/music-list.vala:1011
 msgid "Select All"
 msgstr "Označiť všetko"
 
-#: src/ui/music-list.vala:1029
+#: src/ui/music-list.vala:1028
 msgid "Create Playlist…"
 msgstr "Vytvoriť zoznam skladieb…"
 
-#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1034 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Pridať do zoznamu"
 
-#: src/ui/music-list.vala:1042
+#: src/ui/music-list.vala:1041
 msgid "Remove from Playlist"
 msgstr "Odobrať zo zoznamu"
-
-#: src/ui/music-list.vala:1042
-msgid "Remove from Queue"
-msgstr "Odobrať z frontu"
 
 #: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
@@ -732,7 +724,7 @@ msgstr "Hlasitosť %d%%"
 msgid "Show"
 msgstr "Zobraziť"
 
-#: src/utils/image-utils.vala:53
+#: src/utils/image-utils.vala:62
 msgid "Cover image must be at least 200×200"
 msgstr "Obal musí mať aspoň 200×200"
 
@@ -747,6 +739,12 @@ msgstr "Neznámy album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Neznámy umelec"
+
+#~ msgid "_Remove from Queue"
+#~ msgstr "_Odobrať z frontu"
+
+#~ msgid "Remove from Queue"
+#~ msgstr "Odobrať z frontu"
 
 #, fuzzy
 #~ msgid "_Edit Tags…"

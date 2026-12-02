@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:23+0200\n"
+"POT-Creation-Date: 2026-12-02 17:39+0200\n"
 "PO-Revision-Date: 2024-10-11 09:36+0800\n"
 "Last-Translator: Nanling <neithern@outlook.com>\n"
 "Language-Team: Chinese - China <i18n-zh@googlegroups.com>\n"
@@ -176,7 +176,7 @@ msgid "Save playlist failed"
 msgstr "儲存播放清單失敗"
 
 #: src/application.vala:484 src/application.vala:492
-#: src/utils/image-utils.vala:41
+#: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "無法更換封面"
 
@@ -295,7 +295,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "結束多重選取"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1007
 #: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "返回"
@@ -540,37 +540,29 @@ msgstr "加入已知播放清單(_K)"
 msgid "Add to _Playlist…"
 msgstr "加入播放清單(_P)…"
 
-#: src/ui/music-list.vala:604 src/ui/music-list.vala:617
+#: src/ui/music-list.vala:604 src/ui/music-list.vala:616
 msgid "_Remove from Playlist"
 msgstr "從播放清單移除(_R)"
 
-#: src/ui/music-list.vala:604
-msgid "_Remove from Queue"
-msgstr "從佇列移除(_R)"
-
-#: src/ui/music-list.vala:618
+#: src/ui/music-list.vala:617
 msgid "Remove File to _Trash"
 msgstr "將檔案移至回收筒(_T)"
 
-#: src/ui/music-list.vala:1012
+#: src/ui/music-list.vala:1011
 msgid "Select All"
 msgstr "全選"
 
-#: src/ui/music-list.vala:1029
+#: src/ui/music-list.vala:1028
 msgid "Create Playlist…"
 msgstr "建立播放清單…"
 
-#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1034 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "加入播放清單"
 
-#: src/ui/music-list.vala:1042
+#: src/ui/music-list.vala:1041
 msgid "Remove from Playlist"
 msgstr "從播放清單移除"
-
-#: src/ui/music-list.vala:1042
-msgid "Remove from Queue"
-msgstr "從佇列移除"
 
 #: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
@@ -725,7 +717,7 @@ msgstr "音量 %d%%"
 msgid "Show"
 msgstr "顯示"
 
-#: src/utils/image-utils.vala:53
+#: src/utils/image-utils.vala:62
 msgid "Cover image must be at least 200×200"
 msgstr "封面必須至少為 200×200"
 
@@ -740,6 +732,12 @@ msgstr "未知專輯"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "未知藝術家"
+
+#~ msgid "_Remove from Queue"
+#~ msgstr "從佇列移除(_R)"
+
+#~ msgid "Remove from Queue"
+#~ msgstr "從佇列移除"
 
 #, fuzzy
 #~ msgid "_Edit Tags…"

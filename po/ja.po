@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:23+0200\n"
+"POT-Creation-Date: 2026-12-02 17:39+0200\n"
 "PO-Revision-Date: 2023-08-01 16:05+0900\n"
 "Last-Translator: Gnuey56 <gnuey56@proton.me>\n"
 "Language-Team: Japanese\n"
@@ -182,7 +182,7 @@ msgid "Save playlist failed"
 msgstr "プレイリストをコンパクトにする"
 
 #: src/application.vala:484 src/application.vala:492
-#: src/utils/image-utils.vala:41
+#: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "カバーを変更できませんでした"
 
@@ -301,7 +301,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "複数選択を終了"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1007
 #: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "戻る"
@@ -547,38 +547,30 @@ msgstr "登録済みプレイリストに追加(_K)"
 msgid "Add to _Playlist…"
 msgstr ""
 
-#: src/ui/music-list.vala:604 src/ui/music-list.vala:617
+#: src/ui/music-list.vala:604 src/ui/music-list.vala:616
 msgid "_Remove from Playlist"
 msgstr "プレイリストから削除(_R)"
 
-#: src/ui/music-list.vala:604
-msgid "_Remove from Queue"
-msgstr "キューから削除(_R)"
-
-#: src/ui/music-list.vala:618
+#: src/ui/music-list.vala:617
 msgid "Remove File to _Trash"
 msgstr "ファイルをゴミ箱へ移動(_T)"
 
-#: src/ui/music-list.vala:1012
+#: src/ui/music-list.vala:1011
 msgid "Select All"
 msgstr ""
 
-#: src/ui/music-list.vala:1029
+#: src/ui/music-list.vala:1028
 msgid "Create Playlist…"
 msgstr "プレイリストを作成…"
 
-#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1034 src/ui/playlist-dialog.vala:19
 #, fuzzy
 msgid "Add to Playlist"
 msgstr "プレイリスト"
 
-#: src/ui/music-list.vala:1042
+#: src/ui/music-list.vala:1041
 msgid "Remove from Playlist"
 msgstr "プレイリストから削除"
-
-#: src/ui/music-list.vala:1042
-msgid "Remove from Queue"
-msgstr "キューから削除"
 
 #: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
@@ -737,7 +729,7 @@ msgstr "音量: "
 msgid "Show"
 msgstr ""
 
-#: src/utils/image-utils.vala:53
+#: src/utils/image-utils.vala:62
 msgid "Cover image must be at least 200×200"
 msgstr "カバーは200×200以上である必要があります"
 
@@ -752,6 +744,12 @@ msgstr "不明のアルバム"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "不明のアーティスト"
+
+#~ msgid "_Remove from Queue"
+#~ msgstr "キューから削除(_R)"
+
+#~ msgid "Remove from Queue"
+#~ msgstr "キューから削除"
 
 #~ msgid "No known playlists yet"
 #~ msgstr "登録済みプレイリストはまだありません"

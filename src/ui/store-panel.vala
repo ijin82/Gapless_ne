@@ -69,7 +69,7 @@ namespace G4 {
             search_entry.search_changed.connect (on_search_text_changed);
 
             _main_list = create_main_music_list ();
-            _main_list.data_store = _app.music_queue;
+            _main_list.data_store = _app.music_store;
             _app.current_list = _main_list.filter_model;
             _current_list = _main_list;
             stack_view.add_titled (_main_list, PageName.PLAYING, _("Home")).icon_name = "user-home-symbolic";

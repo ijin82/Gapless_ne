@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:23+0200\n"
+"POT-Creation-Date: 2026-12-02 17:39+0200\n"
 "PO-Revision-Date: 2024-07-21 09:56+0530\n"
 "Last-Translator: Scrambled777 <weblate.scrambled777@simplelogin.com>\n"
 "Language-Team: Hindi <indlinux-hindi@lists.sourceforge.net>\n"
@@ -182,7 +182,7 @@ msgid "Save playlist failed"
 msgstr "सघन प्लेलिस्ट दृश्य"
 
 #: src/application.vala:484 src/application.vala:492
-#: src/utils/image-utils.vala:41
+#: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "कवर बदलने में विफल"
 
@@ -303,7 +303,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "बहु चयन से बाहर निकलें"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1007
 #: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "पीछे"
@@ -548,38 +548,30 @@ msgstr "_ज्ञात प्लेलिस्ट में जोड़े�
 msgid "Add to _Playlist…"
 msgstr ""
 
-#: src/ui/music-list.vala:604 src/ui/music-list.vala:617
+#: src/ui/music-list.vala:604 src/ui/music-list.vala:616
 msgid "_Remove from Playlist"
 msgstr "प्लेलिस्ट से _हटाएँ"
 
-#: src/ui/music-list.vala:604
-msgid "_Remove from Queue"
-msgstr "कतार से _हटाएँ"
-
-#: src/ui/music-list.vala:618
+#: src/ui/music-list.vala:617
 msgid "Remove File to _Trash"
 msgstr "फ़ाइल को _रद्दी में भेजें"
 
-#: src/ui/music-list.vala:1012
+#: src/ui/music-list.vala:1011
 msgid "Select All"
 msgstr ""
 
-#: src/ui/music-list.vala:1029
+#: src/ui/music-list.vala:1028
 msgid "Create Playlist…"
 msgstr "प्लेलिस्ट बनाएँ…"
 
-#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1034 src/ui/playlist-dialog.vala:19
 #, fuzzy
 msgid "Add to Playlist"
 msgstr "प्लेलिस्ट"
 
-#: src/ui/music-list.vala:1042
+#: src/ui/music-list.vala:1041
 msgid "Remove from Playlist"
 msgstr "प्लेलिस्ट से हटाएँ"
-
-#: src/ui/music-list.vala:1042
-msgid "Remove from Queue"
-msgstr "कतार से हटाएँ"
 
 #: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
@@ -737,7 +729,7 @@ msgstr "आवाज़ %d%% "
 msgid "Show"
 msgstr ""
 
-#: src/utils/image-utils.vala:53
+#: src/utils/image-utils.vala:62
 msgid "Cover image must be at least 200×200"
 msgstr "कवर कम से कम 200×200 होना चाहिए"
 
@@ -752,6 +744,12 @@ msgstr "अज्ञात एल्बम"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "अज्ञात कलाकार"
+
+#~ msgid "_Remove from Queue"
+#~ msgstr "कतार से _हटाएँ"
+
+#~ msgid "Remove from Queue"
+#~ msgstr "कतार से हटाएँ"
 
 #~ msgid "No known playlists yet"
 #~ msgstr "अभी कोई ज्ञात प्लेलिस्ट नहीं है"

@@ -12,7 +12,7 @@ namespace G4 {
         private uint _mpris_id = 0;
         private MusicLoader _loader = new MusicLoader ();
         private Gtk.FilterListModel _current_list = new Gtk.FilterListModel (null, null);
-        private ListStore _music_queue = new ListStore (typeof (Music));
+        private ListStore _music_store = new ListStore (typeof (Music));
         private StringBuilder _next_uri = new StringBuilder ();
         private uint _playback_mode = PlaybackMode.NORMAL;
         private PlaybackOrder _playback_order = new PlaybackOrder ();
@@ -45,9 +45,9 @@ namespace G4 {
 
             _actions = new ActionHandles (this);
 
-            _current_list.model = _music_queue;
+            _current_list.model = _music_store;
             _current_list.items_changed.connect (on_music_list_changed);
-            _music_queue.items_changed.connect (on_music_library_changed);
+            _music_store.items_changed.connect (on_music_library_changed);
             _loader.loading_changed.connect ((loading) => _loading = loading);
             _loader.music_found.connect (on_music_found);
             _loader.music_lost.connect (on_music_lost);
@@ -264,9 +264,9 @@ namespace G4 {
             }
         }
 
-        public ListStore music_queue {
+        public ListStore music_store {
             get {
-                return _music_queue;
+                return _music_store;
             }
         }
 
@@ -316,7 +316,7 @@ namespace G4 {
 
                 if (_sort_mode != value) {
                     _sort_mode = value;
-                    sort_music_store ((ListStore) _music_queue, value);
+                    sort_music_store ((ListStore) _music_store, value);
                 }
             }
         }
@@ -514,7 +514,7 @@ namespace G4 {
             yield _loader.load_known_playlists_async (get_known_playlists ());
             known_playlists_changed ();
             _store_external_changed = true;
-            _music_queue.splice (0, _music_queue.get_n_items (), (Object[]) musics.data);
+            _music_store.splice (0, _music_store.get_n_items (), (Object[]) musics.data);
             if (_current_music == null && _current_list.get_n_items () > 0) {
                 current_item = 0;
             } else {
@@ -770,7 +770,7 @@ namespace G4 {
         private void on_music_found (GenericArray<Music> arr) {
             _store_external_changed = true;
             if (arr.length > 0) {
-                _music_queue.splice (_music_queue.get_n_items (), 0, (Object[]) arr.data);
+                _music_store.splice (_music_store.get_n_items (), 0, (Object[]) arr.data);
             } else {
                 on_music_library_changed (0, 1, 1);
             }
@@ -807,7 +807,7 @@ namespace G4 {
             if (removed.length > 0) {
                 var arr = new GenericArray<Music> (removed.length);
                 removed.foreach ((music) => arr.add (music));
-                remove_items_from_store (_music_queue, arr);
+                remove_items_from_store (_music_store, arr);
             } else {
                 on_music_library_changed (0, 1, 1);
             }

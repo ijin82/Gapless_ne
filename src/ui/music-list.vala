@@ -336,7 +336,7 @@ namespace G4 {
                     break;
 
                 case Button.REMOVE:
-                    if (_editable) {
+                    if (_editable && _music_node is Playlist) {
                         var removed = remove_items_from_store (_data_store, playlist.items);
                         if (removed != 0) {
                             modified = true;
@@ -600,9 +600,8 @@ namespace G4 {
                 if (known_submenu != null)
                     menu.append_submenu (_("Add to _Known Playlist"), (!)known_submenu);
                 menu.append_item (create_menu_item_for_button (Button.ADDTO, _("Add to _Playlist…"), action));
-                if (_editable) {
-                    var remove_label = (_music_node is Playlist) ? _("_Remove from Playlist") : _("_Remove from Queue");
-                    menu.append_item (create_menu_item_for_button (Button.REMOVE, remove_label, action));
+                if (_editable && _music_node is Playlist) {
+                    menu.append_item (create_menu_item_for_button (Button.REMOVE, _("_Remove from Playlist"), action));
                 }
                 return menu;
             } else if (node is Playlist) {
@@ -825,7 +824,7 @@ namespace G4 {
                 return true;
             }
             if ((keyval == Gdk.Key.Delete || keyval == Gdk.Key.KP_Delete)
-                    && _editable && _multi_selection && _selection.get_selection ().get_size () > 0) {
+                    && _editable && _music_node is Playlist && _multi_selection && _selection.get_selection ().get_size () > 0) {
                 button_command (Button.REMOVE);
                 return true;
             }
@@ -1037,9 +1036,9 @@ namespace G4 {
             addto_btn.name = Button.ADDTO;
             _action_buttons.add (addto_btn);
 
-            if (_editable) {
+            if (_editable && _music_node is Playlist) {
                 var remove_btn = new Gtk.Button.from_icon_name ("list-remove-symbolic");
-                remove_btn.tooltip_text = (_music_node is Playlist) ? _("Remove from Playlist") : _("Remove from Queue");
+                remove_btn.tooltip_text = _("Remove from Playlist");
                 remove_btn.clicked.connect (() => button_command (Button.REMOVE));
                 remove_btn.name = Button.REMOVE;
                 _action_buttons.add (remove_btn);
