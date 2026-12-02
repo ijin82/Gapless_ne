@@ -70,7 +70,7 @@ No compilers, Meson, Vala, or `-devel`/`-dev` packages are required. You only ne
   ```
 - **Ubuntu / Debian (24.04+ / Debian 13+):**
   ```bash
-  sudo apt install libgtk-4-1 libadwaita-1-0 libglib2.0-bin libtag1v5 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
+  sudo apt install libgtk-4-1 libadwaita-1-0 libglib2.0-bin libtag1v5 libtagc0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
   ```
 - **Fedora:**
   ```bash
@@ -89,7 +89,7 @@ No compilers, Meson, Vala, or `-devel`/`-dev` packages are required. You only ne
 It is written in Vala, simple and clean code, with few third-party dependencies.
 
 ### Build Dependencies
-In addition to the runtime libraries above, building from source requires `meson`, `ninja`, `valac`, a C compiler (`gcc`/`clang`), `gettext`, and development headers for GTK4, Libadwaita, and GStreamer (`gstreamer-1.0`, `gstreamer-tag-1.0`):
+In addition to the runtime libraries above, building from source requires `meson`, `ninja`, `valac`, a C compiler (`gcc`/`clang`), `gettext`, and development headers for GTK4, Libadwaita, GStreamer (`gstreamer-1.0`, `gstreamer-tag-1.0`), and the TagLib C bindings (`taglib_c`):
 
 - **ALT Linux:**
   ```bash
@@ -97,7 +97,7 @@ In addition to the runtime libraries above, building from source requires `meson
   ```
 - **Ubuntu / Debian:**
   ```bash
-  sudo apt install meson ninja-build valac gcc gettext libgtk-4-dev libadwaita-1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libtag1-dev
+  sudo apt install meson ninja-build valac gcc gettext libgtk-4-dev libadwaita-1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libtag1-dev libtagc0-dev
   ```
 - **Fedora:**
   ```bash

@@ -50,9 +50,15 @@ endif
 
 libm_dep = c_compiler.find_library('m', required: false)
 posix_dep = vala_compiler.find_library('posix', required: false)
-taglib_dep = dependency('taglib_c-0')
 
-add_project_arguments('--vapidir=' + meson.current_source_dir() + '/src/vapi', language: 'vala')
+# ALT Linux ships parallel TagLib versions with versioned pkg-config names
+# (taglib_c-0), while Debian/Fedora/Arch use the unversioned taglib_c.
+taglib_dep = dependency('taglib_c-0', required: false)
+if taglib_dep.found()
+  add_project_arguments('--vapidir=' + meson.current_source_dir() + '/src/vapi', language: 'vala')
+else
+  taglib_dep = dependency('taglib_c')
+endif
 
 dependencies = [
   dependency('gstreamer-1.0'),
