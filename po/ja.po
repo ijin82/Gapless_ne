@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 01:22+0200\n"
+"POT-Creation-Date: 2026-12-03 01:33+0200\n"
 "PO-Revision-Date: 2023-08-01 16:05+0900\n"
 "Last-Translator: Gnuey56 <gnuey56@proton.me>\n"
 "Language-Team: Japanese\n"
@@ -189,43 +189,43 @@ msgstr "「%s」をゴミ箱に移動しますか？"
 msgid "Move to Trash"
 msgstr "ゴミ箱に移動"
 
-#: src/application.vala:367 src/application.vala:716
+#: src/application.vala:367 src/application.vala:751
 #, fuzzy
 msgid "Save playlist failed"
 msgstr "プレイリストをコンパクトにする"
 
-#: src/application.vala:484 src/application.vala:492
+#: src/application.vala:519 src/application.vala:527
 #: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "カバーを変更できませんでした"
 
-#: src/application.vala:550
+#: src/application.vala:585
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u 件のプレイリストを開きました (%u 曲)"
 
-#: src/application.vala:625 src/gtk/preferences.ui:116
+#: src/application.vala:660 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "ウィンドウが閉じても再生を続ける"
 
-#: src/application.vala:657
+#: src/application.vala:692
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "プレイリストファイル「%s」は既に存在します。上書きしますか？"
 
-#: src/application.vala:670
+#: src/application.vala:705
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "プレイリスト「%s」を作成しました"
 
-#: src/application.vala:710
+#: src/application.vala:745
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "%u 曲を「%s」に追加しました"
 
-#: src/application.vala:866
+#: src/application.vala:901
 msgid "Keep playing"
 msgstr "再生を続ける"
 
@@ -309,7 +309,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "複数選択を終了"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1038
 #: src/ui/store-panel.vala:452
 msgid "Back"
 msgstr "戻る"
@@ -440,11 +440,12 @@ msgid "_About"
 msgstr "G4Music について(_A)"
 
 #: src/gtk/store-panel.ui:120 src/ui/preferences.vala:92
-#: src/ui/tag-editor-dialog.vala:42
+#: src/ui/tag-editor-dialog.vala:42 src/ui/tag-editor-dialog.vala:134
 msgid "Album"
 msgstr "アルバム"
 
 #: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:40
+#: src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "アーティスト"
 
@@ -482,7 +483,7 @@ msgstr "プレイリスト"
 
 #: src/ui/dialogs.vala:119 src/ui/dialogs.vala:165 src/ui/dialogs.vala:244
 #: src/ui/dialogs.vala:259 src/ui/dialogs.vala:274
-#: src/ui/tag-editor-dialog.vala:26
+#: src/ui/tag-editor-dialog.vala:26 src/ui/tag-editor-dialog.vala:122
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -524,8 +525,8 @@ msgstr "再生/一時停止"
 msgid "Play Next"
 msgstr "次の曲を再生"
 
-#: src/ui/music-list.vala:83 src/ui/music-list.vala:577
-#: src/ui/music-list.vala:591
+#: src/ui/music-list.vala:83 src/ui/music-list.vala:592
+#: src/ui/music-list.vala:606
 msgid "Add _Files…"
 msgstr "ファイルを追加(_F)…"
 
@@ -537,53 +538,63 @@ msgstr "新しいプレイリスト(_N)"
 msgid "_Open Playlist File…"
 msgstr "プレイリストファイルを開く(_O)…"
 
-#: src/ui/music-list.vala:327
+#: src/ui/music-list.vala:336
 msgid "Removed duplicate tracks"
 msgstr "重複した曲を削除しました"
 
-#: src/ui/music-list.vala:378
+#: src/ui/music-list.vala:387
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "新しいプレイリストは保存されていません。保存しますか？"
 
-#: src/ui/music-list.vala:406
+#: src/ui/music-list.vala:415
 msgid "Save playlist successfully"
 msgstr ""
 
-#: src/ui/music-list.vala:574
+#: src/ui/music-list.vala:583
 msgid "_Create Playlist…"
 msgstr "プレイリストを作成(_C)…"
 
-#: src/ui/music-list.vala:575
+#: src/ui/music-list.vala:584
 msgid "Add to _Playlist…"
 msgstr ""
 
-#: src/ui/music-list.vala:578 src/ui/music-list.vala:592
-#: src/ui/music-list.vala:989
+#: src/ui/music-list.vala:587
+#, fuzzy
+msgid "Change Album…"
+msgstr "カバーを変更…"
+
+#: src/ui/music-list.vala:588
+#, fuzzy
+msgid "Change Artist…"
+msgstr "カバーを変更…"
+
+#: src/ui/music-list.vala:593 src/ui/music-list.vala:607
+#: src/ui/music-list.vala:1019
 msgid "Only Unique Tracks"
 msgstr "ユニークな曲のみ"
 
-#: src/ui/music-list.vala:579 src/ui/music-list.vala:593
+#: src/ui/music-list.vala:594 src/ui/music-list.vala:608
 msgid "_Remove from Playlist"
 msgstr "プレイリストから削除(_R)"
 
-#: src/ui/music-list.vala:595
+#: src/ui/music-list.vala:610
 msgid "Remove File to _Trash"
 msgstr "ファイルをゴミ箱へ移動(_T)"
 
-#: src/ui/music-list.vala:1012
+#: src/ui/music-list.vala:1042
 msgid "Select All"
 msgstr ""
 
-#: src/ui/music-list.vala:1029
+#: src/ui/music-list.vala:1059
 msgid "Create Playlist…"
 msgstr "プレイリストを作成…"
 
-#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1065 src/ui/playlist-dialog.vala:21
 #, fuzzy
 msgid "Add to Playlist"
 msgstr "プレイリスト"
 
-#: src/ui/music-list.vala:1042
+#: src/ui/music-list.vala:1072
 msgid "Remove from Playlist"
 msgstr "プレイリストから削除"
 
@@ -718,7 +729,7 @@ msgstr "プレイリスト"
 msgid "_Multiple Select"
 msgstr "複数選択(_M)"
 
-#: src/ui/tag-editor-dialog.vala:11
+#: src/ui/tag-editor-dialog.vala:11 src/ui/tag-editor-dialog.vala:104
 msgid "Save"
 msgstr "保存"
 
@@ -734,9 +745,34 @@ msgstr "無効な年"
 msgid "Tags saved"
 msgstr "タグを保存しました"
 
-#: src/ui/tag-editor-dialog.vala:92
+#: src/ui/tag-editor-dialog.vala:92 src/ui/tag-editor-dialog.vala:189
 msgid "Failed to save tags"
 msgstr "タグを保存できませんでした"
+
+#: src/ui/tag-editor-dialog.vala:119
+msgid "Change Album"
+msgstr ""
+
+#: src/ui/tag-editor-dialog.vala:119
+#, fuzzy
+msgid "Change Artist"
+msgstr "アーティスト"
+
+#: src/ui/tag-editor-dialog.vala:148
+#, c-format
+msgid "%u MP3 track will be updated"
+msgid_plural "%u MP3 tracks will be updated"
+msgstr[0] ""
+
+#: src/ui/tag-editor-dialog.vala:151
+msgid "Other formats are skipped."
+msgstr ""
+
+#: src/ui/tag-editor-dialog.vala:193
+#, fuzzy, c-format
+msgid "Updated %u track"
+msgid_plural "Updated %u tracks"
+msgstr[0] "%u 曲を「%s」に追加しました"
 
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"

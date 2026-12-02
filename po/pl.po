@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 01:22+0200\n"
+"POT-Creation-Date: 2026-12-03 01:33+0200\n"
 "PO-Revision-Date: 2026-06-18 00:09+0200\n"
 "Last-Translator: Victoria Niedzielska <victorian@gnome.org>\n"
 "Language-Team: Polish <https://l10n.gnome.org/teams/pl/>\n"
@@ -196,16 +196,16 @@ msgstr "Przenieść „%s” do kosza?"
 msgid "Move to Trash"
 msgstr "Do kosza"
 
-#: src/application.vala:367 src/application.vala:716
+#: src/application.vala:367 src/application.vala:751
 msgid "Save playlist failed"
 msgstr "Nie udało się zapisać playlisty"
 
-#: src/application.vala:484 src/application.vala:492
+#: src/application.vala:519 src/application.vala:527
 #: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "Nie udało się zmienić okładki"
 
-#: src/application.vala:550
+#: src/application.vala:585
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
@@ -213,21 +213,21 @@ msgstr[0] "Otwarto %u listy (%u utwór)"
 msgstr[1] "Otwarto %u listy (%u utwory)"
 msgstr[2] "Otwarto %u list (%u utworów)"
 
-#: src/application.vala:625 src/gtk/preferences.ui:116
+#: src/application.vala:660 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Kontynuowanie odtwarzania po zamknięciu okna"
 
-#: src/application.vala:657
+#: src/application.vala:692
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Plik listy odtwarzania „%s” już istnieje. Zastąpić go?"
 
-#: src/application.vala:670
+#: src/application.vala:705
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Utworzono listę „%s”"
 
-#: src/application.vala:710
+#: src/application.vala:745
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -235,7 +235,7 @@ msgstr[0] "Dodano %u utwór do „%s”"
 msgstr[1] "Dodano %u utwory do „%s”"
 msgstr[2] "Dodano %u utworów do „%s”"
 
-#: src/application.vala:866
+#: src/application.vala:901
 msgid "Keep playing"
 msgstr "Kontynuuj odtwarzanie"
 
@@ -319,7 +319,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Wyjdź z wielokrotnego wyboru"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1038
 #: src/ui/store-panel.vala:452
 msgid "Back"
 msgstr "Wstecz"
@@ -449,11 +449,12 @@ msgid "_About"
 msgstr "_O aplikacji"
 
 #: src/gtk/store-panel.ui:120 src/ui/preferences.vala:92
-#: src/ui/tag-editor-dialog.vala:42
+#: src/ui/tag-editor-dialog.vala:42 src/ui/tag-editor-dialog.vala:134
 msgid "Album"
 msgstr "Album"
 
 #: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:40
+#: src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "Wykonawca"
 
@@ -492,7 +493,7 @@ msgstr "Nowa playlista"
 
 #: src/ui/dialogs.vala:119 src/ui/dialogs.vala:165 src/ui/dialogs.vala:244
 #: src/ui/dialogs.vala:259 src/ui/dialogs.vala:274
-#: src/ui/tag-editor-dialog.vala:26
+#: src/ui/tag-editor-dialog.vala:26 src/ui/tag-editor-dialog.vala:122
 msgid "Cancel"
 msgstr "Anuluj"
 
@@ -533,8 +534,8 @@ msgstr "Odtwórz/wstrzymaj"
 msgid "Play Next"
 msgstr "Odtwórz następny"
 
-#: src/ui/music-list.vala:83 src/ui/music-list.vala:577
-#: src/ui/music-list.vala:591
+#: src/ui/music-list.vala:83 src/ui/music-list.vala:592
+#: src/ui/music-list.vala:606
 msgid "Add _Files…"
 msgstr "Dodaj _pliki…"
 
@@ -546,52 +547,62 @@ msgstr "_Nowa lista odtwarzania"
 msgid "_Open Playlist File…"
 msgstr "_Otwórz plik listy odtwarzania…"
 
-#: src/ui/music-list.vala:327
+#: src/ui/music-list.vala:336
 msgid "Removed duplicate tracks"
 msgstr "Usunięto zduplikowane utwory"
 
-#: src/ui/music-list.vala:378
+#: src/ui/music-list.vala:387
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Nowa lista odtwarzania nie została zapisana. Czy chcesz ją zapisać?"
 
-#: src/ui/music-list.vala:406
+#: src/ui/music-list.vala:415
 msgid "Save playlist successfully"
 msgstr "Pomyślnie zapisano playlistę"
 
-#: src/ui/music-list.vala:574
+#: src/ui/music-list.vala:583
 msgid "_Create Playlist…"
 msgstr "_Utwórz listę odtwarzania…"
 
-#: src/ui/music-list.vala:575
+#: src/ui/music-list.vala:584
 msgid "Add to _Playlist…"
 msgstr "Dodaj do _playlisty…"
 
-#: src/ui/music-list.vala:578 src/ui/music-list.vala:592
-#: src/ui/music-list.vala:989
+#: src/ui/music-list.vala:587
+#, fuzzy
+msgid "Change Album…"
+msgstr "Zmień okładkę…"
+
+#: src/ui/music-list.vala:588
+#, fuzzy
+msgid "Change Artist…"
+msgstr "Zmień okładkę…"
+
+#: src/ui/music-list.vala:593 src/ui/music-list.vala:607
+#: src/ui/music-list.vala:1019
 msgid "Only Unique Tracks"
 msgstr "Tylko unikalne utwory"
 
-#: src/ui/music-list.vala:579 src/ui/music-list.vala:593
+#: src/ui/music-list.vala:594 src/ui/music-list.vala:608
 msgid "_Remove from Playlist"
 msgstr "_Usuń z listy odtwarzania"
 
-#: src/ui/music-list.vala:595
+#: src/ui/music-list.vala:610
 msgid "Remove File to _Trash"
 msgstr "Przenieś plik do _kosza"
 
-#: src/ui/music-list.vala:1012
+#: src/ui/music-list.vala:1042
 msgid "Select All"
 msgstr "Zaznacz wszystko"
 
-#: src/ui/music-list.vala:1029
+#: src/ui/music-list.vala:1059
 msgid "Create Playlist…"
 msgstr "Utwórz listę odtwarzania…"
 
-#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1065 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "Dodaj do playlisty"
 
-#: src/ui/music-list.vala:1042
+#: src/ui/music-list.vala:1072
 msgid "Remove from Playlist"
 msgstr "Usuń z listy odtwarzania"
 
@@ -722,7 +733,7 @@ msgstr "Playlisty"
 msgid "_Multiple Select"
 msgstr "Zaznaczenie _wielokrotne"
 
-#: src/ui/tag-editor-dialog.vala:11
+#: src/ui/tag-editor-dialog.vala:11 src/ui/tag-editor-dialog.vala:104
 msgid "Save"
 msgstr "Zapisz"
 
@@ -738,9 +749,38 @@ msgstr "Nieprawidłowy rok"
 msgid "Tags saved"
 msgstr "Tagi zapisane"
 
-#: src/ui/tag-editor-dialog.vala:92
+#: src/ui/tag-editor-dialog.vala:92 src/ui/tag-editor-dialog.vala:189
 msgid "Failed to save tags"
 msgstr "Nie udało się zapisać tagów"
+
+#: src/ui/tag-editor-dialog.vala:119
+msgid "Change Album"
+msgstr ""
+
+#: src/ui/tag-editor-dialog.vala:119
+#, fuzzy
+msgid "Change Artist"
+msgstr "Wykonawca"
+
+#: src/ui/tag-editor-dialog.vala:148
+#, c-format
+msgid "%u MP3 track will be updated"
+msgid_plural "%u MP3 tracks will be updated"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: src/ui/tag-editor-dialog.vala:151
+msgid "Other formats are skipped."
+msgstr ""
+
+#: src/ui/tag-editor-dialog.vala:193
+#, fuzzy, c-format
+msgid "Updated %u track"
+msgid_plural "Updated %u tracks"
+msgstr[0] "Dodano %u utwór do „%s”"
+msgstr[1] "Dodano %u utwory do „%s”"
+msgstr[2] "Dodano %u utworów do „%s”"
 
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"

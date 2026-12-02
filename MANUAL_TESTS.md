@@ -318,3 +318,18 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Missing title fallback:** For a track without a title, `Artist + Title` falls back to `<artist> <album> cover`.
 - [ ] **Missing artist fallback:** For a track without an artist, both modes search by the remaining tag(s) plus `cover`.
 - [ ] **Other menu items intact:** Edit Tags, Change Cover…, Show Tags…, Show Music File and the playback-panel search still work.
+
+---
+
+## Iteration 27 — Bulk Change of Album / Artist Tags
+
+- [ ] **Menu availability:** Select two or more MP3 tracks (Ctrl+Click / Shift+Click) → right-click → `Change Album…` and `Change Artist…` are present.
+- [ ] **Change Album:** Select several MP3s → Change Album… → enter a value → Save → every selected track shows the new album; title, artist, year and cover are unchanged.
+- [ ] **Change Artist:** Same with Change Artist… → only the artist changes in all selected tracks.
+- [ ] **Empty value:** Clear the entry and Save → the tag becomes Unknown (empty) without touching the other fields.
+- [ ] **Mixed selection:** Select MP3 + FLAC/OGG → the dialog hint says other formats are skipped and only MP3 files are updated.
+- [ ] **Single selection in multi-mode:** Long-press / Ctrl+Click one track then right-click → the bulk items are available and update that track.
+- [ ] **Playback panel refresh:** If one of the edited tracks is playing, its title/artist/album in the playback panel updates immediately after saving.
+- [ ] **Persistence:** Restart the app → the bulk-edited tags are still shown.
+- [ ] **Cancel:** Cancel closes the dialog without writing any file.
+- [ ] **No MP3 selection:** Select only non-MP3 files → the bulk tag items are hidden.

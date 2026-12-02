@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 01:22+0200\n"
+"POT-Creation-Date: 2026-12-03 01:33+0200\n"
 "PO-Revision-Date: 2026-03-25 21:32+0100\n"
 "Last-Translator: Марко М. Костић <marko.m.kostic@gmail.com>\n"
 "Language-Team: Serbian <Serbian>\n"
@@ -193,16 +193,16 @@ msgstr "Премести „%s” у корпу?"
 msgid "Move to Trash"
 msgstr "У корпу"
 
-#: src/application.vala:367 src/application.vala:716
+#: src/application.vala:367 src/application.vala:751
 msgid "Save playlist failed"
 msgstr "Чување списка песама није успело"
 
-#: src/application.vala:484 src/application.vala:492
+#: src/application.vala:519 src/application.vala:527
 #: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "Промена омота није успела"
 
-#: src/application.vala:550
+#: src/application.vala:585
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
@@ -211,21 +211,21 @@ msgstr[1] "Отворено %u листа (%u нумере)"
 msgstr[2] "Отворено %u листа (%u нумера)"
 msgstr[3] "Отворено %u листа (%u нумера)"
 
-#: src/application.vala:625 src/gtk/preferences.ui:116
+#: src/application.vala:660 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Настави репродукцију након затварања прозора"
 
-#: src/application.vala:657
+#: src/application.vala:692
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Датотека листе нумера „%s“ већ постоји. Да је препишем?"
 
-#: src/application.vala:670
+#: src/application.vala:705
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Направљена листа „%s“"
 
-#: src/application.vala:710
+#: src/application.vala:745
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -234,7 +234,7 @@ msgstr[1] "Додате %u нумере у „%s“"
 msgstr[2] "Додато %u нумера у „%s“"
 msgstr[3] "Додата %u нумера у „%s“"
 
-#: src/application.vala:866
+#: src/application.vala:901
 msgid "Keep playing"
 msgstr "Настави пуштање"
 
@@ -318,7 +318,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Изађи из вишеструког избора"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1038
 #: src/ui/store-panel.vala:452
 msgid "Back"
 msgstr "Назад"
@@ -448,11 +448,12 @@ msgid "_About"
 msgstr "_О програму"
 
 #: src/gtk/store-panel.ui:120 src/ui/preferences.vala:92
-#: src/ui/tag-editor-dialog.vala:42
+#: src/ui/tag-editor-dialog.vala:42 src/ui/tag-editor-dialog.vala:134
 msgid "Album"
 msgstr "Албум"
 
 #: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:40
+#: src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "Извођач"
 
@@ -491,7 +492,7 @@ msgstr "Нова листа песама"
 
 #: src/ui/dialogs.vala:119 src/ui/dialogs.vala:165 src/ui/dialogs.vala:244
 #: src/ui/dialogs.vala:259 src/ui/dialogs.vala:274
-#: src/ui/tag-editor-dialog.vala:26
+#: src/ui/tag-editor-dialog.vala:26 src/ui/tag-editor-dialog.vala:122
 msgid "Cancel"
 msgstr "Откажи"
 
@@ -532,8 +533,8 @@ msgstr "Пушта/паузира"
 msgid "Play Next"
 msgstr "Пусти следеће"
 
-#: src/ui/music-list.vala:83 src/ui/music-list.vala:577
-#: src/ui/music-list.vala:591
+#: src/ui/music-list.vala:83 src/ui/music-list.vala:592
+#: src/ui/music-list.vala:606
 msgid "Add _Files…"
 msgstr "Додај _датотеке…"
 
@@ -545,52 +546,62 @@ msgstr "_Нова листа нумера"
 msgid "_Open Playlist File…"
 msgstr "_Отвори датотеку листе…"
 
-#: src/ui/music-list.vala:327
+#: src/ui/music-list.vala:336
 msgid "Removed duplicate tracks"
 msgstr "Дубликати су уклоњени"
 
-#: src/ui/music-list.vala:378
+#: src/ui/music-list.vala:387
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Нова листа нумера није сачувана. Желите ли да је сачувате?"
 
-#: src/ui/music-list.vala:406
+#: src/ui/music-list.vala:415
 msgid "Save playlist successfully"
 msgstr "Списак песама је успешно сачуван"
 
-#: src/ui/music-list.vala:574
+#: src/ui/music-list.vala:583
 msgid "_Create Playlist…"
 msgstr "_Направи листу…"
 
-#: src/ui/music-list.vala:575
+#: src/ui/music-list.vala:584
 msgid "Add to _Playlist…"
 msgstr "Додај на _списак песама…"
 
-#: src/ui/music-list.vala:578 src/ui/music-list.vala:592
-#: src/ui/music-list.vala:989
+#: src/ui/music-list.vala:587
+#, fuzzy
+msgid "Change Album…"
+msgstr "Промени омот…"
+
+#: src/ui/music-list.vala:588
+#, fuzzy
+msgid "Change Artist…"
+msgstr "Промени омот…"
+
+#: src/ui/music-list.vala:593 src/ui/music-list.vala:607
+#: src/ui/music-list.vala:1019
 msgid "Only Unique Tracks"
 msgstr "Само јединствене нумере"
 
-#: src/ui/music-list.vala:579 src/ui/music-list.vala:593
+#: src/ui/music-list.vala:594 src/ui/music-list.vala:608
 msgid "_Remove from Playlist"
 msgstr "_Уклони са листе"
 
-#: src/ui/music-list.vala:595
+#: src/ui/music-list.vala:610
 msgid "Remove File to _Trash"
 msgstr "Премести датотеку у _смеће"
 
-#: src/ui/music-list.vala:1012
+#: src/ui/music-list.vala:1042
 msgid "Select All"
 msgstr "Изабери све"
 
-#: src/ui/music-list.vala:1029
+#: src/ui/music-list.vala:1059
 msgid "Create Playlist…"
 msgstr "Направи листу…"
 
-#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1065 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "Додај на списак нумера"
 
-#: src/ui/music-list.vala:1042
+#: src/ui/music-list.vala:1072
 msgid "Remove from Playlist"
 msgstr "Уклони са листе"
 
@@ -721,7 +732,7 @@ msgstr "Спискови нумера"
 msgid "_Multiple Select"
 msgstr "_Вишеструки избор"
 
-#: src/ui/tag-editor-dialog.vala:11
+#: src/ui/tag-editor-dialog.vala:11 src/ui/tag-editor-dialog.vala:104
 msgid "Save"
 msgstr "Сачувај"
 
@@ -737,9 +748,40 @@ msgstr "Неважећа година"
 msgid "Tags saved"
 msgstr "Ознаке су сачуване"
 
-#: src/ui/tag-editor-dialog.vala:92
+#: src/ui/tag-editor-dialog.vala:92 src/ui/tag-editor-dialog.vala:189
 msgid "Failed to save tags"
 msgstr "Чување ознака није успело"
+
+#: src/ui/tag-editor-dialog.vala:119
+msgid "Change Album"
+msgstr ""
+
+#: src/ui/tag-editor-dialog.vala:119
+#, fuzzy
+msgid "Change Artist"
+msgstr "Извођач"
+
+#: src/ui/tag-editor-dialog.vala:148
+#, c-format
+msgid "%u MP3 track will be updated"
+msgid_plural "%u MP3 tracks will be updated"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
+#: src/ui/tag-editor-dialog.vala:151
+msgid "Other formats are skipped."
+msgstr ""
+
+#: src/ui/tag-editor-dialog.vala:193
+#, fuzzy, c-format
+msgid "Updated %u track"
+msgid_plural "Updated %u tracks"
+msgstr[0] "Додата %u нумера у „%s“"
+msgstr[1] "Додате %u нумере у „%s“"
+msgstr[2] "Додато %u нумера у „%s“"
+msgstr[3] "Додата %u нумера у „%s“"
 
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"

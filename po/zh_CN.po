@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 01:22+0200\n"
+"POT-Creation-Date: 2026-12-03 01:33+0200\n"
 "PO-Revision-Date: 2026-08-15 17:57+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
@@ -181,42 +181,42 @@ msgstr "将“%s”移到回收站？"
 msgid "Move to Trash"
 msgstr "移到回收站"
 
-#: src/application.vala:367 src/application.vala:716
+#: src/application.vala:367 src/application.vala:751
 msgid "Save playlist failed"
 msgstr "保存播放列表失败"
 
-#: src/application.vala:484 src/application.vala:492
+#: src/application.vala:519 src/application.vala:527
 #: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "无法更换封面"
 
-#: src/application.vala:550
+#: src/application.vala:585
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "已打开 %u 个播放列表（共 %u 首曲目）"
 
-#: src/application.vala:625 src/gtk/preferences.ui:116
+#: src/application.vala:660 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "关闭窗口后继续播放"
 
-#: src/application.vala:657
+#: src/application.vala:692
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "播放列表文件“%s”已存在。是否覆盖？"
 
-#: src/application.vala:670
+#: src/application.vala:705
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "已创建播放列表“%s”"
 
-#: src/application.vala:710
+#: src/application.vala:745
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "已添加 %u 首曲目到“%s”"
 
-#: src/application.vala:866
+#: src/application.vala:901
 msgid "Keep playing"
 msgstr "持续播放"
 
@@ -300,7 +300,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "退出多选"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1038
 #: src/ui/store-panel.vala:452
 msgid "Back"
 msgstr "返回"
@@ -430,11 +430,12 @@ msgid "_About"
 msgstr "关于(_A)"
 
 #: src/gtk/store-panel.ui:120 src/ui/preferences.vala:92
-#: src/ui/tag-editor-dialog.vala:42
+#: src/ui/tag-editor-dialog.vala:42 src/ui/tag-editor-dialog.vala:134
 msgid "Album"
 msgstr "专辑"
 
 #: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:40
+#: src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "艺术家"
 
@@ -473,7 +474,7 @@ msgstr "新建播放列表"
 
 #: src/ui/dialogs.vala:119 src/ui/dialogs.vala:165 src/ui/dialogs.vala:244
 #: src/ui/dialogs.vala:259 src/ui/dialogs.vala:274
-#: src/ui/tag-editor-dialog.vala:26
+#: src/ui/tag-editor-dialog.vala:26 src/ui/tag-editor-dialog.vala:122
 msgid "Cancel"
 msgstr "取消"
 
@@ -514,8 +515,8 @@ msgstr "播放/暂停"
 msgid "Play Next"
 msgstr "播放下一首"
 
-#: src/ui/music-list.vala:83 src/ui/music-list.vala:577
-#: src/ui/music-list.vala:591
+#: src/ui/music-list.vala:83 src/ui/music-list.vala:592
+#: src/ui/music-list.vala:606
 msgid "Add _Files…"
 msgstr "添加文件(_F)…"
 
@@ -527,52 +528,62 @@ msgstr "新建播放列表(_N)"
 msgid "_Open Playlist File…"
 msgstr "打开播放列表文件(_O)…"
 
-#: src/ui/music-list.vala:327
+#: src/ui/music-list.vala:336
 msgid "Removed duplicate tracks"
 msgstr "已删除重复音轨"
 
-#: src/ui/music-list.vala:378
+#: src/ui/music-list.vala:387
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "新播放列表尚未保存。是否保存？"
 
-#: src/ui/music-list.vala:406
+#: src/ui/music-list.vala:415
 msgid "Save playlist successfully"
 msgstr "保存播放列表成功"
 
-#: src/ui/music-list.vala:574
+#: src/ui/music-list.vala:583
 msgid "_Create Playlist…"
 msgstr "创建播放列表(_C)…"
 
-#: src/ui/music-list.vala:575
+#: src/ui/music-list.vala:584
 msgid "Add to _Playlist…"
 msgstr "添加到播放列表(_P)…"
 
-#: src/ui/music-list.vala:578 src/ui/music-list.vala:592
-#: src/ui/music-list.vala:989
+#: src/ui/music-list.vala:587
+#, fuzzy
+msgid "Change Album…"
+msgstr "更换封面…"
+
+#: src/ui/music-list.vala:588
+#, fuzzy
+msgid "Change Artist…"
+msgstr "更换封面…"
+
+#: src/ui/music-list.vala:593 src/ui/music-list.vala:607
+#: src/ui/music-list.vala:1019
 msgid "Only Unique Tracks"
 msgstr "仅保留唯一音轨"
 
-#: src/ui/music-list.vala:579 src/ui/music-list.vala:593
+#: src/ui/music-list.vala:594 src/ui/music-list.vala:608
 msgid "_Remove from Playlist"
 msgstr "从播放列表中移除(_R)"
 
-#: src/ui/music-list.vala:595
+#: src/ui/music-list.vala:610
 msgid "Remove File to _Trash"
 msgstr "将文件移到回收站(_T)"
 
-#: src/ui/music-list.vala:1012
+#: src/ui/music-list.vala:1042
 msgid "Select All"
 msgstr "全选"
 
-#: src/ui/music-list.vala:1029
+#: src/ui/music-list.vala:1059
 msgid "Create Playlist…"
 msgstr "创建播放列表…"
 
-#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1065 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "添加到播放列表"
 
-#: src/ui/music-list.vala:1042
+#: src/ui/music-list.vala:1072
 msgid "Remove from Playlist"
 msgstr "从播放列表中移除"
 
@@ -703,7 +714,7 @@ msgstr "播放列表"
 msgid "_Multiple Select"
 msgstr "多选(_M)"
 
-#: src/ui/tag-editor-dialog.vala:11
+#: src/ui/tag-editor-dialog.vala:11 src/ui/tag-editor-dialog.vala:104
 msgid "Save"
 msgstr "保存"
 
@@ -719,9 +730,34 @@ msgstr "年份无效"
 msgid "Tags saved"
 msgstr "标签已保存"
 
-#: src/ui/tag-editor-dialog.vala:92
+#: src/ui/tag-editor-dialog.vala:92 src/ui/tag-editor-dialog.vala:189
 msgid "Failed to save tags"
 msgstr "无法保存标签"
+
+#: src/ui/tag-editor-dialog.vala:119
+msgid "Change Album"
+msgstr ""
+
+#: src/ui/tag-editor-dialog.vala:119
+#, fuzzy
+msgid "Change Artist"
+msgstr "艺术家"
+
+#: src/ui/tag-editor-dialog.vala:148
+#, c-format
+msgid "%u MP3 track will be updated"
+msgid_plural "%u MP3 tracks will be updated"
+msgstr[0] ""
+
+#: src/ui/tag-editor-dialog.vala:151
+msgid "Other formats are skipped."
+msgstr ""
+
+#: src/ui/tag-editor-dialog.vala:193
+#, fuzzy, c-format
+msgid "Updated %u track"
+msgid_plural "Updated %u tracks"
+msgstr[0] "已添加 %u 首曲目到“%s”"
 
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"

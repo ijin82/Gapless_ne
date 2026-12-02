@@ -465,6 +465,41 @@ namespace G4 {
             return true;
         }
 
+        public async uint edit_tag_field_bulk_async (GenericArray<Music> musics, TagField field, string value) {
+            uint saved_count = 0;
+            foreach (var music in musics) {
+                var file = File.new_for_uri (music.uri);
+                if (!file.is_native () || !is_mp3_file (file))
+                    continue;
+                var path = file.get_path ();
+                if (path == null || ((! )path).length == 0)
+                    continue;
+
+                var saved = yield run_async<bool> (() => write_tag_field ((! )path, field, value), false, true);
+                if (!saved)
+                    continue;
+
+                try {
+                    var info = file.query_info (FileAttribute.TIME_MODIFIED, FileQueryInfoFlags.NONE);
+                    music.modified_time = info.get_modification_date_time ()?.to_unix () ?? music.modified_time;
+                } catch (Error e) {
+                }
+
+                var year = music.date / 400;
+                if (field == TagField.ALBUM)
+                    music.apply_basic_tags (music.title, music.artist, value, year);
+                else
+                    music.apply_basic_tags (music.title, value, music.album, year);
+
+                _loader.add_to_cache (music);
+                Window.get_default ()?.refresh_music (music);
+                if (music == _current_music)
+                    music_changed (music);
+                saved_count++;
+            }
+            return saved_count;
+        }
+
         public async bool change_cover_async (Music music, File image) throws Error {
             var file = File.new_for_uri (music.uri);
             var path = file.get_path ();

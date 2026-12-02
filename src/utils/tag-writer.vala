@@ -2,9 +2,39 @@ namespace G4 {
 
     private static Mutex _write_mutex;
 
+    public enum TagField {
+        ARTIST,
+        ALBUM,
+    }
+
     public bool is_mp3_file (File file) {
         var name = file.get_basename () ?? "";
         return name.down ().has_suffix (".mp3");
+    }
+
+    // Rewrites a single basic tag while leaving the other fields untouched.
+    public bool write_tag_field (string path, TagField field, string value) {
+        if (path.length == 0)
+            return false;
+
+        _write_mutex.lock ();
+        var saved = false;
+        try {
+            TagLib.set_strings_unicode (true);
+            var file = new TagLib.File (path);
+            if (file.is_valid ()) {
+                unowned var tag = file.tag;
+                if (field == TagField.ALBUM)
+                    tag.album = value;
+                else
+                    tag.artist = value;
+                saved = file.save ();
+            }
+        } finally {
+            TagLib.Tag.free_strings ();
+            _write_mutex.unlock ();
+        }
+        return saved;
     }
 
     // Writes the basic title/artist/album/year tags with TagLib.

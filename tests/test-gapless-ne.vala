@@ -1273,6 +1273,44 @@ namespace G4 {
         assert_false (is_mp3_file (File.new_for_path ("/tmp/song.mp3.txt")));
     }
 
+    // --- Iteration 27: bulk tag field writing ---
+
+    private void test_iter27_bulk_tag_fields () {
+        var src_dir = Environment.get_variable ("GAPLESS_NE_SRC_DIR");
+        assert_nonnull (src_dir);
+        var source = File.new_for_path (Path.build_filename ((! )src_dir, "tests", "data", "sample.mp3"));
+        assert_true (source.query_exists ());
+
+        var tmp = make_temp_dir ("gapless-ne-bulk-tags");
+        var dest = File.new_for_path (tmp).get_child ("sample.mp3");
+        try {
+            source.copy (dest, FileCopyFlags.OVERWRITE, null, null);
+        } catch (Error e) {
+            error ("Failed to copy tag fixture: %s", e.message);
+        }
+
+        var path = dest.get_path () ?? "";
+        assert_true (write_basic_tags (path, "My Title", "My Artist", "My Album", 2024));
+        assert_true (write_tag_field (path, TagField.ARTIST, "Bulk Artist"));
+
+        var music = new Music (dest.get_uri (), "sample.mp3", 0);
+        music.parse_tags ();
+        assert_cmpstr (music.title, CompareOperator.EQ, "My Title");
+        assert_cmpstr (music.artist, CompareOperator.EQ, "Bulk Artist");
+        assert_cmpstr (music.album, CompareOperator.EQ, "My Album");
+        assert_cmpuint (music.date / 400, CompareOperator.EQ, 2024);
+
+        assert_true (write_tag_field (path, TagField.ALBUM, "Bulk Album"));
+        var changed = new Music (dest.get_uri (), "sample.mp3", 0);
+        changed.parse_tags ();
+        assert_cmpstr (changed.title, CompareOperator.EQ, "My Title");
+        assert_cmpstr (changed.artist, CompareOperator.EQ, "Bulk Artist");
+        assert_cmpstr (changed.album, CompareOperator.EQ, "Bulk Album");
+        assert_cmpuint (changed.date / 400, CompareOperator.EQ, 2024);
+
+        remove_dir_recursive (File.new_for_path (tmp));
+    }
+
     // --- Iteration 20: cover search URLs ---
 
     private void test_iter20_cover_search_url () {
@@ -1606,6 +1644,7 @@ namespace G4 {
         Test.add_func ("/iter22/deduplicate_playlist", test_iter22_deduplicate_playlist);
         Test.add_func ("/iter23/allow_duplicate_playlist_items", test_iter23_allow_duplicate_playlist_items);
         Test.add_func ("/iter26/cover_search_modes", test_iter26_cover_search_modes);
+        Test.add_func ("/iter27/bulk_tag_fields", test_iter27_bulk_tag_fields);
         Test.add_func ("/playback/boundaries", test_playback_boundaries);
         Test.add_func ("/playback/shuffle_history", test_playback_shuffle_history);
         Test.add_func ("/playback/shuffle_peek_and_manual_selection", test_playback_shuffle_peek_and_manual_selection);

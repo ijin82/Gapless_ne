@@ -315,6 +315,15 @@ namespace G4 {
                     _app.show_add_playlist_dialog.begin (playlist, (obj, res) => _app.show_add_playlist_dialog.end (res));
                     break;
 
+                case Button.ALBUM:
+                case Button.ARTIST:
+                    if (playlist.length > 0) {
+                        var field = strcmp (name, Button.ALBUM) == 0 ? TagField.ALBUM : TagField.ARTIST;
+                        var dialog = new BulkTagEditorDialog (_app, playlist.items, field);
+                        dialog.present (Window.get_default ());
+                    }
+                    break;
+
                 case Button.UNIQUE:
                     if (_editable && _music_node is Playlist) {
                         var removed = remove_duplicate_items_from_store (_data_store);
@@ -573,6 +582,12 @@ namespace G4 {
                 var menu = new Menu ();
                 menu.append_item (create_menu_item_for_button (Button.CREATE, _("_Create Playlist…"), action));
                 menu.append_item (create_menu_item_for_button (Button.ADDTO, _("Add to _Playlist…"), action));
+                if (selection_has_mp3 ()) {
+                    var tag_menu = new Menu ();
+                    tag_menu.append_item (create_menu_item_for_button (Button.ALBUM, _("Change Album…"), action));
+                    tag_menu.append_item (create_menu_item_for_button (Button.ARTIST, _("Change Artist…"), action));
+                    menu.append_section (null, tag_menu);
+                }
                 if (_editable && _music_node is Playlist) {
                     menu.append (_("Add _Files…"), ACTION_WIN + ACTION_ADD_FILES);
                     menu.append_item (create_menu_item_for_button (Button.UNIQUE, _("Only Unique Tracks"), action));
@@ -910,6 +925,21 @@ namespace G4 {
             widget.add_controller (target);
         }
 
+        private bool selection_has_mp3 () {
+            var count = _filter_model.get_n_items ();
+            for (var i = 0; i < count; i++) {
+                if (!_selection.is_selected (i))
+                    continue;
+                var music = _filter_model.get_item (i) as Music;
+                if (music == null)
+                    continue;
+                var file = File.new_for_uri (((! )music).uri);
+                if (file.is_native () && is_mp3_file (file))
+                    return true;
+            }
+            return false;
+        }
+
         private Playlist create_playlist_for_selection () {
             var count = _filter_model.get_n_items ();
             var musics = new GenericArray<Music> (count);
@@ -1082,6 +1112,8 @@ namespace G4 {
 
     namespace Button {
         public const string ADDTO = "add";
+        public const string ALBUM = "album";
+        public const string ARTIST = "artist";
         public const string CREATE = "create";
         public const string REMOVE = "remove";
         public const string UNIQUE = "unique";

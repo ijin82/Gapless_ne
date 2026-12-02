@@ -47,6 +47,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 24** — Duplicate-Friendly Playlists, Add Files Everywhere, Thumbnail Broadcast (+ tests)
 - [x] **Iteration 25** — Confirmation Before Moving Files to Trash
 - [x] **Iteration 26** — Cover Search by Artist + Album or Artist + Title (+ unit test)
+- [x] **Iteration 27** — Bulk Change of Album / Artist Tags for Multi-Selection (+ unit test)
 
 ---
 
@@ -511,6 +512,26 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - `./build.sh test`.
 - Right-click a track → **Search Cover** → **Artist + Album** / **Artist + Title** → choose an engine; the browser opens the matching query.
 - Tracks without a title or artist fall back to the remaining tags.
+
+---
+
+---
+
+## Iteration 27 — Bulk Change of Album / Artist Tags for Multi-Selection (Completed)
+**Goal:** Let the user change the album or artist tag for every selected MP3 at once without touching the other tags.
+
+**Changes:**
+- [x] `src/utils/tag-writer.vala`: added `TagField` and `write_tag_field()`, which rewrites only the album or artist field through TagLib.
+- [x] `src/application.vala`: added `edit_tag_field_bulk_async()`, applying the new value to all native MP3 tracks in the selection, refreshing caches, lists and the playback panel; non-MP3 files are skipped.
+- [x] `src/ui/tag-editor-dialog.vala`: added `BulkTagEditorDialog` with a single entry, the selected-track count and save progress.
+- [x] `src/ui/music-list.vala`: the multi-selection context menu now has **Change Album…** and **Change Artist…** when at least one MP3 is selected.
+- [x] Added `/iter27/bulk_tag_fields` verifying that only the requested field changes and the rest of the tags survive.
+- [x] Updated `README.md`, `MANUAL_TESTS.md` and the PO catalogs.
+
+**Verification:**
+- `./build.sh test`.
+- Select several MP3 tracks → right-click → Change Album… / Change Artist… → enter a value → Save; only that tag changes in all files, covers and other tags remain.
+- Mixed selection with FLAC/OGG: those files are skipped and the hint reports it.
 
 ---
 
