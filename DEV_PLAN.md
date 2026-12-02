@@ -332,10 +332,10 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 **Changes:**
 - [x] `data/app.gschema.xml`: added the `playlist-order` string-array setting for the Playlists tab order.
 - [x] `src/utils/known-playlists.vala`: added `get_playlist_order`, `set_playlist_order`, and `sync_playlist_order` (preserve existing order, append new playlists, drop stale entries).
-- [x] `src/utils/music-library.vala`: `overwrite_playlists_to` accepts an optional order and appends unknown playlists alphabetically.
-- [x] `src/ui/music-list.vala`: added playlist card drag-and-drop with a dedicated `PlaylistDrag` payload, target highlight, index mapping through the active filter, and a `playlists_reordered` signal.
+- [x] `src/utils/music-library.vala`: `overwrite_playlists_to` accepts an optional order and appends unknown playlists alphabetically; `move_item_in_store` centralizes the directional move logic.
+- [x] `src/ui/music-list.vala`: added playlist card drag-and-drop with a dedicated `PlaylistDrag` payload, target highlight, filter-aware index mapping, directional insertion (dragging down drops after the target, dragging up drops before it), and a `playlists_reordered` signal.
 - [x] `src/ui/store-panel.vala`: applies the stored order when filling the Playlists tab and saves the order after a drop or playlist add/remove.
-- [x] Added unit test `/iter18/playlist_order`.
+- [x] Added unit tests `/iter18/playlist_order` and `/iter18/playlist_reorder_direction`.
 
 **Verification:**
 - `./build.sh test`.

@@ -208,6 +208,7 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 ## Iteration 18 — Playlist Drag-and-Drop Reordering
 
 - [ ] **Basic reorder:** On the Playlists tab, drag a playlist card onto another card → the dragged playlist takes that position and the rest shift accordingly.
+- [ ] **Directional insertion:** Drag a card **down** onto a lower card → it lands **after** that card (e.g. A onto C → B, C, A, D). Drag a card **up** onto a higher card → it lands **before** it (e.g. D onto B → A, D, B, C).
 - [ ] **Up and down in a grid:** Verify reordering works across multiple rows (drag up-left, up-right, down-left, down-right) and the target card gets an accent border.
 - [ ] **Drop at the end:** Drag a card below the last row → it moves to the end of the list.
 - [ ] **No-op drop:** Drag a card onto itself (or release without moving) → the order does not change.

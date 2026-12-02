@@ -1238,6 +1238,49 @@ namespace G4 {
         settings.reset ("playlist-order");
     }
 
+
+    // --- Iteration 18: directional playlist reordering ---
+
+    private string store_order (ListStore store) {
+        var sb = new StringBuilder ();
+        for (uint i = 0; i < store.get_n_items (); i++) {
+            if (i > 0)
+                sb.append (",");
+            sb.append (((Music) store.get_item (i)).title);
+        }
+        return sb.str;
+    }
+
+    private ListStore make_order_store () {
+        var store = new ListStore (typeof (Music));
+        foreach (var title in new string[] { "A", "B", "C", "D" }) {
+            store.append (new Music.titled (title, @"file:///$title.m3u"));
+        }
+        return store;
+    }
+
+    private void test_iter18_playlist_reorder_direction () {
+        var store = make_order_store ();
+
+        // Moving down lands after the target: A onto C -> B,C,A,D.
+        assert_true (move_item_in_store (store, 0, 2));
+        assert_cmpstr (store_order (store), CompareOperator.EQ, "B,C,A,D");
+
+        // Moving up lands before the target: D onto B -> A,D,B,C.
+        store = make_order_store ();
+        assert_true (move_item_in_store (store, 3, 1));
+        assert_cmpstr (store_order (store), CompareOperator.EQ, "A,D,B,C");
+
+        // No-op when the source and target are the same.
+        assert_false (move_item_in_store (store, 2, 2));
+        assert_cmpstr (store_order (store), CompareOperator.EQ, "A,D,B,C");
+
+        // Moving to the last position appends.
+        store = make_order_store ();
+        assert_true (move_item_in_store (store, 0, 3));
+        assert_cmpstr (store_order (store), CompareOperator.EQ, "B,C,D,A");
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1275,6 +1318,7 @@ namespace G4 {
         Test.add_func ("/iter13/playlist_order_roundtrip", test_iter13_playlist_order_roundtrip);
         Test.add_func ("/iter13/font_settings_and_schema", test_iter13_font_settings_and_schema);
         Test.add_func ("/iter18/playlist_order", test_iter18_playlist_order);
+        Test.add_func ("/iter18/playlist_reorder_direction", test_iter18_playlist_reorder_direction);
         Test.add_func ("/playback/boundaries", test_playback_boundaries);
         Test.add_func ("/playback/shuffle_history", test_playback_shuffle_history);
         Test.add_func ("/playback/shuffle_peek_and_manual_selection", test_playback_shuffle_peek_and_manual_selection);

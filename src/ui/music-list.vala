@@ -871,14 +871,8 @@ namespace G4 {
                     var count = (int) _data_store.get_n_items ();
                     if (dst_pos >= (uint) count)
                         dst_pos = (uint) (count - 1);
-                    if (dst_pos != src_pos) {
-                        _data_store.remove (src_pos);
-                        if (dst_pos > src_pos)
-                            dst_pos--;
-                        dst_pos = uint.min (dst_pos, _data_store.get_n_items ());
-                        _data_store.insert (dst_pos, drag.playlist);
+                    if (move_item_in_store (_data_store, src_pos, dst_pos))
                         playlists_reordered ();
-                    }
                 }
             }
             dropping_item = -1;

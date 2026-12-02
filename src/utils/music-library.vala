@@ -262,7 +262,22 @@ namespace G4 {
         return !(arr.length == 1 && arr[0] == store.get_item (first_pos));
     }
 
-    public int remove_items_from_store (ListStore store, GenericArray<Music> arr, out int first_pos = null) {
+    // Move `from` to `to` with directional semantics: when moving down
+// (from < to) the item lands after the target, when moving up (from > to)
+// it lands before the target, matching track reordering inside playlists.
+public bool move_item_in_store (ListStore store, uint from, uint to) {
+    var count = store.get_n_items ();
+    if (from >= count || to >= count || from == to)
+        return false;
+    var item = store.get_item (from);
+    if (item == null)
+        return false;
+    store.remove (from);
+    store.insert (to, (!)item);
+    return true;
+}
+
+public int remove_items_from_store (ListStore store, GenericArray<Music> arr, out int first_pos = null) {
         var map = new GenericSet<Object?> (direct_hash, direct_equal);
         arr.foreach ((obj) => map.add (obj));
         var removed = 0;
