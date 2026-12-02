@@ -80,7 +80,7 @@ namespace G4 {
 
             if (editable && node is Playlist) {
                 create_drop_target (_grid_view);
-                setup_empty_area_menu (_("Add _Files…"), ACTION_WIN + ACTION_ADD_FILES);
+                setup_empty_area_menu (_("Add _Files…"), ACTION_WIN + ACTION_ADD_FILES, null, null, true);
                 app.loader.music_lost.connect (on_music_lost);
                 _music_lost_connected = true;
             } else if (item_type == typeof (Playlist)) {
@@ -91,6 +91,7 @@ namespace G4 {
 
             if (selectable) {
                 var key_controller = new Gtk.EventControllerKey ();
+                key_controller.propagation_phase = Gtk.PropagationPhase.CAPTURE;
                 key_controller.key_pressed.connect (on_key_pressed);
                 this.add_controller (key_controller);
             }
@@ -991,7 +992,7 @@ namespace G4 {
             base.dispose ();
         }
 
-        private void setup_empty_area_menu (string label, string action, string? label2 = null, string? action2 = null) {
+        private void setup_empty_area_menu (string label, string action, string? label2 = null, string? action2 = null, bool add_unique = false) {
             var gesture = new Gtk.GestureClick ();
             gesture.button = Gdk.BUTTON_SECONDARY;
             gesture.pressed.connect ((n_press, x, y) => {
@@ -1014,6 +1015,11 @@ namespace G4 {
                 menu.append (label, action);
                 if (label2 != null && action2 != null)
                     menu.append ((!)label2, (!)action2);
+                if (add_unique) {
+                    var unique = new MenuItem (_("Only Unique Tracks"), null);
+                    unique.set_action_and_target_value (ACTION_WIN + ACTION_BUTTON, new Variant.string (Button.UNIQUE));
+                    menu.append_item (unique);
+                }
                 var popover = create_popover_menu (menu, px, py);
                 popover.set_parent (this);
                 _empty_popover = popover;
