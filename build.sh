@@ -19,8 +19,26 @@ detect_binary_name() {
     echo "$name"
 }
 
+# ALT Linux installs the C++ frontend as "g++-13" / "x86_64-alt-linux-g++"
+# and does not create the unversioned "g++" symlink that Meson expects.
+# Export an available C++ compiler so "./build.sh" works out of the box.
+detect_cxx() {
+    [[ -n "${CXX:-}" ]] && return 0
+    local candidate
+    for candidate in g++ c++ clang++ g++-14 g++-13 g++-12 \
+                     x86_64-alt-linux-g++ x86_64-alt-linux-g++-13; do
+        if command -v "$candidate" >/dev/null 2>&1; then
+            export CXX="$candidate"
+            return 0
+        fi
+    done
+    echo "WARNING: no C++ compiler found (install gcc-c++ on ALT Linux, g++ on Debian/Fedora)." >&2
+    return 0
+}
+
 ensure_setup() {
     local buildtype="${1:-debug}"
+    detect_cxx
     # A previous "meson setup" may have failed (e.g. missing dependency) and
     # left a half-initialized directory without build.ninja: wipe and retry.
     if [[ -d "$BUILD_DIR" && ! -f "$BUILD_DIR/build.ninja" ]]; then

@@ -92,12 +92,16 @@ No compilers, Meson, Vala, or `-devel`/`-dev` packages are required. You only ne
 It is written in Vala, simple and clean code, with few third-party dependencies.
 
 ### Build Dependencies
-In addition to the runtime libraries above, building from source requires `meson`, `ninja`, `valac`, a C compiler (`gcc`/`clang`), `gettext`, and development headers for GTK4, Libadwaita, GStreamer (`gstreamer-1.0`, `gstreamer-tag-1.0`), and the TagLib C/C++ bindings (`taglib_c`, `taglib`), plus a C++ compiler:
+In addition to the runtime libraries above, building from source requires `meson`, `ninja`, `valac`, `pkg-config`, `gettext`, a C compiler (`gcc`/`clang`), **a C++ compiler**, and development headers for GTK4, Libadwaita, GStreamer (`gstreamer-1.0`, `gstreamer-tag-1.0`), and the TagLib C/C++ bindings (`taglib_c`, `taglib`). The C++ compiler is a separate package: installing the C compiler alone is not enough.
 
 - **ALT Linux:**
   ```bash
-  sudo apt-get install meson ninja-build vala gcc gcc-c++ gettext-tools libgtk4-devel libadwaita-devel gstreamer1.0-devel gst-plugins1.0-devel libtag-devel
+  sudo apt-get install meson ninja-build vala pkg-config gcc gcc-c++ gettext-tools libgtk4-devel libadwaita-devel gstreamer1.0-devel gst-plugins1.0-devel libtag-devel
   ```
+  > [!IMPORTANT]
+  > ALT Linux has no `g++` package, and `gcc-c++` installs only versioned binaries (`g++-13`, `x86_64-alt-linux-g++`) without the unversioned `/usr/bin/g++` symlink that Meson looks for. `./build.sh` detects these names automatically; when running Meson directly, pass `CXX=x86_64-alt-linux-g++` (or `CXX=g++-13`).
+  >
+  > ALT also ships two conflicting TagLib development packages. Install `libtag-devel` (TagLib 1.x, provides `taglib_c-0` and `taglib-0`, which this project uses). Do **not** install `taglib-devel` (TagLib 2.x): it conflicts with `libtag-devel` and exposes only `taglib-2` / `taglib_c-2`, which the build does not look for yet.
 - **Ubuntu / Debian:**
   ```bash
   sudo apt install meson ninja-build valac gcc g++ gettext libgtk-4-dev libadwaita-1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libtag1-dev libtagc0-dev
@@ -132,3 +136,14 @@ In addition to the runtime libraries above, building from source requires `meson
     meson setup build --buildtype=release
     meson install -C build
     ```
+
+### Build Troubleshooting
+
+- **`ERROR: Unknown compiler(s): [['c++'], ['g++'], ...]`** — the C++ compiler is missing. On ALT Linux install `gcc-c++` (`sudo apt-get install gcc-c++`); `./build.sh` then picks up `g++-13` / `x86_64-alt-linux-g++` automatically. For a direct Meson invocation use `CXX=x86_64-alt-linux-g++ meson setup build`.
+- **`Run-time dependency taglib_c-0 found: NO`** or **`taglib-0 found: NO`** — the TagLib development headers are missing or the wrong TagLib major version is installed. On ALT Linux install `libtag-devel` (not `taglib-devel`); on Debian/Ubuntu use `libtag1-dev libtagc0-dev`; on Fedora `taglib-devel`; on Arch `taglib`.
+- **Verify the dependencies before building:**
+  ```bash
+  command -v g++ || command -v x86_64-alt-linux-g++ || command -v g++-13
+  pkg-config --modversion gtk4 libadwaita-1 gstreamer-1.0 gstreamer-tag-1.0 taglib_c-0 taglib-0
+  ```
+  If `pkg-config` reports a missing module, install the corresponding `-devel` package listed above.
