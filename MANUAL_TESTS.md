@@ -212,7 +212,7 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Up and down in a grid:** Verify reordering works across multiple rows (drag up-left, up-right, down-left, down-right) and the target card gets an accent border.
 - [ ] **Drop at the end:** Drag a card below the last row → it moves to the end of the list.
 - [ ] **No-op drop:** Drag a card onto itself (or release without moving) → the order does not change.
-- [ ] **Persistence:** Reorder playlists, restart the app → the Playlists tab keeps the new order.
+- [ ] **Persistence:** Reorder playlists, switch to the Playlists tab, restart the app while that tab is active → the Playlists tab keeps the new order (not alphabetical).
 - [ ] **New playlist position:** Create/save a new playlist → it is appended at the end without disturbing the existing order.
 - [ ] **Deleted playlist:** Delete a playlist → it disappears and the remaining order is preserved; restart keeps it.
 - [ ] **With search active:** Type a filter, reorder two visible cards → the order updates correctly and persists after clearing the search.

@@ -336,6 +336,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] `src/ui/music-list.vala`: added playlist card drag-and-drop with a dedicated `PlaylistDrag` payload, target highlight, filter-aware index mapping, directional insertion (dragging down drops after the target, dragging up drops before it), and a `playlists_reordered` signal.
 - [x] `src/ui/store-panel.vala`: applies the stored order when filling the Playlists tab and saves the order after a drop or playlist add/remove.
 - [x] Added unit tests `/iter18/playlist_order` and `/iter18/playlist_reorder_direction`.
+- [x] Fixed `update_visible_stack` re-filling the Playlists tab with alphabetical order when it became visible, which discarded the saved order after restart.
 
 **Verification:**
 - `./build.sh test`.

@@ -831,10 +831,7 @@ namespace G4 {
             if (stack_view.visible_child == _playlist_stack.widget && _playlists_changed) {
                 _playlists_changed = false;
                 update_stack_pages (_playlist_stack);
-                var text = _("No playlist found in %s").printf (get_display_name (_app.music_folder));
-                _library.overwrite_playlists_to (_playlist_list.data_store);
-                refresh_playlist_subtitles ();
-                _playlist_list.set_empty_text (text);
+                refresh_playlist_store ();
             }
         }
     }
