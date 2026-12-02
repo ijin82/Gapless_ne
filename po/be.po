@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 01:33+0200\n"
+"POT-Creation-Date: 2026-12-03 01:48+0200\n"
 "PO-Revision-Date: 2024-10-22 16:13+0300\n"
 "Last-Translator: Yuras Shumovich <shumovichy@gmail.com>\n"
 "Language-Team: Belarusian <i18n-bel-gnome@googlegroups.com>\n"
@@ -81,10 +81,9 @@ msgstr ""
 
 #: data/app.metainfo.xml.in:30
 msgid ""
-"Group and sorts by album/artist/title, shuffle list, full-text searching."
+"Sorts tracks by title or artist, with every row showing the title above the "
+"artist; full-text searching."
 msgstr ""
-"Групаванне і сартаванне альбомаў/выканаўцаў/назваў, выпадковы парадак, "
-"паўнатэкставы пошук."
 
 #: data/app.metainfo.xml.in:31
 msgid ""
@@ -181,29 +180,29 @@ msgstr "Выдалена з вядомых плэйлістоў"
 msgid "Cover saved"
 msgstr "Вокладка захавана"
 
-#: src/action-handles.vala:350
+#: src/action-handles.vala:347
 msgid "Move to Trash?"
 msgstr "Перамясціць у кошык?"
 
-#: src/action-handles.vala:351
+#: src/action-handles.vala:348
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Перамясціць «%s» у кошык?"
 
-#: src/action-handles.vala:352
+#: src/action-handles.vala:349
 msgid "Move to Trash"
 msgstr "У кошык"
 
-#: src/application.vala:367 src/application.vala:751
+#: src/application.vala:371 src/application.vala:755
 msgid "Save playlist failed"
 msgstr "Не ўдалося захаваць спіс прайгравання"
 
-#: src/application.vala:519 src/application.vala:527
+#: src/application.vala:523 src/application.vala:531
 #: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "Не ўдалося змяніць вокладку"
 
-#: src/application.vala:585
+#: src/application.vala:589
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
@@ -211,21 +210,21 @@ msgstr[0] "Адкрыта плэйлістоў: %u (%u трэк)"
 msgstr[1] "Адкрыта плэйлістоў: %u (%u трэкі)"
 msgstr[2] "Адкрыта плэйлістоў: %u (%u трэкаў)"
 
-#: src/application.vala:660 src/gtk/preferences.ui:116
+#: src/application.vala:664 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Працягваць прайграванне пасля закрыцця акна"
 
-#: src/application.vala:692
+#: src/application.vala:696
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Файл плэйліста «%s» ужо існуе. Перазапісаць яго?"
 
-#: src/application.vala:705
+#: src/application.vala:709
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Створаны плэйліст «%s»"
 
-#: src/application.vala:745
+#: src/application.vala:749
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -233,7 +232,7 @@ msgstr[0] "Дададзены %u трэк у «%s»"
 msgstr[1] "Дададзена %u трэкі ў «%s»"
 msgstr[2] "Дададзена %u трэкаў у «%s»"
 
-#: src/application.vala:901
+#: src/application.vala:905
 msgid "Keep playing"
 msgstr "Працягваць прайграванне"
 
@@ -318,7 +317,7 @@ msgid "Exit Multiple Select"
 msgstr "Выйсці з рэжыму множнага выбару"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1038
-#: src/ui/store-panel.vala:452
+#: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Назад"
 
@@ -446,27 +445,14 @@ msgstr "_Спалучэнні клавіш"
 msgid "_About"
 msgstr "_Аб праграме"
 
-#: src/gtk/store-panel.ui:120 src/ui/preferences.vala:92
-#: src/ui/tag-editor-dialog.vala:42 src/ui/tag-editor-dialog.vala:134
-msgid "Album"
-msgstr "Альбом"
-
-#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:40
+#: src/gtk/store-panel.ui:120 src/ui/tag-editor-dialog.vala:40
 #: src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "Выканаўца"
 
-#: src/gtk/store-panel.ui:130
-msgid "Artist/Album"
-msgstr "Выканаўца/Альбом"
-
-#: src/gtk/store-panel.ui:135 src/ui/tag-editor-dialog.vala:38
+#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Назва"
-
-#: src/gtk/store-panel.ui:140
-msgid "Recent"
-msgstr "Нядаўнія"
 
 #. Translators: Replace "translator-credits" with your names, one name per line
 #: src/ui/dialogs.vala:65
@@ -602,56 +588,56 @@ msgstr "Дадаць у спіс прайгравання"
 msgid "Remove from Playlist"
 msgstr "Прыбраць з плэйліста"
 
-#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:468
-#: src/ui/store-panel.vala:474
+#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:456
+#: src/ui/store-panel.vala:462
 msgid "Play"
 msgstr "Прайграць"
 
-#: src/ui/music-widgets.vala:249
+#: src/ui/music-widgets.vala:224
 msgid "Show List _File"
 msgstr "Паказаць _файл спіса"
 
-#: src/ui/music-widgets.vala:250
+#: src/ui/music-widgets.vala:225
 msgid "Remove from _Known Playlists"
 msgstr "Прыбраць з _вядомых плэйлістоў"
 
-#: src/ui/music-widgets.vala:251
+#: src/ui/music-widgets.vala:226
 msgid "_Delete Playlist File…"
 msgstr "_Выдаліць файл плэйліста…"
 
-#: src/ui/music-widgets.vala:261
+#: src/ui/music-widgets.vala:236
 msgid "Show Cover _File"
 msgstr "Паказаць файл _вокладкі"
 
-#: src/ui/music-widgets.vala:263
+#: src/ui/music-widgets.vala:238
 msgid "_Export Cover"
 msgstr "_Экспартаваць вокладку"
 
-#: src/ui/music-widgets.vala:266 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:241 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Рэдагаваць тэгі"
 
-#: src/ui/music-widgets.vala:267
+#: src/ui/music-widgets.vala:242
 msgid "Change Cover…"
 msgstr "Змяніць вокладку…"
 
-#: src/ui/music-widgets.vala:275
+#: src/ui/music-widgets.vala:250
 msgid "Artist + Album"
 msgstr "Выканаўца + Альбом"
 
-#: src/ui/music-widgets.vala:281
+#: src/ui/music-widgets.vala:256
 msgid "Artist + Title"
 msgstr "Выканаўца + Назва"
 
-#: src/ui/music-widgets.vala:282
+#: src/ui/music-widgets.vala:257
 msgid "Search Cover"
 msgstr "Пошук вокладкі"
 
-#: src/ui/music-widgets.vala:283
+#: src/ui/music-widgets.vala:258
 msgid "Show _Tags…"
 msgstr "Паказаць _тэгі…"
 
-#: src/ui/music-widgets.vala:284
+#: src/ui/music-widgets.vala:259
 msgid "Show Music _File"
 msgstr "Паказаць размяшчэнне _файла"
 
@@ -672,7 +658,7 @@ msgstr "Паўтор адной кампазіцыі"
 msgid "Normal Playback"
 msgstr "Звычайнае прайграванне"
 
-#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:732
+#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:720
 #, c-format
 msgid "No playlist found in %s"
 msgstr "У «%s» спісы прайгравання не знойдзены"
@@ -717,15 +703,20 @@ msgstr "Толькі з вокладкай"
 msgid "Track"
 msgstr "Дарожка"
 
-#: src/ui/store-panel.vala:76
+#: src/ui/preferences.vala:92 src/ui/tag-editor-dialog.vala:42
+#: src/ui/tag-editor-dialog.vala:134
+msgid "Album"
+msgstr "Альбом"
+
+#: src/ui/store-panel.vala:68
 msgid "Home"
 msgstr "Галоўная"
 
-#: src/ui/store-panel.vala:81
+#: src/ui/store-panel.vala:73
 msgid "Playlists"
 msgstr "Спісы прайгравання"
 
-#: src/ui/store-panel.vala:123
+#: src/ui/store-panel.vala:115
 msgid "_Multiple Select"
 msgstr "_Множны выбар"
 
@@ -796,7 +787,7 @@ msgstr "Паказаць"
 msgid "Cover image must be at least 200×200"
 msgstr "Вокладка павінна быць не менш за 200×200"
 
-#: src/utils/music-library.vala:361
+#: src/utils/music-library.vala:355
 msgid "Untitled"
 msgstr "Без назвы"
 
@@ -807,6 +798,18 @@ msgstr "Невядомы альбом"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Невядомы выканаўца"
+
+#~ msgid ""
+#~ "Group and sorts by album/artist/title, shuffle list, full-text searching."
+#~ msgstr ""
+#~ "Групаванне і сартаванне альбомаў/выканаўцаў/назваў, выпадковы парадак, "
+#~ "паўнатэкставы пошук."
+
+#~ msgid "Artist/Album"
+#~ msgstr "Выканаўца/Альбом"
+
+#~ msgid "Recent"
+#~ msgstr "Нядаўнія"
 
 #, c-format
 #~ msgid "Already in \"%s\""

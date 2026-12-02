@@ -333,3 +333,16 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Persistence:** Restart the app → the bulk-edited tags are still shown.
 - [ ] **Cancel:** Cancel closes the dialog without writing any file.
 - [ ] **No MP3 selection:** Select only non-MP3 files → the bulk tag items are hidden.
+
+---
+
+## Iteration 28 — Title/Artist-Only Sorting and Uniform Rows
+
+- [ ] **Menu reduced:** Open `Sort By` → only `Artist` and `Title` are present; no `Album`, `Artist/Album` or `Recent`.
+- [ ] **Title display:** Open Home and any playlist → every track row shows the track title on the first line and the artist on the second.
+- [ ] **No numbers:** No `1. `, `2. `, disc numbers or other prefixes appear in track titles in any sort mode.
+- [ ] **Artist sort:** Choose `Artist` → tracks are grouped by artist, then title; rows still look like title/artist.
+- [ ] **Title sort:** Choose `Title` → tracks are ordered by title; rows are visually identical in structure to Artist sort.
+- [ ] **Ctrl+M:** Press `Ctrl+M` repeatedly → only Artist and Title alternate.
+- [ ] **Legacy setting migration:** Launch once with `sort-mode=2` in dconf → the app starts in Title mode and rewrites the setting to `3`.
+- [ ] **Persistence:** Choose Artist, restart → Artist mode is restored; choose Title, restart → Title mode is restored.

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 01:33+0200\n"
+"POT-Creation-Date: 2026-12-03 01:48+0200\n"
 "PO-Revision-Date: 2025-02-18 15:06+0100\n"
 "Last-Translator: Alan Mortensen <alanmortensen.am@gmail.com>\n"
 "Language-Team: Danish <dansk@dansk-gruppen.dk>\n"
@@ -78,10 +78,9 @@ msgstr ""
 
 #: data/app.metainfo.xml.in:30
 msgid ""
-"Group and sorts by album/artist/title, shuffle list, full-text searching."
+"Sorts tracks by title or artist, with every row showing the title above the "
+"artist; full-text searching."
 msgstr ""
-"Gruppering og sortering efter album/kunstner/titel, blande-liste, "
-"fuldtekstsøgning."
 
 #: data/app.metainfo.xml.in:31
 msgid ""
@@ -176,57 +175,57 @@ msgstr "Fjernet fra kendte spillelister"
 msgid "Cover saved"
 msgstr "Cover gemt"
 
-#: src/action-handles.vala:350
+#: src/action-handles.vala:347
 msgid "Move to Trash?"
 msgstr "Flyt til papirkurv?"
 
-#: src/action-handles.vala:351
+#: src/action-handles.vala:348
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Flyt “%s” til papirkurv?"
 
-#: src/action-handles.vala:352
+#: src/action-handles.vala:349
 msgid "Move to Trash"
 msgstr "Til papirkurv"
 
-#: src/application.vala:367 src/application.vala:751
+#: src/application.vala:371 src/application.vala:755
 msgid "Save playlist failed"
 msgstr "Afspilningsliste kunne ikke gemmes"
 
-#: src/application.vala:519 src/application.vala:527
+#: src/application.vala:523 src/application.vala:531
 #: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "Kunne ikke skifte cover"
 
-#: src/application.vala:585
+#: src/application.vala:589
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "Åbnede %u spillelister (%u nummer)"
 msgstr[1] "Åbnede %u spillelister (%u numre)"
 
-#: src/application.vala:660 src/gtk/preferences.ui:116
+#: src/application.vala:664 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Fortsæt med at afspille, efter vinduet er lukket"
 
-#: src/application.vala:692
+#: src/application.vala:696
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Afspilningslistefilen \"%s\" findes allerede. Vil du overskrive den?"
 
-#: src/application.vala:705
+#: src/application.vala:709
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Oprettede spillelisten \"%s\""
 
-#: src/application.vala:745
+#: src/application.vala:749
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "Tilføjede %u nummer til \"%s\""
 msgstr[1] "Tilføjede %u numre til \"%s\""
 
-#: src/application.vala:901
+#: src/application.vala:905
 msgid "Keep playing"
 msgstr "Fortsæt med at afspille"
 
@@ -311,7 +310,7 @@ msgid "Exit Multiple Select"
 msgstr "Afslut flervalg"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1038
-#: src/ui/store-panel.vala:452
+#: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Tilbage"
 
@@ -439,27 +438,14 @@ msgstr "_Tastaturgenveje"
 msgid "_About"
 msgstr "_Om"
 
-#: src/gtk/store-panel.ui:120 src/ui/preferences.vala:92
-#: src/ui/tag-editor-dialog.vala:42 src/ui/tag-editor-dialog.vala:134
-msgid "Album"
-msgstr "Album"
-
-#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:40
+#: src/gtk/store-panel.ui:120 src/ui/tag-editor-dialog.vala:40
 #: src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "Kunstner"
 
-#: src/gtk/store-panel.ui:130
-msgid "Artist/Album"
-msgstr "Kunstner/Album"
-
-#: src/gtk/store-panel.ui:135 src/ui/tag-editor-dialog.vala:38
+#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Titel"
-
-#: src/gtk/store-panel.ui:140
-msgid "Recent"
-msgstr "Seneste"
 
 #. Translators: Replace "translator-credits" with your names, one name per line
 #: src/ui/dialogs.vala:65
@@ -600,56 +586,56 @@ msgstr "Føj til afspilningsliste"
 msgid "Remove from Playlist"
 msgstr "Fjern fra spilleliste"
 
-#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:468
-#: src/ui/store-panel.vala:474
+#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:456
+#: src/ui/store-panel.vala:462
 msgid "Play"
 msgstr "Afspil"
 
-#: src/ui/music-widgets.vala:249
+#: src/ui/music-widgets.vala:224
 msgid "Show List _File"
 msgstr "_Vis listefil"
 
-#: src/ui/music-widgets.vala:250
+#: src/ui/music-widgets.vala:225
 msgid "Remove from _Known Playlists"
 msgstr "Fjern fra _kendte spillelister"
 
-#: src/ui/music-widgets.vala:251
+#: src/ui/music-widgets.vala:226
 msgid "_Delete Playlist File…"
 msgstr "_Slet spillelistefil…"
 
-#: src/ui/music-widgets.vala:261
+#: src/ui/music-widgets.vala:236
 msgid "Show Cover _File"
 msgstr "Vis _coverfil"
 
-#: src/ui/music-widgets.vala:263
+#: src/ui/music-widgets.vala:238
 msgid "_Export Cover"
 msgstr "_Eksportér cover"
 
-#: src/ui/music-widgets.vala:266 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:241 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Rediger tags"
 
-#: src/ui/music-widgets.vala:267
+#: src/ui/music-widgets.vala:242
 msgid "Change Cover…"
 msgstr "Skift cover…"
 
-#: src/ui/music-widgets.vala:275
+#: src/ui/music-widgets.vala:250
 msgid "Artist + Album"
 msgstr "Kunstner + Album"
 
-#: src/ui/music-widgets.vala:281
+#: src/ui/music-widgets.vala:256
 msgid "Artist + Title"
 msgstr "Kunstner + Titel"
 
-#: src/ui/music-widgets.vala:282
+#: src/ui/music-widgets.vala:257
 msgid "Search Cover"
 msgstr "Søg efter cover"
 
-#: src/ui/music-widgets.vala:283
+#: src/ui/music-widgets.vala:258
 msgid "Show _Tags…"
 msgstr "Vis _mærkater …"
 
-#: src/ui/music-widgets.vala:284
+#: src/ui/music-widgets.vala:259
 msgid "Show Music _File"
 msgstr "Vis musikfil"
 
@@ -670,7 +656,7 @@ msgstr "Gentag enkelt spor"
 msgid "Normal Playback"
 msgstr "Normal afspilning"
 
-#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:732
+#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:720
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Fandt ingen afspilningsliste i %s"
@@ -715,15 +701,20 @@ msgstr "Kun kunst"
 msgid "Track"
 msgstr "Spor"
 
-#: src/ui/store-panel.vala:76
+#: src/ui/preferences.vala:92 src/ui/tag-editor-dialog.vala:42
+#: src/ui/tag-editor-dialog.vala:134
+msgid "Album"
+msgstr "Album"
+
+#: src/ui/store-panel.vala:68
 msgid "Home"
 msgstr "Hjem"
 
-#: src/ui/store-panel.vala:81
+#: src/ui/store-panel.vala:73
 msgid "Playlists"
 msgstr "Afspilningslister"
 
-#: src/ui/store-panel.vala:123
+#: src/ui/store-panel.vala:115
 msgid "_Multiple Select"
 msgstr "_Flere valg"
 
@@ -792,7 +783,7 @@ msgstr "Vis"
 msgid "Cover image must be at least 200×200"
 msgstr "Cover skal være mindst 200×200"
 
-#: src/utils/music-library.vala:361
+#: src/utils/music-library.vala:355
 msgid "Untitled"
 msgstr "Uden titel"
 
@@ -803,6 +794,18 @@ msgstr "Ukendt album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Ukendt kunstner"
+
+#~ msgid ""
+#~ "Group and sorts by album/artist/title, shuffle list, full-text searching."
+#~ msgstr ""
+#~ "Gruppering og sortering efter album/kunstner/titel, blande-liste, "
+#~ "fuldtekstsøgning."
+
+#~ msgid "Artist/Album"
+#~ msgstr "Kunstner/Album"
+
+#~ msgid "Recent"
+#~ msgstr "Seneste"
 
 #, c-format
 #~ msgid "Already in \"%s\""

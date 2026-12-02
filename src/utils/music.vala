@@ -23,7 +23,6 @@ namespace G4 {
         protected string _artist_key = "";
         protected string _title_key = "";
         private string? _cover_key = null;
-        protected int _order = 0;
 
         public Music (string uri, string title, int64 time) {
             this.title = title;
@@ -231,18 +230,6 @@ namespace G4 {
             _album_key = (album + date.to_string () + album_artist).collate_key_for_filename ();
         }
 
-        public static int compare_by_album (Music s1, Music s2) {
-            int ret = strcmp (s1._album_key, s2._album_key);
-            if (ret != 0) return ret;
-            ret = s1.disc - s2.disc;
-            if (ret != 0) return ret;
-            ret = s1.track - s2.track;
-            if (ret != 0) return ret;
-            ret = strcmp (s1._title_key, s2._title_key);
-            if (ret != 0) return ret;
-            return strcmp (s1.uri, s2.uri);
-        }
-
         public static int compare_by_artist (Music s1, Music s2) {
             int ret = strcmp (s1._artist_key, s2._artist_key);
             if (ret != 0) return ret;
@@ -251,27 +238,12 @@ namespace G4 {
             return strcmp (s1.uri, s2.uri);
         }
 
-        public static int compare_by_artist_album (Music s1, Music s2) {
-            int ret = strcmp (s1._artist_key, s2._artist_key);
-            if (ret != 0) return ret;
-            return compare_by_album (s1, s2);
-        }
-
         public static int compare_by_title (Music s1, Music s2) {
             int ret = strcmp (s1._title_key, s2._title_key);
             if (ret != 0) return ret;
             ret = strcmp (s1._artist_key, s2._artist_key);
             if (ret != 0) return ret;
             return strcmp (s1.uri, s2.uri);
-        }
-
-        public static int compare_by_order (Music s1, Music s2) {
-            return s1._order - s2._order;
-        }
-
-        public static int compare_by_recent (Music s1, Music s2) {
-            var diff = s2.modified_time - s1.modified_time;
-            return (int) diff.clamp (-1, 1);
         }
 
         public static inline uint32 gst_date_time_to_uint (Gst.DateTime? dt) {

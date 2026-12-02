@@ -1,12 +1,17 @@
 namespace G4 {
 
     namespace SortMode {
-        public const uint ALBUM = 0;
         public const uint ARTIST = 1;
-        public const uint ARTIST_ALBUM = 2;
         public const uint TITLE = 3;
-        public const uint RECENT = 4;
-        public const uint MAX = 4;
+        public const uint DEFAULT = TITLE;
+    }
+
+    public bool is_valid_sort_mode (uint sort_mode) {
+        return sort_mode == SortMode.ARTIST || sort_mode == SortMode.TITLE;
+    }
+
+    public uint normalize_sort_mode (uint sort_mode) {
+        return is_valid_sort_mode (sort_mode) ? sort_mode : SortMode.DEFAULT;
     }
 
     public class Playlist : Music {
@@ -26,9 +31,7 @@ namespace G4 {
         }
 
         public bool add_music (Music music) {
-            var count = items.length;
             items.add (music);
-            items[count]._order = count;
             return true;
         }
 
@@ -319,19 +322,10 @@ public int remove_items_from_store (ListStore store, GenericArray<Music> arr, ou
     }
 
     public void sort_music_array (GenericArray<Music> arr, uint sort_mode) {
-        CompareFunc<Music> compare = Music.compare_by_order;
-        switch (sort_mode) {
-            case SortMode.ALBUM:
-                compare = Music.compare_by_album; break;
-            case SortMode.ARTIST:
-                compare = Music.compare_by_artist; break;
-            case SortMode.ARTIST_ALBUM:
-                compare = Music.compare_by_artist_album; break;
-            case SortMode.TITLE:
-                compare = Music.compare_by_title; break;
-            case SortMode.RECENT:
-                compare = Music.compare_by_recent; break;
-        }
+        var mode = normalize_sort_mode (sort_mode);
+        CompareFunc<Music> compare = Music.compare_by_title;
+        if (mode == SortMode.ARTIST)
+            compare = Music.compare_by_artist;
         arr.sort (compare);
     }
 

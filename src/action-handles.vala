@@ -323,16 +323,13 @@ namespace G4 {
 
         private void sort_by (SimpleAction action, Variant? state) {
             unowned var value = state?.get_string () ?? "";
-            int mode = 2;
+            int mode = (int) SortMode.DEFAULT;
             if (int.try_parse (value, out mode))
                 _app.sort_mode = mode;
         }
 
         private void toggle_sort () {
-            if (_app.sort_mode >= SortMode.MAX)
-                _app.sort_mode = SortMode.ALBUM;
-            else
-                _app.sort_mode = _app.sort_mode + 1;
+            _app.sort_mode = _app.sort_mode == SortMode.TITLE ? SortMode.ARTIST : SortMode.TITLE;
         }
 
         private void trash_file (SimpleAction action, Variant? parameter) {

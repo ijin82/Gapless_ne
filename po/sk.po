@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 01:33+0200\n"
+"POT-Creation-Date: 2026-12-03 01:48+0200\n"
 "PO-Revision-Date: 2024-11-04 09:02+0100\n"
 "Last-Translator: Patrik Tapušík <2tapusik00patrik6@gmail.com>\n"
 "Language-Team: Slovak <Slovak>\n"
@@ -77,10 +77,9 @@ msgstr ""
 
 #: data/app.metainfo.xml.in:30
 msgid ""
-"Group and sorts by album/artist/title, shuffle list, full-text searching."
+"Sorts tracks by title or artist, with every row showing the title above the "
+"artist; full-text searching."
 msgstr ""
-"Zoskupuje a triedi podľa albumu/umelca/názvu, náhodné zamiešanie zoznamu, "
-"vyhľadávanie."
 
 #: data/app.metainfo.xml.in:31
 msgid ""
@@ -176,29 +175,29 @@ msgstr "Odobraté zo známych zoznamov skladieb"
 msgid "Cover saved"
 msgstr "Obal uložený"
 
-#: src/action-handles.vala:350
+#: src/action-handles.vala:347
 msgid "Move to Trash?"
 msgstr "Presunúť do koša?"
 
-#: src/action-handles.vala:351
+#: src/action-handles.vala:348
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Presunúť „%s“ do koša?"
 
-#: src/action-handles.vala:352
+#: src/action-handles.vala:349
 msgid "Move to Trash"
 msgstr "Do koša"
 
-#: src/application.vala:367 src/application.vala:751
+#: src/application.vala:371 src/application.vala:755
 msgid "Save playlist failed"
 msgstr "Uloženie zoznamu zlyhalo"
 
-#: src/application.vala:519 src/application.vala:527
+#: src/application.vala:523 src/application.vala:531
 #: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "Obal sa nepodarilo zmeniť"
 
-#: src/application.vala:585
+#: src/application.vala:589
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
@@ -206,21 +205,21 @@ msgstr[0] "Otvorené %u zoznamy (%u skladba)"
 msgstr[1] "Otvorené %u zoznamy (%u skladby)"
 msgstr[2] "Otvorených %u zoznamov (%u skladieb)"
 
-#: src/application.vala:660 src/gtk/preferences.ui:116
+#: src/application.vala:664 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Pokračovať v prehrávaní po zatvorení okna"
 
-#: src/application.vala:692
+#: src/application.vala:696
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Súbor zoznamu skladieb „%s“ už existuje. Prepísať ho?"
 
-#: src/application.vala:705
+#: src/application.vala:709
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Vytvorený zoznam skladieb „%s“"
 
-#: src/application.vala:745
+#: src/application.vala:749
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -228,7 +227,7 @@ msgstr[0] "Pridaná %u skladba do „%s“"
 msgstr[1] "Pridané %u skladby do „%s“"
 msgstr[2] "Pridaných %u skladieb do „%s“"
 
-#: src/application.vala:901
+#: src/application.vala:905
 msgid "Keep playing"
 msgstr "Pokračovať v prehrávaní"
 
@@ -313,7 +312,7 @@ msgid "Exit Multiple Select"
 msgstr "Ukončiť viacnásobný výber"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1038
-#: src/ui/store-panel.vala:452
+#: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Späť"
 
@@ -441,27 +440,14 @@ msgstr "_Klávesové skratky"
 msgid "_About"
 msgstr "_O programe"
 
-#: src/gtk/store-panel.ui:120 src/ui/preferences.vala:92
-#: src/ui/tag-editor-dialog.vala:42 src/ui/tag-editor-dialog.vala:134
-msgid "Album"
-msgstr "Album"
-
-#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:40
+#: src/gtk/store-panel.ui:120 src/ui/tag-editor-dialog.vala:40
 #: src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "_Umelec"
 
-#: src/gtk/store-panel.ui:130
-msgid "Artist/Album"
-msgstr "Umelec/_Album"
-
-#: src/gtk/store-panel.ui:135 src/ui/tag-editor-dialog.vala:38
+#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Titulok"
-
-#: src/gtk/store-panel.ui:140
-msgid "Recent"
-msgstr "Nedávne"
 
 #. Translators: Replace "translator-credits" with your names, one name per line
 #: src/ui/dialogs.vala:65
@@ -597,56 +583,56 @@ msgstr "Pridať do zoznamu"
 msgid "Remove from Playlist"
 msgstr "Odobrať zo zoznamu"
 
-#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:468
-#: src/ui/store-panel.vala:474
+#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:456
+#: src/ui/store-panel.vala:462
 msgid "Play"
 msgstr "Prehrať"
 
-#: src/ui/music-widgets.vala:249
+#: src/ui/music-widgets.vala:224
 msgid "Show List _File"
 msgstr "Zobraziť zoznam _súborov"
 
-#: src/ui/music-widgets.vala:250
+#: src/ui/music-widgets.vala:225
 msgid "Remove from _Known Playlists"
 msgstr "Odobrať zo _známych zoznamov"
 
-#: src/ui/music-widgets.vala:251
+#: src/ui/music-widgets.vala:226
 msgid "_Delete Playlist File…"
 msgstr "_Odstrániť súbor zoznamu skladieb…"
 
-#: src/ui/music-widgets.vala:261
+#: src/ui/music-widgets.vala:236
 msgid "Show Cover _File"
 msgstr "Zobraziť obal _súboru"
 
-#: src/ui/music-widgets.vala:263
+#: src/ui/music-widgets.vala:238
 msgid "_Export Cover"
 msgstr "_Exportovať obal"
 
-#: src/ui/music-widgets.vala:266 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:241 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Upraviť značky"
 
-#: src/ui/music-widgets.vala:267
+#: src/ui/music-widgets.vala:242
 msgid "Change Cover…"
 msgstr "Zmeniť obal…"
 
-#: src/ui/music-widgets.vala:275
+#: src/ui/music-widgets.vala:250
 msgid "Artist + Album"
 msgstr "_Umelec + Album"
 
-#: src/ui/music-widgets.vala:281
+#: src/ui/music-widgets.vala:256
 msgid "Artist + Title"
 msgstr "_Umelec + Titulok"
 
-#: src/ui/music-widgets.vala:282
+#: src/ui/music-widgets.vala:257
 msgid "Search Cover"
 msgstr "Hľadať obal"
 
-#: src/ui/music-widgets.vala:283
+#: src/ui/music-widgets.vala:258
 msgid "Show _Tags…"
 msgstr "Zobraziť _štítky…"
 
-#: src/ui/music-widgets.vala:284
+#: src/ui/music-widgets.vala:259
 msgid "Show Music _File"
 msgstr "Zobraziť _hudobný súbor"
 
@@ -667,7 +653,7 @@ msgstr "Opakovať jednu skladbu"
 msgid "Normal Playback"
 msgstr "Bežné prehrávanie"
 
-#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:732
+#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:720
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Nebol nájdený žiadny zoznam v %s"
@@ -712,15 +698,20 @@ msgstr "Iba obrázok"
 msgid "Track"
 msgstr "Skladba"
 
-#: src/ui/store-panel.vala:76
+#: src/ui/preferences.vala:92 src/ui/tag-editor-dialog.vala:42
+#: src/ui/tag-editor-dialog.vala:134
+msgid "Album"
+msgstr "Album"
+
+#: src/ui/store-panel.vala:68
 msgid "Home"
 msgstr "Domov"
 
-#: src/ui/store-panel.vala:81
+#: src/ui/store-panel.vala:73
 msgid "Playlists"
 msgstr "Zoznamy"
 
-#: src/ui/store-panel.vala:123
+#: src/ui/store-panel.vala:115
 msgid "_Multiple Select"
 msgstr "_Viacnásobný výber"
 
@@ -791,7 +782,7 @@ msgstr "Zobraziť"
 msgid "Cover image must be at least 200×200"
 msgstr "Obal musí mať aspoň 200×200"
 
-#: src/utils/music-library.vala:361
+#: src/utils/music-library.vala:355
 msgid "Untitled"
 msgstr "Bez názvu"
 
@@ -802,6 +793,18 @@ msgstr "Neznámy album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Neznámy umelec"
+
+#~ msgid ""
+#~ "Group and sorts by album/artist/title, shuffle list, full-text searching."
+#~ msgstr ""
+#~ "Zoskupuje a triedi podľa albumu/umelca/názvu, náhodné zamiešanie zoznamu, "
+#~ "vyhľadávanie."
+
+#~ msgid "Artist/Album"
+#~ msgstr "Umelec/_Album"
+
+#~ msgid "Recent"
+#~ msgstr "Nedávne"
 
 #, c-format
 #~ msgid "Already in \"%s\""

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 01:33+0200\n"
+"POT-Creation-Date: 2026-12-03 01:48+0200\n"
 "PO-Revision-Date: 2024-10-30 18:08+0100\n"
 "Last-Translator: Nathan Follens <nfollens@gnome.org>\n"
 "Language-Team: GNOME-NL https://matrix.to/#/#nl:gnome.org\n"
@@ -80,10 +80,9 @@ msgstr ""
 
 #: data/app.metainfo.xml.in:30
 msgid ""
-"Group and sorts by album/artist/title, shuffle list, full-text searching."
+"Sorts tracks by title or artist, with every row showing the title above the "
+"artist; full-text searching."
 msgstr ""
-"Kan groeperen en sorteren op album/artiest/titel, willekeurig afspelen en "
-"zoeken in de volledige tekst."
 
 #: data/app.metainfo.xml.in:31
 msgid ""
@@ -180,57 +179,57 @@ msgstr "Verwijderd uit bekende afspeellijsten"
 msgid "Cover saved"
 msgstr "Hoes opgeslagen"
 
-#: src/action-handles.vala:350
+#: src/action-handles.vala:347
 msgid "Move to Trash?"
 msgstr "Naar prullenbak verplaatsen?"
 
-#: src/action-handles.vala:351
+#: src/action-handles.vala:348
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "“%s” naar de prullenbak verplaatsen?"
 
-#: src/action-handles.vala:352
+#: src/action-handles.vala:349
 msgid "Move to Trash"
 msgstr "Naar prullenbak"
 
-#: src/application.vala:367 src/application.vala:751
+#: src/application.vala:371 src/application.vala:755
 msgid "Save playlist failed"
 msgstr "Opslaan van afspeellijst mislukt"
 
-#: src/application.vala:519 src/application.vala:527
+#: src/application.vala:523 src/application.vala:531
 #: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "Hoes wijzigen mislukt"
 
-#: src/application.vala:585
+#: src/application.vala:589
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u afspeellijsten geopend (%u nummer)"
 msgstr[1] "%u afspeellijsten geopend (%u nummers)"
 
-#: src/application.vala:660 src/gtk/preferences.ui:116
+#: src/application.vala:664 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Doorgaan met afspelen wanneer het venster gesloten is"
 
-#: src/application.vala:692
+#: src/application.vala:696
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Afspeellijstbestand ‘%s’ bestaat al. Overschrijven?"
 
-#: src/application.vala:705
+#: src/application.vala:709
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Afspeellijst “%s” aangemaakt"
 
-#: src/application.vala:745
+#: src/application.vala:749
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "%u nummer toegevoegd aan “%s”"
 msgstr[1] "%u nummers toegevoegd aan “%s”"
 
-#: src/application.vala:901
+#: src/application.vala:905
 msgid "Keep playing"
 msgstr "Blijven afspelen"
 
@@ -315,7 +314,7 @@ msgid "Exit Multiple Select"
 msgstr "Meervoudige selectie verlaten"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1038
-#: src/ui/store-panel.vala:452
+#: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Terug"
 
@@ -443,27 +442,14 @@ msgstr "Snel_toetsen"
 msgid "_About"
 msgstr "_Over"
 
-#: src/gtk/store-panel.ui:120 src/ui/preferences.vala:92
-#: src/ui/tag-editor-dialog.vala:42 src/ui/tag-editor-dialog.vala:134
-msgid "Album"
-msgstr "Album"
-
-#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:40
+#: src/gtk/store-panel.ui:120 src/ui/tag-editor-dialog.vala:40
 #: src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "Artiest"
 
-#: src/gtk/store-panel.ui:130
-msgid "Artist/Album"
-msgstr "Artiest/album"
-
-#: src/gtk/store-panel.ui:135 src/ui/tag-editor-dialog.vala:38
+#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Titel"
-
-#: src/gtk/store-panel.ui:140
-msgid "Recent"
-msgstr "Recent"
 
 #. Translators: Replace "translator-credits" with your names, one name per line
 #: src/ui/dialogs.vala:65
@@ -602,56 +588,56 @@ msgstr "Toevoegen aan afspeellijst"
 msgid "Remove from Playlist"
 msgstr "Verwijderen uit afspeellijst"
 
-#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:468
-#: src/ui/store-panel.vala:474
+#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:456
+#: src/ui/store-panel.vala:462
 msgid "Play"
 msgstr "Afspelen"
 
-#: src/ui/music-widgets.vala:249
+#: src/ui/music-widgets.vala:224
 msgid "Show List _File"
 msgstr "Afspeellijst_bestand tonen"
 
-#: src/ui/music-widgets.vala:250
+#: src/ui/music-widgets.vala:225
 msgid "Remove from _Known Playlists"
 msgstr "Verwijderen uit _bekende afspeellijsten"
 
-#: src/ui/music-widgets.vala:251
+#: src/ui/music-widgets.vala:226
 msgid "_Delete Playlist File…"
 msgstr "Afspeellijstbestand _verwijderen…"
 
-#: src/ui/music-widgets.vala:261
+#: src/ui/music-widgets.vala:236
 msgid "Show Cover _File"
 msgstr "Hoes_bestand tonen"
 
-#: src/ui/music-widgets.vala:263
+#: src/ui/music-widgets.vala:238
 msgid "_Export Cover"
 msgstr "Hoes _exporteren"
 
-#: src/ui/music-widgets.vala:266 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:241 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Tags bewerken"
 
-#: src/ui/music-widgets.vala:267
+#: src/ui/music-widgets.vala:242
 msgid "Change Cover…"
 msgstr "Hoes wijzigen…"
 
-#: src/ui/music-widgets.vala:275
+#: src/ui/music-widgets.vala:250
 msgid "Artist + Album"
 msgstr "Artiest + Album"
 
-#: src/ui/music-widgets.vala:281
+#: src/ui/music-widgets.vala:256
 msgid "Artist + Title"
 msgstr "Artiest + Titel"
 
-#: src/ui/music-widgets.vala:282
+#: src/ui/music-widgets.vala:257
 msgid "Search Cover"
 msgstr "Hoes zoeken"
 
-#: src/ui/music-widgets.vala:283
+#: src/ui/music-widgets.vala:258
 msgid "Show _Tags…"
 msgstr "_Tags tonen…"
 
-#: src/ui/music-widgets.vala:284
+#: src/ui/music-widgets.vala:259
 msgid "Show Music _File"
 msgstr "Muziek_bestand tonen"
 
@@ -672,7 +658,7 @@ msgstr "Eén nummer herhalen"
 msgid "Normal Playback"
 msgstr "Normaal afspelen"
 
-#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:732
+#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:720
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Geen afspeellijst gevonden in %s"
@@ -717,15 +703,20 @@ msgstr "Enkel albumhoezen"
 msgid "Track"
 msgstr "Nummer"
 
-#: src/ui/store-panel.vala:76
+#: src/ui/preferences.vala:92 src/ui/tag-editor-dialog.vala:42
+#: src/ui/tag-editor-dialog.vala:134
+msgid "Album"
+msgstr "Album"
+
+#: src/ui/store-panel.vala:68
 msgid "Home"
 msgstr "Start"
 
-#: src/ui/store-panel.vala:81
+#: src/ui/store-panel.vala:73
 msgid "Playlists"
 msgstr "Afspeellijsten"
 
-#: src/ui/store-panel.vala:123
+#: src/ui/store-panel.vala:115
 msgid "_Multiple Select"
 msgstr "_Meervoudige selectie"
 
@@ -794,7 +785,7 @@ msgstr "Tonen"
 msgid "Cover image must be at least 200×200"
 msgstr "Hoes moet minimaal 200×200 zijn"
 
-#: src/utils/music-library.vala:361
+#: src/utils/music-library.vala:355
 msgid "Untitled"
 msgstr "Zonder titel"
 
@@ -805,6 +796,18 @@ msgstr "Onbekend album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Onbekende artiest"
+
+#~ msgid ""
+#~ "Group and sorts by album/artist/title, shuffle list, full-text searching."
+#~ msgstr ""
+#~ "Kan groeperen en sorteren op album/artiest/titel, willekeurig afspelen en "
+#~ "zoeken in de volledige tekst."
+
+#~ msgid "Artist/Album"
+#~ msgstr "Artiest/album"
+
+#~ msgid "Recent"
+#~ msgstr "Recent"
 
 #, c-format
 #~ msgid "Already in \"%s\""

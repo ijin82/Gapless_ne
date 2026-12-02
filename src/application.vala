@@ -310,13 +310,17 @@ namespace G4 {
                 return _sort_mode;
             }
             set {
+                var mode = normalize_sort_mode (value);
+                if (value != mode)
+                    _settings.set_uint ("sort-mode", mode);
+
                 var action = lookup_action (ACTION_SORT);
-                var state = new Variant.string (value.to_string ());
+                var state = new Variant.string (mode.to_string ());
                 (action as SimpleAction)?.set_state (state);
 
-                if (_sort_mode != value) {
-                    _sort_mode = value;
-                    sort_music_store ((ListStore) _music_store, value);
+                if (_sort_mode != mode) {
+                    _sort_mode = mode;
+                    sort_music_store ((ListStore) _music_store, mode);
                 }
             }
         }

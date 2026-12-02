@@ -166,35 +166,10 @@ namespace G4 {
                 _subtitle.add_css_class ("title-secondly");
         }
 
-        public void set_titles (Music music, uint sort) {
+        public void set_titles (Music music) {
             this.music = music;
-            switch (sort) {
-                case SortMode.ALBUM:
-                    _title.label = music.album;
-                    _subtitle.label = (0 < music.track < int.MAX) ? @"$(music.track). $(music.title)" : music.title;
-                    break;
-
-                case SortMode.ARTIST:
-                    _title.label = music.artist;
-                    _subtitle.label = music.title;
-                    break;
-
-                case SortMode.ARTIST_ALBUM:
-                    _title.label = @"$(music.artist): $(music.album)";
-                    _subtitle.label = (0 < music.track < int.MAX) ? @"$(music.track). $(music.title)" : music.title;
-                    break;
-
-                case SortMode.RECENT:
-                    var date = new DateTime.from_unix_local (music.modified_time);
-                    _title.label = music.title;
-                    _subtitle.label = date.format ("%x %H:%M");
-                    break;
-
-                default:
-                    _title.label = music.title;
-                    _subtitle.label = music.artist;
-                    break;
-            }
+            _title.label = music.title;
+            _subtitle.label = music.artist;
         }
     }
 

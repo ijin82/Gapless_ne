@@ -117,29 +117,14 @@
   <menu id="sort_menu">
     <section>
       <item>
-        <attribute name="label" translatable="yes">Album</attribute>
-        <attribute name="action">app.sort</attribute>
-        <attribute name="target">0</attribute>
-      </item>
-      <item>
         <attribute name="label" translatable="yes">Artist</attribute>
         <attribute name="action">app.sort</attribute>
         <attribute name="target">1</attribute>
       </item>
       <item>
-        <attribute name="label" translatable="yes">Artist/Album</attribute>
-        <attribute name="action">app.sort</attribute>
-        <attribute name="target">2</attribute>
-      </item>
-      <item>
         <attribute name="label" translatable="yes">Title</attribute>
         <attribute name="action">app.sort</attribute>
         <attribute name="target">3</attribute>
-      </item>
-      <item>
-        <attribute name="label" translatable="yes">Recent</attribute>
-        <attribute name="action">app.sort</attribute>
-        <attribute name="target">4</attribute>
       </item>
     </section>
   </menu>

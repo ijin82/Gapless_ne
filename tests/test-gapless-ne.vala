@@ -1598,6 +1598,32 @@ namespace G4 {
         assert_true ("Song%20cover" in build_cover_search_url (no_artist, CoverSearchEngine.GOOGLE, CoverSearchMode.ARTIST_TITLE));
     }
 
+    // --- Iteration 28: title/artist-only sorting ---
+
+    private void test_iter28_sort_modes () {
+        assert_cmpuint (normalize_sort_mode (0), CompareOperator.EQ, SortMode.TITLE);
+        assert_cmpuint (normalize_sort_mode (SortMode.ARTIST), CompareOperator.EQ, SortMode.ARTIST);
+        assert_cmpuint (normalize_sort_mode (2), CompareOperator.EQ, SortMode.TITLE);
+        assert_cmpuint (normalize_sort_mode (SortMode.TITLE), CompareOperator.EQ, SortMode.TITLE);
+        assert_cmpuint (normalize_sort_mode (4), CompareOperator.EQ, SortMode.TITLE);
+
+        var a = new Music.titled ("B", "file:///b.mp3");
+        a.apply_basic_tags ("B", "Z Artist", "", 0);
+        var b = new Music.titled ("A", "file:///a.mp3");
+        b.apply_basic_tags ("A", "Y Artist", "", 0);
+        var musics = new GenericArray<Music> ();
+        musics.add (a);
+        musics.add (b);
+
+        sort_music_array (musics, SortMode.TITLE);
+        assert_cmpstr (musics[0].title, CompareOperator.EQ, "A");
+        sort_music_array (musics, SortMode.ARTIST);
+        assert_cmpstr (musics[0].artist, CompareOperator.EQ, "Y Artist");
+
+        var settings = new Settings (Config.APP_ID);
+        assert_cmpuint (settings.get_uint ("sort-mode"), CompareOperator.EQ, SortMode.TITLE);
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1645,6 +1671,7 @@ namespace G4 {
         Test.add_func ("/iter23/allow_duplicate_playlist_items", test_iter23_allow_duplicate_playlist_items);
         Test.add_func ("/iter26/cover_search_modes", test_iter26_cover_search_modes);
         Test.add_func ("/iter27/bulk_tag_fields", test_iter27_bulk_tag_fields);
+        Test.add_func ("/iter28/sort_modes", test_iter28_sort_modes);
         Test.add_func ("/playback/boundaries", test_playback_boundaries);
         Test.add_func ("/playback/shuffle_history", test_playback_shuffle_history);
         Test.add_func ("/playback/shuffle_peek_and_manual_selection", test_playback_shuffle_peek_and_manual_selection);

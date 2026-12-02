@@ -27,7 +27,7 @@
         <li>Supports most music file types, Samba and any other remote protocols (depends on GIO and GStreamer).</li>
         <li>Fast loading and parsing thousands of music files in very few seconds, monitor local changes.</li>
         <li>Low memory usage for large music collection with album covers (embedded and external), no thumbnail caches to store.</li>
-        <li>Group and sorts by album/artist/title, shuffle list, full-text searching.</li>
+        <li>Sorts tracks by title or artist, with every row showing the title above the artist; full-text searching.</li>
         <li>Fluent adaptive user interface for different screen (Desktop, Tablet, Mobile).</li>
         <li>Gaussian blurred cover as background, follows GNOME light/dark mode.</li>
         <li>Supports creating and editing playlists, drag cover to change order or add to another playlist.</li>

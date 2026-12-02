@@ -159,7 +159,7 @@ namespace G4 {
                         ((!)loaded_playlists).add (playlist);
                     }
                 }
-                if (sort_mode <= SortMode.MAX) {
+                if (is_valid_sort_mode (sort_mode)) {
                     sort_music_array (musics, sort_mode);
                 }
                 print ("Loaded %u musics %u playlists in %lld ms\n",

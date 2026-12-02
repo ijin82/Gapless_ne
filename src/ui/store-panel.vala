@@ -7,14 +7,6 @@ namespace G4 {
         public const uint TITLE = 3;
     }
 
-    public const string[] SORT_MODE_ICONS = {
-        "media-optical-cd-audio-symbolic",  // ALBUM
-        "system-users-symbolic",            // ARTIST
-        "avatar-default-symbolic",          // ARTIST_ALBUM
-        "folder-music-symbolic",            // TITLE
-        "document-open-recent-symbolic",    // RECENT
-    };
-
     [GtkTemplate (ui = "/com/github/gapless_ne/GaplessNeuro/gtk/store-panel.ui")]
     public class StorePanel : Gtk.Box, SizeWatcher {
         [GtkChild]
@@ -167,16 +159,13 @@ namespace G4 {
                 return _sort_mode;
             }
             set {
-                _sort_mode = value;
-                if (value < SORT_MODE_ICONS.length)
-                    sort_btn.set_icon_name (SORT_MODE_ICONS[value]);
-                if (_main_list.get_height () > 0)
-                    _main_list.create_factory ();
-                if (_current_list != _main_list && _current_list.playable) {
-                    sort_music_store (_current_list.data_store, value);
-                    if (_current_list.get_height () > 0)
-                        _current_list.create_factory ();
-                }
+                var mode = normalize_sort_mode (value);
+                _sort_mode = mode;
+                sort_btn.set_icon_name (mode == SortMode.ARTIST
+                    ? "system-users-symbolic"
+                    : "folder-music-symbolic");
+                if (_current_list != _main_list && _current_list.playable)
+                    sort_music_store (_current_list.data_store, mode);
             }
         }
 
@@ -299,8 +288,7 @@ namespace G4 {
                 var entry = (MusicEntry) item.child;
                 var music = (Music) item.item;
                 entry.paintable = _loading_paintable;
-                var mode = _sort_mode <= SortMode.MAX ? _sort_mode : SortMode.TITLE;
-                entry.set_titles (music, mode);
+                entry.set_titles (music);
             });
             bind_music_list_properties (list, true);
             return list;
@@ -313,7 +301,7 @@ namespace G4 {
                 var entry = (MusicEntry) item.child;
                 var music = (Music) item.item;
                 entry.paintable = _loading_paintable;
-                entry.set_titles (music, _sort_mode);
+                entry.set_titles (music);
             });
             bind_music_list_properties (list, true);
             return list;

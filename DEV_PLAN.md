@@ -48,6 +48,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 25** — Confirmation Before Moving Files to Trash
 - [x] **Iteration 26** — Cover Search by Artist + Album or Artist + Title (+ unit test)
 - [x] **Iteration 27** — Bulk Change of Album / Artist Tags for Multi-Selection (+ unit test)
+- [x] **Iteration 28** — Title/Artist-Only Sorting and Uniform Track Rows (+ unit test)
 
 ---
 
@@ -532,6 +533,29 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - `./build.sh test`.
 - Select several MP3 tracks → right-click → Change Album… / Change Artist… → enter a value → Save; only that tag changes in all files, covers and other tags remain.
 - Mixed selection with FLAC/OGG: those files are skipped and the hint reports it.
+
+---
+
+---
+
+## Iteration 28 — Title/Artist-Only Sorting and Uniform Track Rows (Completed)
+**Goal:** Remove the confusing album/recent sort modes and the track-number prefixes they introduced, leaving only the two useful orders.
+
+**Changes:**
+- [x] `src/utils/music-library.vala`: `SortMode` now contains only `ARTIST` and `TITLE`; added `is_valid_sort_mode()` / `normalize_sort_mode()` so old saved values migrate to Title.
+- [x] `src/utils/music.vala`: removed the unused album, artist/album, recent and insertion-order comparators.
+- [x] `src/ui/music-widgets.vala`: `MusicEntry.set_titles()` always renders the title on top and the artist underneath, with no track-number prefixes.
+- [x] `src/gtk/store-panel.ui`: the Sort By menu now has only **Artist** and **Title**.
+- [x] `src/ui/store-panel.vala`: sort icon updates for the two remaining modes; factory recreation for text changes is no longer needed.
+- [x] `src/action-handles.vala`: `Ctrl+M` toggles between Artist and Title only.
+- [x] `data/app.gschema.xml`: `sort-mode` range narrowed to `1..3`, default `3` (Title); invalid legacy values are normalized on startup.
+- [x] Added `/iter28/sort_modes` and refreshed PO catalogs.
+
+**Verification:**
+- `./build.sh test`.
+- Open Home → Sort By → only Artist and Title; no album or recent modes.
+- Tracks always show title first and artist second; no `1. `, `2. ` or similar prefixes.
+- Old `sort-mode=2` setting switches to Title on the next launch.
 
 ---
 
