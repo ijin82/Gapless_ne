@@ -857,6 +857,11 @@ namespace G4 {
             return false;
         }
 
+        public void cancel_multi_selection () {
+            if (_multi_selection)
+                exit_multi_selection ();
+        }
+
         private void exit_multi_selection () {
             if (_modified && _prompt_to_save) {
                 save_if_modified.begin (true, (obj, res) => {

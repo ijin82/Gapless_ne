@@ -309,6 +309,15 @@ namespace G4 {
                 var mods = state & Gtk.accelerator_get_default_mod_mask ();
                 var ctrl = (mods & Gdk.ModifierType.CONTROL_MASK) != 0;
                 var alt = (mods & Gdk.ModifierType.ALT_MASK) != 0;
+
+                // Handle Escape before GridView/children can consume it.
+                if (keyval == Gdk.Key.Escape && !(focus_widget is Gtk.Editable)) {
+                    var list = _store_panel.current_list;
+                    if (list.multi_selection) {
+                        list.cancel_multi_selection ();
+                        return true;
+                    }
+                }
                 if (!ctrl || alt)
                     return false;
 
