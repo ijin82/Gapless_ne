@@ -3,8 +3,14 @@ namespace G4 {
 #if ADW_1_5
     public class Dialog : Adw.Dialog {
 
+        // Optional minimum width for dialogs that need a wider grid.
+        public int min_width = 0;
+
         public new void present (Gtk.Widget? parent) {
-            content_width = compute_dialog_width (parent);
+            var width = compute_dialog_width (parent);
+            if (min_width > width)
+                width = min_width;
+            content_width = width;
             base.present (parent);
         }
 #else
@@ -21,7 +27,10 @@ namespace G4 {
                 transient_for = (!)parent;
             }
             set_titlebar (new Adw.Bin ());
-            width_request = compute_dialog_width (parent);
+            var width = compute_dialog_width (parent);
+            if (min_width > width)
+                width = min_width;
+            width_request = width;
             base.present ();
         }
 

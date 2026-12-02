@@ -444,6 +444,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] `src/ui/music-list.vala`: added **Only Unique Tracks** to the playlist track and multi-selection context menus; it updates the store, marks the playlist modified and saves immediately.
 - [x] Added **Only Unique Tracks** to the playlist empty-area menu next to **Add Files…**.
 - [x] Escape now exits multi-selection through a capture-phase key controller, even when the grid view would consume the key.
+- [x] `PlaylistDialog` now uses the persisted playlist order and a minimum width of 860px so four playlist cells fit per row.
 - [x] `src/ui/music-list.vala`: `save_if_modified()` now queues a follow-up save when one is already running and copies the saved playlist back into the page node, so quick edits are not lost.
 - [x] Added unit test `/iter22/deduplicate_playlist`.
 

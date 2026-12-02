@@ -11,6 +11,8 @@ namespace G4 {
 
         public PlaylistDialog (Application app) {
             _app = app;
+            // Four 200px playlist cells plus grid margins/spacing.
+            min_width = 860;
 
             var content = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
             this.child = content;
@@ -102,7 +104,7 @@ namespace G4 {
                 var library = _app.loader.library;
                 var store = list.data_store;
                 var text = _("No playlist found in %s").printf (get_display_name (_app.music_folder));
-                library.overwrite_playlists_to (store);
+                library.overwrite_playlists_to (store, get_playlist_order (_app.settings));
                 list.set_empty_text (text);
 
                 var recent_uri = _app.settings.get_string ("recent-playlist");

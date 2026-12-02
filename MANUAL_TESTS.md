@@ -283,3 +283,5 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Unique persistence:** After deduplication, restart → duplicates stay removed.
 - [ ] **No duplicates:** Running Only Unique Tracks on an already unique playlist does nothing and shows no misleading toast.
 - [ ] **Order kept:** After deduplication, the original order of the first occurrences is preserved.
+- [ ] **Add to Playlist order:** Open Add to Playlist → playlists are in the same order as the main Playlists screen.
+- [ ] **Add to Playlist width:** The dialog is wide enough for four playlist cards in one row.
