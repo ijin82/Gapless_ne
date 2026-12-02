@@ -290,16 +290,14 @@ msgid "Save List"
 msgstr "Uložiť zoznam"
 
 #: src/gtk/help-overlay.ui:90
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
-msgstr "Presunúť súbor do _koša"
+msgstr "Odstrániť vybrané skladby"
 
 #: src/gtk/help-overlay.ui:96
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
-msgstr "_Viacnásobný výber"
+msgstr "Ukončiť viacnásobný výber"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:881
 #: src/ui/store-panel.vala:427
@@ -320,15 +318,15 @@ msgstr "Kompaktné zobrazenie zoznamu"
 
 #: src/gtk/preferences.ui:32
 msgid "Track title font size (%)"
-msgstr ""
+msgstr "Veľkosť písma názvu skladby (%)"
 
 #: src/gtk/preferences.ui:55 src/gtk/preferences.ui:91
 msgid "Reset to default"
-msgstr ""
+msgstr "Obnoviť predvolenú hodnotu"
 
 #: src/gtk/preferences.ui:68
 msgid "Artist font size (%)"
-msgstr ""
+msgstr "Veľkosť písma interpreta (%)"
 
 #: src/gtk/preferences.ui:104
 msgid "Single click to activate item"
@@ -415,9 +413,8 @@ msgid "_Reload Library"
 msgstr "_Znova načítať knižnicu"
 
 #: src/gtk/store-panel.ui:97
-#, fuzzy
 msgid "_Save List"
-msgstr "Uložiť zoznam"
+msgstr "_Uložiť zoznam"
 
 #: src/gtk/store-panel.ui:103
 msgid "_Preferences"
@@ -730,9 +727,8 @@ msgid "Show"
 msgstr "Zobraziť"
 
 #: src/utils/music-library.vala:308
-#, fuzzy
 msgid "Untitled"
-msgstr "Titulok"
+msgstr "Bez názvu"
 
 #: src/utils/music.vala:2
 msgid "Unknown Album"

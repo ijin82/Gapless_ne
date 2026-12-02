@@ -287,16 +287,14 @@ msgid "Save List"
 msgstr ""
 
 #: src/gtk/help-overlay.ui:90
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
-msgstr "ファイルをゴミ箱へ移動(_T)"
+msgstr "選択したトラックを削除"
 
 #: src/gtk/help-overlay.ui:96
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
-msgstr "複数選択(_M)"
+msgstr "複数選択を終了"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:881
 #: src/ui/store-panel.vala:427
@@ -317,15 +315,15 @@ msgstr "プレイリストをコンパクトにする"
 
 #: src/gtk/preferences.ui:32
 msgid "Track title font size (%)"
-msgstr ""
+msgstr "トラック名の文字サイズ (%)"
 
 #: src/gtk/preferences.ui:55 src/gtk/preferences.ui:91
 msgid "Reset to default"
-msgstr ""
+msgstr "既定値に戻す"
 
 #: src/gtk/preferences.ui:68
 msgid "Artist font size (%)"
-msgstr ""
+msgstr "アーティスト名の文字サイズ (%)"
 
 #: src/gtk/preferences.ui:104
 msgid "Single click to activate item"
@@ -734,9 +732,8 @@ msgid "Show"
 msgstr ""
 
 #: src/utils/music-library.vala:308
-#, fuzzy
 msgid "Untitled"
-msgstr "タイトル"
+msgstr "タイトルなし"
 
 #: src/utils/music.vala:2
 msgid "Unknown Album"

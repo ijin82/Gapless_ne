@@ -283,16 +283,14 @@ msgid "Save List"
 msgstr ""
 
 #: src/gtk/help-overlay.ui:90
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
-msgstr "Pindahkan Berkas ke _Tong Sampah"
+msgstr "Hapus trek yang dipilih"
 
 #: src/gtk/help-overlay.ui:96
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
-msgstr "Pilih _Banyak"
+msgstr "Keluar dari pilihan ganda"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:881
 #: src/ui/store-panel.vala:427
@@ -313,15 +311,15 @@ msgstr "Tampilan daftar putar ringkas"
 
 #: src/gtk/preferences.ui:32
 msgid "Track title font size (%)"
-msgstr ""
+msgstr "Ukuran font judul trek (%)"
 
 #: src/gtk/preferences.ui:55 src/gtk/preferences.ui:91
 msgid "Reset to default"
-msgstr ""
+msgstr "Setel ulang ke bawaan"
 
 #: src/gtk/preferences.ui:68
 msgid "Artist font size (%)"
-msgstr ""
+msgstr "Ukuran font artis (%)"
 
 #: src/gtk/preferences.ui:104
 msgid "Single click to activate item"
@@ -728,9 +726,8 @@ msgid "Show"
 msgstr ""
 
 #: src/utils/music-library.vala:308
-#, fuzzy
 msgid "Untitled"
-msgstr "Judul"
+msgstr "Tanpa judul"
 
 #: src/utils/music.vala:2
 msgid "Unknown Album"

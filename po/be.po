@@ -295,16 +295,14 @@ msgid "Save List"
 msgstr "Захаваць спіс"
 
 #: src/gtk/help-overlay.ui:90
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
-msgstr "Выдаліць файл у _сметніцу"
+msgstr "Выдаліць выбраныя трэкі"
 
 #: src/gtk/help-overlay.ui:96
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
-msgstr "_Множны выбар"
+msgstr "Выйсці з рэжыму множнага выбару"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:881
 #: src/ui/store-panel.vala:427
@@ -325,15 +323,15 @@ msgstr "Кампактны спіс прайгравання"
 
 #: src/gtk/preferences.ui:32
 msgid "Track title font size (%)"
-msgstr ""
+msgstr "Памер шрыфта назвы трэка (%)"
 
 #: src/gtk/preferences.ui:55 src/gtk/preferences.ui:91
 msgid "Reset to default"
-msgstr ""
+msgstr "Скінуць да прадвызначанага"
 
 #: src/gtk/preferences.ui:68
 msgid "Artist font size (%)"
-msgstr ""
+msgstr "Памер шрыфта выканаўцы (%)"
 
 #: src/gtk/preferences.ui:104
 msgid "Single click to activate item"
@@ -734,9 +732,8 @@ msgid "Show"
 msgstr "Паказаць"
 
 #: src/utils/music-library.vala:308
-#, fuzzy
 msgid "Untitled"
-msgstr "Назва"
+msgstr "Без назвы"
 
 #: src/utils/music.vala:2
 msgid "Unknown Album"

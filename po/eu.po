@@ -286,16 +286,14 @@ msgid "Save List"
 msgstr ""
 
 #: src/gtk/help-overlay.ui:90
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
-msgstr "Bota fitxategia _zakarrontzira"
+msgstr "Kendu hautatutako pistak"
 
 #: src/gtk/help-overlay.ui:96
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
-msgstr "Hautapen _anizkoitza"
+msgstr "Irten hautapen anitzetik"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:881
 #: src/ui/store-panel.vala:427
@@ -316,15 +314,15 @@ msgstr "Erreprodukzio-zerrendaren ikuspegi trinkoa"
 
 #: src/gtk/preferences.ui:32
 msgid "Track title font size (%)"
-msgstr ""
+msgstr "Pista izenaren letra-tamaina (%)"
 
 #: src/gtk/preferences.ui:55 src/gtk/preferences.ui:91
 msgid "Reset to default"
-msgstr ""
+msgstr "Berrezarri lehenetsia"
 
 #: src/gtk/preferences.ui:68
 msgid "Artist font size (%)"
-msgstr ""
+msgstr "Artistaren letra-tamaina (%)"
 
 #: src/gtk/preferences.ui:104
 msgid "Single click to activate item"
@@ -731,9 +729,8 @@ msgid "Show"
 msgstr ""
 
 #: src/utils/music-library.vala:308
-#, fuzzy
 msgid "Untitled"
-msgstr "Titulua"
+msgstr "Izenik gabe"
 
 #: src/utils/music.vala:2
 msgid "Unknown Album"

@@ -293,16 +293,14 @@ msgid "Save List"
 msgstr "שמירת הרשימה"
 
 #: src/gtk/help-overlay.ui:90
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
-msgstr "העברת הקובץ ל_אשפה"
+msgstr "הסרת הרצועות שנבחרו"
 
 #: src/gtk/help-overlay.ui:96
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
-msgstr "בחירה _מרובה"
+msgstr "יציאה מבחירה מרובה"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:881
 #: src/ui/store-panel.vala:427
@@ -323,15 +321,15 @@ msgstr "תצוגת רשימת נגינה קומפקטית"
 
 #: src/gtk/preferences.ui:32
 msgid "Track title font size (%)"
-msgstr ""
+msgstr "גודל גופן של שם הרצועה (%)"
 
 #: src/gtk/preferences.ui:55 src/gtk/preferences.ui:91
 msgid "Reset to default"
-msgstr ""
+msgstr "איפוס לברירת מחדל"
 
 #: src/gtk/preferences.ui:68
 msgid "Artist font size (%)"
-msgstr ""
+msgstr "גודל גופן של האמן (%)"
 
 #: src/gtk/preferences.ui:104
 msgid "Single click to activate item"
@@ -749,9 +747,8 @@ msgid "Show"
 msgstr "הצגה"
 
 #: src/utils/music-library.vala:308
-#, fuzzy
 msgid "Untitled"
-msgstr "כותרת"
+msgstr "ללא כותרת"
 
 #: src/utils/music.vala:2
 msgid "Unknown Album"

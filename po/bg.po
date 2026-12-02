@@ -293,16 +293,14 @@ msgid "Save List"
 msgstr "Запазване на списъка"
 
 #: src/gtk/help-overlay.ui:90
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
-msgstr "Премахване на файла в _кошчето"
+msgstr "Премахване на избраните песни"
 
 #: src/gtk/help-overlay.ui:96
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
-msgstr "_Множествен избор"
+msgstr "Изход от множественото избиране"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:881
 #: src/ui/store-panel.vala:427
@@ -323,15 +321,15 @@ msgstr "Компактен изглед на списъка"
 
 #: src/gtk/preferences.ui:32
 msgid "Track title font size (%)"
-msgstr ""
+msgstr "Размер на шрифта на заглавието на песента (%)"
 
 #: src/gtk/preferences.ui:55 src/gtk/preferences.ui:91
 msgid "Reset to default"
-msgstr ""
+msgstr "Връщане към настройките по подразбиране"
 
 #: src/gtk/preferences.ui:68
 msgid "Artist font size (%)"
-msgstr ""
+msgstr "Размер на шрифта на изпълнителя (%)"
 
 #: src/gtk/preferences.ui:104
 msgid "Single click to activate item"
@@ -741,9 +739,8 @@ msgid "Show"
 msgstr "Показване"
 
 #: src/utils/music-library.vala:308
-#, fuzzy
 msgid "Untitled"
-msgstr "Заглавие"
+msgstr "Без заглавие"
 
 #: src/utils/music.vala:2
 msgid "Unknown Album"

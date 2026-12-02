@@ -291,16 +291,14 @@ msgid "Save List"
 msgstr "Spara lista"
 
 #: src/gtk/help-overlay.ui:90
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
-msgstr "Flytta fil till _papperskorgen"
+msgstr "Ta bort valda spår"
 
 #: src/gtk/help-overlay.ui:96
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
-msgstr "_Flerval"
+msgstr "Avsluta flerurval"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:881
 #: src/ui/store-panel.vala:427
@@ -321,15 +319,15 @@ msgstr "Kompakt spellistevy"
 
 #: src/gtk/preferences.ui:32
 msgid "Track title font size (%)"
-msgstr ""
+msgstr "Teckenstorlek för spårtitel (%)"
 
 #: src/gtk/preferences.ui:55 src/gtk/preferences.ui:91
 msgid "Reset to default"
-msgstr ""
+msgstr "Återställ till standard"
 
 #: src/gtk/preferences.ui:68
 msgid "Artist font size (%)"
-msgstr ""
+msgstr "Teckenstorlek för artist (%)"
 
 #: src/gtk/preferences.ui:104
 msgid "Single click to activate item"
@@ -730,9 +728,8 @@ msgid "Show"
 msgstr "Visa"
 
 #: src/utils/music-library.vala:308
-#, fuzzy
 msgid "Untitled"
-msgstr "Titel"
+msgstr "Utan titel"
 
 #: src/utils/music.vala:2
 msgid "Unknown Album"

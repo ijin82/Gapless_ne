@@ -294,16 +294,14 @@ msgid "Save List"
 msgstr "Αποθήκευση λίστας"
 
 #: src/gtk/help-overlay.ui:90
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
-msgstr "Μετακίνηση αρχείου στα _απορρίμματα"
+msgstr "Αφαίρεση επιλεγμένων κομματιών"
 
 #: src/gtk/help-overlay.ui:96
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
-msgstr "_Πολλαπλή επιλογή"
+msgstr "Έξοδος από πολλαπλή επιλογή"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:881
 #: src/ui/store-panel.vala:427
@@ -324,15 +322,15 @@ msgstr "Συμπαγής προβολή λίστας αναπαραγωγής"
 
 #: src/gtk/preferences.ui:32
 msgid "Track title font size (%)"
-msgstr ""
+msgstr "Μέγεθος γραμματοσειράς τίτλου κομματιού (%)"
 
 #: src/gtk/preferences.ui:55 src/gtk/preferences.ui:91
 msgid "Reset to default"
-msgstr ""
+msgstr "Επαναφορά προεπιλογής"
 
 #: src/gtk/preferences.ui:68
 msgid "Artist font size (%)"
-msgstr ""
+msgstr "Μέγεθος γραμματοσειράς καλλιτέχνη (%)"
 
 #: src/gtk/preferences.ui:104
 msgid "Single click to activate item"
@@ -736,9 +734,8 @@ msgid "Show"
 msgstr "Εμφάνιση"
 
 #: src/utils/music-library.vala:308
-#, fuzzy
 msgid "Untitled"
-msgstr "Τίτλος"
+msgstr "Χωρίς τίτλο"
 
 #: src/utils/music.vala:2
 msgid "Unknown Album"

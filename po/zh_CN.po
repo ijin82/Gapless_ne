@@ -278,16 +278,14 @@ msgid "Save List"
 msgstr "保存列表"
 
 #: src/gtk/help-overlay.ui:90
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
-msgstr "将文件移到回收站(_T)"
+msgstr "移除所选曲目"
 
 #: src/gtk/help-overlay.ui:96
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
-msgstr "多选(_M)"
+msgstr "退出多选"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:881
 #: src/ui/store-panel.vala:427
@@ -308,15 +306,15 @@ msgstr "紧凑播放列表"
 
 #: src/gtk/preferences.ui:32
 msgid "Track title font size (%)"
-msgstr ""
+msgstr "曲目标题字体大小 (%)"
 
 #: src/gtk/preferences.ui:55 src/gtk/preferences.ui:91
 msgid "Reset to default"
-msgstr ""
+msgstr "恢复默认值"
 
 #: src/gtk/preferences.ui:68
 msgid "Artist font size (%)"
-msgstr ""
+msgstr "艺术家字体大小 (%)"
 
 #: src/gtk/preferences.ui:104
 msgid "Single click to activate item"
@@ -719,9 +717,8 @@ msgid "Show"
 msgstr "显示"
 
 #: src/utils/music-library.vala:308
-#, fuzzy
 msgid "Untitled"
-msgstr "标题"
+msgstr "未命名"
 
 #: src/utils/music.vala:2
 msgid "Unknown Album"

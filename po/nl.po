@@ -292,16 +292,14 @@ msgid "Save List"
 msgstr "Lijst opslaan"
 
 #: src/gtk/help-overlay.ui:90
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
-msgstr "Bestand naar _prullenbak verplaatsen"
+msgstr "Geselecteerde nummers verwijderen"
 
 #: src/gtk/help-overlay.ui:96
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
-msgstr "_Meervoudige selectie"
+msgstr "Meervoudige selectie verlaten"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:881
 #: src/ui/store-panel.vala:427
@@ -322,15 +320,15 @@ msgstr "Compacte afspeellijstweergave"
 
 #: src/gtk/preferences.ui:32
 msgid "Track title font size (%)"
-msgstr ""
+msgstr "Lettergrootte van nummertitel (%)"
 
 #: src/gtk/preferences.ui:55 src/gtk/preferences.ui:91
 msgid "Reset to default"
-msgstr ""
+msgstr "Terugzetten naar standaard"
 
 #: src/gtk/preferences.ui:68
 msgid "Artist font size (%)"
-msgstr ""
+msgstr "Lettergrootte van artiest (%)"
 
 #: src/gtk/preferences.ui:104
 msgid "Single click to activate item"
@@ -734,9 +732,8 @@ msgid "Show"
 msgstr "Tonen"
 
 #: src/utils/music-library.vala:308
-#, fuzzy
 msgid "Untitled"
-msgstr "Titel"
+msgstr "Zonder titel"
 
 #: src/utils/music.vala:2
 msgid "Unknown Album"

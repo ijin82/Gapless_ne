@@ -291,16 +291,14 @@ msgid "Save List"
 msgstr "Guardar lista"
 
 #: src/gtk/help-overlay.ui:90
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
-msgstr "Mover ficheiro para o _lixo"
+msgstr "Remover faixas selecionadas"
 
 #: src/gtk/help-overlay.ui:96
-#, fuzzy
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
-msgstr "Seleção _múltipla"
+msgstr "Sair da seleção múltipla"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:881
 #: src/ui/store-panel.vala:427
@@ -321,15 +319,15 @@ msgstr "Vista de lista de reprodução compacta"
 
 #: src/gtk/preferences.ui:32
 msgid "Track title font size (%)"
-msgstr ""
+msgstr "Tamanho do tipo de letra do título da faixa (%)"
 
 #: src/gtk/preferences.ui:55 src/gtk/preferences.ui:91
 msgid "Reset to default"
-msgstr ""
+msgstr "Repor predefinição"
 
 #: src/gtk/preferences.ui:68
 msgid "Artist font size (%)"
-msgstr ""
+msgstr "Tamanho do tipo de letra do artista (%)"
 
 #: src/gtk/preferences.ui:104
 msgid "Single click to activate item"
@@ -732,9 +730,8 @@ msgid "Show"
 msgstr "Mostrar"
 
 #: src/utils/music-library.vala:308
-#, fuzzy
 msgid "Untitled"
-msgstr "Título"
+msgstr "Sem título"
 
 #: src/utils/music.vala:2
 msgid "Unknown Album"
