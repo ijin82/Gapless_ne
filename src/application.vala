@@ -684,7 +684,9 @@ namespace G4 {
             uint added_count = 0;
             var saved = yield run_async<bool> (() => {
                 var title = load_playlist_file (file, uris);
-                added_count = append_unique_uris (uris, playlist.items);
+                added_count = playlist.items.length;
+                foreach (var music in playlist.items)
+                    uris.add (music.uri);
                 var ret = save_playlist_file (file, uris, title ?? playlist.title);
                 if (ret) {
                     playlist.clear ();
@@ -708,8 +710,6 @@ namespace G4 {
                     var msg = ngettext ("Added %u track to \"%s\"", "Added %u tracks to \"%s\"", added_count)
                         .printf (added_count, updated.title);
                     Window.get_default ()?.show_toast (msg, build_library_uri (updated));
-                } else {
-                    Window.get_default ()?.show_toast (_("Already in \"%s\"").printf (updated.title));
                 }
                 return (int) added_count;
             }

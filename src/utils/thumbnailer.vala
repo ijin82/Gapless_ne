@@ -72,6 +72,7 @@ namespace G4 {
         private Quark _loading_quark = Quark.from_string ("loading_quark");
 
         public signal void tag_updated (Music music);
+        public signal void thumbnail_loaded (Music music, Gdk.Paintable paintable);
 
         public CoverCache? cover_finder { get; set; }
 
@@ -112,6 +113,8 @@ namespace G4 {
             var paintable = pixbuf != null
                 ? Gdk.Texture.for_pixbuf ((!)pixbuf)
                 : create_music_text_paintable (music);
+            if (pixbuf != null)
+                thumbnail_loaded (music, paintable);
             if (is_small) {
                 put (music, paintable, false, size);
             } else if (pixbuf != null && paintable0 == null) {

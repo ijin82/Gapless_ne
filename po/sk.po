@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:46+0200\n"
+"POT-Creation-Date: 2026-12-02 18:29+0200\n"
 "PO-Revision-Date: 2024-11-04 09:02+0100\n"
 "Last-Translator: Patrik Tapušík <2tapusik00patrik6@gmail.com>\n"
 "Language-Team: Slovak <Slovak>\n"
@@ -143,19 +143,19 @@ msgstr "Prehrávanie"
 msgid "Playlist view"
 msgstr "Zoznamy"
 
-#: src/action-handles.vala:129 src/ui/dialogs.vala:258
+#: src/action-handles.vala:128 src/ui/dialogs.vala:267
 msgid "Image Files"
 msgstr "Obrázky"
 
-#: src/action-handles.vala:136
+#: src/action-handles.vala:135
 msgid "Export cover successfully"
 msgstr "Export obalu bol úspešný"
 
-#: src/action-handles.vala:136
+#: src/action-handles.vala:135
 msgid "Export cover failed"
 msgstr "Export obalu zlyhal"
 
-#: src/action-handles.vala:151
+#: src/action-handles.vala:150
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -164,15 +164,15 @@ msgstr ""
 "Presunúť súbor zoznamu skladieb „%s“ do koša?\n"
 "Zvukové súbory v tomto zozname nebudú odstránené."
 
-#: src/action-handles.vala:156
+#: src/action-handles.vala:155
 msgid "Playlist deleted"
 msgstr "Zoznam skladieb bol odstránený"
 
-#: src/action-handles.vala:163
+#: src/action-handles.vala:162
 msgid "Removed from known playlists"
 msgstr "Odobraté zo známych zoznamov skladieb"
 
-#: src/action-handles.vala:242
+#: src/action-handles.vala:241
 msgid "Cover saved"
 msgstr "Obal uložený"
 
@@ -207,18 +207,13 @@ msgstr "Súbor zoznamu skladieb „%s“ už existuje. Prepísať ho?"
 msgid "Created playlist \"%s\""
 msgstr "Vytvorený zoznam skladieb „%s“"
 
-#: src/application.vala:708
+#: src/application.vala:710
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "Pridaná %u skladba do „%s“"
 msgstr[1] "Pridané %u skladby do „%s“"
 msgstr[2] "Pridaných %u skladieb do „%s“"
-
-#: src/application.vala:712
-#, c-format
-msgid "Already in \"%s\""
-msgstr "Už je v „%s“"
 
 #: src/application.vala:866
 msgid "Keep playing"
@@ -304,7 +299,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Ukončiť viacnásobný výber"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1032
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1026
 #: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "Späť"
@@ -389,7 +384,7 @@ msgstr "Preferovať zvukový výstup GStreamer"
 msgid "Main Menu"
 msgstr "Hlavná ponuka"
 
-#: src/gtk/store-panel.ui:30 src/ui/playlist-dialog.vala:36
+#: src/gtk/store-panel.ui:30 src/ui/playlist-dialog.vala:38
 msgid "Search"
 msgstr "Vyhľadávať"
 
@@ -455,50 +450,50 @@ msgid "Recent"
 msgstr "Nedávne"
 
 #. Translators: Replace "translator-credits" with your names, one name per line
-#: src/ui/dialogs.vala:56
+#: src/ui/dialogs.vala:65
 msgid "translator-credits"
 msgstr "Patrik Tapušík"
 
-#: src/ui/dialogs.vala:100
+#: src/ui/dialogs.vala:109
 #, c-format
 msgid "Save in %s"
 msgstr "Uložiť do %s"
 
-#: src/ui/dialogs.vala:102
+#: src/ui/dialogs.vala:111
 msgid "Playlist name"
 msgstr "Názov zoznamu skladieb"
 
-#: src/ui/dialogs.vala:108 src/ui/dialogs.vala:136
-#: src/ui/playlist-dialog.vala:24
+#: src/ui/dialogs.vala:117 src/ui/dialogs.vala:145
+#: src/ui/playlist-dialog.vala:26
 msgid "New Playlist"
 msgstr "Nový zoznam"
 
-#: src/ui/dialogs.vala:110 src/ui/dialogs.vala:156
+#: src/ui/dialogs.vala:119 src/ui/dialogs.vala:165
 #: src/ui/tag-editor-dialog.vala:26
 msgid "Cancel"
 msgstr "Zrušiť"
 
-#: src/ui/dialogs.vala:111 src/ui/dialogs.vala:157
+#: src/ui/dialogs.vala:120 src/ui/dialogs.vala:166
 msgid "Create"
 msgstr "Vytvoriť"
 
-#: src/ui/dialogs.vala:193 src/ui/dialogs.vala:205
+#: src/ui/dialogs.vala:202 src/ui/dialogs.vala:214
 msgid "No"
 msgstr "Nie"
 
-#: src/ui/dialogs.vala:194 src/ui/dialogs.vala:205
+#: src/ui/dialogs.vala:203 src/ui/dialogs.vala:214
 msgid "Yes"
 msgstr "Áno"
 
-#: src/ui/dialogs.vala:233
+#: src/ui/dialogs.vala:242
 msgid "Playlist Files"
 msgstr "Súbory zoznamu"
 
-#: src/ui/dialogs.vala:245
+#: src/ui/dialogs.vala:254
 msgid "Audio Files"
 msgstr "Zvukové súbory"
 
-#: src/ui/dialogs.vala:268
+#: src/ui/dialogs.vala:277
 msgid "All Files"
 msgstr "Všetky súbory"
 
@@ -515,67 +510,64 @@ msgstr "Prehrať/Pozastaviť"
 msgid "Play Next"
 msgstr "Prehrať nasledujúcu"
 
-#: src/ui/music-list.vala:83
+#: src/ui/music-list.vala:97
 msgid "Add _Files…"
 msgstr "Pridať _súbory…"
 
-#: src/ui/music-list.vala:88
+#: src/ui/music-list.vala:102
 msgid "_New Playlist"
 msgstr "_Nový zoznam skladieb"
 
-#: src/ui/music-list.vala:89
+#: src/ui/music-list.vala:103
 msgid "_Open Playlist File…"
 msgstr "_Otvoriť súbor zoznamu skladieb…"
 
-#: src/ui/music-list.vala:347
+#: src/ui/music-list.vala:356
 msgid "Removed duplicate tracks"
 msgstr "Duplicitné skladby odstránené"
 
-#: src/ui/music-list.vala:398
+#: src/ui/music-list.vala:407
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Nový zoznam skladieb nie je uložený. Chcete ho uložiť?"
 
-#: src/ui/music-list.vala:426
+#: src/ui/music-list.vala:435
 msgid "Save playlist successfully"
 msgstr "Uloženie zoznamu bolo úspešné"
 
-#: src/ui/music-list.vala:620
+#: src/ui/music-list.vala:603
 msgid "_Create Playlist…"
 msgstr "_Vytvoriť zoznam skladieb…"
 
-#: src/ui/music-list.vala:623
-msgid "Add to _Known Playlist"
-msgstr "Pridať do _známeho zoznamu"
-
-#: src/ui/music-list.vala:624
+#: src/ui/music-list.vala:604
 msgid "Add to _Playlist…"
 msgstr "Pridať do _zoznamu…"
 
-#: src/ui/music-list.vala:626 src/ui/music-list.vala:639
+#: src/ui/music-list.vala:606 src/ui/music-list.vala:619
+#: src/ui/music-list.vala:1007
 msgid "Only Unique Tracks"
 msgstr "Iba jedinečné skladby"
 
-#: src/ui/music-list.vala:627 src/ui/music-list.vala:640
+#: src/ui/music-list.vala:607 src/ui/music-list.vala:620
 msgid "_Remove from Playlist"
 msgstr "_Odobrať zo zoznamu"
 
-#: src/ui/music-list.vala:642
+#: src/ui/music-list.vala:622
 msgid "Remove File to _Trash"
 msgstr "Presunúť súbor do _koša"
 
-#: src/ui/music-list.vala:1036
+#: src/ui/music-list.vala:1030
 msgid "Select All"
 msgstr "Označiť všetko"
 
-#: src/ui/music-list.vala:1053
+#: src/ui/music-list.vala:1047
 msgid "Create Playlist…"
 msgstr "Vytvoriť zoznam skladieb…"
 
-#: src/ui/music-list.vala:1059 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1053 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "Pridať do zoznamu"
 
-#: src/ui/music-list.vala:1066
+#: src/ui/music-list.vala:1060
 msgid "Remove from Playlist"
 msgstr "Odobrať zo zoznamu"
 
@@ -641,7 +633,7 @@ msgstr "Opakovať jednu skladbu"
 msgid "Normal Playback"
 msgstr "Bežné prehrávanie"
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:731
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Nebol nájdený žiadny zoznam v %s"
@@ -728,7 +720,7 @@ msgstr "Kopírovať"
 msgid "Volume %d%%"
 msgstr "Hlasitosť %d%%"
 
-#: src/ui/window.vala:151
+#: src/ui/window.vala:150
 msgid "Show"
 msgstr "Zobraziť"
 
@@ -736,7 +728,7 @@ msgstr "Zobraziť"
 msgid "Cover image must be at least 200×200"
 msgstr "Obal musí mať aspoň 200×200"
 
-#: src/utils/music-library.vala:372
+#: src/utils/music-library.vala:361
 msgid "Untitled"
 msgstr "Bez názvu"
 
@@ -747,6 +739,13 @@ msgstr "Neznámy album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Neznámy umelec"
+
+#, c-format
+#~ msgid "Already in \"%s\""
+#~ msgstr "Už je v „%s“"
+
+#~ msgid "Add to _Known Playlist"
+#~ msgstr "Pridať do _známeho zoznamu"
 
 #~ msgid "_Remove from Queue"
 #~ msgstr "_Odobrať z frontu"

@@ -493,60 +493,6 @@ namespace G4 {
         remove_dir_recursive (dir);
     }
 
-    // --- Iteration 7: Add Selected Tracks to Known Playlist (Dedup) ---
-
-    private void test_iter7_append_to_known_playlist_dedup () {
-        var tmp = make_temp_dir ("gapless-ne-append");
-        var dir = File.new_for_path (tmp);
-
-        var f1 = dir.get_child ("s1.mp3");
-        var f2 = dir.get_child ("s2.mp3");
-        var f3 = dir.get_child ("s3.mp3");
-        write_dummy_file (f1);
-        write_dummy_file (f2);
-        write_dummy_file (f3);
-
-        var m1 = new Music (f1.get_uri (), "s1.mp3", 1);
-        var m2 = new Music (f2.get_uri (), "s2.mp3", 2);
-        var m3 = new Music (f3.get_uri (), "s3.mp3", 3);
-
-        // Existing known playlist with 1 track
-        var m3u_file = dir.get_child ("chill.m3u");
-        var initial_uris = new GenericArray<string> (1);
-        initial_uris.add (f1.get_uri ());
-        assert_true (save_playlist_file (m3u_file, initial_uris, "Chill"));
-
-        // Append selection {m1, m2, m3} -> only 2 new tracks should be added (m1 deduplicated)
-        var existing = new GenericArray<string> (4);
-        assert_cmpstr (load_playlist_file (m3u_file, existing), CompareOperator.EQ, "Chill");
-        var to_add = new GenericArray<Music> (3);
-        to_add.add (m1);
-        to_add.add (m2);
-        to_add.add (m3);
-
-        var added = append_unique_uris (existing, to_add);
-        assert_cmpuint (added, CompareOperator.EQ, 2);
-        assert_cmpuint (existing.length, CompareOperator.EQ, 3);
-        assert_cmpstr (existing[0], CompareOperator.EQ, f1.get_uri ());
-        assert_cmpstr (existing[1], CompareOperator.EQ, f2.get_uri ());
-        assert_cmpstr (existing[2], CompareOperator.EQ, f3.get_uri ());
-
-        // Re-adding already present tracks adds 0
-        var added_again = append_unique_uris (existing, to_add);
-        assert_cmpuint (added_again, CompareOperator.EQ, 0);
-        assert_cmpuint (existing.length, CompareOperator.EQ, 3);
-
-        // Save and reload to verify persistence
-        assert_true (save_playlist_file (m3u_file, existing, "Chill"));
-        var reloaded = new GenericArray<string> (4);
-        assert_cmpstr (load_playlist_file (m3u_file, reloaded), CompareOperator.EQ, "Chill");
-        assert_cmpuint (reloaded.length, CompareOperator.EQ, 3);
-
-        remove_dir_recursive (dir);
-    }
-
-    // --- Iteration 8: Smart Open, Canonical URIs & Duplicate Name Disambiguation ---
-
     private void test_iter8_canonical_uri_and_symlink_dedup () {
         var tmp = make_temp_dir ("gapless-ne-canon");
         var dir = File.new_for_path (tmp);
@@ -581,7 +527,7 @@ namespace G4 {
         remove_dir_recursive (dir);
     }
 
-    private void test_iter8_disambiguate_playlist_names () {
+    private void test_iter8_duplicate_playlist_subtitles () {
         string[] uris = {
             "file:///home/u/Music/chill.m3u",
             "file:///home/u/Music/Rock/fav.m3u",
@@ -604,21 +550,8 @@ namespace G4 {
         titles[uris[7]] = "SKWLKR";
         titles[uris[8]] = "SKWLKR";
 
-        var labels = build_disambiguated_playlist_labels (uris, titles);
-        assert_cmpstr (labels[uris[0]], CompareOperator.EQ, "Chill");
-        assert_cmpstr (labels[uris[1]], CompareOperator.EQ, "Favorites (Rock)");
-        assert_cmpstr (labels[uris[2]], CompareOperator.EQ, "Favorites (Jazz)");
-        assert_cmpstr (labels[uris[3]], CompareOperator.EQ, "Top (a/Pop)");
-        assert_cmpstr (labels[uris[4]], CompareOperator.EQ, "Top (b/Pop)");
-        assert_cmpstr (labels[uris[5]], CompareOperator.EQ, "Mix (a.m3u)");
-        assert_cmpstr (labels[uris[6]], CompareOperator.EQ, "Mix (b.m3u)");
-        // Same folder, filename stem already starts with title -> no redundant "SKWLKR (SKWLKR.m3u)"
-        assert_cmpstr (labels[uris[7]], CompareOperator.EQ, "SKWLKR");
-        assert_cmpstr (labels[uris[8]], CompareOperator.EQ, "SKWLKR (2)");
-
-        // Location subtitle only for duplicate playlist names on Playlists tab
         var dup_subs = build_duplicate_playlist_subtitles (uris, titles);
-        assert_null ((string?) dup_subs.lookup (uris[0])); // Unique "Chill" -> no subtitle
+        assert_null ((string?) dup_subs.lookup (uris[0]));
         assert_cmpstr ((string?) dup_subs.lookup (uris[1]), CompareOperator.EQ, "Rock/fav.m3u");
         assert_cmpstr ((string?) dup_subs.lookup (uris[2]), CompareOperator.EQ, "Jazz/fav.m3u");
         assert_cmpstr ((string?) dup_subs.lookup (uris[7]), CompareOperator.EQ, "Music/SKWLKR.m3u");
@@ -1587,6 +1520,16 @@ namespace G4 {
         assert_cmpuint (remove_duplicate_items_from_store (store), CompareOperator.EQ, 0);
     }
 
+    private void test_iter23_allow_duplicate_playlist_items () {
+        var playlist = new Playlist ("Duplicates", "file:///tmp/dup.m3u");
+        var music = new Music.titled ("Song", "file:///tmp/song.mp3");
+        assert_true (playlist.add_music (music));
+        assert_true (playlist.add_music (music));
+        assert_true (playlist.add_music (music));
+        assert_cmpuint (playlist.length, CompareOperator.EQ, 3);
+        assert_true (playlist.items[0] == music && playlist.items[1] == music && playlist.items[2] == music);
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1609,10 +1552,9 @@ namespace G4 {
 
         Test.add_func ("/iter6/remove_selected_tracks", test_iter6_remove_selected_tracks);
 
-        Test.add_func ("/iter7/append_to_known_playlist_dedup", test_iter7_append_to_known_playlist_dedup);
 
         Test.add_func ("/iter8/canonical_uri_and_symlink_dedup", test_iter8_canonical_uri_and_symlink_dedup);
-        Test.add_func ("/iter8/disambiguate_playlist_names", test_iter8_disambiguate_playlist_names);
+        Test.add_func ("/iter8/duplicate_playlist_subtitles", test_iter8_duplicate_playlist_subtitles);
         Test.add_func ("/iter8/mixed_vs_playlists_only_open", test_iter8_mixed_vs_playlists_only_open);
 
         Test.add_func ("/iter9/playback_modes_and_shuffle_cycle", test_iter9_playback_modes_and_shuffle_cycle);
@@ -1632,6 +1574,7 @@ namespace G4 {
         Test.add_func ("/iter21/cover_writing", test_iter21_cover_writing);
         Test.add_func ("/iter21/cover_fixtures", test_iter21_cover_fixtures);
         Test.add_func ("/iter22/deduplicate_playlist", test_iter22_deduplicate_playlist);
+        Test.add_func ("/iter23/allow_duplicate_playlist_items", test_iter23_allow_duplicate_playlist_items);
         Test.add_func ("/playback/boundaries", test_playback_boundaries);
         Test.add_func ("/playback/shuffle_history", test_playback_shuffle_history);
         Test.add_func ("/playback/shuffle_peek_and_manual_selection", test_playback_shuffle_peek_and_manual_selection);

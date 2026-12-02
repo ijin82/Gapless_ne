@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:46+0200\n"
+"POT-Creation-Date: 2026-12-02 18:29+0200\n"
 "PO-Revision-Date: 2022-08-01 18:49+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -140,20 +140,20 @@ msgstr "Esitusloend"
 msgid "Playlist view"
 msgstr "Esitusloend"
 
-#: src/action-handles.vala:129 src/ui/dialogs.vala:258
+#: src/action-handles.vala:128 src/ui/dialogs.vala:267
 msgid "Image Files"
 msgstr ""
 
-#: src/action-handles.vala:136
+#: src/action-handles.vala:135
 msgid "Export cover successfully"
 msgstr ""
 
-#: src/action-handles.vala:136
+#: src/action-handles.vala:135
 #, fuzzy
 msgid "Export cover failed"
 msgstr "_Ekspordi loo pilt"
 
-#: src/action-handles.vala:151
+#: src/action-handles.vala:150
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -162,15 +162,15 @@ msgstr ""
 "Teisaldada esitusloendi fail „%s“ prügikasti?\n"
 "Selles esitusloendis olevaid helifaile ei kustutata."
 
-#: src/action-handles.vala:156
+#: src/action-handles.vala:155
 msgid "Playlist deleted"
 msgstr "Esitusloend kustutatud"
 
-#: src/action-handles.vala:163
+#: src/action-handles.vala:162
 msgid "Removed from known playlists"
 msgstr "Eemaldatud teadaolevatest esitusloenditest"
 
-#: src/action-handles.vala:242
+#: src/action-handles.vala:241
 msgid "Cover saved"
 msgstr "Kaanepilt salvestatud"
 
@@ -204,17 +204,12 @@ msgstr "Esitusloendi fail „%s“ on juba olemas. Kas kirjutada üle?"
 msgid "Created playlist \"%s\""
 msgstr "Loodi esitusloend „%s“"
 
-#: src/application.vala:708
+#: src/application.vala:710
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "Lisati %u lugu loendisse „%s“"
 msgstr[1] "Lisati %u lugu loendisse „%s“"
-
-#: src/application.vala:712
-#, c-format
-msgid "Already in \"%s\""
-msgstr "Juba olemas loendis „%s“"
 
 #: src/application.vala:866
 msgid "Keep playing"
@@ -302,7 +297,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Välju mitmikvalikust"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1032
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1026
 #: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "Tagasi"
@@ -389,7 +384,7 @@ msgstr "Pipewire tarkvara kasutamine"
 msgid "Main Menu"
 msgstr "Peamine menüü"
 
-#: src/gtk/store-panel.ui:30 src/ui/playlist-dialog.vala:36
+#: src/gtk/store-panel.ui:30 src/ui/playlist-dialog.vala:38
 msgid "Search"
 msgstr "Otsi"
 
@@ -460,52 +455,52 @@ msgid "Recent"
 msgstr ""
 
 #. Translators: Replace "translator-credits" with your names, one name per line
-#: src/ui/dialogs.vala:56
+#: src/ui/dialogs.vala:65
 msgid "translator-credits"
 msgstr "Henri <contact@hen.ee>, 2022"
 
-#: src/ui/dialogs.vala:100
+#: src/ui/dialogs.vala:109
 #, c-format
 msgid "Save in %s"
 msgstr "Salvesta kausta %s"
 
-#: src/ui/dialogs.vala:102
+#: src/ui/dialogs.vala:111
 msgid "Playlist name"
 msgstr "Esitusloendi nimi"
 
-#: src/ui/dialogs.vala:108 src/ui/dialogs.vala:136
-#: src/ui/playlist-dialog.vala:24
+#: src/ui/dialogs.vala:117 src/ui/dialogs.vala:145
+#: src/ui/playlist-dialog.vala:26
 #, fuzzy
 msgid "New Playlist"
 msgstr "Esitusloend"
 
-#: src/ui/dialogs.vala:110 src/ui/dialogs.vala:156
+#: src/ui/dialogs.vala:119 src/ui/dialogs.vala:165
 #: src/ui/tag-editor-dialog.vala:26
 msgid "Cancel"
 msgstr "Loobu"
 
-#: src/ui/dialogs.vala:111 src/ui/dialogs.vala:157
+#: src/ui/dialogs.vala:120 src/ui/dialogs.vala:166
 msgid "Create"
 msgstr "Loo"
 
-#: src/ui/dialogs.vala:193 src/ui/dialogs.vala:205
+#: src/ui/dialogs.vala:202 src/ui/dialogs.vala:214
 msgid "No"
 msgstr ""
 
-#: src/ui/dialogs.vala:194 src/ui/dialogs.vala:205
+#: src/ui/dialogs.vala:203 src/ui/dialogs.vala:214
 msgid "Yes"
 msgstr ""
 
-#: src/ui/dialogs.vala:233
+#: src/ui/dialogs.vala:242
 #, fuzzy
 msgid "Playlist Files"
 msgstr "Esitusloend"
 
-#: src/ui/dialogs.vala:245
+#: src/ui/dialogs.vala:254
 msgid "Audio Files"
 msgstr "Helifailid"
 
-#: src/ui/dialogs.vala:268
+#: src/ui/dialogs.vala:277
 msgid "All Files"
 msgstr "Kõik failid"
 
@@ -522,68 +517,65 @@ msgstr "Esita/Peata"
 msgid "Play Next"
 msgstr "Järgmine lugu"
 
-#: src/ui/music-list.vala:83
+#: src/ui/music-list.vala:97
 msgid "Add _Files…"
 msgstr "Lisa _failid…"
 
-#: src/ui/music-list.vala:88
+#: src/ui/music-list.vala:102
 msgid "_New Playlist"
 msgstr "_Uus esitusloend"
 
-#: src/ui/music-list.vala:89
+#: src/ui/music-list.vala:103
 msgid "_Open Playlist File…"
 msgstr "_Ava esitusloendi fail…"
 
-#: src/ui/music-list.vala:347
+#: src/ui/music-list.vala:356
 msgid "Removed duplicate tracks"
 msgstr "Duplikaadid eemaldatud"
 
-#: src/ui/music-list.vala:398
+#: src/ui/music-list.vala:407
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Uus esitusloend pole salvestatud. Kas soovid selle salvestada?"
 
-#: src/ui/music-list.vala:426
+#: src/ui/music-list.vala:435
 msgid "Save playlist successfully"
 msgstr ""
 
-#: src/ui/music-list.vala:620
+#: src/ui/music-list.vala:603
 msgid "_Create Playlist…"
 msgstr "_Loo esitusloend…"
 
-#: src/ui/music-list.vala:623
-msgid "Add to _Known Playlist"
-msgstr "Lisa _teadaolevasse esitusloendisse"
-
-#: src/ui/music-list.vala:624
+#: src/ui/music-list.vala:604
 msgid "Add to _Playlist…"
 msgstr ""
 
-#: src/ui/music-list.vala:626 src/ui/music-list.vala:639
+#: src/ui/music-list.vala:606 src/ui/music-list.vala:619
+#: src/ui/music-list.vala:1007
 msgid "Only Unique Tracks"
 msgstr "Ainult unikaalsed lood"
 
-#: src/ui/music-list.vala:627 src/ui/music-list.vala:640
+#: src/ui/music-list.vala:607 src/ui/music-list.vala:620
 msgid "_Remove from Playlist"
 msgstr "_Eemalda esitusloendist"
 
-#: src/ui/music-list.vala:642
+#: src/ui/music-list.vala:622
 msgid "Remove File to _Trash"
 msgstr "Viska fail _prügikasti"
 
-#: src/ui/music-list.vala:1036
+#: src/ui/music-list.vala:1030
 msgid "Select All"
 msgstr ""
 
-#: src/ui/music-list.vala:1053
+#: src/ui/music-list.vala:1047
 msgid "Create Playlist…"
 msgstr "Loo esitusloend…"
 
-#: src/ui/music-list.vala:1059 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1053 src/ui/playlist-dialog.vala:21
 #, fuzzy
 msgid "Add to Playlist"
 msgstr "Esitusloend"
 
-#: src/ui/music-list.vala:1066
+#: src/ui/music-list.vala:1060
 msgid "Remove from Playlist"
 msgstr "Eemalda esitusloendist"
 
@@ -653,7 +645,7 @@ msgstr "Korda ühte lugu"
 msgid "Normal Playback"
 msgstr "Tavaline esitus"
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:731
 #, c-format
 msgid "No playlist found in %s"
 msgstr ""
@@ -745,7 +737,7 @@ msgstr ""
 msgid "Volume %d%%"
 msgstr ""
 
-#: src/ui/window.vala:151
+#: src/ui/window.vala:150
 msgid "Show"
 msgstr ""
 
@@ -753,7 +745,7 @@ msgstr ""
 msgid "Cover image must be at least 200×200"
 msgstr "Kaanepilt peab olema vähemalt 200×200"
 
-#: src/utils/music-library.vala:372
+#: src/utils/music-library.vala:361
 msgid "Untitled"
 msgstr "Pealkirjata"
 
@@ -764,6 +756,13 @@ msgstr "Tundmatu album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Tundmatu esitaja"
+
+#, c-format
+#~ msgid "Already in \"%s\""
+#~ msgstr "Juba olemas loendis „%s“"
+
+#~ msgid "Add to _Known Playlist"
+#~ msgstr "Lisa _teadaolevasse esitusloendisse"
 
 #~ msgid "_Remove from Queue"
 #~ msgstr "_Eemalda järjekorrast"

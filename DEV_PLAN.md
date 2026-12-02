@@ -44,6 +44,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 21** — MP3 Cover Editing with Center Crop/Resize via TagLib C++ Bridge (+ unit tests)
 - [x] **Iteration 22** — Dead-Code Cleanup after Queue/Playlist Refactors (+ manual checks)
 - [x] **Iteration 23** — Playlist Dedup and Reliable Auto-Save (+ unit test)
+- [x] **Iteration 24** — Duplicate-Friendly Playlists, Add Files Everywhere, Thumbnail Broadcast (+ tests)
 
 ---
 
@@ -452,6 +453,27 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - `./build.sh test`.
 - Add duplicate tracks to a playlist → **Only Unique Tracks** keeps one copy of each URI in original order and persists after restart.
 - Remove tracks → switch away and restart; the playlist file no longer contains them.
+
+---
+
+---
+
+## Iteration 24 — Duplicate-Friendly Playlists, Add Files Everywhere, Thumbnail Broadcast (Completed)
+**Goal:** Let a playlist contain intentional repeats, make Add Files reachable in long playlists, and eliminate missing startup covers.
+
+**Changes:**
+- [x] `Playlist.add_music()` no longer deduplicates by URI; `Add to Playlist`, `Add Files…` and playlist loading preserve repeated entries.
+- [x] Removed the obsolete **Add to Known Playlist** submenu and its helpers.
+- [x] Added **Add Files…** to the track and multi-selection context menus inside playlists, so long playlists do not need an empty area.
+- [x] `Show` now explicitly syncs `current_list` with the opened playlist page.
+- [x] `Thumbnailer` emits `thumbnail_loaded`; `StorePanel` refreshes covers in every open list. Concurrent thumbnail requests retry instead of leaving placeholder dots.
+- [x] Added `/iter23/allow_duplicate_playlist_items`; updated the duplicate-subtitle test.
+
+**Verification:**
+- `./build.sh test`.
+- Add the same file several times via Add Files / Add to Playlist; repeats are kept and persisted.
+- Only Unique Tracks removes repeats.
+- Opening a playlist right after startup shows all covers without Ctrl+R.
 
 ---
 

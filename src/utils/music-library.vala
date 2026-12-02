@@ -10,7 +10,6 @@ namespace G4 {
     }
 
     public class Playlist : Music {
-        protected HashTable<unowned string, Music> _musics = new HashTable<unowned string, Music> (str_hash, str_equal);
         public GenericArray<Music> items = new GenericArray<Music> (128);
         public string list_uri;
 
@@ -27,23 +26,13 @@ namespace G4 {
         }
 
         public bool add_music (Music music) {
-#if VALA_56_10
-            if (_musics.insert (music.uri, music)) {
-#else
-            var prev = _musics.length;
-            _musics.insert (music.uri, music);
-            if (_musics.length > prev) {
-#endif
-                var count = items.length;
-                items.add (music);
-                items[count]._order = count;
-                return true;
-            }
-            return false;
+            var count = items.length;
+            items.add (music);
+            items[count]._order = count;
+            return true;
         }
 
         public void clear () {
-            _musics.remove_all ();
             items.remove_range (0, items.length);
         }
 
@@ -59,7 +48,6 @@ namespace G4 {
         }
 
         public bool remove_music (Music music) {
-            _musics.remove (music.uri);
             return items.remove (music);
         }
 
@@ -318,8 +306,9 @@ public int remove_items_from_store (ListStore store, GenericArray<Music> arr, ou
         var unique = new GenericArray<Music> (count);
         for (var i = 0; i < count; i++) {
             var music = (Music) store.get_item ((uint) i);
-            if (!seen.contains (music.uri)) {
-                seen.add (music.uri);
+            var key = canonicalize_playlist_uri (music.uri);
+            if (!seen.contains (key)) {
+                seen.add (key);
                 unique.add (music);
             }
         }

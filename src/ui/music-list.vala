@@ -237,16 +237,6 @@ namespace G4 {
             }
         }
 
-        public void add_selection_to_known_playlist (string target_uri) {
-            var playlist = create_playlist_for_selection ();
-            if (playlist.length > 0) {
-                _app.append_playlist_to_uri_async.begin (playlist, target_uri, (obj, res) => {
-                    if (_app.append_playlist_to_uri_async.end (res) >= 0)
-                        multi_selection = false;
-                });
-            }
-        }
-
         public async void add_files_async () {
             if (!_editable || !(_music_node is Playlist))
                 return;
@@ -263,23 +253,10 @@ namespace G4 {
             if (musics.length == 0)
                 return;
 
-            var existing = new GenericSet<string> (str_hash, str_equal);
             var count = _data_store.get_n_items ();
-            for (uint i = 0; i < count; i++) {
-                existing.add (((Music) _data_store.get_item (i)).uri);
-            }
-            var to_add = new GenericArray<Music> (musics.length);
-            foreach (var music in musics) {
-                if (!existing.contains (music.uri)) {
-                    existing.add (music.uri);
-                    to_add.add (music);
-                }
-            }
-            if (to_add.length > 0) {
-                _data_store.splice (count, 0, (Object[]) to_add.data);
-                modified = true;
-                auto_save_if_existing_playlist ();
-            }
+            _data_store.splice (count, 0, (Object[]) musics.data);
+            modified = true;
+            auto_save_if_existing_playlist ();
         }
 
         public void auto_save_if_existing_playlist () {
@@ -323,6 +300,8 @@ namespace G4 {
         }
 
         public void button_command (string name) {
+            var node = _music_node as Playlist;
+            var node_uri = node != null ? ((! )node).list_uri : "";
             var playlist = create_playlist_for_selection ();
             switch (name) {
                 case Button.CREATE:
@@ -583,32 +562,6 @@ namespace G4 {
             return _data_store.get_n_items ();
         }
 
-        private Menu? create_known_playlists_submenu () {
-            var known = _app.get_known_playlists ();
-            if (known.length == 0)
-                return null;
-
-            var current_uri = canonicalize_playlist_uri ((_music_node as Playlist)?.list_uri ?? "");
-            var library = _app.loader.library;
-            var raw_titles = new HashTable<string, string> (str_hash, str_equal);
-            foreach (var uri in known) {
-                var playlist = library.get_playlist (uri);
-                raw_titles[uri] = playlist?.title ?? get_file_display_name (File.new_for_uri (uri));
-            }
-            var labels = build_disambiguated_playlist_labels (known, raw_titles);
-
-            var submenu = new Menu ();
-            uint count = 0;
-            foreach (var uri in known) {
-                if (uri.length == 0 || canonicalize_playlist_uri (uri) == current_uri)
-                    continue;
-                var label = ((string?) labels.lookup (uri)) ?? ((string?) raw_titles.lookup (uri)) ?? uri;
-                submenu.append_item (create_menu_item_for_uri (uri, label, ACTION_WIN + ACTION_ADD_TO_KNOWN));
-                count++;
-            }
-            return count > 0 ? submenu : (Menu?) null;
-        }
-
         private Menu? on_create_music_menu (Music? node) {
             int position = -1;
             if (_multi_selection && (position = find_item_in_model (_filter_model, node)) != -1) {
@@ -619,11 +572,9 @@ namespace G4 {
                 var action = ACTION_WIN + ACTION_BUTTON;
                 var menu = new Menu ();
                 menu.append_item (create_menu_item_for_button (Button.CREATE, _("_Create Playlist…"), action));
-                var known_submenu = create_known_playlists_submenu ();
-                if (known_submenu != null)
-                    menu.append_submenu (_("Add to _Known Playlist"), (!)known_submenu);
                 menu.append_item (create_menu_item_for_button (Button.ADDTO, _("Add to _Playlist…"), action));
                 if (_editable && _music_node is Playlist) {
+                    menu.append (_("Add _Files…"), ACTION_WIN + ACTION_ADD_FILES);
                     menu.append_item (create_menu_item_for_button (Button.UNIQUE, _("Only Unique Tracks"), action));
                     menu.append_item (create_menu_item_for_button (Button.REMOVE, _("_Remove from Playlist"), action));
                 }
@@ -637,6 +588,7 @@ namespace G4 {
                 if (_editable) {
                     var section = new Menu ();
                     if (_music_node is Playlist) {
+                        section.append (_("Add _Files…"), ACTION_WIN + ACTION_ADD_FILES);
                         section.append_item (create_menu_item_for_button (Button.UNIQUE, _("Only Unique Tracks"), ACTION_WIN + ACTION_BUTTON));
                         section.append_item (create_menu_item_for_uri (uri, _("_Remove from Playlist"), ACTION_WIN + ACTION_REMOVE));
                     }
@@ -682,18 +634,29 @@ namespace G4 {
             } else {
                 child.first_draw_handler = child.cover.first_draw.connect (() => {
                     child.disconnect_first_draw ();
-                    _thmbnailer.load_async.begin (music, _image_size, (obj, res) => {
-                        var paintable2 = _thmbnailer.load_async.end (res);
-                        if (music == (Music) item.item) {
-                            child.paintable = paintable2;
-                        }
-                    });
+                    load_thumbnail_async (music, child, item, 0);
                     if (_scrolling_item != -1) {
                         scroll_to_directly (_scrolling_item);
                         _scrolling_item = -1;
                     }
                 });
             }
+        }
+
+        // A thumbnail load returns null when the same music is already being
+        // loaded in another view. Retry shortly after the first load finishes
+        // instead of leaving the row without a cover until a manual reload.
+        private void load_thumbnail_async (Music music, MusicWidget child, Gtk.ListItem item, int attempt) {
+            _thmbnailer.load_async.begin (music, _image_size, (obj, res) => {
+                var paintable = _thmbnailer.load_async.end (res);
+                if (_binding_items[music] != item || (Music) item.item != music)
+                    return;
+                if (paintable != null) {
+                    child.paintable = (!)paintable;
+                } else if (attempt < 20) {
+                    run_timeout_once (250, () => load_thumbnail_async (music, child, item, attempt + 1));
+                }
+            });
         }
 
         private void on_unbind_item (Object obj) {

@@ -27,7 +27,6 @@ namespace G4 {
 
             ActionEntry[] action_entries = {
                 { ACTION_ADD_FILES, add_files_to_list },
-                { ACTION_ADD_TO_KNOWN, add_selection_to_known, "s" },
                 { ACTION_BUTTON, button_command, "s" },
                 { ACTION_REMOVE, remove_from_list, "s" },
                 { ACTION_SAVE_LIST, save_list },
@@ -376,13 +375,6 @@ namespace G4 {
 
         private void add_files_to_list () {
             _store_panel.current_list.add_files_async.begin ((obj, res) => _store_panel.current_list.add_files_async.end (res));
-        }
-
-        private void add_selection_to_known (SimpleAction action, Variant? parameter) {
-            var uri = parameter?.get_string ();
-            if (uri != null && ((!)uri).length > 0) {
-                _store_panel.current_list.add_selection_to_known_playlist ((!)uri);
-            }
         }
 
         private void button_command (SimpleAction action, Variant? parameter) {

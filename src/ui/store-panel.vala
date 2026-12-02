@@ -60,6 +60,7 @@ namespace G4 {
             margin_bottom = 6;
 
             var thumbnailer = app.thumbnailer;
+            thumbnailer.thumbnail_loaded.connect (on_thumbnail_changed);
             thumbnailer.pango_context = get_pango_context ();
             thumbnailer.scale_factor = this.scale_factor;
             _loading_paintable = thumbnailer.create_simple_text_paintable ("...", Thumbnailer.ICON_SIZE);
@@ -551,6 +552,10 @@ namespace G4 {
                     stack.animate_transitions = true;
                     if (playlist != null) {
                         _library_uri = null;
+                        var target_list = stack.get_child_by_name (((!)playlist).list_uri) as MusicList;
+                        if (target_list != null && _current_list != target_list) {
+                            this.visible_child = (!)target_list;
+                        }
                         if (!created && _current_list.data_store.get_n_items () == 0) {
                             ((!)playlist).overwrite_to (_current_list.data_store);
                         }
@@ -808,7 +813,11 @@ namespace G4 {
         }
 
         private void on_thumbnail_changed (Music music, Gdk.Paintable paintable) {
-            _current_list.update_item_cover (music, paintable);
+            _main_list.update_item_cover (music, paintable);
+            foreach (var child in _playlist_stack.get_children ()) {
+                if (child is MusicList)
+                    ((MusicList) child).update_item_cover (music, paintable);
+            }
         }
 
         private string? _playlist_uri_of_list = null;

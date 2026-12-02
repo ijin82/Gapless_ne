@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:46+0200\n"
+"POT-Creation-Date: 2026-12-02 18:29+0200\n"
 "PO-Revision-Date: 2025-01-09 09:25+0200\n"
 "Last-Translator: Yosef Or Boczko <yoseforb@gmail.com>\n"
 "Language-Team: Hebrew <yoseforb@gmail.com>\n"
@@ -142,19 +142,19 @@ msgstr "תצוגת נגינה"
 msgid "Playlist view"
 msgstr "תצוגת רשימת נגינה"
 
-#: src/action-handles.vala:129 src/ui/dialogs.vala:258
+#: src/action-handles.vala:128 src/ui/dialogs.vala:267
 msgid "Image Files"
 msgstr "קובצי תמונה"
 
-#: src/action-handles.vala:136
+#: src/action-handles.vala:135
 msgid "Export cover successfully"
 msgstr "העטיפה יוצאה בהצלחה"
 
-#: src/action-handles.vala:136
+#: src/action-handles.vala:135
 msgid "Export cover failed"
 msgstr "ייצוא עטיפה נכשל"
 
-#: src/action-handles.vala:151
+#: src/action-handles.vala:150
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -164,15 +164,15 @@ msgstr ""
 "קובצי השמע שברשימה זו לא יימחקו."
 
 # msgctxt "shortcut window"
-#: src/action-handles.vala:156
+#: src/action-handles.vala:155
 msgid "Playlist deleted"
 msgstr "רשימת ההשמעה נמחקה"
 
-#: src/action-handles.vala:163
+#: src/action-handles.vala:162
 msgid "Removed from known playlists"
 msgstr "הוסר מרשימות ההשמעה המוכרות"
 
-#: src/action-handles.vala:242
+#: src/action-handles.vala:241
 msgid "Cover saved"
 msgstr "העטיפה נשמרה"
 
@@ -208,7 +208,7 @@ msgstr "קובץ רשימת ההשמעה \"%s\" כבר קיים. לדרוס או
 msgid "Created playlist \"%s\""
 msgstr "נוצרה רשימת השמעה \"%s\""
 
-#: src/application.vala:708
+#: src/application.vala:710
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -216,11 +216,6 @@ msgstr[0] "נוספה רצועה %u אל \"%s\""
 msgstr[1] "נוספו %u רצועות אל \"%s\""
 msgstr[2] "נוספו %u רצועות אל \"%s\""
 msgstr[3] "נוספו %u רצועות אל \"%s\""
-
-#: src/application.vala:712
-#, c-format
-msgid "Already in \"%s\""
-msgstr "כבר קיים ב-\"%s\""
 
 #: src/application.vala:866
 msgid "Keep playing"
@@ -306,7 +301,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "יציאה מבחירה מרובה"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1032
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1026
 #: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "אחורה"
@@ -391,7 +386,7 @@ msgstr "העדפת יציאת שמע של GStreamer"
 msgid "Main Menu"
 msgstr "תפריט ראשי"
 
-#: src/gtk/store-panel.ui:30 src/ui/playlist-dialog.vala:36
+#: src/gtk/store-panel.ui:30 src/ui/playlist-dialog.vala:38
 msgid "Search"
 msgstr "חיפוש"
 
@@ -457,55 +452,55 @@ msgid "Recent"
 msgstr "הושמעו לאחרונה"
 
 #. Translators: Replace "translator-credits" with your names, one name per line
-#: src/ui/dialogs.vala:56
+#: src/ui/dialogs.vala:65
 msgid "translator-credits"
 msgstr ""
 "יוסף אור בוצ׳קו <yoseforb@gmail.com>\n"
 "מיזם תרגום GNOME לעברית https://l10n.gnome.org/teams/he/"
 
-#: src/ui/dialogs.vala:100
+#: src/ui/dialogs.vala:109
 #, c-format
 msgid "Save in %s"
 msgstr "שמירה בתוך %s"
 
 # msgctxt "shortcut window"
-#: src/ui/dialogs.vala:102
+#: src/ui/dialogs.vala:111
 msgid "Playlist name"
 msgstr "שם רשימת ההשמעה"
 
 # msgctxt "shortcut window"
-#: src/ui/dialogs.vala:108 src/ui/dialogs.vala:136
-#: src/ui/playlist-dialog.vala:24
+#: src/ui/dialogs.vala:117 src/ui/dialogs.vala:145
+#: src/ui/playlist-dialog.vala:26
 msgid "New Playlist"
 msgstr "רשימת נגינה חדשה"
 
-#: src/ui/dialogs.vala:110 src/ui/dialogs.vala:156
+#: src/ui/dialogs.vala:119 src/ui/dialogs.vala:165
 #: src/ui/tag-editor-dialog.vala:26
 msgid "Cancel"
 msgstr "ביטול"
 
-#: src/ui/dialogs.vala:111 src/ui/dialogs.vala:157
+#: src/ui/dialogs.vala:120 src/ui/dialogs.vala:166
 msgid "Create"
 msgstr "יצירה"
 
-#: src/ui/dialogs.vala:193 src/ui/dialogs.vala:205
+#: src/ui/dialogs.vala:202 src/ui/dialogs.vala:214
 msgid "No"
 msgstr "לא"
 
-#: src/ui/dialogs.vala:194 src/ui/dialogs.vala:205
+#: src/ui/dialogs.vala:203 src/ui/dialogs.vala:214
 msgid "Yes"
 msgstr "כן"
 
 # msgctxt "shortcut window"
-#: src/ui/dialogs.vala:233
+#: src/ui/dialogs.vala:242
 msgid "Playlist Files"
 msgstr "קובצי רשימת נגינה"
 
-#: src/ui/dialogs.vala:245
+#: src/ui/dialogs.vala:254
 msgid "Audio Files"
 msgstr "קובצי שמע"
 
-#: src/ui/dialogs.vala:268
+#: src/ui/dialogs.vala:277
 msgid "All Files"
 msgstr "כל הקבצים"
 
@@ -522,75 +517,71 @@ msgstr "נגינה/השהיה"
 msgid "Play Next"
 msgstr "ניגון הרצועה הבאה"
 
-#: src/ui/music-list.vala:83
+#: src/ui/music-list.vala:97
 msgid "Add _Files…"
 msgstr "הוספת _קבצים…"
 
-#: src/ui/music-list.vala:88
+#: src/ui/music-list.vala:102
 msgid "_New Playlist"
 msgstr "רשימת השמעה _חדשה"
 
 # msgctxt "shortcut window"
-#: src/ui/music-list.vala:89
+#: src/ui/music-list.vala:103
 msgid "_Open Playlist File…"
 msgstr "_פתיחת קובץ רשימת השמעה…"
 
-#: src/ui/music-list.vala:347
+#: src/ui/music-list.vala:356
 msgid "Removed duplicate tracks"
 msgstr "רצועות כפולות הוסרו"
 
-#: src/ui/music-list.vala:398
+#: src/ui/music-list.vala:407
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "רשימת ההשמעה החדשה לא נשמרה. האם לשמור אותה?"
 
-#: src/ui/music-list.vala:426
+#: src/ui/music-list.vala:435
 msgid "Save playlist successfully"
 msgstr "רשימת הנגינה נשמרה בהצלחה"
 
 # msgctxt "shortcut window"
-#: src/ui/music-list.vala:620
+#: src/ui/music-list.vala:603
 msgid "_Create Playlist…"
 msgstr "_יצירת רשימת השמעה…"
 
 # msgctxt "shortcut window"
-#: src/ui/music-list.vala:623
-msgid "Add to _Known Playlist"
-msgstr "הוספה לרשימה _מוכרת"
-
-# msgctxt "shortcut window"
-#: src/ui/music-list.vala:624
+#: src/ui/music-list.vala:604
 msgid "Add to _Playlist…"
 msgstr "הוספה לרשימת _נגינה…"
 
-#: src/ui/music-list.vala:626 src/ui/music-list.vala:639
+#: src/ui/music-list.vala:606 src/ui/music-list.vala:619
+#: src/ui/music-list.vala:1007
 msgid "Only Unique Tracks"
 msgstr "רק רצועות ייחודיות"
 
 # msgctxt "shortcut window"
-#: src/ui/music-list.vala:627 src/ui/music-list.vala:640
+#: src/ui/music-list.vala:607 src/ui/music-list.vala:620
 msgid "_Remove from Playlist"
 msgstr "_הסרה מהרשימה"
 
-#: src/ui/music-list.vala:642
+#: src/ui/music-list.vala:622
 msgid "Remove File to _Trash"
 msgstr "העברת הקובץ ל_אשפה"
 
-#: src/ui/music-list.vala:1036
+#: src/ui/music-list.vala:1030
 msgid "Select All"
 msgstr "בחירת הכול"
 
 # msgctxt "shortcut window"
-#: src/ui/music-list.vala:1053
+#: src/ui/music-list.vala:1047
 msgid "Create Playlist…"
 msgstr "יצירת רשימת השמעה…"
 
 # msgctxt "shortcut window"
-#: src/ui/music-list.vala:1059 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1053 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "הוספה לרשימת נגינה"
 
 # msgctxt "shortcut window"
-#: src/ui/music-list.vala:1066
+#: src/ui/music-list.vala:1060
 msgid "Remove from Playlist"
 msgstr "הסרה מהרשימה"
 
@@ -657,7 +648,7 @@ msgstr "חזרה על רצועה בודדת"
 msgid "Normal Playback"
 msgstr "ניגון רגיל"
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
+#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:731
 #, c-format
 msgid "No playlist found in %s"
 msgstr "לא נמצאו רשימות נגינה ב־%s"
@@ -744,7 +735,7 @@ msgstr "העתקה"
 msgid "Volume %d%%"
 msgstr "עצמת שמע ‎%d%%"
 
-#: src/ui/window.vala:151
+#: src/ui/window.vala:150
 msgid "Show"
 msgstr "הצגה"
 
@@ -752,7 +743,7 @@ msgstr "הצגה"
 msgid "Cover image must be at least 200×200"
 msgstr "העטיפה חייבת להיות בגודל 200×200 לפחות"
 
-#: src/utils/music-library.vala:372
+#: src/utils/music-library.vala:361
 msgid "Untitled"
 msgstr "ללא כותרת"
 
@@ -763,6 +754,14 @@ msgstr "אלבום לא ידוע"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "אומן לא ידוע"
+
+#, c-format
+#~ msgid "Already in \"%s\""
+#~ msgstr "כבר קיים ב-\"%s\""
+
+# msgctxt "shortcut window"
+#~ msgid "Add to _Known Playlist"
+#~ msgstr "הוספה לרשימה _מוכרת"
 
 #~ msgid "_Remove from Queue"
 #~ msgstr "_הסרה מהתור"

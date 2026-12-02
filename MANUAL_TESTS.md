@@ -285,3 +285,15 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Order kept:** After deduplication, the original order of the first occurrences is preserved.
 - [ ] **Add to Playlist order:** Open Add to Playlist → playlists are in the same order as the main Playlists screen.
 - [ ] **Add to Playlist width:** The dialog is wide enough for four playlist cards in one row.
+
+---
+
+## Iteration 24 — Duplicate-Friendly Playlists, Add Files, Covers
+
+- [ ] **Add Files in a track menu:** Open a long playlist, right-click a track → Add Files… → the file chooser opens and tracks are appended.
+- [ ] **Duplicates via Add Files:** Add the same file twice → both entries remain in the playlist and after restart.
+- [ ] **Duplicates via Add to Playlist:** Select the same tracks again and add to the target → repeats are appended.
+- [ ] **Only Unique still cleans:** After intentional repeats, Only Unique Tracks keeps first occurrences and removes the rest.
+- [ ] **No Add to Known Playlist:** Multi-selection menu has Add to Playlist but no Add to Known Playlist.
+- [ ] **Covers on startup:** Open a playlist immediately after launch → the first visible rows show covers, not gray dots.
+- [ ] **Covers after restart:** Repeat startup 2–3 times; covers still load without Ctrl+R.
