@@ -109,6 +109,11 @@
       <default>[]</default>
       <summary>Known playlist file URIs</summary>
     </key>
+    <key name="playlist-order" type="as">
+      <default>[]</default>
+      <summary>Playlist tab display order</summary>
+      <description>Playlist file URIs in the order shown on the Playlists tab.</description>
+    </key>
     <key name="volume" type="d">
       <default>1</default>
     </key>

@@ -202,3 +202,17 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Playing counter jump:** Play a playlist, open Home, then single-click the header counter → the app jumps back to the playing playlist; Home still shows the folder afterwards.
 - [ ] **Open Playlist File from the tab:** Right-click empty space on the Playlists tab → *Open Playlist File…* opens a chooser and the selected playlist appears on the tab.
 - [ ] **Restart without resume:** Quit while a playlist is playing and start again → nothing is auto-restored; Home starts from the folder listing.
+
+---
+
+## Iteration 18 — Playlist Drag-and-Drop Reordering
+
+- [ ] **Basic reorder:** On the Playlists tab, drag a playlist card onto another card → the dragged playlist takes that position and the rest shift accordingly.
+- [ ] **Up and down in a grid:** Verify reordering works across multiple rows (drag up-left, up-right, down-left, down-right) and the target card gets an accent border.
+- [ ] **Drop at the end:** Drag a card below the last row → it moves to the end of the list.
+- [ ] **No-op drop:** Drag a card onto itself (or release without moving) → the order does not change.
+- [ ] **Persistence:** Reorder playlists, restart the app → the Playlists tab keeps the new order.
+- [ ] **New playlist position:** Create/save a new playlist → it is appended at the end without disturbing the existing order.
+- [ ] **Deleted playlist:** Delete a playlist → it disappears and the remaining order is preserved; restart keeps it.
+- [ ] **With search active:** Type a filter, reorder two visible cards → the order updates correctly and persists after clearing the search.
+- [ ] **Track drags do not reorder playlists:** Drag selected tracks from a playlist page over the Playlists tab → playlists are not reordered.

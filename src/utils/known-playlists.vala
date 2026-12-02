@@ -227,6 +227,62 @@ namespace G4 {
         return parent != null ? ((!)parent).get_child (name + ".m3u") : file;
     }
 
+
+    public string[] get_playlist_order (Settings settings) {
+        return settings.get_strv ("playlist-order");
+    }
+
+    public void set_playlist_order (Settings settings, string[] uris) {
+        var result = new string[uris.length];
+        for (var i = 0; i < uris.length; i++) {
+            result[i] = canonicalize_playlist_uri (uris[i]);
+        }
+        settings.set_strv ("playlist-order", result);
+    }
+
+    // Keep the stored order for playlists that still exist, append new ones,
+    // and drop stale entries.
+    public void sync_playlist_order (Settings settings, string[] current_uris) {
+        var current = new GenericSet<string> (str_hash, str_equal);
+        foreach (var uri in current_uris) {
+            current.add (canonicalize_playlist_uri (uri));
+        }
+
+        var result = new GenericArray<string> (current_uris.length);
+        var seen = new GenericSet<string> (str_hash, str_equal);
+        foreach (var uri in get_playlist_order (settings)) {
+            var canonical = canonicalize_playlist_uri (uri);
+            if (current.contains (canonical) && !seen.contains (canonical)) {
+                seen.add (canonical);
+                result.add (canonical);
+            }
+        }
+        foreach (var uri in current_uris) {
+            var canonical = canonicalize_playlist_uri (uri);
+            if (!seen.contains (canonical)) {
+                seen.add (canonical);
+                result.add (canonical);
+            }
+        }
+
+        var old = get_playlist_order (settings);
+        var changed = old.length != result.length;
+        if (!changed) {
+            for (var i = 0; i < old.length; i++) {
+                if (old[i] != result[i]) {
+                    changed = true;
+                    break;
+                }
+            }
+        }
+        if (changed) {
+            var uris = new string[result.length];
+            for (var i = 0; i < result.length; i++)
+                uris[i] = result[i];
+            settings.set_strv ("playlist-order", uris);
+        }
+    }
+
     public HashTable<string, string> build_disambiguated_playlist_labels (string[] uris, HashTable<string, string> raw_titles) {
         var result = new HashTable<string, string> (str_hash, str_equal);
         var groups = new HashTable<string, GenericArray<string>> (str_hash, str_equal);

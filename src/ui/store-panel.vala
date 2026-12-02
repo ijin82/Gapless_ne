@@ -322,6 +322,7 @@ namespace G4 {
                 cell.title = playlist.title;
                 cell.subtitle = ((string?) _playlist_subtitles.lookup (playlist.list_uri)) ?? "";
             });
+            list.playlists_reordered.connect (save_playlist_order_from_store);
             bind_music_list_properties (list);
             return list;
         }
@@ -705,10 +706,26 @@ namespace G4 {
 
         private void on_known_playlists_changed () {
             update_stack_pages (_playlist_stack);
-            var text = _("No playlist found in %s").printf (get_display_name (_app.music_folder));
-            _library.overwrite_playlists_to (_playlist_list.data_store);
+            refresh_playlist_store ();
+        }
+
+        private void refresh_playlist_store () {
+            var order = get_playlist_order (_app.settings);
+            _library.overwrite_playlists_to (_playlist_list.data_store, order);
+            save_playlist_order_from_store ();
             refresh_playlist_subtitles ();
+            var text = _("No playlist found in %s").printf (get_display_name (_app.music_folder));
             _playlist_list.set_empty_text (text);
+        }
+
+        private void save_playlist_order_from_store () {
+            var store = _playlist_list.data_store;
+            var count = store.get_n_items ();
+            var uris = new string[count];
+            for (uint i = 0; i < count; i++) {
+                uris[i] = ((Playlist) store.get_item (i)).list_uri;
+            }
+            sync_playlist_order (_app.settings, uris);
         }
 
         private void on_playlist_added (Playlist playlist) {
@@ -718,12 +735,7 @@ namespace G4 {
                 playlist.overwrite_to (((!)list).data_store);
             }
 
-            var arr = new GenericArray<Music> (1);
-            arr.add (playlist);
-            uint position = -1;
-            merge_items_to_store (_playlist_list.data_store, arr, ref position);
-            sort_music_store (_playlist_list.data_store, SortMode.TITLE);
-            refresh_playlist_subtitles ();
+            refresh_playlist_store ();
         }
 
         private void on_search_btn_toggled () {

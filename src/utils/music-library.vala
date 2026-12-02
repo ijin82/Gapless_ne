@@ -154,13 +154,43 @@ namespace G4 {
             }
         }
 
-        public void overwrite_playlists_to (ListStore store) {
+        public void overwrite_playlists_to (ListStore store, string[]? order = null) {
             var arr = new GenericArray<Music> (_playlists.length);
             lock (_playlists) {
                 _playlists.foreach ((uri, playlist) => arr.add (playlist));
             }
-            arr.sort (Music.compare_by_title);
-            store.splice (0, store.get_n_items (), (Object[]) arr.data);
+            if (order == null) {
+                arr.sort (Music.compare_by_title);
+                store.splice (0, store.get_n_items (), (Object[]) arr.data);
+                return;
+            }
+
+            var by_uri = new HashTable<string, Music> (str_hash, str_equal);
+            foreach (var music in arr) {
+                by_uri[canonicalize_playlist_uri (((Playlist) music).list_uri)] = music;
+            }
+
+            var result = new GenericArray<Music> (arr.length);
+            var used = new GenericSet<string> (str_hash, str_equal);
+            foreach (var uri in order) {
+                var canonical = canonicalize_playlist_uri (uri);
+                if (by_uri.contains (canonical) && !used.contains (canonical)) {
+                    result.add (by_uri[canonical]);
+                    used.add (canonical);
+                }
+            }
+
+            var unknown = new GenericArray<Music> (arr.length);
+            foreach (var music in arr) {
+                var canonical = canonicalize_playlist_uri (((Playlist) music).list_uri);
+                if (!used.contains (canonical))
+                    unknown.add (music);
+            }
+            unknown.sort (Music.compare_by_title);
+            foreach (var music in unknown)
+                result.add (music);
+
+            store.splice (0, store.get_n_items (), (Object[]) result.data);
         }
 
         public void remove_music (Music music) {

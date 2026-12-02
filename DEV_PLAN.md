@@ -38,6 +38,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 15 (`5.3.2`)** — Installer/Build Robustness, In-Folder Playlist Tag Parsing, Test & i18n Coverage (+ unit tests)
 - [x] **Iteration 16** — New Playlist Title Editing, Ctrl+S Save & Silent Missing-Playlist Cleanup (+ manual tests)
 - [x] **Iteration 17** — Home as Music Folder, Queue Removal, Playlists Tab Cleanup & Home Rename (+ manual tests)
+- [x] **Iteration 18** — Playlist Drag-and-Drop Reordering with Persisted Order (+ unit tests)
 
 ---
 
@@ -320,6 +321,27 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - Startup shows the music folder in Home, never a previous queue; `Ctrl+R` rescans; dropping a file into the folder makes it appear.
 - Playing a playlist does not change Home contents; playlists inside the music folder appear on the Playlists tab and are not duplicated in Home.
 - Hamburger has no Playlists submenu; the Playlists overview context menu has New Playlist and Open Playlist File.
+
+---
+
+---
+
+## Iteration 18 — Playlist Drag-and-Drop Reordering with Persisted Order (Completed)
+**Goal:** Let users reorder the Playlists tab by dragging cards, like tracks inside a playlist, and keep that order across restarts.
+
+**Changes:**
+- [x] `data/app.gschema.xml`: added the `playlist-order` string-array setting for the Playlists tab order.
+- [x] `src/utils/known-playlists.vala`: added `get_playlist_order`, `set_playlist_order`, and `sync_playlist_order` (preserve existing order, append new playlists, drop stale entries).
+- [x] `src/utils/music-library.vala`: `overwrite_playlists_to` accepts an optional order and appends unknown playlists alphabetically.
+- [x] `src/ui/music-list.vala`: added playlist card drag-and-drop with a dedicated `PlaylistDrag` payload, target highlight, index mapping through the active filter, and a `playlists_reordered` signal.
+- [x] `src/ui/store-panel.vala`: applies the stored order when filling the Playlists tab and saves the order after a drop or playlist add/remove.
+- [x] Added unit test `/iter18/playlist_order`.
+
+**Verification:**
+- `./build.sh test`.
+- Drag a playlist card to a new position → the order changes and survives a restart.
+- Dropping onto itself does nothing; dropping below the last row moves the card to the end.
+- New playlists are appended; deleted playlists disappear without disturbing the rest.
 
 ---
 

@@ -6,6 +6,13 @@ namespace G4 {
         OK = 1
     }
 
+    public class PlaylistDrag : Object {
+        public Playlist playlist;
+        public PlaylistDrag (Playlist playlist) {
+            this.playlist = playlist;
+        }
+    }
+
     public class MusicList : Gtk.Box {
         protected Application _app;
         private HashTable<Music, Gtk.ListItem> _binding_items = new HashTable<Music, Gtk.ListItem> (direct_hash, direct_equal);
@@ -18,6 +25,7 @@ namespace G4 {
         private Gtk.GridView _grid_view = new Gtk.GridView (null, null);
         private int _image_size = Thumbnailer.ICON_SIZE;
         private Type _item_type = typeof (Music);
+        private bool _playlist_reorder = false;
         protected bool _modified = false;
         private Music? _music_node = null;
         private Gtk.ScrolledWindow _scroll_view = new Gtk.ScrolledWindow ();
@@ -36,6 +44,7 @@ namespace G4 {
         public signal void item_created (Gtk.ListItem item);
         public signal void item_unbinded (Gtk.ListItem item);
         public signal void playlist_saved (Playlist playlist);
+        public signal void playlists_reordered ();
 
         public MusicList (Application app, Type item_type = typeof (Music), Music? node = null, bool editable = false, bool selectable = true) {
             orientation = Gtk.Orientation.VERTICAL;
@@ -45,6 +54,7 @@ namespace G4 {
             _editable = editable;
             _filter_model.model = _data_store;
             _item_type = item_type;
+            _playlist_reorder = item_type == typeof (Playlist);
             _grid_mode = item_type == typeof (Playlist);
             _image_size = _grid_mode ? Thumbnailer.GRID_SIZE : Thumbnailer.ICON_SIZE;
             _music_node = node;
@@ -74,6 +84,7 @@ namespace G4 {
                 app.loader.music_lost.connect (on_music_lost);
                 _music_lost_connected = true;
             } else if (item_type == typeof (Playlist)) {
+                create_playlist_drop_target (_grid_view);
                 setup_empty_area_menu (_("_New Playlist"), ACTION_APP + ACTION_NEW_PLAYLIST,
                     _("_Open Playlist File…"), ACTION_APP + ACTION_OPEN_PLAYLIST_FILE);
             }
@@ -468,7 +479,7 @@ namespace G4 {
             base.snapshot (snapshot);
 
             var rc_scroll = Graphene.Rect ();
-            if (_editable && _music_node is Playlist && _dropping_item >= 0
+            if (((_editable && _music_node is Playlist) || _playlist_reorder) && _dropping_item >= 0
                     && _scroll_view.compute_bounds (this, out rc_scroll)) {
 #if ADW_1_6
                 var color = Adw.StyleManager.get_default ().accent_color.to_rgba ();
@@ -612,7 +623,9 @@ namespace G4 {
             item_created (item);
 
             if (_selectable) {
-                if (_editable && _music_node is Playlist) {
+                if (_playlist_reorder) {
+                    create_drag_source (child, child.image, item);
+                } else if (_editable && _music_node is Playlist) {
                     create_drag_source (child, child.image, item);
                 }
                 create_modifier_click_controller (child, item);
@@ -663,6 +676,18 @@ namespace G4 {
         }
 
         private Gdk.ContentProvider? on_drag_prepare (Gtk.DragSource source, Gtk.Widget icon_widget, Music? music) {
+            if (_playlist_reorder) {
+                var playlist = music as Playlist;
+                if (playlist == null)
+                    return null;
+                var icon_pt = Graphene.Point ();
+                icon_pt.init (icon_widget.get_width () / 2f, icon_widget.get_height () / 2f);
+                var icon = create_widget_paintable (icon_widget, ref icon_pt);
+                source.set_icon (icon, (int) icon_pt.x, (int) icon_pt.y);
+                var value = Value (typeof (PlaylistDrag));
+                value.set_object (new PlaylistDrag ((!)playlist));
+                return new Gdk.ContentProvider.for_value (value);
+            }
             var position = find_item_in_model (_filter_model, music);
             if (position != -1)
                 _selection.select_item (position, false);
@@ -822,6 +847,56 @@ namespace G4 {
                 return (list as MusicList)?.on_drag_prepare (source, icon_widget, item.item as Music);
             });
             widget.add_controller (source);
+        }
+
+        private bool on_playlist_drop_done (Value value, double x, double y) {
+            if (_playlist_reorder && _dropping_item >= 0 && value.holds (typeof (PlaylistDrag))) {
+                var drag = (PlaylistDrag) value.get_object ();
+                uint src_pos = 0;
+                if (_data_store.find (drag.playlist, out src_pos)) {
+                    uint dst_pos = 0;
+                    if (_dropping_item < (int) visible_count) {
+                        var target = _filter_model.get_item ((uint) _dropping_item) as Playlist;
+                        if (target == null) {
+                            dropping_item = -1;
+                            return true;
+                        }
+                        if (!_data_store.find ((! )target, out dst_pos)) {
+                            dropping_item = -1;
+                            return true;
+                        }
+                    } else {
+                        dst_pos = _data_store.get_n_items ();
+                    }
+                    var count = (int) _data_store.get_n_items ();
+                    if (dst_pos >= (uint) count)
+                        dst_pos = (uint) (count - 1);
+                    if (dst_pos != src_pos) {
+                        _data_store.remove (src_pos);
+                        if (dst_pos > src_pos)
+                            dst_pos--;
+                        dst_pos = uint.min (dst_pos, _data_store.get_n_items ());
+                        _data_store.insert (dst_pos, drag.playlist);
+                        playlists_reordered ();
+                    }
+                }
+            }
+            dropping_item = -1;
+            return true;
+        }
+
+        private void create_playlist_drop_target (Gtk.Widget widget) {
+            widget.add_css_class ("playlist-reorder");
+            var target = new Gtk.DropTarget (typeof (PlaylistDrag), Gdk.DragAction.MOVE);
+            target.accept.connect ((drop) => drop.formats.contain_gtype (typeof (PlaylistDrag)));
+            target.motion.connect (on_drop_motion);
+            target.leave.connect (() => dropping_item = -1);
+#if GTK_4_10
+            target.drop.connect (on_playlist_drop_done);
+#else
+            target.on_drop.connect (on_playlist_drop_done);
+#endif
+            widget.add_controller (target);
         }
 
         private void create_drop_target (Gtk.Widget widget) {

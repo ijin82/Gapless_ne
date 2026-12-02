@@ -48,6 +48,7 @@ namespace G4 {
         var schema = ((!)source).lookup (Config.APP_ID, true);
         assert_nonnull (schema);
         assert_true (((!)schema).has_key ("known-playlists"));
+        assert_true (((!)schema).has_key ("playlist-order"));
         assert_true (((!)schema).has_key ("playback-mode"));
         assert_true (((!)schema).has_key ("title-font-size"));
         assert_true (((!)schema).has_key ("artist-font-size"));
@@ -1189,6 +1190,54 @@ namespace G4 {
         assert_true (recovered >= 0 && recovered < 5);
     }
 
+    // --- Iteration 18: persisted playlist order ---
+
+    private void test_iter18_playlist_order () {
+        var settings = new Settings (Config.APP_ID);
+        settings.set_strv ("playlist-order", {});
+
+        string[] a = { "file:///a.m3u" };
+        string[] b = { "file:///b.m3u" };
+        string[] c = { "file:///c.m3u" };
+        string[] d = { "file:///d.m3u" };
+
+        sync_playlist_order (settings, { a[0], b[0], c[0] });
+        assert_cmpuint (get_playlist_order (settings).length, CompareOperator.EQ, 3);
+
+        // Existing order is preserved, newly seen playlists are appended.
+        set_playlist_order (settings, { c[0], a[0] });
+        sync_playlist_order (settings, { a[0], b[0], c[0] });
+        var order = get_playlist_order (settings);
+        assert_cmpuint (order.length, CompareOperator.EQ, 3);
+        assert_cmpstr (order[0], CompareOperator.EQ, c[0]);
+        assert_cmpstr (order[1], CompareOperator.EQ, a[0]);
+        assert_cmpstr (order[2], CompareOperator.EQ, b[0]);
+
+        // Stale entries are dropped.
+        sync_playlist_order (settings, { c[0], b[0] });
+        order = get_playlist_order (settings);
+        assert_cmpuint (order.length, CompareOperator.EQ, 2);
+        assert_cmpstr (order[0], CompareOperator.EQ, c[0]);
+        assert_cmpstr (order[1], CompareOperator.EQ, b[0]);
+
+        // MusicLibrary applies the stored order and appends unknown playlists.
+        var library = new MusicLibrary ();
+        library.add_playlist (new Playlist ("A", a[0]));
+        library.add_playlist (new Playlist ("B", b[0]));
+        library.add_playlist (new Playlist ("C", c[0]));
+        library.add_playlist (new Playlist ("D", d[0]));
+        set_playlist_order (settings, { c[0], a[0], b[0] });
+        var store = new ListStore (typeof (Music));
+        library.overwrite_playlists_to (store, get_playlist_order (settings));
+        assert_cmpuint (store.get_n_items (), CompareOperator.EQ, 4);
+        assert_cmpstr (((Playlist) store.get_item (0)).list_uri, CompareOperator.EQ, c[0]);
+        assert_cmpstr (((Playlist) store.get_item (1)).list_uri, CompareOperator.EQ, a[0]);
+        assert_cmpstr (((Playlist) store.get_item (2)).list_uri, CompareOperator.EQ, b[0]);
+        assert_cmpstr (((Playlist) store.get_item (3)).list_uri, CompareOperator.EQ, d[0]);
+
+        settings.reset ("playlist-order");
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1225,6 +1274,7 @@ namespace G4 {
         Test.add_func ("/iter12/deleted_playlist_signal", test_iter12_deleted_playlist_signal);
         Test.add_func ("/iter13/playlist_order_roundtrip", test_iter13_playlist_order_roundtrip);
         Test.add_func ("/iter13/font_settings_and_schema", test_iter13_font_settings_and_schema);
+        Test.add_func ("/iter18/playlist_order", test_iter18_playlist_order);
         Test.add_func ("/playback/boundaries", test_playback_boundaries);
         Test.add_func ("/playback/shuffle_history", test_playback_shuffle_history);
         Test.add_func ("/playback/shuffle_peek_and_manual_selection", test_playback_shuffle_peek_and_manual_selection);
