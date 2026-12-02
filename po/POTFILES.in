@@ -8,7 +8,6 @@ src/gtk/preferences.ui
 src/gtk/store-panel.ui
 src/main.vala
 src/ui/dialogs.vala
-src/ui/known-playlists-dialog.vala
 src/ui/mini-bar.vala
 src/ui/music-list.vala
 src/ui/music-widgets.vala

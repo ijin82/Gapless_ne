@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 14:38+0200\n"
+"POT-Creation-Date: 2026-12-02 15:05+0200\n"
 "PO-Revision-Date: 2024-10-30 18:08+0100\n"
 "Last-Translator: Nathan Follens <nfollens@gnome.org>\n"
 "Language-Team: GNOME-NL https://matrix.to/#/#nl:gnome.org\n"
@@ -36,7 +36,7 @@ msgstr ""
 "music;sound;player;media;audio;playlist;muziek;geluid;speler;muziekspeler;"
 "speellijst;afspeellijst;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:306 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:275 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -147,19 +147,19 @@ msgstr "Afspeelweergave"
 msgid "Playlist view"
 msgstr "Afspeellijstweergave"
 
-#: src/action-handles.vala:123
+#: src/action-handles.vala:117
 msgid "Image Files"
 msgstr "Afbeeldingsbestanden"
 
-#: src/action-handles.vala:130
+#: src/action-handles.vala:124
 msgid "Export cover successfully"
 msgstr "Albumhoes geëxporteerd"
 
-#: src/action-handles.vala:130
+#: src/action-handles.vala:124
 msgid "Export cover failed"
 msgstr "Exporteren van hoes mislukt"
 
-#: src/action-handles.vala:145 src/ui/known-playlists-dialog.vala:123
+#: src/action-handles.vala:139
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -168,52 +168,52 @@ msgstr ""
 "Afspeellijstbestand “%s” naar de prullenbak verplaatsen?\n"
 "Audiobestanden in deze afspeellijst worden niet verwijderd."
 
-#: src/action-handles.vala:150 src/ui/known-playlists-dialog.vala:128
+#: src/action-handles.vala:144
 msgid "Playlist deleted"
 msgstr "Afspeellijst verwijderd"
 
-#: src/action-handles.vala:157
+#: src/action-handles.vala:151
 msgid "Removed from known playlists"
 msgstr "Verwijderd uit bekende afspeellijsten"
 
-#: src/application.vala:398 src/application.vala:721
+#: src/application.vala:367 src/application.vala:650
 msgid "Save playlist failed"
 msgstr "Opslaan van afspeellijst mislukt"
 
-#: src/application.vala:533
+#: src/application.vala:484
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u afspeellijsten geopend (%u nummer)"
 msgstr[1] "%u afspeellijsten geopend (%u nummers)"
 
-#: src/application.vala:616 src/gtk/preferences.ui:116
+#: src/application.vala:559 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Doorgaan met afspelen wanneer het venster gesloten is"
 
-#: src/application.vala:662
+#: src/application.vala:591
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Afspeellijstbestand ‘%s’ bestaat al. Overschrijven?"
 
-#: src/application.vala:675
+#: src/application.vala:604
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Afspeellijst “%s” aangemaakt"
 
-#: src/application.vala:713
+#: src/application.vala:642
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "%u nummer toegevoegd aan “%s”"
 msgstr[1] "%u nummers toegevoegd aan “%s”"
 
-#: src/application.vala:717
+#: src/application.vala:646
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Al aanwezig in “%s”"
 
-#: src/application.vala:871
+#: src/application.vala:800
 msgid "Keep playing"
 msgstr "Blijven afspelen"
 
@@ -297,8 +297,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Meervoudige selectie verlaten"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:928
-#: src/ui/store-panel.vala:445
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:931
+#: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Terug"
 
@@ -496,30 +496,6 @@ msgstr "Audiobestanden"
 msgid "All Files"
 msgstr "Alle bestanden"
 
-#: src/ui/known-playlists-dialog.vala:6
-msgid "No known playlists yet"
-msgstr "Nog geen bekende afspeellijsten"
-
-#: src/ui/known-playlists-dialog.vala:15
-msgid "Known Playlists"
-msgstr "Bekende afspeellijsten"
-
-#: src/ui/known-playlists-dialog.vala:20
-msgid "Open Playlist File…"
-msgstr "Afspeellijstbestand openen…"
-
-#: src/ui/known-playlists-dialog.vala:82
-msgid "File not found"
-msgstr "Bestand niet gevonden"
-
-#: src/ui/known-playlists-dialog.vala:100
-msgid "Remove from Known Playlists"
-msgstr "Verwijderen uit bekende afspeellijsten"
-
-#: src/ui/known-playlists-dialog.vala:109
-msgid "Delete Playlist File"
-msgstr "Afspeellijstbestand verwijderen"
-
 #: src/ui/mini-bar.vala:60 src/ui/play-bar.vala:80
 msgid "Play Previous"
 msgstr "Vorig nummer afspelen"
@@ -537,64 +513,68 @@ msgstr "Volgend nummer afspelen"
 msgid "Add _Files…"
 msgstr "_Bestanden toevoegen…"
 
-#: src/ui/music-list.vala:77 src/ui/store-panel.vala:746
+#: src/ui/music-list.vala:77
 msgid "_New Playlist"
 msgstr "_Nieuwe afspeellijst"
 
-#: src/ui/music-list.vala:370
+#: src/ui/music-list.vala:78
+msgid "_Open Playlist File…"
+msgstr "Afspeellijstbestand _openen…"
+
+#: src/ui/music-list.vala:371
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "De nieuwe afspeellijst is niet opgeslagen. Wilt u deze opslaan?"
 
-#: src/ui/music-list.vala:401
+#: src/ui/music-list.vala:402
 msgid "Save playlist successfully"
 msgstr "Afspeellijst opgeslagen"
 
-#: src/ui/music-list.vala:578
+#: src/ui/music-list.vala:579
 msgid "_Create Playlist…"
 msgstr "Afspeellijst _aanmaken…"
 
-#: src/ui/music-list.vala:581
+#: src/ui/music-list.vala:582
 msgid "Add to _Known Playlist"
 msgstr "Toevoegen aan _bekende afspeellijst"
 
-#: src/ui/music-list.vala:582
+#: src/ui/music-list.vala:583
 msgid "Add to _Playlist…"
 msgstr "Toevoegen aan afs_peellijst…"
 
-#: src/ui/music-list.vala:584 src/ui/music-list.vala:597
+#: src/ui/music-list.vala:585 src/ui/music-list.vala:598
 msgid "_Remove from Playlist"
 msgstr "_Verwijderen uit afspeellijst"
 
-#: src/ui/music-list.vala:584
+#: src/ui/music-list.vala:585
 msgid "_Remove from Queue"
 msgstr "_Verwijderen uit wachtrij"
 
-#: src/ui/music-list.vala:598
+#: src/ui/music-list.vala:599
 msgid "Remove File to _Trash"
 msgstr "Bestand naar _prullenbak verplaatsen"
 
-#: src/ui/music-list.vala:932
+#: src/ui/music-list.vala:935
 msgid "Select All"
 msgstr "Alles selecteren"
 
-#: src/ui/music-list.vala:949
+#: src/ui/music-list.vala:952
 msgid "Create Playlist…"
 msgstr "Afspeellijst aanmaken…"
 
-#: src/ui/music-list.vala:955 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:958 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Toevoegen aan afspeellijst"
 
-#: src/ui/music-list.vala:962
+#: src/ui/music-list.vala:965
 msgid "Remove from Playlist"
 msgstr "Verwijderen uit afspeellijst"
 
-#: src/ui/music-list.vala:962
+#: src/ui/music-list.vala:965
 msgid "Remove from Queue"
 msgstr "Verwijderen uit wachtrij"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:461
-#: src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:456
+#: src/ui/store-panel.vala:462
 msgid "Play"
 msgstr "Afspelen"
 
@@ -655,7 +635,7 @@ msgstr "Eén nummer herhalen"
 msgid "Normal Playback"
 msgstr "Normaal afspelen"
 
-#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:76
+#: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "U luistert naar"
 
@@ -667,8 +647,8 @@ msgstr ""
 "Sleep bestanden hierheen\n"
 "of wijzig de muzieklocatie: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:716
-#: src/ui/store-panel.vala:861
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:708
+#: src/ui/store-panel.vala:822
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Geen afspeellijst gevonden in %s"
@@ -689,29 +669,17 @@ msgstr "Enkel albumhoezen"
 msgid "Track"
 msgstr "Nummer"
 
-#: src/ui/store-panel.vala:81
+#: src/ui/store-panel.vala:75
+msgid "Home"
+msgstr "Start"
+
+#: src/ui/store-panel.vala:80
 msgid "Playlists"
 msgstr "Afspeellijsten"
 
-#: src/ui/store-panel.vala:121
-msgid "_Playlists"
-msgstr "_Afspeellijsten"
-
-#: src/ui/store-panel.vala:127
+#: src/ui/store-panel.vala:122
 msgid "_Multiple Select"
 msgstr "_Meervoudige selectie"
-
-#: src/ui/store-panel.vala:726
-msgid "Main _Library"
-msgstr "Hoofd_bibliotheek"
-
-#: src/ui/store-panel.vala:747
-msgid "_Open Playlist File…"
-msgstr "Afspeellijstbestand _openen…"
-
-#: src/ui/store-panel.vala:748
-msgid "_Manage Known Playlists…"
-msgstr "Bekende afspeellijsten _beheren…"
 
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"
@@ -738,6 +706,33 @@ msgstr "Onbekend album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Onbekende artiest"
+
+#~ msgid "No known playlists yet"
+#~ msgstr "Nog geen bekende afspeellijsten"
+
+#~ msgid "Known Playlists"
+#~ msgstr "Bekende afspeellijsten"
+
+#~ msgid "Open Playlist File…"
+#~ msgstr "Afspeellijstbestand openen…"
+
+#~ msgid "File not found"
+#~ msgstr "Bestand niet gevonden"
+
+#~ msgid "Remove from Known Playlists"
+#~ msgstr "Verwijderen uit bekende afspeellijsten"
+
+#~ msgid "Delete Playlist File"
+#~ msgstr "Afspeellijstbestand verwijderen"
+
+#~ msgid "_Playlists"
+#~ msgstr "_Afspeellijsten"
+
+#~ msgid "Main _Library"
+#~ msgstr "Hoofd_bibliotheek"
+
+#~ msgid "_Manage Known Playlists…"
+#~ msgstr "Bekende afspeellijsten _beheren…"
 
 #~ msgid "Playlist file not found"
 #~ msgstr "Afspeellijstbestand niet gevonden"

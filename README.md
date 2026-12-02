@@ -18,14 +18,14 @@ Gapless_ne (Gapless Neuro) is a lightweight GTK4/Libadwaita music player focused
 
 ## Features
 - **Gapless_ne extensions & improvements:**
-  - Streamlined two-tab sidebar (**Playing** / Main Library and **Playlists**) with a card-grid Playlists overview.
-  - Known playlists list persisted in GSettings and accessible from the top-left hamburger menu (`Playlists`) for instant switching without interrupting playback, plus `Main Library` return and automatic cleanup when playlist files are deleted (internally or externally, including symlinked folders).
-  - Unsaved `NEW PLAYLIST` workflow: create via Hamburger → `Playlists` → `New Playlist` or right-click on empty space in the Playlists overview, add audio files via right-click `Add Files…`, and save on exit or discard cleanly.
+  - Streamlined two-tab sidebar: **Home** (a live view of the folder selected in *Load music from folder*) and **Playlists** with a card-grid overview.
+  - Home is a real folder view, not a queue: files dropped into the folder appear immediately, `Ctrl+R` rescans it, and startup always shows the current folder contents without restoring a previous queue.
+  - Playlists are managed entirely on the Playlists tab; playlists stored inside the music folder stay playlists and their tracks are never mixed into Home. Remembered playlist files that no longer exist are dropped silently.
+  - Unsaved `NEW PLAYLIST` workflow: create via right-click on empty space in the Playlists overview, add audio files via right-click `Add Files…`, and save on exit or discard cleanly.
   - Rename a new playlist directly in the title bar — pressing Enter opens the Save dialog prefilled with the typed name; `Ctrl+S` opens it at any time, including for an empty playlist.
-  - Remembered playlist files that no longer exist are dropped from Known Playlists silently.
-  - Externally opened audio files (file manager, CLI, or drag-and-drop) always open and append in an unsaved `NEW PLAYLIST` and start playing immediately without polluting Main Library; opening a `.m3u` / `.pls` playlist file remembers it, opens its playlist view, and starts playback.
+  - Externally opened audio files (file manager, CLI, or drag-and-drop) always open and append in an unsaved `NEW PLAYLIST` and start playing immediately without polluting Home; opening a `.m3u` / `.pls` playlist file remembers it, opens its playlist view, and starts playback.
   - Desktop multi-selection via `Ctrl+Click`, `Shift+Click` (range), `Ctrl+Shift+Click`, `Delete` to remove selected tracks from a playlist, and `Escape` to exit selection.
-  - Create a new `.m3u` playlist from selected tracks (saved in `Music` or `$HOME`), append selected tracks to any known playlist with deduplication, and reorder tracks inside playlists via directional drag-and-drop with target-block highlighting.
+  - Create a new `.m3u` playlist from selected tracks (saved in `Music` or `$HOME`), append selected tracks to any playlist with deduplication, and reorder tracks inside playlists via directional drag-and-drop with target-block highlighting.
   - Existing playlists auto-save immediately after adding files, removing tracks, or drag-and-drop reordering; an unsaved `NEW PLAYLIST` still prompts before closing.
   - 4-state playback mode button: Normal (stop at end; manual Next still wraps to the first track), Repeat Playlist (loop forever), Shuffle Playlist (non-repeating random cycle with URI-based history — Previous/Next replay the exact shuffled order, then reshuffle forever), and Repeat Single Track.
   - Live track title (`110%`) and artist (`100%`) font size settings in Preferences with one-click reset.

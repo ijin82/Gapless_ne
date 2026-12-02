@@ -37,6 +37,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 14 (`5.3.0`)** — URI-Based Shuffle History, Auto-Save Existing Playlists & Playing Badge Polish (+ unit tests)
 - [x] **Iteration 15 (`5.3.2`)** — Installer/Build Robustness, In-Folder Playlist Tag Parsing, Test & i18n Coverage (+ unit tests)
 - [x] **Iteration 16** — New Playlist Title Editing, Ctrl+S Save & Silent Missing-Playlist Cleanup (+ manual tests)
+- [x] **Iteration 17** — Home as Music Folder, Queue Removal, Playlists Tab Cleanup & Home Rename (+ manual tests)
 
 ---
 
@@ -302,6 +303,25 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 ---
 
+---
+
+## Iteration 17 — Home as Music Folder, Queue Removal, Playlists Tab Cleanup & Home Rename (Completed)
+**Goal:** Make the Home tab a live view of the configured music folder, remove the user-visible playback queue and `playing.m3u` restore, and make the Playlists tab the only place for playlist management.
+
+**Changes:**
+- [x] `src/application.vala`: startup no longer restores `playing.m3u` or the recent queue — the folder is always scanned and replaces Home; `Ctrl+R` rescans the folder and replaces Home; `insert_to_queue`, `save_queue_to_file`, `list_modified`, and the `playing.m3u` helper were removed.
+- [x] `src/ui/music-list.vala`: `MainMusicList` no longer writes the queue to `playing.m3u`; the Playlists overview empty-area menu now offers both **New Playlist** and **Open Playlist File…**.
+- [x] `src/ui/store-panel.vala`: renamed the tab from **Playing** to **Home**; removed the hamburger `Playlists` submenu and the Known Playlists management dialog path.
+- [x] `src/action-handles.vala`: removed the `manage-playlists`, `open-playlist`, and `open-main-library` actions; deleted `src/ui/known-playlists-dialog.vala`.
+- [x] `po/`: added translations for `Home` in all 36 languages and refreshed the template after removing obsolete strings.
+
+**Verification:**
+- `./build.sh test`.
+- Startup shows the music folder in Home, never a previous queue; `Ctrl+R` rescans; dropping a file into the folder makes it appear.
+- Playing a playlist does not change Home contents; playlists inside the music folder appear on the Playlists tab and are not duplicated in Home.
+- Hamburger has no Playlists submenu; the Playlists overview context menu has New Playlist and Open Playlist File.
+
+---
+
 ## Future Improvements (Backlog)
-- [ ] **Save Current Queue as Playlist:** Add **"Save Queue as Playlist…"** action (currently `Save List` only writes the internal `playing.m3u` cache).
-- [ ] **Playlist Playback Mode:** Optional **"Replace Queue & Play"** action when starting a playlist.
+No open items.

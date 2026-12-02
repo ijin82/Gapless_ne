@@ -1,5 +1,7 @@
 # Manual Testing Checklist — Gapless_ne (Gapless Neuro)
 
+> **UI note (Iteration 17+):** the hamburger `Playlists` submenu, its `Main Library` item, and the Known Playlists management dialog were removed. The Home tab is the configured music folder; playlists are managed on the Playlists tab. Checklists for earlier iterations describe the UI as it was then.
+
 Use this checklist to verify UI/UX behavior that cannot be fully covered by headless automated tests. Check off each item (`- [x]`) after verifying it on the installed release build (`~/.local/bin/gapless_ne`).
 
 ---
@@ -181,3 +183,17 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Ctrl+S on empty new playlist:** Create `NEW PLAYLIST` without adding tracks → press `Ctrl+S` → the Save File dialog opens; saving creates a valid empty `.m3u` that appears in Known Playlists.
 - [ ] **Ctrl+S on existing playlist:** Edit an existing playlist (add/remove/reorder) → press `Ctrl+S` → no dialog is shown and the `.m3u` is saved immediately.
 - [ ] **Silent missing-playlist cleanup:** Delete a remembered `.m3u` file externally, then try to open it from Hamburger → `Playlists` → it disappears from Known Playlists without an error toast.
+
+---
+
+## Iteration 17 — Home as Music Folder, Queue Removal & Playlists Tab Cleanup
+
+- [ ] **Home shows the folder:** Start the app after playing a playlist → Home shows the configured music folder, not the previous queue or playlist.
+- [ ] **Live folder:** Drop a new audio file into the music folder → it appears in Home; delete a file → it disappears.
+- [ ] **Ctrl+R:** Add/remove files on disk, press `Ctrl+R` → Home reflects the current folder contents.
+- [ ] **No playlist leakage:** A `.m3u` inside the music folder appears on the Playlists tab, and its tracks are not listed in Home.
+- [ ] **Playlist playback is independent:** Play a playlist, then open Home → Home still shows the folder; playback continues.
+- [ ] **Home label:** The tab with the house icon is labelled **Home** (translated), not Playing.
+- [ ] **Hamburger cleanup:** The hamburger menu has no `Playlists` submenu and no `Main Library` item; no Known Playlists dialog is reachable.
+- [ ] **Playlists overview menu:** Right-click empty space on the Playlists tab → both **New Playlist** and **Open Playlist File…** are available.
+- [ ] **Restart without resume:** Quit while a playlist is playing and start again → nothing is auto-restored; Home starts from the folder listing.

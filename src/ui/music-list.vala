@@ -74,7 +74,8 @@ namespace G4 {
                 app.loader.music_lost.connect (on_music_lost);
                 _music_lost_connected = true;
             } else if (item_type == typeof (Playlist)) {
-                setup_empty_area_menu (_("_New Playlist"), ACTION_APP + ACTION_NEW_PLAYLIST);
+                setup_empty_area_menu (_("_New Playlist"), ACTION_APP + ACTION_NEW_PLAYLIST,
+                    _("_Open Playlist File…"), ACTION_APP + ACTION_OPEN_PLAYLIST_FILE);
             }
 
             if (selectable) {
@@ -889,7 +890,7 @@ namespace G4 {
             base.dispose ();
         }
 
-        private void setup_empty_area_menu (string label, string action) {
+        private void setup_empty_area_menu (string label, string action, string? label2 = null, string? action2 = null) {
             var gesture = new Gtk.GestureClick ();
             gesture.button = Gdk.BUTTON_SECONDARY;
             gesture.pressed.connect ((n_press, x, y) => {
@@ -910,6 +911,8 @@ namespace G4 {
                 _empty_popover?.unparent ();
                 var menu = new Menu ();
                 menu.append (label, action);
+                if (label2 != null && action2 != null)
+                    menu.append ((!)label2, (!)action2);
                 var popover = create_popover_menu (menu, px, py);
                 popover.set_parent (this);
                 _empty_popover = popover;
@@ -980,16 +983,6 @@ namespace G4 {
         public MainMusicList (Application app) {
             base (app, typeof (Music), null, true);
             _prompt_to_save = false;
-        }
-
-        public override async Result save_if_modified (bool prompt = true) {
-            if (_modified) {
-                var ret = yield _app.save_queue_to_file ();
-                if (ret)
-                    modified = false;
-                return ret ? Result.OK : Result.FAILED;
-            }
-            return Result.OK;
         }
     }
 

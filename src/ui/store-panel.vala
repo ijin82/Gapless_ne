@@ -34,7 +34,6 @@ namespace G4 {
         [GtkChild]
         private unowned Gtk.Stack stack_view;
 
-        private Menu _playlists_menu = new Menu ();
         private HashTable<string, string> _playlist_subtitles = new HashTable<string, string> (str_hash, str_equal);
 
         private Stack _playlist_stack = new Stack ();
@@ -73,7 +72,7 @@ namespace G4 {
             _main_list.data_store = _app.music_queue;
             _app.current_list = _main_list.filter_model;
             _current_list = _main_list;
-            stack_view.add_titled (_main_list, PageName.PLAYING, _("Playing")).icon_name = "user-home-symbolic";
+            stack_view.add_titled (_main_list, PageName.PLAYING, _("Home")).icon_name = "user-home-symbolic";
 
             _playlist_list = create_playlist_list ();
             _playlist_stack.add (_playlist_list, PageName.PLAYLIST);
@@ -116,10 +115,6 @@ namespace G4 {
             app.music_library_changed.connect (on_music_library_changed);
             app.playlist_added.connect (on_playlist_added);
             app.thumbnail_changed.connect (on_thumbnail_changed);
-
-            var primary = menu_btn.menu_model as Menu;
-            primary?.prepend_submenu (_("_Playlists"), _playlists_menu);
-            rebuild_playlists_menu ();
 
             var popover = menu_btn.popover as Gtk.PopoverMenu;
             if (popover != null) {
@@ -699,54 +694,21 @@ namespace G4 {
         }
 
         private void on_music_library_changed (bool external) {
-            _main_list.modified |= _app.list_modified;
             if (external) {
                 _playlists_changed = true;
                 if (_size_allocated) {
                     update_visible_stack ();
                     initialize_library_page ();
                 }
-                rebuild_playlists_menu ();
             }
         }
 
         private void on_known_playlists_changed () {
-            rebuild_playlists_menu ();
             update_stack_pages (_playlist_stack);
             var text = _("No playlist found in %s").printf (get_display_name (_app.music_folder));
             _library.overwrite_playlists_to (_playlist_list.data_store);
             refresh_playlist_subtitles ();
             _playlist_list.set_empty_text (text);
-        }
-
-        private void rebuild_playlists_menu () {
-            _playlists_menu.remove_all ();
-
-            var lib_section = new Menu ();
-            lib_section.append (_("Main _Library"), ACTION_APP + ACTION_OPEN_MAIN_LIBRARY);
-            _playlists_menu.append_section (null, lib_section);
-
-            var known = _app.get_known_playlists ();
-            if (known.length > 0) {
-                var raw_titles = new HashTable<string, string> (str_hash, str_equal);
-                foreach (var uri in known) {
-                    var playlist = _library.get_playlist (uri);
-                    raw_titles[uri] = playlist?.title ?? get_file_display_name (File.new_for_uri (uri));
-                }
-                var labels = build_disambiguated_playlist_labels (known, raw_titles);
-                var list_section = new Menu ();
-                foreach (var uri in known) {
-                    var label = ((string?) labels.lookup (uri)) ?? ((string?) raw_titles.lookup (uri)) ?? uri;
-                    list_section.append_item (create_menu_item_for_uri (uri, label, ACTION_APP + ACTION_OPEN_PLAYLIST));
-                }
-                _playlists_menu.append_section (null, list_section);
-            }
-
-            var actions_section = new Menu ();
-            actions_section.append (_("_New Playlist"), ACTION_APP + ACTION_NEW_PLAYLIST);
-            actions_section.append (_("_Open Playlist File…"), ACTION_APP + ACTION_OPEN_PLAYLIST_FILE);
-            actions_section.append (_("_Manage Known Playlists…"), ACTION_APP + ACTION_MANAGE_PLAYLISTS);
-            _playlists_menu.append_section (null, actions_section);
         }
 
         private void on_playlist_added (Playlist playlist) {
@@ -762,7 +724,6 @@ namespace G4 {
             merge_items_to_store (_playlist_list.data_store, arr, ref position);
             sort_music_store (_playlist_list.data_store, SortMode.TITLE);
             refresh_playlist_subtitles ();
-            rebuild_playlists_menu ();
         }
 
         private void on_search_btn_toggled () {

@@ -7,7 +7,6 @@ namespace G4 {
         private Music? _current_music = null;
         private string _current_uri = "";
         private Gst.Sample? _current_cover = null;
-        private bool _list_modified = false;
         private bool _loading = false;
         private string _music_folder = "";
         private uint _mpris_id = 0;
@@ -122,40 +121,19 @@ namespace G4 {
             (window ?? new Window (this))?.present ();
             _window_inited = true;
 
-            if (initial && _current_music == null) {
-                var folders = files;
-                folders.resize (folders.length + 1);
-                folders[folders.length - 1] = File.new_for_uri (music_folder);
-                var recent_uri = _current_music?.uri ?? _settings.get_string ("recent-music");
-                foreach (var file in folders) {
-                    if (recent_uri.has_prefix (file.get_uri ())) {
-                        // 1.Load recent played uri if in folders
-                        _current_music = new Music (recent_uri, "", 0);
-                        _player.uri = _current_uri = recent_uri;
-                        _player.state = Gst.State.PAUSED;
-                        break;
-                    }
-                }
+            if (files.length > 0) {
+                // Externally opened files always go to an unsaved NEW PLAYLIST.
+                open_files_async.begin (files, -1, true, true, (obj, res) => {
+                    open_files_async.end (res);
+                    if (initial)
+                        load_music_folder_async.begin ((obj, res)
+                            => load_music_folder_async.end (res));
+                });
+            } else if (initial) {
+                // Home always mirrors the configured music folder.
+                load_music_folder_async.begin ((obj, res)
+                    => load_music_folder_async.end (res));
             }
-
-            var saved_modified = _list_modified;
-            var plist_file = get_playing_list_file ();
-            var load_plist = initial && files.length == 0;
-            var files_ref = load_plist ? new File[] { plist_file } : files;
-            // 2.Load last playing queue if no other files to load
-            open_files_async.begin (files_ref, -1, files.length > 0, files.length > 0, (obj, res) => {
-                var ret = open_files_async.end (res);
-                if (ret) {
-                    _list_modified = saved_modified;
-                    if (load_plist)
-                        _loader.library.remove_playlist (plist_file.get_uri ());
-                }
-                if (initial) {
-                    // 3. Load music folder to build the library
-                    load_music_folder_async.begin (false, (obj, res)
-                        => load_music_folder_async.end (res));
-                }
-            });
         }
 
         public override void shutdown () {
@@ -254,15 +232,6 @@ namespace G4 {
                         active_window.scale_factor, Gtk.TextDirection.NONE, Gtk.IconLookupFlags.FORCE_REGULAR);
                 }
                 return _icon;
-            }
-        }
-
-        public bool list_modified {
-            get {
-                return _list_modified;
-            }
-            set {
-                _list_modified = value;
             }
         }
 
@@ -405,7 +374,7 @@ namespace G4 {
         }
 
         public bool remember_playlist (string uri) {
-            var added = remember_known_playlist_uri (_settings, uri, get_playing_list_file ().get_uri ());
+            var added = remember_known_playlist_uri (_settings, uri);
             if (added)
                 known_playlists_changed ();
             return added;
@@ -472,31 +441,14 @@ namespace G4 {
             return yield open_known_playlist_async (uri);
         }
 
-        public bool insert_to_queue (Playlist playlist, uint position = -1, bool play_now = false) {
-            var changed = merge_items_to_store (_music_queue, playlist.items, ref position);
-            list_modified |= changed;
-            if (play_now) {
-                current_item = (int) position;
-                _player.play ();
-            } else if (changed) {
-                update_current_item ();
-            }
-            return changed;
-        }
-
-        public async void load_music_folder_async (bool replace_queue = false) {
+        public async void load_music_folder_async () {
             var files = new File[] { File.new_for_uri (music_folder) };
             var musics = new GenericArray<Music> (4096);
             yield _loader.load_files_async (files, musics, false, false, _sort_mode);
-            var loaded_known = yield _loader.load_known_playlists_async (get_known_playlists ());
-            if (loaded_known > 0 || replace_queue)
-                known_playlists_changed ();
+            yield _loader.load_known_playlists_async (get_known_playlists ());
+            known_playlists_changed ();
             _store_external_changed = true;
-            if (replace_queue || _music_queue.get_n_items () == 0) {
-                _music_queue.splice (0, _music_queue.get_n_items (), (Object[]) musics.data);
-            } else {
-                on_music_library_changed (0, 1, 1);
-            }
+            _music_queue.splice (0, _music_queue.get_n_items (), (Object[]) musics.data);
             if (_current_music == null && _current_list.get_n_items () > 0) {
                 current_item = 0;
             } else {
@@ -508,12 +460,11 @@ namespace G4 {
             var playlist = new Playlist ("");
             var loaded_playlists = new GenericArray<Playlist> (4);
             yield _loader.load_files_async (files, playlist.items, false, true, -1, loaded_playlists);
-            var playing_uri = canonicalize_playlist_uri (get_playing_list_file ().get_uri ());
             uint external_playlists = 0;
             Playlist? single_external = null;
             foreach (var loaded in loaded_playlists) {
                 var uri = canonicalize_playlist_uri (loaded.list_uri);
-                if (uri.length > 0 && uri != playing_uri) {
+                if (uri.length > 0) {
                     remember_playlist (uri);
                     external_playlists++;
                     single_external = loaded;
@@ -538,8 +489,7 @@ namespace G4 {
                 }
                 return false;
             }
-            var inserted = playlist.length > 0 && insert_to_queue (playlist, position, play_now || _current_music == null);
-            return inserted;
+            return false;
         }
 
         public void play_next () {
@@ -595,18 +545,11 @@ namespace G4 {
         public void reload_library () {
             if (!_loading && !_reloading) {
                 _reloading = true;
-                var file = get_playing_list_file ();
-                file.delete_async.begin (Priority.DEFAULT, null, (obj, res) => {
-                    try {
-                        file.delete_async.end (res);
-                    } catch (Error e) {
-                    }
-                    _loader.remove_all ();
-                    new DirCache (File.new_for_uri (music_folder)).delete ();
-                    load_music_folder_async.begin (true, (obj, res) => {
-                        load_music_folder_async.end (res);
-                        _reloading = false;
-                    });
+                _loader.remove_all ();
+                new DirCache (File.new_for_uri (music_folder)).delete ();
+                load_music_folder_async.begin ((obj, res) => {
+                    load_music_folder_async.end (res);
+                    _reloading = false;
                 });
             }
         }
@@ -630,20 +573,6 @@ namespace G4 {
                 known_playlists_changed ();
             }
             return saved;
-        }
-
-        public async bool save_queue_to_file () {
-            var count = _music_queue.get_n_items ();
-            var uris = new GenericArray<string> (count);
-            for (var i = 0; i < count; i++) {
-                var music = (Music) _music_queue.get_item (i);
-                uris.add (music.uri);
-            }
-            var file = get_playing_list_file ();
-            var ret = yield run_async<bool> (() => save_playlist_file (file, uris, null, false), false, true);
-            if (ret)
-                _list_modified = false;
-            return ret;
         }
 
         public async bool create_playlist_from_selection_async (Playlist playlist) {
@@ -971,11 +900,6 @@ namespace G4 {
                 _next_uri.assign (next_music?.uri ?? "");
             }
         }
-    }
-
-    public File get_playing_list_file () {
-        var cache_dir = Environment.get_user_cache_dir ();
-        return File.new_build_filename (cache_dir, Config.APP_ID, PageName.PLAYING + ".m3u");
     }
 
     public async bool save_sample_to_file_async (File file, Gst.Sample sample) {

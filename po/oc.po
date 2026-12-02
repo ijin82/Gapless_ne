@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 14:38+0200\n"
+"POT-Creation-Date: 2026-12-02 15:05+0200\n"
 "PO-Revision-Date: 2024-11-15 20:00+0100\n"
 "Last-Translator: Quentin PAGÈS\n"
 "Language-Team: \n"
@@ -34,7 +34,7 @@ msgstr "Legissètz vòstra music amb elegància"
 msgid "music;sound;player;media;audio;playlist;"
 msgstr "musica;son;lector;mèdia;àudio;audio;lista de lectura;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:306 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:275 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -145,19 +145,19 @@ msgstr "Vista lectura"
 msgid "Playlist view"
 msgstr "Vista lista de lectura"
 
-#: src/action-handles.vala:123
+#: src/action-handles.vala:117
 msgid "Image Files"
 msgstr "Fichièrs imatges"
 
-#: src/action-handles.vala:130
+#: src/action-handles.vala:124
 msgid "Export cover successfully"
 msgstr "Succès de l’expòrt de la pocheta"
 
-#: src/action-handles.vala:130
+#: src/action-handles.vala:124
 msgid "Export cover failed"
 msgstr "Fracàs de l’expòrt de la pocheta"
 
-#: src/action-handles.vala:145 src/ui/known-playlists-dialog.vala:123
+#: src/action-handles.vala:139
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -166,52 +166,52 @@ msgstr ""
 "Desplaçar lo fichièr de lista « %s » a l’escobilhièr ?\n"
 "Los fichièrs àudio d’aquesta lista seràn pas suprimits."
 
-#: src/action-handles.vala:150 src/ui/known-playlists-dialog.vala:128
+#: src/action-handles.vala:144
 msgid "Playlist deleted"
 msgstr "Lista de lectura suprimida"
 
-#: src/action-handles.vala:157
+#: src/action-handles.vala:151
 msgid "Removed from known playlists"
 msgstr "Levat de las listas conegudas"
 
-#: src/application.vala:398 src/application.vala:721
+#: src/application.vala:367 src/application.vala:650
 msgid "Save playlist failed"
 msgstr "Fracàs de l’expòrt de la lista de lectura"
 
-#: src/application.vala:533
+#: src/application.vala:484
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u listas dobèrtas (%u pista)"
 msgstr[1] "%u listas dobèrtas (%u pistas)"
 
-#: src/application.vala:616 src/gtk/preferences.ui:116
+#: src/application.vala:559 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Téner de legir un còp la fenèstra tampada"
 
-#: src/application.vala:662
+#: src/application.vala:591
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Lo fichièr de lista de lectura « %s » existís ja. Lo remplaçar ?"
 
-#: src/application.vala:675
+#: src/application.vala:604
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Lista « %s » creada"
 
-#: src/application.vala:713
+#: src/application.vala:642
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "%u pista aponduda a « %s »"
 msgstr[1] "%u pistas apondudas a « %s »"
 
-#: src/application.vala:717
+#: src/application.vala:646
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Ja dins « %s »"
 
-#: src/application.vala:871
+#: src/application.vala:800
 msgid "Keep playing"
 msgstr "Contunhar de legir"
 
@@ -295,8 +295,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Sortir de la seleccion multipla"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:928
-#: src/ui/store-panel.vala:445
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:931
+#: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Tornar"
 
@@ -491,30 +491,6 @@ msgstr "Fichièrs àudio"
 msgid "All Files"
 msgstr "Totes los fichièrs"
 
-#: src/ui/known-playlists-dialog.vala:6
-msgid "No known playlists yet"
-msgstr "Cap de lista coneguda pel moment"
-
-#: src/ui/known-playlists-dialog.vala:15
-msgid "Known Playlists"
-msgstr "Listas conegudas"
-
-#: src/ui/known-playlists-dialog.vala:20
-msgid "Open Playlist File…"
-msgstr "Dobrir un fichièr de lista…"
-
-#: src/ui/known-playlists-dialog.vala:82
-msgid "File not found"
-msgstr "Fichièr introbable"
-
-#: src/ui/known-playlists-dialog.vala:100
-msgid "Remove from Known Playlists"
-msgstr "Levar de las listas conegudas"
-
-#: src/ui/known-playlists-dialog.vala:109
-msgid "Delete Playlist File"
-msgstr "Suprimir lo fichièr de lista"
-
 #: src/ui/mini-bar.vala:60 src/ui/play-bar.vala:80
 msgid "Play Previous"
 msgstr "Legir la precedenta"
@@ -532,65 +508,69 @@ msgstr "Legir la seguenta"
 msgid "Add _Files…"
 msgstr "Apondre de _fichièrs…"
 
-#: src/ui/music-list.vala:77 src/ui/store-panel.vala:746
+#: src/ui/music-list.vala:77
 msgid "_New Playlist"
 msgstr "_Lista de lectura novèla"
 
-#: src/ui/music-list.vala:370
+#: src/ui/music-list.vala:78
+msgid "_Open Playlist File…"
+msgstr "_Dobrir un fichièr de lista…"
+
+#: src/ui/music-list.vala:371
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr ""
 "La lista de lectura novèla es pas enregistrada. La volètz enregistrar ?"
 
-#: src/ui/music-list.vala:401
+#: src/ui/music-list.vala:402
 msgid "Save playlist successfully"
 msgstr "Succès de l’enregistrament de la lista de lectura"
 
-#: src/ui/music-list.vala:578
+#: src/ui/music-list.vala:579
 msgid "_Create Playlist…"
 msgstr "_Crear una lista…"
 
-#: src/ui/music-list.vala:581
+#: src/ui/music-list.vala:582
 msgid "Add to _Known Playlist"
 msgstr "Apondre a una lista _coneguda"
 
-#: src/ui/music-list.vala:582
+#: src/ui/music-list.vala:583
 msgid "Add to _Playlist…"
 msgstr "_Apondre a la lista de lectura…"
 
-#: src/ui/music-list.vala:584 src/ui/music-list.vala:597
+#: src/ui/music-list.vala:585 src/ui/music-list.vala:598
 msgid "_Remove from Playlist"
 msgstr "_Levar de la lista"
 
-#: src/ui/music-list.vala:584
+#: src/ui/music-list.vala:585
 msgid "_Remove from Queue"
 msgstr "_Levar de la fila"
 
-#: src/ui/music-list.vala:598
+#: src/ui/music-list.vala:599
 msgid "Remove File to _Trash"
 msgstr "Metre lo fichièr a l’_escobilhièr"
 
-#: src/ui/music-list.vala:932
+#: src/ui/music-list.vala:935
 msgid "Select All"
 msgstr "Tot seleccionar"
 
-#: src/ui/music-list.vala:949
+#: src/ui/music-list.vala:952
 msgid "Create Playlist…"
 msgstr "Crear una lista…"
 
-#: src/ui/music-list.vala:955 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:958 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Apondre a la lista de lectura"
 
-#: src/ui/music-list.vala:962
+#: src/ui/music-list.vala:965
 msgid "Remove from Playlist"
 msgstr "Levar de la lista"
 
-#: src/ui/music-list.vala:962
+#: src/ui/music-list.vala:965
 msgid "Remove from Queue"
 msgstr "Levar de la fila"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:461
-#: src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:456
+#: src/ui/store-panel.vala:462
 msgid "Play"
 msgstr "Lectura"
 
@@ -651,7 +631,7 @@ msgstr "Repetir una sola pista"
 msgid "Normal Playback"
 msgstr "Lectura normala"
 
-#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:76
+#: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "En lectura"
 
@@ -663,8 +643,8 @@ msgstr ""
 "Lisatz depausatz los fichièrs musicals aicí,\n"
 "o modificatz l’emplaçament de la musica : "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:716
-#: src/ui/store-panel.vala:861
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:708
+#: src/ui/store-panel.vala:822
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Cap de lista de lectura pas trobada dins %s"
@@ -685,29 +665,17 @@ msgstr "Pocheta de l'album sonque"
 msgid "Track"
 msgstr "Pista"
 
-#: src/ui/store-panel.vala:81
+#: src/ui/store-panel.vala:75
+msgid "Home"
+msgstr "Acuèlh"
+
+#: src/ui/store-panel.vala:80
 msgid "Playlists"
 msgstr "Listas de lectura"
 
-#: src/ui/store-panel.vala:121
-msgid "_Playlists"
-msgstr "_Listas de lectura"
-
-#: src/ui/store-panel.vala:127
+#: src/ui/store-panel.vala:122
 msgid "_Multiple Select"
 msgstr "Seleccion _multipla"
-
-#: src/ui/store-panel.vala:726
-msgid "Main _Library"
-msgstr "_Bibliotèca principala"
-
-#: src/ui/store-panel.vala:747
-msgid "_Open Playlist File…"
-msgstr "_Dobrir un fichièr de lista…"
-
-#: src/ui/store-panel.vala:748
-msgid "_Manage Known Playlists…"
-msgstr "_Gerir las listas conegudas…"
 
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"
@@ -734,6 +702,33 @@ msgstr "Album desconegut"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Artista desconegut"
+
+#~ msgid "No known playlists yet"
+#~ msgstr "Cap de lista coneguda pel moment"
+
+#~ msgid "Known Playlists"
+#~ msgstr "Listas conegudas"
+
+#~ msgid "Open Playlist File…"
+#~ msgstr "Dobrir un fichièr de lista…"
+
+#~ msgid "File not found"
+#~ msgstr "Fichièr introbable"
+
+#~ msgid "Remove from Known Playlists"
+#~ msgstr "Levar de las listas conegudas"
+
+#~ msgid "Delete Playlist File"
+#~ msgstr "Suprimir lo fichièr de lista"
+
+#~ msgid "_Playlists"
+#~ msgstr "_Listas de lectura"
+
+#~ msgid "Main _Library"
+#~ msgstr "_Bibliotèca principala"
+
+#~ msgid "_Manage Known Playlists…"
+#~ msgstr "_Gerir las listas conegudas…"
 
 #~ msgid "Playlist file not found"
 #~ msgstr "Fichièr de lista introbable"

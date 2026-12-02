@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 14:38+0200\n"
+"POT-Creation-Date: 2026-12-02 15:05+0200\n"
 "PO-Revision-Date: 2025-09-11 09:31+0200\n"
 "Last-Translator: Balázs Úr <ur.balazs at fsf dot hu>\n"
 "Language-Team: Hungarian <openscope at fsf dot hu>\n"
@@ -34,7 +34,7 @@ msgstr "Zenék elegáns lejátszása"
 msgid "music;sound;player;media;audio;playlist;"
 msgstr "zene;zaj;lejátszó;média;hang;lejátszási lista;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:306 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:275 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -146,19 +146,19 @@ msgstr "Lejátszás nézet"
 msgid "Playlist view"
 msgstr "Lejátszási lista nézet"
 
-#: src/action-handles.vala:123
+#: src/action-handles.vala:117
 msgid "Image Files"
 msgstr "Képfájlok"
 
-#: src/action-handles.vala:130
+#: src/action-handles.vala:124
 msgid "Export cover successfully"
 msgstr "A borító sikeresen exportálva"
 
-#: src/action-handles.vala:130
+#: src/action-handles.vala:124
 msgid "Export cover failed"
 msgstr "Nem sikerült a borító exportálása"
 
-#: src/action-handles.vala:145 src/ui/known-playlists-dialog.vala:123
+#: src/action-handles.vala:139
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -167,52 +167,52 @@ msgstr ""
 "Áthelyezi a(z) „%s” lejátszásilista-fájlt a kukába?\n"
 "A listában szereplő hangfájlok nem törlődnek."
 
-#: src/action-handles.vala:150 src/ui/known-playlists-dialog.vala:128
+#: src/action-handles.vala:144
 msgid "Playlist deleted"
 msgstr "Lejátszási lista törölve"
 
-#: src/action-handles.vala:157
+#: src/action-handles.vala:151
 msgid "Removed from known playlists"
 msgstr "Eltávolítva az ismert lejátszási listák közül"
 
-#: src/application.vala:398 src/application.vala:721
+#: src/application.vala:367 src/application.vala:650
 msgid "Save playlist failed"
 msgstr "Nem sikerült a lejátszási lista mentése"
 
-#: src/application.vala:533
+#: src/application.vala:484
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u lejátszási lista megnyitva (%u szám)"
 msgstr[1] "%u lejátszási lista megnyitva (%u szám)"
 
-#: src/application.vala:616 src/gtk/preferences.ui:116
+#: src/application.vala:559 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Lejátszás folytatása az ablak bezárása után"
 
-#: src/application.vala:662
+#: src/application.vala:591
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "A(z) „%s” lejátszólista-fájl már létezik. Felülírja?"
 
-#: src/application.vala:675
+#: src/application.vala:604
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "„%s” lejátszási lista létrehozva"
 
-#: src/application.vala:713
+#: src/application.vala:642
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "%u szám hozzáadva ehhez: „%s”"
 msgstr[1] "%u szám hozzáadva ehhez: „%s”"
 
-#: src/application.vala:717
+#: src/application.vala:646
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Már szerepel itt: „%s”"
 
-#: src/application.vala:871
+#: src/application.vala:800
 msgid "Keep playing"
 msgstr "Lejátszás folytatása"
 
@@ -296,8 +296,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Kilépés a többszörös kijelölésből"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:928
-#: src/ui/store-panel.vala:445
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:931
+#: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Vissza"
 
@@ -492,30 +492,6 @@ msgstr "Hangfájlok"
 msgid "All Files"
 msgstr "Minden fájl"
 
-#: src/ui/known-playlists-dialog.vala:6
-msgid "No known playlists yet"
-msgstr "Még nincsenek ismert lejátszási listák"
-
-#: src/ui/known-playlists-dialog.vala:15
-msgid "Known Playlists"
-msgstr "Ismert lejátszási listák"
-
-#: src/ui/known-playlists-dialog.vala:20
-msgid "Open Playlist File…"
-msgstr "Lejátszásilista-fájl megnyitása…"
-
-#: src/ui/known-playlists-dialog.vala:82
-msgid "File not found"
-msgstr "A fájl nem található"
-
-#: src/ui/known-playlists-dialog.vala:100
-msgid "Remove from Known Playlists"
-msgstr "Eltávolítás az ismert listák közül"
-
-#: src/ui/known-playlists-dialog.vala:109
-msgid "Delete Playlist File"
-msgstr "Lejátszásilista-fájl törlése"
-
 #: src/ui/mini-bar.vala:60 src/ui/play-bar.vala:80
 msgid "Play Previous"
 msgstr "Előző lejátszása"
@@ -533,64 +509,68 @@ msgstr "Következő lejátszása"
 msgid "Add _Files…"
 msgstr "_Fájlok hozzáadása…"
 
-#: src/ui/music-list.vala:77 src/ui/store-panel.vala:746
+#: src/ui/music-list.vala:77
 msgid "_New Playlist"
 msgstr "_Új lejátszólista"
 
-#: src/ui/music-list.vala:370
+#: src/ui/music-list.vala:78
+msgid "_Open Playlist File…"
+msgstr "Lejátszásilista-fájl _megnyitása…"
+
+#: src/ui/music-list.vala:371
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Az új lejátszólista nincs mentve. Szeretné menteni?"
 
-#: src/ui/music-list.vala:401
+#: src/ui/music-list.vala:402
 msgid "Save playlist successfully"
 msgstr "A lejátszási lista sikeresen elmentve"
 
-#: src/ui/music-list.vala:578
+#: src/ui/music-list.vala:579
 msgid "_Create Playlist…"
 msgstr "Lejátszási lista _létrehozása…"
 
-#: src/ui/music-list.vala:581
+#: src/ui/music-list.vala:582
 msgid "Add to _Known Playlist"
 msgstr "Hozzáadás _ismert listához"
 
-#: src/ui/music-list.vala:582
+#: src/ui/music-list.vala:583
 msgid "Add to _Playlist…"
 msgstr "Hozzáadás _lejátszási listához…"
 
-#: src/ui/music-list.vala:584 src/ui/music-list.vala:597
+#: src/ui/music-list.vala:585 src/ui/music-list.vala:598
 msgid "_Remove from Playlist"
 msgstr "_Eltávolítás a listáról"
 
-#: src/ui/music-list.vala:584
+#: src/ui/music-list.vala:585
 msgid "_Remove from Queue"
 msgstr "_Eltávolítás a sorból"
 
-#: src/ui/music-list.vala:598
+#: src/ui/music-list.vala:599
 msgid "Remove File to _Trash"
 msgstr "Fájl áthelyezése a _kukába"
 
-#: src/ui/music-list.vala:932
+#: src/ui/music-list.vala:935
 msgid "Select All"
 msgstr "Összes kijelölése"
 
-#: src/ui/music-list.vala:949
+#: src/ui/music-list.vala:952
 msgid "Create Playlist…"
 msgstr "Lejátszási lista létrehozása…"
 
-#: src/ui/music-list.vala:955 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:958 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Hozzáadás lejátszási listához"
 
-#: src/ui/music-list.vala:962
+#: src/ui/music-list.vala:965
 msgid "Remove from Playlist"
 msgstr "Eltávolítás a listáról"
 
-#: src/ui/music-list.vala:962
+#: src/ui/music-list.vala:965
 msgid "Remove from Queue"
 msgstr "Eltávolítás a sorból"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:461
-#: src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:456
+#: src/ui/store-panel.vala:462
 msgid "Play"
 msgstr "Lejátszás"
 
@@ -651,7 +631,7 @@ msgstr "Egy szám ismétlése"
 msgid "Normal Playback"
 msgstr "Normál lejátszás"
 
-#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:76
+#: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Lejátszás"
 
@@ -663,8 +643,8 @@ msgstr ""
 "Fogjon meg és ejtsen ide zenefájlokat,\n"
 "vagy változtassa meg a zenék helyét: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:716
-#: src/ui/store-panel.vala:861
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:708
+#: src/ui/store-panel.vala:822
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Nem található lejátszási lista ebben: %s"
@@ -685,29 +665,17 @@ msgstr "Csak borító"
 msgid "Track"
 msgstr "Szám"
 
-#: src/ui/store-panel.vala:81
+#: src/ui/store-panel.vala:75
+msgid "Home"
+msgstr "Kezdőlap"
+
+#: src/ui/store-panel.vala:80
 msgid "Playlists"
 msgstr "Lejátszási listák"
 
-#: src/ui/store-panel.vala:121
-msgid "_Playlists"
-msgstr "_Lejátszási listák"
-
-#: src/ui/store-panel.vala:127
+#: src/ui/store-panel.vala:122
 msgid "_Multiple Select"
 msgstr "_Többszörös kijelölés"
-
-#: src/ui/store-panel.vala:726
-msgid "Main _Library"
-msgstr "Fő _könyvtár"
-
-#: src/ui/store-panel.vala:747
-msgid "_Open Playlist File…"
-msgstr "Lejátszásilista-fájl _megnyitása…"
-
-#: src/ui/store-panel.vala:748
-msgid "_Manage Known Playlists…"
-msgstr "Ismert listák _kezelése…"
 
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"
@@ -734,6 +702,33 @@ msgstr "Ismeretlen album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Ismeretlen előadó"
+
+#~ msgid "No known playlists yet"
+#~ msgstr "Még nincsenek ismert lejátszási listák"
+
+#~ msgid "Known Playlists"
+#~ msgstr "Ismert lejátszási listák"
+
+#~ msgid "Open Playlist File…"
+#~ msgstr "Lejátszásilista-fájl megnyitása…"
+
+#~ msgid "File not found"
+#~ msgstr "A fájl nem található"
+
+#~ msgid "Remove from Known Playlists"
+#~ msgstr "Eltávolítás az ismert listák közül"
+
+#~ msgid "Delete Playlist File"
+#~ msgstr "Lejátszásilista-fájl törlése"
+
+#~ msgid "_Playlists"
+#~ msgstr "_Lejátszási listák"
+
+#~ msgid "Main _Library"
+#~ msgstr "Fő _könyvtár"
+
+#~ msgid "_Manage Known Playlists…"
+#~ msgstr "Ismert listák _kezelése…"
 
 #~ msgid "Playlist file not found"
 #~ msgstr "A lejátszásilista-fájl nem található"

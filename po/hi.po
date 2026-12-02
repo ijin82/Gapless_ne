@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 14:38+0200\n"
+"POT-Creation-Date: 2026-12-02 15:05+0200\n"
 "PO-Revision-Date: 2024-07-21 09:56+0530\n"
 "Last-Translator: Scrambled777 <weblate.scrambled777@simplelogin.com>\n"
 "Language-Team: Hindi <indlinux-hindi@lists.sourceforge.net>\n"
@@ -39,7 +39,7 @@ msgstr ""
 msgid "music;sound;player;media;audio;playlist;"
 msgstr "संगीत;ध्वनि;प्लेयर;मीडिया;ऑडियो;प्लेलिस्ट;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:306 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:275 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -142,20 +142,20 @@ msgstr "बज रहा है"
 msgid "Playlist view"
 msgstr "प्लेलिस्ट"
 
-#: src/action-handles.vala:123
+#: src/action-handles.vala:117
 msgid "Image Files"
 msgstr ""
 
-#: src/action-handles.vala:130
+#: src/action-handles.vala:124
 msgid "Export cover successfully"
 msgstr ""
 
-#: src/action-handles.vala:130
+#: src/action-handles.vala:124
 #, fuzzy
 msgid "Export cover failed"
 msgstr "कवर निर्यात (_E)"
 
-#: src/action-handles.vala:145 src/ui/known-playlists-dialog.vala:123
+#: src/action-handles.vala:139
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -164,53 +164,53 @@ msgstr ""
 "प्लेलिस्ट फ़ाइल \"%s\" को ट्रैश में भेजें?\n"
 "इस प्लेलिस्ट के अंदर मौजूद ऑडियो फ़ाइलें हटाई नहीं जाएँगी।"
 
-#: src/action-handles.vala:150 src/ui/known-playlists-dialog.vala:128
+#: src/action-handles.vala:144
 msgid "Playlist deleted"
 msgstr "प्लेलिस्ट हटाई गई"
 
-#: src/action-handles.vala:157
+#: src/action-handles.vala:151
 msgid "Removed from known playlists"
 msgstr "ज्ञात प्लेलिस्ट से हटाया गया"
 
-#: src/application.vala:398 src/application.vala:721
+#: src/application.vala:367 src/application.vala:650
 #, fuzzy
 msgid "Save playlist failed"
 msgstr "सघन प्लेलिस्ट दृश्य"
 
-#: src/application.vala:533
+#: src/application.vala:484
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u प्लेलिस्ट खोली गईं (%u ट्रैक)"
 msgstr[1] "%u प्लेलिस्ट खोली गईं (%u ट्रैक)"
 
-#: src/application.vala:616 src/gtk/preferences.ui:116
+#: src/application.vala:559 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "विंडो बंद होने के बाद भी बजाते रहें"
 
-#: src/application.vala:662
+#: src/application.vala:591
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "प्लेलिस्ट फ़ाइल \"%s\" पहले से मौजूद है। क्या इसे बदलें?"
 
-#: src/application.vala:675
+#: src/application.vala:604
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "प्लेलिस्ट \"%s\" बनाई गई"
 
-#: src/application.vala:713
+#: src/application.vala:642
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "\"%2$s\" में %1$u ट्रैक जोड़ा गया"
 msgstr[1] "\"%2$s\" में %1$u ट्रैक जोड़े गए"
 
-#: src/application.vala:717
+#: src/application.vala:646
 #, c-format
 msgid "Already in \"%s\""
 msgstr "\"%s\" में पहले से मौजूद है"
 
-#: src/application.vala:871
+#: src/application.vala:800
 msgid "Keep playing"
 msgstr "बजते रहें"
 
@@ -294,8 +294,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "बहु चयन से बाहर निकलें"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:928
-#: src/ui/store-panel.vala:445
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:931
+#: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "पीछे"
 
@@ -492,30 +492,6 @@ msgstr "ऑडियो फ़ाइलें"
 msgid "All Files"
 msgstr "सभी फ़ाइलें"
 
-#: src/ui/known-playlists-dialog.vala:6
-msgid "No known playlists yet"
-msgstr "अभी कोई ज्ञात प्लेलिस्ट नहीं है"
-
-#: src/ui/known-playlists-dialog.vala:15
-msgid "Known Playlists"
-msgstr "ज्ञात प्लेलिस्ट"
-
-#: src/ui/known-playlists-dialog.vala:20
-msgid "Open Playlist File…"
-msgstr "प्लेलिस्ट फ़ाइल खोलें…"
-
-#: src/ui/known-playlists-dialog.vala:82
-msgid "File not found"
-msgstr "फ़ाइल नहीं मिली"
-
-#: src/ui/known-playlists-dialog.vala:100
-msgid "Remove from Known Playlists"
-msgstr "ज्ञात प्लेलिस्ट से हटाएँ"
-
-#: src/ui/known-playlists-dialog.vala:109
-msgid "Delete Playlist File"
-msgstr "प्लेलिस्ट फ़ाइल हटाएँ"
-
 #: src/ui/mini-bar.vala:60 src/ui/play-bar.vala:80
 msgid "Play Previous"
 msgstr "पिछला बजाएं"
@@ -533,65 +509,69 @@ msgstr "अगला बजाएं"
 msgid "Add _Files…"
 msgstr "_फ़ाइलें जोड़ें…"
 
-#: src/ui/music-list.vala:77 src/ui/store-panel.vala:746
+#: src/ui/music-list.vala:77
 msgid "_New Playlist"
 msgstr "_नई प्लेलिस्ट"
 
-#: src/ui/music-list.vala:370
+#: src/ui/music-list.vala:78
+msgid "_Open Playlist File…"
+msgstr "प्लेलिस्ट फ़ाइल _खोलें…"
+
+#: src/ui/music-list.vala:371
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "नई प्लेलिस्ट सहेजी नहीं गई है। क्या आप इसे सहेजना चाहते हैं?"
 
-#: src/ui/music-list.vala:401
+#: src/ui/music-list.vala:402
 msgid "Save playlist successfully"
 msgstr ""
 
-#: src/ui/music-list.vala:578
+#: src/ui/music-list.vala:579
 msgid "_Create Playlist…"
 msgstr "प्लेलिस्ट _बनाएँ…"
 
-#: src/ui/music-list.vala:581
+#: src/ui/music-list.vala:582
 msgid "Add to _Known Playlist"
 msgstr "_ज्ञात प्लेलिस्ट में जोड़ें"
 
-#: src/ui/music-list.vala:582
+#: src/ui/music-list.vala:583
 msgid "Add to _Playlist…"
 msgstr ""
 
-#: src/ui/music-list.vala:584 src/ui/music-list.vala:597
+#: src/ui/music-list.vala:585 src/ui/music-list.vala:598
 msgid "_Remove from Playlist"
 msgstr "प्लेलिस्ट से _हटाएँ"
 
-#: src/ui/music-list.vala:584
+#: src/ui/music-list.vala:585
 msgid "_Remove from Queue"
 msgstr "कतार से _हटाएँ"
 
-#: src/ui/music-list.vala:598
+#: src/ui/music-list.vala:599
 msgid "Remove File to _Trash"
 msgstr "फ़ाइल को _रद्दी में भेजें"
 
-#: src/ui/music-list.vala:932
+#: src/ui/music-list.vala:935
 msgid "Select All"
 msgstr ""
 
-#: src/ui/music-list.vala:949
+#: src/ui/music-list.vala:952
 msgid "Create Playlist…"
 msgstr "प्लेलिस्ट बनाएँ…"
 
-#: src/ui/music-list.vala:955 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:958 src/ui/playlist-dialog.vala:19
 #, fuzzy
 msgid "Add to Playlist"
 msgstr "प्लेलिस्ट"
 
-#: src/ui/music-list.vala:962
+#: src/ui/music-list.vala:965
 msgid "Remove from Playlist"
 msgstr "प्लेलिस्ट से हटाएँ"
 
-#: src/ui/music-list.vala:962
+#: src/ui/music-list.vala:965
 msgid "Remove from Queue"
 msgstr "कतार से हटाएँ"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:461
-#: src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:456
+#: src/ui/store-panel.vala:462
 msgid "Play"
 msgstr "बजाएं"
 
@@ -655,7 +635,7 @@ msgstr "एक ट्रैक दोहराएँ"
 msgid "Normal Playback"
 msgstr "सामान्य प्लेबैक"
 
-#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:76
+#: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "बज रहा है"
 
@@ -667,8 +647,8 @@ msgstr ""
 "संगीत फाइलों को यहां खींचें और छोड़ें,\n"
 "या संगीत स्थान बदलें: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:716
-#: src/ui/store-panel.vala:861
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:708
+#: src/ui/store-panel.vala:822
 #, c-format
 msgid "No playlist found in %s"
 msgstr ""
@@ -689,29 +669,17 @@ msgstr "केवल कला"
 msgid "Track"
 msgstr "ट्रैक"
 
-#: src/ui/store-panel.vala:81
+#: src/ui/store-panel.vala:75
+msgid "Home"
+msgstr "होम"
+
+#: src/ui/store-panel.vala:80
 msgid "Playlists"
 msgstr "प्लेलिस्ट"
 
-#: src/ui/store-panel.vala:121
-msgid "_Playlists"
-msgstr "_प्लेलिस्ट"
-
-#: src/ui/store-panel.vala:127
+#: src/ui/store-panel.vala:122
 msgid "_Multiple Select"
 msgstr "_बहु-चयन"
-
-#: src/ui/store-panel.vala:726
-msgid "Main _Library"
-msgstr "मुख्य _लाइब्रेरी"
-
-#: src/ui/store-panel.vala:747
-msgid "_Open Playlist File…"
-msgstr "प्लेलिस्ट फ़ाइल _खोलें…"
-
-#: src/ui/store-panel.vala:748
-msgid "_Manage Known Playlists…"
-msgstr "ज्ञात प्लेलिस्ट _प्रबंधित करें…"
 
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"
@@ -738,6 +706,33 @@ msgstr "अज्ञात एल्बम"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "अज्ञात कलाकार"
+
+#~ msgid "No known playlists yet"
+#~ msgstr "अभी कोई ज्ञात प्लेलिस्ट नहीं है"
+
+#~ msgid "Known Playlists"
+#~ msgstr "ज्ञात प्लेलिस्ट"
+
+#~ msgid "Open Playlist File…"
+#~ msgstr "प्लेलिस्ट फ़ाइल खोलें…"
+
+#~ msgid "File not found"
+#~ msgstr "फ़ाइल नहीं मिली"
+
+#~ msgid "Remove from Known Playlists"
+#~ msgstr "ज्ञात प्लेलिस्ट से हटाएँ"
+
+#~ msgid "Delete Playlist File"
+#~ msgstr "प्लेलिस्ट फ़ाइल हटाएँ"
+
+#~ msgid "_Playlists"
+#~ msgstr "_प्लेलिस्ट"
+
+#~ msgid "Main _Library"
+#~ msgstr "मुख्य _लाइब्रेरी"
+
+#~ msgid "_Manage Known Playlists…"
+#~ msgstr "ज्ञात प्लेलिस्ट _प्रबंधित करें…"
 
 #~ msgid "Playlist file not found"
 #~ msgstr "प्लेलिस्ट फ़ाइल नहीं मिली"

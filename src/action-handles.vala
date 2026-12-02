@@ -6,10 +6,7 @@ namespace G4 {
     public const string ACTION_DELETE_PLAYLIST = "delete-playlist";
     public const string ACTION_EXPORT_COVER = "export-cover";
     public const string ACTION_FORGET_PLAYLIST = "forget-playlist";
-    public const string ACTION_MANAGE_PLAYLISTS = "manage-playlists";
     public const string ACTION_NEW_PLAYLIST = "new-playlist";
-    public const string ACTION_OPEN_MAIN_LIBRARY = "open-main-library";
-    public const string ACTION_OPEN_PLAYLIST = "open-playlist";
     public const string ACTION_OPEN_PLAYLIST_FILE = "open-playlist-file";
     public const string ACTION_PLAY = "play";
     public const string ACTION_PLAY_PAUSE = "play-pause";
@@ -52,11 +49,8 @@ namespace G4 {
                 { ACTION_DELETE_PLAYLIST, delete_playlist, "s" },
                 { ACTION_EXPORT_COVER, export_cover, "s" },
                 { ACTION_FORGET_PLAYLIST, forget_playlist, "s" },
-                { ACTION_MANAGE_PLAYLISTS, manage_playlists },
                 { ACTION_NEW_PLAYLIST, () => Window.get_default ()?.open_new_playlist () },
                 { ACTION_NEXT, () => _app.play_next () },
-                { ACTION_OPEN_MAIN_LIBRARY, () => Window.get_default ()?.open_main_library () },
-                { ACTION_OPEN_PLAYLIST, open_playlist, "s" },
                 { ACTION_OPEN_PLAYLIST_FILE, open_playlist_file },
                 { ACTION_PLAY, play_item, "s" },
                 { ACTION_PLAY_PAUSE, () => _app.play_pause () },
@@ -155,18 +149,6 @@ namespace G4 {
             var uri = parameter?.get_string ();
             if (uri != null && _app.forget_playlist ((!)uri)) {
                 Window.get_default ()?.show_toast (_("Removed from known playlists"));
-            }
-        }
-
-        private void manage_playlists () {
-            var dialog = new KnownPlaylistsDialog (_app);
-            dialog.present (Window.get_default ());
-        }
-
-        private void open_playlist (SimpleAction action, Variant? parameter) {
-            var uri = parameter?.get_string ();
-            if (uri != null && ((!)uri).length > 0) {
-                _app.open_known_playlist_async.begin ((!)uri, (obj, res) => _app.open_known_playlist_async.end (res));
             }
         }
 

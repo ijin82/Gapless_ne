@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 14:38+0200\n"
+"POT-Creation-Date: 2026-12-02 15:05+0200\n"
 "PO-Revision-Date: 2025-02-18 15:06+0100\n"
 "Last-Translator: Alan Mortensen <alanmortensen.am@gmail.com>\n"
 "Language-Team: Danish <dansk@dansk-gruppen.dk>\n"
@@ -34,7 +34,7 @@ msgstr "Afspil din musik på en elegant måde"
 msgid "music;sound;player;media;audio;playlist;"
 msgstr "musik;lyd;afspiller;medie;afspilningsliste;playliste;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:306 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:275 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -143,19 +143,19 @@ msgstr "Afspilningsvisning"
 msgid "Playlist view"
 msgstr "Afspilningslistevisning"
 
-#: src/action-handles.vala:123
+#: src/action-handles.vala:117
 msgid "Image Files"
 msgstr "Billedfiler"
 
-#: src/action-handles.vala:130
+#: src/action-handles.vala:124
 msgid "Export cover successfully"
 msgstr "Eksport af cover gennemført"
 
-#: src/action-handles.vala:130
+#: src/action-handles.vala:124
 msgid "Export cover failed"
 msgstr "Eksport af cover mislykkedes"
 
-#: src/action-handles.vala:145 src/ui/known-playlists-dialog.vala:123
+#: src/action-handles.vala:139
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -164,52 +164,52 @@ msgstr ""
 "Flyt spillelistefilen \"%s\" til papirkurven?\n"
 "Lydfiler i denne spilleliste slettes ikke."
 
-#: src/action-handles.vala:150 src/ui/known-playlists-dialog.vala:128
+#: src/action-handles.vala:144
 msgid "Playlist deleted"
 msgstr "Spilleliste slettet"
 
-#: src/action-handles.vala:157
+#: src/action-handles.vala:151
 msgid "Removed from known playlists"
 msgstr "Fjernet fra kendte spillelister"
 
-#: src/application.vala:398 src/application.vala:721
+#: src/application.vala:367 src/application.vala:650
 msgid "Save playlist failed"
 msgstr "Afspilningsliste kunne ikke gemmes"
 
-#: src/application.vala:533
+#: src/application.vala:484
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "Åbnede %u spillelister (%u nummer)"
 msgstr[1] "Åbnede %u spillelister (%u numre)"
 
-#: src/application.vala:616 src/gtk/preferences.ui:116
+#: src/application.vala:559 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Fortsæt med at afspille, efter vinduet er lukket"
 
-#: src/application.vala:662
+#: src/application.vala:591
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Afspilningslistefilen \"%s\" findes allerede. Vil du overskrive den?"
 
-#: src/application.vala:675
+#: src/application.vala:604
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Oprettede spillelisten \"%s\""
 
-#: src/application.vala:713
+#: src/application.vala:642
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "Tilføjede %u nummer til \"%s\""
 msgstr[1] "Tilføjede %u numre til \"%s\""
 
-#: src/application.vala:717
+#: src/application.vala:646
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Allerede i \"%s\""
 
-#: src/application.vala:871
+#: src/application.vala:800
 msgid "Keep playing"
 msgstr "Fortsæt med at afspille"
 
@@ -293,8 +293,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Afslut flervalg"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:928
-#: src/ui/store-panel.vala:445
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:931
+#: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Tilbage"
 
@@ -494,30 +494,6 @@ msgstr "Lydfiler"
 msgid "All Files"
 msgstr "Alle filer"
 
-#: src/ui/known-playlists-dialog.vala:6
-msgid "No known playlists yet"
-msgstr "Ingen kendte spillelister endnu"
-
-#: src/ui/known-playlists-dialog.vala:15
-msgid "Known Playlists"
-msgstr "Kendte spillelister"
-
-#: src/ui/known-playlists-dialog.vala:20
-msgid "Open Playlist File…"
-msgstr "Åbn spillelistefil…"
-
-#: src/ui/known-playlists-dialog.vala:82
-msgid "File not found"
-msgstr "Fil ikke fundet"
-
-#: src/ui/known-playlists-dialog.vala:100
-msgid "Remove from Known Playlists"
-msgstr "Fjern fra kendte spillelister"
-
-#: src/ui/known-playlists-dialog.vala:109
-msgid "Delete Playlist File"
-msgstr "Slet spillelistefil"
-
 #: src/ui/mini-bar.vala:60 src/ui/play-bar.vala:80
 msgid "Play Previous"
 msgstr "Afspil forrige"
@@ -535,64 +511,68 @@ msgstr "Afspil næste"
 msgid "Add _Files…"
 msgstr "Tilføj _filer…"
 
-#: src/ui/music-list.vala:77 src/ui/store-panel.vala:746
+#: src/ui/music-list.vala:77
 msgid "_New Playlist"
 msgstr "_Ny afspilningsliste"
 
-#: src/ui/music-list.vala:370
+#: src/ui/music-list.vala:78
+msgid "_Open Playlist File…"
+msgstr "_Åbn spillelistefil…"
+
+#: src/ui/music-list.vala:371
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Den nye afspilningsliste er ikke gemt. Vil du gemme den?"
 
-#: src/ui/music-list.vala:401
+#: src/ui/music-list.vala:402
 msgid "Save playlist successfully"
 msgstr "Afspilningsliste blev gemt"
 
-#: src/ui/music-list.vala:578
+#: src/ui/music-list.vala:579
 msgid "_Create Playlist…"
 msgstr "_Opret spilleliste…"
 
-#: src/ui/music-list.vala:581
+#: src/ui/music-list.vala:582
 msgid "Add to _Known Playlist"
 msgstr "Føj til _kendt spilleliste"
 
-#: src/ui/music-list.vala:582
+#: src/ui/music-list.vala:583
 msgid "Add to _Playlist…"
 msgstr "F_øj til afspilningsliste …"
 
-#: src/ui/music-list.vala:584 src/ui/music-list.vala:597
+#: src/ui/music-list.vala:585 src/ui/music-list.vala:598
 msgid "_Remove from Playlist"
 msgstr "_Fjern fra spilleliste"
 
-#: src/ui/music-list.vala:584
+#: src/ui/music-list.vala:585
 msgid "_Remove from Queue"
 msgstr "_Fjern fra kø"
 
-#: src/ui/music-list.vala:598
+#: src/ui/music-list.vala:599
 msgid "Remove File to _Trash"
 msgstr "Flyt fil til _papirkurven"
 
-#: src/ui/music-list.vala:932
+#: src/ui/music-list.vala:935
 msgid "Select All"
 msgstr "Markér alt"
 
-#: src/ui/music-list.vala:949
+#: src/ui/music-list.vala:952
 msgid "Create Playlist…"
 msgstr "Opret spilleliste…"
 
-#: src/ui/music-list.vala:955 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:958 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Føj til afspilningsliste"
 
-#: src/ui/music-list.vala:962
+#: src/ui/music-list.vala:965
 msgid "Remove from Playlist"
 msgstr "Fjern fra spilleliste"
 
-#: src/ui/music-list.vala:962
+#: src/ui/music-list.vala:965
 msgid "Remove from Queue"
 msgstr "Fjern fra kø"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:461
-#: src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:456
+#: src/ui/store-panel.vala:462
 msgid "Play"
 msgstr "Afspil"
 
@@ -653,7 +633,7 @@ msgstr "Gentag enkelt spor"
 msgid "Normal Playback"
 msgstr "Normal afspilning"
 
-#: src/ui/play-panel.vala:56 src/ui/store-panel.vala:76
+#: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Afspiller"
 
@@ -665,8 +645,8 @@ msgstr ""
 "Træk og slip musikfiler her,\n"
 "eller ændr musikplacering: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:716
-#: src/ui/store-panel.vala:861
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:708
+#: src/ui/store-panel.vala:822
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Fandt ingen afspilningsliste i %s"
@@ -687,29 +667,17 @@ msgstr "Kun kunst"
 msgid "Track"
 msgstr "Spor"
 
-#: src/ui/store-panel.vala:81
+#: src/ui/store-panel.vala:75
+msgid "Home"
+msgstr "Hjem"
+
+#: src/ui/store-panel.vala:80
 msgid "Playlists"
 msgstr "Afspilningslister"
 
-#: src/ui/store-panel.vala:121
-msgid "_Playlists"
-msgstr "_Spillelister"
-
-#: src/ui/store-panel.vala:127
+#: src/ui/store-panel.vala:122
 msgid "_Multiple Select"
 msgstr "_Flere valg"
-
-#: src/ui/store-panel.vala:726
-msgid "Main _Library"
-msgstr "Hoved_bibliotek"
-
-#: src/ui/store-panel.vala:747
-msgid "_Open Playlist File…"
-msgstr "_Åbn spillelistefil…"
-
-#: src/ui/store-panel.vala:748
-msgid "_Manage Known Playlists…"
-msgstr "_Administrer kendte spillelister…"
 
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"
@@ -736,6 +704,33 @@ msgstr "Ukendt album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Ukendt kunstner"
+
+#~ msgid "No known playlists yet"
+#~ msgstr "Ingen kendte spillelister endnu"
+
+#~ msgid "Known Playlists"
+#~ msgstr "Kendte spillelister"
+
+#~ msgid "Open Playlist File…"
+#~ msgstr "Åbn spillelistefil…"
+
+#~ msgid "File not found"
+#~ msgstr "Fil ikke fundet"
+
+#~ msgid "Remove from Known Playlists"
+#~ msgstr "Fjern fra kendte spillelister"
+
+#~ msgid "Delete Playlist File"
+#~ msgstr "Slet spillelistefil"
+
+#~ msgid "_Playlists"
+#~ msgstr "_Spillelister"
+
+#~ msgid "Main _Library"
+#~ msgstr "Hoved_bibliotek"
+
+#~ msgid "_Manage Known Playlists…"
+#~ msgstr "_Administrer kendte spillelister…"
 
 #~ msgid "Playlist file not found"
 #~ msgstr "Spillelistefil ikke fundet"
