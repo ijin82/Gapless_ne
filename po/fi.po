@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 15:05+0200\n"
+"POT-Creation-Date: 2026-12-02 16:28+0200\n"
 "PO-Revision-Date: 2024-11-11 20:34+0200\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos+l10n@iki.fi>\n"
 "Language-Team: Finnish <lokalisointi-lista@googlegroups.com>\n"
@@ -142,19 +142,19 @@ msgstr "Toistonäkymä"
 msgid "Playlist view"
 msgstr "Soittolistanäkymä"
 
-#: src/action-handles.vala:117
+#: src/action-handles.vala:119
 msgid "Image Files"
 msgstr "Kuvatiedostot"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:126
 msgid "Export cover successfully"
 msgstr "Kansi viety onnistuneesti"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:126
 msgid "Export cover failed"
 msgstr "Kannen vienti epäonnistui"
 
-#: src/action-handles.vala:139
+#: src/action-handles.vala:141
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -163,52 +163,52 @@ msgstr ""
 "Siirretäänkö soittolistatiedosto \"%s\" roskakoriin?\n"
 "Soittolistan äänitiedostoja ei poisteta."
 
-#: src/action-handles.vala:144
+#: src/action-handles.vala:146
 msgid "Playlist deleted"
 msgstr "Soittolista poistettu"
 
-#: src/action-handles.vala:151
+#: src/action-handles.vala:153
 msgid "Removed from known playlists"
 msgstr "Poistettu tunnetuista soittolistoista"
 
-#: src/application.vala:367 src/application.vala:650
+#: src/application.vala:367 src/application.vala:674
 msgid "Save playlist failed"
 msgstr "Soittolistan tallentaminen epäonnistui"
 
-#: src/application.vala:484
+#: src/application.vala:508
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "Avattiin %u soittolistaa (%u kappale)"
 msgstr[1] "Avattiin %u soittolistaa (%u kappaletta)"
 
-#: src/application.vala:559 src/gtk/preferences.ui:116
+#: src/application.vala:583 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Jatka toistamista ikkunan sulkemisen jälkeen"
 
-#: src/application.vala:591
+#: src/application.vala:615
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Soittolistatiedosto \"%s\" on jo olemassa. Korvataanko se?"
 
-#: src/application.vala:604
+#: src/application.vala:628
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Luotiin soittolista \"%s\""
 
-#: src/application.vala:642
+#: src/application.vala:666
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "Lisättiin %u kappale listaan \"%s\""
 msgstr[1] "Lisättiin %u kappaletta listaan \"%s\""
 
-#: src/application.vala:646
+#: src/application.vala:670
 #, c-format
 msgid "Already in \"%s\""
 msgstr "On jo listassa \"%s\""
 
-#: src/application.vala:800
+#: src/application.vala:824
 msgid "Keep playing"
 msgstr "Jatka toistamista"
 
@@ -292,8 +292,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Poistu monivalinnasta"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:931
-#: src/ui/store-panel.vala:440
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "Takaisin"
 
@@ -422,10 +422,11 @@ msgid "_About"
 msgstr "_Tietoja"
 
 #: src/gtk/store-panel.ui:120 src/ui/preferences.vala:92
+#: src/ui/tag-editor-dialog.vala:42
 msgid "Album"
 msgstr "Albumi"
 
-#: src/gtk/store-panel.ui:125
+#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:40
 msgid "Artist"
 msgstr "Esittäjä"
 
@@ -433,7 +434,7 @@ msgstr "Esittäjä"
 msgid "Artist/Album"
 msgstr "Esittäjä/albumi"
 
-#: src/gtk/store-panel.ui:135
+#: src/gtk/store-panel.ui:135 src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Nimi"
 
@@ -461,6 +462,7 @@ msgid "New Playlist"
 msgstr "Uusi soittolista"
 
 #: src/ui/dialogs.vala:110 src/ui/dialogs.vala:156
+#: src/ui/tag-editor-dialog.vala:26
 msgid "Cancel"
 msgstr "Peruuta"
 
@@ -501,72 +503,72 @@ msgstr "Toista/keskeytä"
 msgid "Play Next"
 msgstr "Toista seuraava"
 
-#: src/ui/music-list.vala:73
+#: src/ui/music-list.vala:83
 msgid "Add _Files…"
 msgstr "Lisää _tiedostoja…"
 
-#: src/ui/music-list.vala:77
+#: src/ui/music-list.vala:88
 msgid "_New Playlist"
 msgstr "_Uusi soittolista"
 
-#: src/ui/music-list.vala:78
+#: src/ui/music-list.vala:89
 msgid "_Open Playlist File…"
 msgstr "_Avaa soittolistatiedosto…"
 
-#: src/ui/music-list.vala:371
+#: src/ui/music-list.vala:382
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Uutta soittolistaa ei ole tallennettu. Haluatko tallentaa sen?"
 
-#: src/ui/music-list.vala:402
+#: src/ui/music-list.vala:413
 msgid "Save playlist successfully"
 msgstr "Soittolista tallennettu"
 
-#: src/ui/music-list.vala:579
+#: src/ui/music-list.vala:598
 msgid "_Create Playlist…"
 msgstr "_Luo soittolista…"
 
-#: src/ui/music-list.vala:582
+#: src/ui/music-list.vala:601
 msgid "Add to _Known Playlist"
 msgstr "Lisää _tunnettuun soittolistaan"
 
-#: src/ui/music-list.vala:583
+#: src/ui/music-list.vala:602
 msgid "Add to _Playlist…"
 msgstr "Lisää _soittolistalle…"
 
-#: src/ui/music-list.vala:585 src/ui/music-list.vala:598
+#: src/ui/music-list.vala:604 src/ui/music-list.vala:617
 msgid "_Remove from Playlist"
 msgstr "_Poista soittolistalta"
 
-#: src/ui/music-list.vala:585
+#: src/ui/music-list.vala:604
 msgid "_Remove from Queue"
 msgstr "_Poista jonosta"
 
-#: src/ui/music-list.vala:599
+#: src/ui/music-list.vala:618
 msgid "Remove File to _Trash"
 msgstr "Siirrä tiedosto _roskakoriin"
 
-#: src/ui/music-list.vala:935
+#: src/ui/music-list.vala:1012
 msgid "Select All"
 msgstr "Valitse kaikki"
 
-#: src/ui/music-list.vala:952
+#: src/ui/music-list.vala:1029
 msgid "Create Playlist…"
 msgstr "Luo soittolista…"
 
-#: src/ui/music-list.vala:958 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Lisää soittolistalle"
 
-#: src/ui/music-list.vala:965
+#: src/ui/music-list.vala:1042
 msgid "Remove from Playlist"
 msgstr "Poista soittolistalta"
 
-#: src/ui/music-list.vala:965
+#: src/ui/music-list.vala:1042
 msgid "Remove from Queue"
 msgstr "Poista jonosta"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:456
-#: src/ui/store-panel.vala:462
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Toista"
 
@@ -602,11 +604,15 @@ msgstr "Näytä _kansitiedosto"
 msgid "_Export Cover"
 msgstr "_Vie kansi"
 
-#: src/ui/music-widgets.vala:274
+#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+msgid "Edit Tags"
+msgstr "Muokkaa tageja"
+
+#: src/ui/music-widgets.vala:276
 msgid "Show _Tags…"
 msgstr "Näytä _tunnisteet…"
 
-#: src/ui/music-widgets.vala:275
+#: src/ui/music-widgets.vala:277
 msgid "Show Music _File"
 msgstr "Näytä _musiikkitiedosto"
 
@@ -639,8 +645,7 @@ msgstr ""
 "Vedä ja pudota musiikkitiedostot tähän\n"
 "tai vaihda musiikin sijaintia: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:708
-#: src/ui/store-panel.vala:822
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Soittolistaa %s ei löytynyt"
@@ -673,6 +678,26 @@ msgstr "Soittolistat"
 msgid "_Multiple Select"
 msgstr "_Monivalinta"
 
+#: src/ui/tag-editor-dialog.vala:11
+msgid "Save"
+msgstr "Tallenna"
+
+#: src/ui/tag-editor-dialog.vala:44
+msgid "Year"
+msgstr "Vuosi"
+
+#: src/ui/tag-editor-dialog.vala:76
+msgid "Invalid year"
+msgstr "Virheellinen vuosi"
+
+#: src/ui/tag-editor-dialog.vala:90
+msgid "Tags saved"
+msgstr "Tagit tallennettu"
+
+#: src/ui/tag-editor-dialog.vala:92
+msgid "Failed to save tags"
+msgstr "Taggien tallennus epäonnistui"
+
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"
 msgstr "Kopioi"
@@ -683,11 +708,11 @@ msgstr "Kopioi"
 msgid "Volume %d%%"
 msgstr "Äänenvoimakkuus %d% %"
 
-#: src/ui/window.vala:147
+#: src/ui/window.vala:151
 msgid "Show"
 msgstr "Näytä"
 
-#: src/utils/music-library.vala:308
+#: src/utils/music-library.vala:353
 msgid "Untitled"
 msgstr "Nimetön"
 
@@ -698,6 +723,10 @@ msgstr "Tuntematon albumi"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Tuntematon esittäjä"
+
+#, fuzzy
+#~ msgid "_Edit Tags…"
+#~ msgstr "Näytä _tunnisteet…"
 
 #~ msgid "No known playlists yet"
 #~ msgstr "Ei vielä tunnettuja soittolistoja"

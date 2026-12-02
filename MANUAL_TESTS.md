@@ -217,3 +217,18 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Deleted playlist:** Delete a playlist → it disappears and the remaining order is preserved; restart keeps it.
 - [ ] **With search active:** Type a filter, reorder two visible cards → the order updates correctly and persists after clearing the search.
 - [ ] **Track drags do not reorder playlists:** Drag selected tracks from a playlist page over the Playlists tab → playlists are not reordered.
+
+---
+
+## Iteration 19 — Manual Tag Editing
+
+- [ ] **Open editor:** Right-click a local track → **Edit Tags** → a dialog opens with Title, Artist, Album and Year prefilled.
+- [ ] **Save and immediate refresh:** Change all four fields → Save → the dialog closes, a “Tags saved” toast appears, and the track row/play panel update without restarting.
+- [ ] **Persistence:** Restart the app → the edited tags are still shown.
+- [ ] **Year only:** Set only the year → the other tags stay unchanged.
+- [ ] **Clear fields:** Clear artist/album and save → the row shows unknown artist/album while the file tags are empty.
+- [ ] **Invalid year:** Enter letters or a year above 9999 → an error appears and the dialog stays open.
+- [ ] **Cancel:** Change fields and press Cancel → nothing is written.
+- [ ] **Read-only file:** Try editing a read-only file → an error is shown.
+- [ ] **Remote/non-local track:** No Edit Tags entry is offered.
+- [ ] **Currently playing track:** Edit the playing track and verify playback still works after saving (or note any problem).

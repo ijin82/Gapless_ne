@@ -39,6 +39,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 16** — New Playlist Title Editing, Ctrl+S Save & Silent Missing-Playlist Cleanup (+ manual tests)
 - [x] **Iteration 17** — Home as Music Folder, Queue Removal, Playlists Tab Cleanup & Home Rename (+ manual tests)
 - [x] **Iteration 18 (`5.5.0`)** — Playlist Drag-and-Drop Reordering with Persisted Order (+ unit tests)
+- [x] **Iteration 19** — Manual Tag Editing (Title, Artist, Album, Year) via TagLib (+ unit test)
 
 ---
 
@@ -344,6 +345,27 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - Drag a playlist card to a new position → the order changes and survives a restart.
 - Dropping onto itself does nothing; dropping below the last row moves the card to the end.
 - New playlists are appended; deleted playlists disappear without disturbing the rest.
+
+---
+
+---
+
+## Iteration 19 — Manual Tag Editing (Title, Artist, Album, Year) via TagLib (Completed)
+**Goal:** Allow fixing the basic track tags in-app and writing them back to the file.
+
+**Changes:**
+- [x] `meson.build`, `src/vapi/taglib_c-0.vapi`: added the TagLib C dependency (`taglib_c-0`) and vendored the matching Vala API name.
+- [x] `src/utils/tag-writer.vala`: `write_basic_tags()` sets title/artist/album/year through TagLib, serialized with a mutex.
+- [x] `src/ui/tag-editor-dialog.vala`: added a dialog with Title/Artist/Album/Year entries, validation, Save/Cancel and error feedback.
+- [x] `src/action-handles.vala`, `src/ui/music-widgets.vala`: added **Edit Tags** to the local-track context menu.
+- [x] `src/application.vala`, `src/ui/music-list.vala`, `src/ui/store-panel.vala`, `src/ui/window.vala`: refresh the file mtime/tag cache, update `Music`, rebind visible rows and notify the play panel after saving.
+- [x] Added unit test `/iter19/tag_writing` using `tests/data/sample.mp3`.
+- [x] Refreshed `po/gapless_ne.pot` and translated the new dialog strings in all languages.
+
+**Verification:**
+- `./build.sh test`.
+- Right-click a local track → **Edit Tags** → change fields → Save → the row updates immediately and the values persist after restart.
+- Invalid year shows an error; unsupported/read-only files keep the dialog open with an error.
 
 ---
 

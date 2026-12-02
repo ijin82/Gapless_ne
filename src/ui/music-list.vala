@@ -534,6 +534,14 @@ namespace G4 {
             return item;
         }
 
+        public void refresh_item (Music music) {
+            var item = _binding_items[music];
+            if (item is Gtk.ListItem) {
+                on_unbind_item (item);
+                on_bind_item (item);
+            }
+        }
+
         public void update_item_cover (Music music, Gdk.Paintable paintable) {
             var item = _binding_items[music];
             if (item is Gtk.ListItem) {

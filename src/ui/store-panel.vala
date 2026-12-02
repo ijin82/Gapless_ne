@@ -212,6 +212,16 @@ namespace G4 {
             _size_allocated = true;
         }
 
+        public void refresh_music (Music music) {
+            _main_list.refresh_item (music);
+            foreach (var child in _playlist_stack.get_children ()) {
+                if (child is MusicList)
+                    ((MusicList) child).refresh_item (music);
+            }
+            if (music == _app.current_music)
+                on_music_changed (music);
+        }
+
         public void remove_from_list (Music music) {
             uint position = -1;
             if (_current_list.data_store.find (music, out position)) {

@@ -132,6 +132,10 @@ namespace G4 {
             }
         }
 
+        public void refresh_music (Music music) {
+            _store_panel.refresh_music (music);
+        }
+
         public void open_playing_page () {
             _store_panel.open_playing_page ();
             if (_leaflet.folded) {

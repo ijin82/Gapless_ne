@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 15:05+0200\n"
+"POT-Creation-Date: 2026-12-02 16:28+0200\n"
 "PO-Revision-Date: 2025-07-16 12:00+0600\n"
 "Last-Translator: AnmiTaliDev <anmitalli198@gmail.com>\n"
 "Language-Team: Kazakh <kk@li.org>\n"
@@ -143,19 +143,19 @@ msgstr "Ойнату көрінісі"
 msgid "Playlist view"
 msgstr "Плейлист көрінісі"
 
-#: src/action-handles.vala:117
+#: src/action-handles.vala:119
 msgid "Image Files"
 msgstr "Сурет файлдары"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:126
 msgid "Export cover successfully"
 msgstr "Мұқаба сәтті экспортталды"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:126
 msgid "Export cover failed"
 msgstr "Мұқабаны экспорттау сәтсіз аяқталды"
 
-#: src/action-handles.vala:139
+#: src/action-handles.vala:141
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -164,52 +164,52 @@ msgstr ""
 "«%s» ойнату тізімі файлын себетке жылжыту керек пе?\n"
 "Осы тізімдегі аудио файлдар өшірілмейді."
 
-#: src/action-handles.vala:144
+#: src/action-handles.vala:146
 msgid "Playlist deleted"
 msgstr "Ойнату тізімі өшірілді"
 
-#: src/action-handles.vala:151
+#: src/action-handles.vala:153
 msgid "Removed from known playlists"
 msgstr "Белгілі ойнату тізімдерінен алынды"
 
-#: src/application.vala:367 src/application.vala:650
+#: src/application.vala:367 src/application.vala:674
 msgid "Save playlist failed"
 msgstr "Плейлистті сақтау сәтсіз аяқталды"
 
-#: src/application.vala:484
+#: src/application.vala:508
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u ойнату тізімі ашылды (%u трек)"
 msgstr[1] "%u ойнату тізімі ашылды (%u трек)"
 
-#: src/application.vala:559 src/gtk/preferences.ui:116
+#: src/application.vala:583 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Терезе жабылғаннан кейін ойнатуды жалғастыру"
 
-#: src/application.vala:591
+#: src/application.vala:615
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "«%s» ойнату тізімі файлы бұрыннан бар. Үстінен жазу керек пе?"
 
-#: src/application.vala:604
+#: src/application.vala:628
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "«%s» ойнату тізімі жасалды"
 
-#: src/application.vala:642
+#: src/application.vala:666
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "«%2$s» тізіміне %1$u трек қосылды"
 msgstr[1] "«%2$s» тізіміне %1$u трек қосылды"
 
-#: src/application.vala:646
+#: src/application.vala:670
 #, c-format
 msgid "Already in \"%s\""
 msgstr "«%s» тізімінде бар"
 
-#: src/application.vala:800
+#: src/application.vala:824
 msgid "Keep playing"
 msgstr "Ойнатуды жалғастыру"
 
@@ -293,8 +293,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Көп таңдаудан шығу"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:931
-#: src/ui/store-panel.vala:440
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "Артқа"
 
@@ -423,10 +423,11 @@ msgid "_About"
 msgstr "_Туралы"
 
 #: src/gtk/store-panel.ui:120 src/ui/preferences.vala:92
+#: src/ui/tag-editor-dialog.vala:42
 msgid "Album"
 msgstr "Альбом"
 
-#: src/gtk/store-panel.ui:125
+#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:40
 msgid "Artist"
 msgstr "Орындаушы"
 
@@ -434,7 +435,7 @@ msgstr "Орындаушы"
 msgid "Artist/Album"
 msgstr "Орындаушы/Альбом"
 
-#: src/gtk/store-panel.ui:135
+#: src/gtk/store-panel.ui:135 src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Атауы"
 
@@ -462,6 +463,7 @@ msgid "New Playlist"
 msgstr "Жаңа плейлист"
 
 #: src/ui/dialogs.vala:110 src/ui/dialogs.vala:156
+#: src/ui/tag-editor-dialog.vala:26
 msgid "Cancel"
 msgstr "Бас тарту"
 
@@ -502,72 +504,72 @@ msgstr "Ойнату/Тоқтату"
 msgid "Play Next"
 msgstr "Келесіні ойнату"
 
-#: src/ui/music-list.vala:73
+#: src/ui/music-list.vala:83
 msgid "Add _Files…"
 msgstr "_Файлдарды қосу…"
 
-#: src/ui/music-list.vala:77
+#: src/ui/music-list.vala:88
 msgid "_New Playlist"
 msgstr "_Жаңа ойнату тізімі"
 
-#: src/ui/music-list.vala:78
+#: src/ui/music-list.vala:89
 msgid "_Open Playlist File…"
 msgstr "Тізім файлын _ашу…"
 
-#: src/ui/music-list.vala:371
+#: src/ui/music-list.vala:382
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Жаңа ойнату тізімі сақталмаған. Оны сақтағыңыз келе ме?"
 
-#: src/ui/music-list.vala:402
+#: src/ui/music-list.vala:413
 msgid "Save playlist successfully"
 msgstr "Плейлист сәтті сақталды"
 
-#: src/ui/music-list.vala:579
+#: src/ui/music-list.vala:598
 msgid "_Create Playlist…"
 msgstr "Ойнату тізімін _жасау…"
 
-#: src/ui/music-list.vala:582
+#: src/ui/music-list.vala:601
 msgid "Add to _Known Playlist"
 msgstr "_Белгілі тізімге қосу"
 
-#: src/ui/music-list.vala:583
+#: src/ui/music-list.vala:602
 msgid "Add to _Playlist…"
 msgstr "_Плейлистке қосу…"
 
-#: src/ui/music-list.vala:585 src/ui/music-list.vala:598
+#: src/ui/music-list.vala:604 src/ui/music-list.vala:617
 msgid "_Remove from Playlist"
 msgstr "Тізімнен _алу"
 
-#: src/ui/music-list.vala:585
+#: src/ui/music-list.vala:604
 msgid "_Remove from Queue"
 msgstr "Кезектен _алу"
 
-#: src/ui/music-list.vala:599
+#: src/ui/music-list.vala:618
 msgid "Remove File to _Trash"
 msgstr "Файлды _қоқыс шелегіне жіберу"
 
-#: src/ui/music-list.vala:935
+#: src/ui/music-list.vala:1012
 msgid "Select All"
 msgstr "Барлығын таңдау"
 
-#: src/ui/music-list.vala:952
+#: src/ui/music-list.vala:1029
 msgid "Create Playlist…"
 msgstr "Ойнату тізімін жасау…"
 
-#: src/ui/music-list.vala:958 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Плейлистке қосу"
 
-#: src/ui/music-list.vala:965
+#: src/ui/music-list.vala:1042
 msgid "Remove from Playlist"
 msgstr "Тізімнен алу"
 
-#: src/ui/music-list.vala:965
+#: src/ui/music-list.vala:1042
 msgid "Remove from Queue"
 msgstr "Кезектен алу"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:456
-#: src/ui/store-panel.vala:462
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Ойнату"
 
@@ -603,11 +605,15 @@ msgstr "Мұқаба _файлын көрсету"
 msgid "_Export Cover"
 msgstr "_Мұқабаны экспорттау"
 
-#: src/ui/music-widgets.vala:274
+#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+msgid "Edit Tags"
+msgstr "Тегтерді өңдеу"
+
+#: src/ui/music-widgets.vala:276
 msgid "Show _Tags…"
 msgstr "_Тегтерді көрсету…"
 
-#: src/ui/music-widgets.vala:275
+#: src/ui/music-widgets.vala:277
 msgid "Show Music _File"
 msgstr "Музыка _файлын көрсету"
 
@@ -640,8 +646,7 @@ msgstr ""
 "Музыка файлдарын осында сүйреп тастаңыз,\n"
 "немесе музыка орнын өзгертіңіз: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:708
-#: src/ui/store-panel.vala:822
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
 #, c-format
 msgid "No playlist found in %s"
 msgstr "%s ішінде плейлист табылмады"
@@ -674,6 +679,26 @@ msgstr "Плейлисттер"
 msgid "_Multiple Select"
 msgstr "_Бірнешеуін таңдау"
 
+#: src/ui/tag-editor-dialog.vala:11
+msgid "Save"
+msgstr "Сақтау"
+
+#: src/ui/tag-editor-dialog.vala:44
+msgid "Year"
+msgstr "Жыл"
+
+#: src/ui/tag-editor-dialog.vala:76
+msgid "Invalid year"
+msgstr "Жарамсыз жыл"
+
+#: src/ui/tag-editor-dialog.vala:90
+msgid "Tags saved"
+msgstr "Тегтер сақталды"
+
+#: src/ui/tag-editor-dialog.vala:92
+msgid "Failed to save tags"
+msgstr "Тегтерді сақтау сәтсіз аяқталды"
+
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"
 msgstr "Көшіру"
@@ -684,11 +709,11 @@ msgstr "Көшіру"
 msgid "Volume %d%%"
 msgstr "Дыбыс деңгейі %d%%"
 
-#: src/ui/window.vala:147
+#: src/ui/window.vala:151
 msgid "Show"
 msgstr "Көрсету"
 
-#: src/utils/music-library.vala:308
+#: src/utils/music-library.vala:353
 msgid "Untitled"
 msgstr "Атаусыз"
 
@@ -699,6 +724,10 @@ msgstr "Белгісіз альбом"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Белгісіз орындаушы"
+
+#, fuzzy
+#~ msgid "_Edit Tags…"
+#~ msgstr "_Тегтерді көрсету…"
 
 #~ msgid "No known playlists yet"
 #~ msgstr "Белгілі ойнату тізімдері әлі жоқ"

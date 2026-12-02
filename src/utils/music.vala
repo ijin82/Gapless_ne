@@ -76,6 +76,16 @@ namespace G4 {
             return "";
         }
 
+        public void apply_basic_tags (string title, string artist, string album, uint year) {
+            this.title = title;
+            this.artist = artist.length > 0 ? artist : UNKNOWN_ARTIST;
+            this.album = album.length > 0 ? album : UNKNOWN_ALBUM;
+            this.date = year * 400;
+            _title_key = this.title.collate_key_for_filename ();
+            _artist_key = this.artist.collate_key_for_filename ();
+            update_album_key ();
+        }
+
         public bool from_gst_tags (Gst.TagList tags) {
             var changed = false;
             unowned string? al = null, ar = null, ti = null, aa = null, ge = null;

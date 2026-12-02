@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 15:05+0200\n"
+"POT-Creation-Date: 2026-12-02 16:28+0200\n"
 "PO-Revision-Date: 2024-10-11 23:39+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -150,19 +150,19 @@ msgstr "Перегляд «Відтворення»"
 msgid "Playlist view"
 msgstr "Перегляд «Список відтворення»"
 
-#: src/action-handles.vala:117
+#: src/action-handles.vala:119
 msgid "Image Files"
 msgstr "файли зображень"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:126
 msgid "Export cover successfully"
 msgstr "Обкладинку успішно експортовано"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:126
 msgid "Export cover failed"
 msgstr "Не вдалося експортувати обкладинку"
 
-#: src/action-handles.vala:139
+#: src/action-handles.vala:141
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -171,19 +171,19 @@ msgstr ""
 "Перемістити файл списку відтворення «%s» до смітника?\n"
 "Аудіофайли в цьому списку не будуть видалені."
 
-#: src/action-handles.vala:144
+#: src/action-handles.vala:146
 msgid "Playlist deleted"
 msgstr "Список відтворення видалено"
 
-#: src/action-handles.vala:151
+#: src/action-handles.vala:153
 msgid "Removed from known playlists"
 msgstr "Вилучено з відомих списків відтворення"
 
-#: src/application.vala:367 src/application.vala:650
+#: src/application.vala:367 src/application.vala:674
 msgid "Save playlist failed"
 msgstr "Не вдалося зберегти список відтворення"
 
-#: src/application.vala:484
+#: src/application.vala:508
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
@@ -192,21 +192,21 @@ msgstr[1] "Відкрито списків: %u (%u треки)"
 msgstr[2] "Відкрито списків: %u (%u треків)"
 msgstr[3] "Відкрито списків: %u (%u трек)"
 
-#: src/application.vala:559 src/gtk/preferences.ui:116
+#: src/application.vala:583 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Продовжити відтворення після закриття вікна"
 
-#: src/application.vala:591
+#: src/application.vala:615
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Файл списку відтворення «%s» вже існує. Перезаписати його?"
 
-#: src/application.vala:604
+#: src/application.vala:628
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Створено список відтворення «%s»"
 
-#: src/application.vala:642
+#: src/application.vala:666
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -215,12 +215,12 @@ msgstr[1] "Додано %u треки до «%s»"
 msgstr[2] "Додано %u треків до «%s»"
 msgstr[3] "Додано %u трек до «%s»"
 
-#: src/application.vala:646
+#: src/application.vala:670
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Вже є в «%s»"
 
-#: src/application.vala:800
+#: src/application.vala:824
 msgid "Keep playing"
 msgstr "Продовжувати відтворення"
 
@@ -304,8 +304,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Вийти з множинного вибору"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:931
-#: src/ui/store-panel.vala:440
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "Назад"
 
@@ -434,10 +434,11 @@ msgid "_About"
 msgstr "_Про програму"
 
 #: src/gtk/store-panel.ui:120 src/ui/preferences.vala:92
+#: src/ui/tag-editor-dialog.vala:42
 msgid "Album"
 msgstr "Альбом"
 
-#: src/gtk/store-panel.ui:125
+#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:40
 msgid "Artist"
 msgstr "Виконавець"
 
@@ -445,7 +446,7 @@ msgstr "Виконавець"
 msgid "Artist/Album"
 msgstr "Виконавець/Альбом"
 
-#: src/gtk/store-panel.ui:135
+#: src/gtk/store-panel.ui:135 src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Назва"
 
@@ -473,6 +474,7 @@ msgid "New Playlist"
 msgstr "Новий список"
 
 #: src/ui/dialogs.vala:110 src/ui/dialogs.vala:156
+#: src/ui/tag-editor-dialog.vala:26
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -513,72 +515,72 @@ msgstr "Пуск/Пауза"
 msgid "Play Next"
 msgstr "Відтворити наступну"
 
-#: src/ui/music-list.vala:73
+#: src/ui/music-list.vala:83
 msgid "Add _Files…"
 msgstr "Додати _файли…"
 
-#: src/ui/music-list.vala:77
+#: src/ui/music-list.vala:88
 msgid "_New Playlist"
 msgstr "_Новий список відтворення"
 
-#: src/ui/music-list.vala:78
+#: src/ui/music-list.vala:89
 msgid "_Open Playlist File…"
 msgstr "_Відкрити файл списку відтворення…"
 
-#: src/ui/music-list.vala:371
+#: src/ui/music-list.vala:382
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Новий список відтворення не збережено. Зберегти його?"
 
-#: src/ui/music-list.vala:402
+#: src/ui/music-list.vala:413
 msgid "Save playlist successfully"
 msgstr "Список відтворення успішно збережено"
 
-#: src/ui/music-list.vala:579
+#: src/ui/music-list.vala:598
 msgid "_Create Playlist…"
 msgstr "_Створити список відтворення…"
 
-#: src/ui/music-list.vala:582
+#: src/ui/music-list.vala:601
 msgid "Add to _Known Playlist"
 msgstr "Додати до _відомого списку"
 
-#: src/ui/music-list.vala:583
+#: src/ui/music-list.vala:602
 msgid "Add to _Playlist…"
 msgstr "Додати до с_писку відтворення…"
 
-#: src/ui/music-list.vala:585 src/ui/music-list.vala:598
+#: src/ui/music-list.vala:604 src/ui/music-list.vala:617
 msgid "_Remove from Playlist"
 msgstr "_Вилучити зі списку"
 
-#: src/ui/music-list.vala:585
+#: src/ui/music-list.vala:604
 msgid "_Remove from Queue"
 msgstr "_Вилучити з черги"
 
-#: src/ui/music-list.vala:599
+#: src/ui/music-list.vala:618
 msgid "Remove File to _Trash"
 msgstr "Видалити файл у _смітник"
 
-#: src/ui/music-list.vala:935
+#: src/ui/music-list.vala:1012
 msgid "Select All"
 msgstr "Позначити все"
 
-#: src/ui/music-list.vala:952
+#: src/ui/music-list.vala:1029
 msgid "Create Playlist…"
 msgstr "Створити список відтворення…"
 
-#: src/ui/music-list.vala:958 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Додати до списку відтворення"
 
-#: src/ui/music-list.vala:965
+#: src/ui/music-list.vala:1042
 msgid "Remove from Playlist"
 msgstr "Вилучити зі списку"
 
-#: src/ui/music-list.vala:965
+#: src/ui/music-list.vala:1042
 msgid "Remove from Queue"
 msgstr "Вилучити з черги"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:456
-#: src/ui/store-panel.vala:462
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Відтворити"
 
@@ -614,11 +616,15 @@ msgstr "Показати файл _обкладинки"
 msgid "_Export Cover"
 msgstr "_Експортувати обкладинку"
 
-#: src/ui/music-widgets.vala:274
+#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+msgid "Edit Tags"
+msgstr "Редагувати теги"
+
+#: src/ui/music-widgets.vala:276
 msgid "Show _Tags…"
 msgstr "Показати _мітки…"
 
-#: src/ui/music-widgets.vala:275
+#: src/ui/music-widgets.vala:277
 msgid "Show Music _File"
 msgstr "Показати файл _музики"
 
@@ -651,8 +657,7 @@ msgstr ""
 "Перетягніть і скиньте музику сюди\n"
 "або змініть розташування музики: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:708
-#: src/ui/store-panel.vala:822
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
 #, c-format
 msgid "No playlist found in %s"
 msgstr "У %s не виявлено списку відтворення"
@@ -685,6 +690,26 @@ msgstr "Списки відтворення"
 msgid "_Multiple Select"
 msgstr "_Множинний вибір"
 
+#: src/ui/tag-editor-dialog.vala:11
+msgid "Save"
+msgstr "Зберегти"
+
+#: src/ui/tag-editor-dialog.vala:44
+msgid "Year"
+msgstr "Рік"
+
+#: src/ui/tag-editor-dialog.vala:76
+msgid "Invalid year"
+msgstr "Невірний рік"
+
+#: src/ui/tag-editor-dialog.vala:90
+msgid "Tags saved"
+msgstr "Теги збережено"
+
+#: src/ui/tag-editor-dialog.vala:92
+msgid "Failed to save tags"
+msgstr "Не вдалося зберегти теги"
+
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"
 msgstr "Копіювати"
@@ -695,11 +720,11 @@ msgstr "Копіювати"
 msgid "Volume %d%%"
 msgstr "Гучність %d%%"
 
-#: src/ui/window.vala:147
+#: src/ui/window.vala:151
 msgid "Show"
 msgstr "Показати"
 
-#: src/utils/music-library.vala:308
+#: src/utils/music-library.vala:353
 msgid "Untitled"
 msgstr "Без назви"
 
@@ -710,6 +735,10 @@ msgstr "Невідомий альбом"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Невідомий виконавець"
+
+#, fuzzy
+#~ msgid "_Edit Tags…"
+#~ msgstr "Показати _мітки…"
 
 #~ msgid "No known playlists yet"
 #~ msgstr "Ще немає відомих списків відтворення"

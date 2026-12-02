@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 15:05+0200\n"
+"POT-Creation-Date: 2026-12-02 16:28+0200\n"
 "PO-Revision-Date: 2025-09-13 00:09+0300\n"
 "Last-Translator: Dimitris Spentzos <jimspentzos2000@gmail.com>\n"
 "Language-Team: \n"
@@ -149,19 +149,19 @@ msgstr "Προβολή αναπαραγωγής"
 msgid "Playlist view"
 msgstr "Προβολή λιστών αναπαραγωγής"
 
-#: src/action-handles.vala:117
+#: src/action-handles.vala:119
 msgid "Image Files"
 msgstr "Αρχεία εικόνων"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:126
 msgid "Export cover successfully"
 msgstr "Επιτυχής εξαγωγή εξώφυλλου"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:126
 msgid "Export cover failed"
 msgstr "Αποτυχία εξαγωγής εξώφυλλου"
 
-#: src/action-handles.vala:139
+#: src/action-handles.vala:141
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -170,52 +170,52 @@ msgstr ""
 "Μετακίνηση του αρχείου λίστας «%s» στα απορρίμματα;\n"
 "Τα αρχεία ήχου μέσα σε αυτή τη λίστα δεν θα διαγραφούν."
 
-#: src/action-handles.vala:144
+#: src/action-handles.vala:146
 msgid "Playlist deleted"
 msgstr "Η λίστα αναπαραγωγής διαγράφηκε"
 
-#: src/action-handles.vala:151
+#: src/action-handles.vala:153
 msgid "Removed from known playlists"
 msgstr "Αφαιρέθηκε από τις γνωστές λίστες"
 
-#: src/application.vala:367 src/application.vala:650
+#: src/application.vala:367 src/application.vala:674
 msgid "Save playlist failed"
 msgstr "Αποτυχία αποθήκευσης λίστας αναπαραγωγής"
 
-#: src/application.vala:484
+#: src/application.vala:508
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "Ανοίχτηκαν %u λίστες (%u κομμάτι)"
 msgstr[1] "Ανοίχτηκαν %u λίστες (%u κομμάτια)"
 
-#: src/application.vala:559 src/gtk/preferences.ui:116
+#: src/application.vala:583 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Συνέχεια αναπαραγωγής μετά το κλείσιμο του παραθύρου"
 
-#: src/application.vala:591
+#: src/application.vala:615
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Το αρχείο λίστας αναπαραγωγής «%s» υπάρχει ήδη. Να αντικατασταθεί;"
 
-#: src/application.vala:604
+#: src/application.vala:628
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Δημιουργήθηκε η λίστα «%s»"
 
-#: src/application.vala:642
+#: src/application.vala:666
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "Προστέθηκε %u κομμάτι στη «%s»"
 msgstr[1] "Προστέθηκαν %u κομμάτια στη «%s»"
 
-#: src/application.vala:646
+#: src/application.vala:670
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Υπάρχει ήδη στη «%s»"
 
-#: src/application.vala:800
+#: src/application.vala:824
 msgid "Keep playing"
 msgstr "Συνέχεια αναπαραγωγής"
 
@@ -299,8 +299,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Έξοδος από πολλαπλή επιλογή"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:931
-#: src/ui/store-panel.vala:440
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "Πϊσω"
 
@@ -429,10 +429,11 @@ msgid "_About"
 msgstr "Πλ_ηροφορίες"
 
 #: src/gtk/store-panel.ui:120 src/ui/preferences.vala:92
+#: src/ui/tag-editor-dialog.vala:42
 msgid "Album"
 msgstr "Άλμπουμ"
 
-#: src/gtk/store-panel.ui:125
+#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:40
 msgid "Artist"
 msgstr "Καλλιτέχνης"
 
@@ -440,7 +441,7 @@ msgstr "Καλλιτέχνης"
 msgid "Artist/Album"
 msgstr "Καλλιτέχνης/άλμπουμ"
 
-#: src/gtk/store-panel.ui:135
+#: src/gtk/store-panel.ui:135 src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Τίτλος"
 
@@ -470,6 +471,7 @@ msgid "New Playlist"
 msgstr "Νέα λίστα"
 
 #: src/ui/dialogs.vala:110 src/ui/dialogs.vala:156
+#: src/ui/tag-editor-dialog.vala:26
 msgid "Cancel"
 msgstr "Ακύρωση"
 
@@ -510,73 +512,73 @@ msgstr "Αναπαραγωγή/παύση"
 msgid "Play Next"
 msgstr "Αναπαραγωγή επόμενου"
 
-#: src/ui/music-list.vala:73
+#: src/ui/music-list.vala:83
 msgid "Add _Files…"
 msgstr "Προσθήκη _αρχείων…"
 
-#: src/ui/music-list.vala:77
+#: src/ui/music-list.vala:88
 msgid "_New Playlist"
 msgstr "_Νέα λίστα αναπαραγωγής"
 
-#: src/ui/music-list.vala:78
+#: src/ui/music-list.vala:89
 msgid "_Open Playlist File…"
 msgstr "_Άνοιγμα αρχείου λίστας…"
 
-#: src/ui/music-list.vala:371
+#: src/ui/music-list.vala:382
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr ""
 "Η νέα λίστα αναπαραγωγής δεν έχει αποθηκευτεί. Θέλετε να την αποθηκεύσετε;"
 
-#: src/ui/music-list.vala:402
+#: src/ui/music-list.vala:413
 msgid "Save playlist successfully"
 msgstr "Επιτυχής αποθήκευση λίστας αναπαραγωγής"
 
-#: src/ui/music-list.vala:579
+#: src/ui/music-list.vala:598
 msgid "_Create Playlist…"
 msgstr "_Δημιουργία λίστας…"
 
-#: src/ui/music-list.vala:582
+#: src/ui/music-list.vala:601
 msgid "Add to _Known Playlist"
 msgstr "Προσθήκη σε _γνωστή λίστα"
 
-#: src/ui/music-list.vala:583
+#: src/ui/music-list.vala:602
 msgid "Add to _Playlist…"
 msgstr "Προσθήκη σε _λίστα αναπαραγωγής…"
 
-#: src/ui/music-list.vala:585 src/ui/music-list.vala:598
+#: src/ui/music-list.vala:604 src/ui/music-list.vala:617
 msgid "_Remove from Playlist"
 msgstr "_Αφαίρεση από τη λίστα"
 
-#: src/ui/music-list.vala:585
+#: src/ui/music-list.vala:604
 msgid "_Remove from Queue"
 msgstr "_Αφαίρεση από την ουρά"
 
-#: src/ui/music-list.vala:599
+#: src/ui/music-list.vala:618
 msgid "Remove File to _Trash"
 msgstr "Μετακίνηση αρχείου στα _απορρίμματα"
 
-#: src/ui/music-list.vala:935
+#: src/ui/music-list.vala:1012
 msgid "Select All"
 msgstr "Επιλογή όλων"
 
-#: src/ui/music-list.vala:952
+#: src/ui/music-list.vala:1029
 msgid "Create Playlist…"
 msgstr "Δημιουργία λίστας…"
 
-#: src/ui/music-list.vala:958 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Προσθήκη σε λίστα αναπαραγωγής"
 
-#: src/ui/music-list.vala:965
+#: src/ui/music-list.vala:1042
 msgid "Remove from Playlist"
 msgstr "Αφαίρεση από τη λίστα"
 
-#: src/ui/music-list.vala:965
+#: src/ui/music-list.vala:1042
 msgid "Remove from Queue"
 msgstr "Αφαίρεση από την ουρά"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:456
-#: src/ui/store-panel.vala:462
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Αναπαραγωγή"
 
@@ -612,11 +614,15 @@ msgstr "Εμφάνιση _αρχείου εξώφυλλου"
 msgid "_Export Cover"
 msgstr "_Εξαγωγή εξώφυλλου"
 
-#: src/ui/music-widgets.vala:274
+#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+msgid "Edit Tags"
+msgstr "Επεξεργασία ετικετών"
+
+#: src/ui/music-widgets.vala:276
 msgid "Show _Tags…"
 msgstr "Εμφάνιση _ετικετών…"
 
-#: src/ui/music-widgets.vala:275
+#: src/ui/music-widgets.vala:277
 msgid "Show Music _File"
 msgstr "Εμφάνιση _αρχείου μουσικής"
 
@@ -649,8 +655,7 @@ msgstr ""
 "Σύρετε και αποθέστε αρχεία μουσικής εδώ\n"
 "ή αλλάξτε την τοποθεσία μουσικής: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:708
-#: src/ui/store-panel.vala:822
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Δεν βρέθηκε λίστα αναπαραγωγής στον φάκελο «%s»"
@@ -683,6 +688,26 @@ msgstr "Λίστες αναπαραγωγής"
 msgid "_Multiple Select"
 msgstr "_Πολλαπλή επιλογή"
 
+#: src/ui/tag-editor-dialog.vala:11
+msgid "Save"
+msgstr "Αποθήκευση"
+
+#: src/ui/tag-editor-dialog.vala:44
+msgid "Year"
+msgstr "Έτος"
+
+#: src/ui/tag-editor-dialog.vala:76
+msgid "Invalid year"
+msgstr "Μη έγκυρο έτος"
+
+#: src/ui/tag-editor-dialog.vala:90
+msgid "Tags saved"
+msgstr "Οι ετικέτες αποθηκεύτηκαν"
+
+#: src/ui/tag-editor-dialog.vala:92
+msgid "Failed to save tags"
+msgstr "Αποτυχία αποθήκευσης ετικετών"
+
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"
 msgstr "Αντιγραφή"
@@ -693,11 +718,11 @@ msgstr "Αντιγραφή"
 msgid "Volume %d%%"
 msgstr "Ένταση: %d%%"
 
-#: src/ui/window.vala:147
+#: src/ui/window.vala:151
 msgid "Show"
 msgstr "Εμφάνιση"
 
-#: src/utils/music-library.vala:308
+#: src/utils/music-library.vala:353
 msgid "Untitled"
 msgstr "Χωρίς τίτλο"
 
@@ -708,6 +733,10 @@ msgstr "Άγνωστο άλμπουμ"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Άγνωστος καλλιτέχνης"
+
+#, fuzzy
+#~ msgid "_Edit Tags…"
+#~ msgstr "Εμφάνιση _ετικετών…"
 
 #~ msgid "No known playlists yet"
 #~ msgstr "Δεν υπάρχουν γνωστές λίστες ακόμη"

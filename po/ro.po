@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 15:05+0200\n"
+"POT-Creation-Date: 2026-12-02 16:28+0200\n"
 "PO-Revision-Date: 2026-04-03 13:20+0200\n"
 "Last-Translator: Antonio Marin <gnmer.6qxyg@slmail.me>\n"
 "Language-Team: Romanian <gnomero-list@lists.sourceforge.net>\n"
@@ -148,19 +148,19 @@ msgstr "Redare"
 msgid "Playlist view"
 msgstr "Lista de redare"
 
-#: src/action-handles.vala:117
+#: src/action-handles.vala:119
 msgid "Image Files"
 msgstr "Fișiere imagine"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:126
 msgid "Export cover successfully"
 msgstr "Copertă exportată cu succes"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:126
 msgid "Export cover failed"
 msgstr "Nu s-a putut exporta coperta"
 
-#: src/action-handles.vala:139
+#: src/action-handles.vala:141
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -169,19 +169,19 @@ msgstr ""
 "Mutați fișierul listei „%s” la coșul de gunoi?\n"
 "Fișierele audio din această listă nu vor fi șterse."
 
-#: src/action-handles.vala:144
+#: src/action-handles.vala:146
 msgid "Playlist deleted"
 msgstr "Listă de redare ștearsă"
 
-#: src/action-handles.vala:151
+#: src/action-handles.vala:153
 msgid "Removed from known playlists"
 msgstr "Eliminată din listele cunoscute"
 
-#: src/application.vala:367 src/application.vala:650
+#: src/application.vala:367 src/application.vala:674
 msgid "Save playlist failed"
 msgstr "Nu s-a putut salva lista de redare"
 
-#: src/application.vala:484
+#: src/application.vala:508
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
@@ -189,21 +189,21 @@ msgstr[0] "S-au deschis %u liste (%u piesă)"
 msgstr[1] "S-au deschis %u liste (%u piese)"
 msgstr[2] "S-au deschis %u liste (%u de piese)"
 
-#: src/application.vala:559 src/gtk/preferences.ui:116
+#: src/application.vala:583 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Continuă redarea după ce s-a închis fereastra"
 
-#: src/application.vala:591
+#: src/application.vala:615
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Fișierul listei de redare „%s” există deja. Îl suprascrieți?"
 
-#: src/application.vala:604
+#: src/application.vala:628
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Lista „%s” a fost creată"
 
-#: src/application.vala:642
+#: src/application.vala:666
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -211,12 +211,12 @@ msgstr[0] "S-a adăugat %u piesă în „%s”"
 msgstr[1] "S-au adăugat %u piese în „%s”"
 msgstr[2] "S-au adăugat %u de piese în „%s”"
 
-#: src/application.vala:646
+#: src/application.vala:670
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Deja în „%s”"
 
-#: src/application.vala:800
+#: src/application.vala:824
 msgid "Keep playing"
 msgstr "Continuă redarea"
 
@@ -300,8 +300,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Ieși din selecția multiplă"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:931
-#: src/ui/store-panel.vala:440
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "Înapoi"
 
@@ -430,10 +430,11 @@ msgid "_About"
 msgstr "_Despre"
 
 #: src/gtk/store-panel.ui:120 src/ui/preferences.vala:92
+#: src/ui/tag-editor-dialog.vala:42
 msgid "Album"
 msgstr "Album"
 
-#: src/gtk/store-panel.ui:125
+#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:40
 msgid "Artist"
 msgstr "Artist"
 
@@ -441,7 +442,7 @@ msgstr "Artist"
 msgid "Artist/Album"
 msgstr "Artist/Album"
 
-#: src/gtk/store-panel.ui:135
+#: src/gtk/store-panel.ui:135 src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Titlu"
 
@@ -471,6 +472,7 @@ msgid "New Playlist"
 msgstr "Listă de redare nouă"
 
 #: src/ui/dialogs.vala:110 src/ui/dialogs.vala:156
+#: src/ui/tag-editor-dialog.vala:26
 msgid "Cancel"
 msgstr "Anulează"
 
@@ -511,72 +513,72 @@ msgstr "Redare/Pauză"
 msgid "Play Next"
 msgstr "Redă următoarea"
 
-#: src/ui/music-list.vala:73
+#: src/ui/music-list.vala:83
 msgid "Add _Files…"
 msgstr "Adăugare _fișiere…"
 
-#: src/ui/music-list.vala:77
+#: src/ui/music-list.vala:88
 msgid "_New Playlist"
 msgstr "Listă de redare _nouă"
 
-#: src/ui/music-list.vala:78
+#: src/ui/music-list.vala:89
 msgid "_Open Playlist File…"
 msgstr "_Deschide fișier listă…"
 
-#: src/ui/music-list.vala:371
+#: src/ui/music-list.vala:382
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Noua listă de redare nu este salvată. Doriți să o salvați?"
 
-#: src/ui/music-list.vala:402
+#: src/ui/music-list.vala:413
 msgid "Save playlist successfully"
 msgstr "Listă de redare salvată cu succes"
 
-#: src/ui/music-list.vala:579
+#: src/ui/music-list.vala:598
 msgid "_Create Playlist…"
 msgstr "_Creează listă…"
 
-#: src/ui/music-list.vala:582
+#: src/ui/music-list.vala:601
 msgid "Add to _Known Playlist"
 msgstr "Adaugă la o listă _cunoscută"
 
-#: src/ui/music-list.vala:583
+#: src/ui/music-list.vala:602
 msgid "Add to _Playlist…"
 msgstr "Adaugă în _Lista de redare…"
 
-#: src/ui/music-list.vala:585 src/ui/music-list.vala:598
+#: src/ui/music-list.vala:604 src/ui/music-list.vala:617
 msgid "_Remove from Playlist"
 msgstr "_Elimină din listă"
 
-#: src/ui/music-list.vala:585
+#: src/ui/music-list.vala:604
 msgid "_Remove from Queue"
 msgstr "_Elimină din coadă"
 
-#: src/ui/music-list.vala:599
+#: src/ui/music-list.vala:618
 msgid "Remove File to _Trash"
 msgstr "Mută fișierul la _gunoi"
 
-#: src/ui/music-list.vala:935
+#: src/ui/music-list.vala:1012
 msgid "Select All"
 msgstr "Selecționează tot"
 
-#: src/ui/music-list.vala:952
+#: src/ui/music-list.vala:1029
 msgid "Create Playlist…"
 msgstr "Creează listă…"
 
-#: src/ui/music-list.vala:958 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Adaugă în Lista de redare"
 
-#: src/ui/music-list.vala:965
+#: src/ui/music-list.vala:1042
 msgid "Remove from Playlist"
 msgstr "Elimină din listă"
 
-#: src/ui/music-list.vala:965
+#: src/ui/music-list.vala:1042
 msgid "Remove from Queue"
 msgstr "Elimină din coadă"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:456
-#: src/ui/store-panel.vala:462
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Redare"
 
@@ -612,11 +614,15 @@ msgstr "Arată _fișierul copertei"
 msgid "_Export Cover"
 msgstr "_Exportă coperta"
 
-#: src/ui/music-widgets.vala:274
+#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+msgid "Edit Tags"
+msgstr "Editează etichetele"
+
+#: src/ui/music-widgets.vala:276
 msgid "Show _Tags…"
 msgstr "Arată e_tichetele…"
 
-#: src/ui/music-widgets.vala:275
+#: src/ui/music-widgets.vala:277
 msgid "Show Music _File"
 msgstr "Arată _fișierul cu muzică"
 
@@ -649,8 +655,7 @@ msgstr ""
 "Trage și așează aici fișierele,\n"
 "sau schimbă locul muzicii: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:708
-#: src/ui/store-panel.vala:822
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Nicio listă de redare în %s"
@@ -683,6 +688,26 @@ msgstr "Liste de redare"
 msgid "_Multiple Select"
 msgstr "Selecție _multiplă"
 
+#: src/ui/tag-editor-dialog.vala:11
+msgid "Save"
+msgstr "Salvează"
+
+#: src/ui/tag-editor-dialog.vala:44
+msgid "Year"
+msgstr "An"
+
+#: src/ui/tag-editor-dialog.vala:76
+msgid "Invalid year"
+msgstr "An invalid"
+
+#: src/ui/tag-editor-dialog.vala:90
+msgid "Tags saved"
+msgstr "Etichete salvate"
+
+#: src/ui/tag-editor-dialog.vala:92
+msgid "Failed to save tags"
+msgstr "Salvarea etichetelor a eșuat"
+
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"
 msgstr "Copiază"
@@ -693,11 +718,11 @@ msgstr "Copiază"
 msgid "Volume %d%%"
 msgstr "Volum %d%%"
 
-#: src/ui/window.vala:147
+#: src/ui/window.vala:151
 msgid "Show"
 msgstr "Arată"
 
-#: src/utils/music-library.vala:308
+#: src/utils/music-library.vala:353
 msgid "Untitled"
 msgstr "Fără titlu"
 
@@ -708,6 +733,10 @@ msgstr "Album necunoscut"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Artist necunoscut"
+
+#, fuzzy
+#~ msgid "_Edit Tags…"
+#~ msgstr "Arată e_tichetele…"
 
 #~ msgid "No known playlists yet"
 #~ msgstr "Nu există încă liste cunoscute"

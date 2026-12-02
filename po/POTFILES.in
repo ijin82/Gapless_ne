@@ -16,6 +16,7 @@ src/ui/play-panel.vala
 src/ui/playlist-dialog.vala
 src/ui/preferences.vala
 src/ui/store-panel.vala
+src/ui/tag-editor-dialog.vala
 src/ui/taglist-dialog.vala
 src/ui/volume-button.vala
 src/ui/window.vala

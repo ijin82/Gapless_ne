@@ -1,0 +1,30 @@
+namespace G4 {
+
+    private static Mutex _write_mutex;
+
+    // Writes the basic title/artist/album/year tags with TagLib.
+    // Returns false when the file format is unsupported or TagLib cannot save.
+    public bool write_basic_tags (string path, string title, string artist, string album, uint year) {
+        if (path.length == 0)
+            return false;
+
+        _write_mutex.lock ();
+        var saved = false;
+        try {
+            TagLib.set_strings_unicode (true);
+            var file = new TagLib.File (path);
+            if (file.is_valid ()) {
+                unowned var tag = file.tag;
+                tag.title = title;
+                tag.artist = artist;
+                tag.album = album;
+                tag.year = year;
+                saved = file.save ();
+            }
+        } finally {
+            TagLib.Tag.free_strings ();
+            _write_mutex.unlock ();
+        }
+        return saved;
+    }
+}

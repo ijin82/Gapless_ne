@@ -22,6 +22,7 @@ sources = [
   'ui/preferences.vala',
   'ui/stable-label.vala',
   'ui/store-panel.vala',
+  'ui/tag-editor-dialog.vala',
   'ui/taglist-dialog.vala',
   'ui/volume-button.vala',
   'ui/window.vala',
@@ -39,6 +40,7 @@ sources = [
   'utils/playlist-file.vala',
   'utils/portal.vala',
   'utils/selection-utils.vala',
+  'utils/tag-writer.vala',
   'utils/tag-cache.vala',
   'utils/thumbnailer.vala',
 ]
@@ -85,6 +87,7 @@ core_test_sources = [
   'utils/playback-mode.vala',
   'utils/playlist-file.vala',
   'utils/selection-utils.vala',
+  'utils/tag-writer.vala',
   'utils/tag-cache.vala',
 ]
 

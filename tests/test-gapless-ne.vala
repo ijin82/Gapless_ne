@@ -1281,6 +1281,34 @@ namespace G4 {
         assert_cmpstr (store_order (store), CompareOperator.EQ, "B,C,D,A");
     }
 
+    // --- Iteration 19: manual tag writing ---
+
+    private void test_iter19_tag_writing () {
+        var src_dir = Environment.get_variable ("GAPLESS_NE_SRC_DIR");
+        assert_nonnull (src_dir);
+        var source = File.new_for_path (Path.build_filename ((! )src_dir, "tests", "data", "sample.mp3"));
+        assert_true (source.query_exists ());
+
+        var tmp = make_temp_dir ("gapless-ne-tags");
+        var dest = File.new_for_path (tmp).get_child ("sample.mp3");
+        try {
+            source.copy (dest, FileCopyFlags.OVERWRITE, null, null);
+        } catch (Error e) {
+            error ("Failed to copy tag fixture: %s", e.message);
+        }
+
+        assert_true (write_basic_tags (dest.get_path () ?? "", "My Title", "My Artist", "My Album", 2024));
+
+        var music = new Music (dest.get_uri (), "sample.mp3", 0);
+        music.parse_tags ();
+        assert_cmpstr (music.title, CompareOperator.EQ, "My Title");
+        assert_cmpstr (music.artist, CompareOperator.EQ, "My Artist");
+        assert_cmpstr (music.album, CompareOperator.EQ, "My Album");
+        assert_cmpuint (music.date / 400, CompareOperator.EQ, 2024);
+
+        remove_dir_recursive (File.new_for_path (tmp));
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1319,6 +1347,7 @@ namespace G4 {
         Test.add_func ("/iter13/font_settings_and_schema", test_iter13_font_settings_and_schema);
         Test.add_func ("/iter18/playlist_order", test_iter18_playlist_order);
         Test.add_func ("/iter18/playlist_reorder_direction", test_iter18_playlist_reorder_direction);
+        Test.add_func ("/iter19/tag_writing", test_iter19_tag_writing);
         Test.add_func ("/playback/boundaries", test_playback_boundaries);
         Test.add_func ("/playback/shuffle_history", test_playback_shuffle_history);
         Test.add_func ("/playback/shuffle_peek_and_manual_selection", test_playback_shuffle_peek_and_manual_selection);

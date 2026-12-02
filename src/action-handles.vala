@@ -5,6 +5,7 @@ namespace G4 {
     public const string ACTION_PREFS = "preferences";
     public const string ACTION_DELETE_PLAYLIST = "delete-playlist";
     public const string ACTION_EXPORT_COVER = "export-cover";
+    public const string ACTION_EDIT_TAGS = "edit-tags";
     public const string ACTION_FORGET_PLAYLIST = "forget-playlist";
     public const string ACTION_NEW_PLAYLIST = "new-playlist";
     public const string ACTION_OPEN_PLAYLIST_FILE = "open-playlist-file";
@@ -47,6 +48,7 @@ namespace G4 {
             ActionEntry[] action_entries = {
                 { ACTION_ABOUT, () => show_about_dialog (_app) },
                 { ACTION_DELETE_PLAYLIST, delete_playlist, "s" },
+                { ACTION_EDIT_TAGS, edit_tags, "s" },
                 { ACTION_EXPORT_COVER, export_cover, "s" },
                 { ACTION_FORGET_PLAYLIST, forget_playlist, "s" },
                 { ACTION_NEW_PLAYLIST, () => Window.get_default ()?.open_new_playlist () },
@@ -199,6 +201,26 @@ namespace G4 {
                     });
                 }
             }
+        }
+
+        private void edit_tags (SimpleAction action, Variant? parameter) {
+            var uri = parameter?.get_string () ?? _app.current_music?.uri;
+            if (uri == null || ((! )uri).length == 0)
+                return;
+
+            var file = File.new_for_uri ((! )uri);
+            if (!file.is_native ())
+                return;
+
+            var music = _app.loader.find_cache ((! )uri) ?? _app.current_music;
+            if (music == null)
+                return;
+            var target = (!)music;
+            if (strcmp (target.uri, (! )uri) != 0)
+                return;
+
+            var dialog = new TagEditorDialog (_app, target);
+            dialog.present (Window.get_default ());
         }
 
         private void show_tags (SimpleAction action, Variant? parameter) {

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 15:05+0200\n"
+"POT-Creation-Date: 2026-12-02 16:28+0200\n"
 "PO-Revision-Date: 2024-09-30 13:20+0200\n"
 "Last-Translator: Daniel Rusek <mail@asciiwolf.com>\n"
 "Language-Team: Czech <gnome-cs-list@gnome.org>\n"
@@ -146,19 +146,19 @@ msgstr "Zobrazení přehrávání"
 msgid "Playlist view"
 msgstr "Zobrazení seznamu skladeb"
 
-#: src/action-handles.vala:117
+#: src/action-handles.vala:119
 msgid "Image Files"
 msgstr "Soubory obrázků"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:126
 msgid "Export cover successfully"
 msgstr "Přebal byl úspěšně exportován"
 
-#: src/action-handles.vala:124
+#: src/action-handles.vala:126
 msgid "Export cover failed"
 msgstr "Exportování přebalu se nezdařilo"
 
-#: src/action-handles.vala:139
+#: src/action-handles.vala:141
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -167,19 +167,19 @@ msgstr ""
 "Přesunout soubor seznamu skladeb „%s“ do koše?\n"
 "Zvukové soubory v tomto seznamu nebudou smazány."
 
-#: src/action-handles.vala:144
+#: src/action-handles.vala:146
 msgid "Playlist deleted"
 msgstr "Seznam skladeb byl smazán"
 
-#: src/action-handles.vala:151
+#: src/action-handles.vala:153
 msgid "Removed from known playlists"
 msgstr "Odebráno ze známých seznamů skladeb"
 
-#: src/application.vala:367 src/application.vala:650
+#: src/application.vala:367 src/application.vala:674
 msgid "Save playlist failed"
 msgstr "Uložení seznamu skladeb se nezdařilo"
 
-#: src/application.vala:484
+#: src/application.vala:508
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
@@ -187,21 +187,21 @@ msgstr[0] "Otevřeno %u seznamů (%u skladba)"
 msgstr[1] "Otevřeno %u seznamů (%u skladby)"
 msgstr[2] "Otevřeno %u seznamů (%u skladeb)"
 
-#: src/application.vala:559 src/gtk/preferences.ui:116
+#: src/application.vala:583 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Nechat přehrávat po zavření okna"
 
-#: src/application.vala:591
+#: src/application.vala:615
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Soubor seznamu skladeb „%s“ již existuje. Přepsat jej?"
 
-#: src/application.vala:604
+#: src/application.vala:628
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Vytvořen seznam skladeb „%s“"
 
-#: src/application.vala:642
+#: src/application.vala:666
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -209,12 +209,12 @@ msgstr[0] "Přidána %u skladba do „%s“"
 msgstr[1] "Přidány %u skladby do „%s“"
 msgstr[2] "Přidáno %u skladeb do „%s“"
 
-#: src/application.vala:646
+#: src/application.vala:670
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Již je v „%s“"
 
-#: src/application.vala:800
+#: src/application.vala:824
 msgid "Keep playing"
 msgstr "Nechat přehrávat"
 
@@ -298,8 +298,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Ukončit vícenásobný výběr"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:931
-#: src/ui/store-panel.vala:440
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "Zpět"
 
@@ -430,10 +430,11 @@ msgid "_About"
 msgstr "O _aplikaci"
 
 #: src/gtk/store-panel.ui:120 src/ui/preferences.vala:92
+#: src/ui/tag-editor-dialog.vala:42
 msgid "Album"
 msgstr "Album"
 
-#: src/gtk/store-panel.ui:125
+#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:40
 msgid "Artist"
 msgstr "Umělec"
 
@@ -441,7 +442,7 @@ msgstr "Umělec"
 msgid "Artist/Album"
 msgstr "Umělec / album"
 
-#: src/gtk/store-panel.ui:135
+#: src/gtk/store-panel.ui:135 src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Název"
 
@@ -470,6 +471,7 @@ msgid "New Playlist"
 msgstr "Nový seznam skladeb"
 
 #: src/ui/dialogs.vala:110 src/ui/dialogs.vala:156
+#: src/ui/tag-editor-dialog.vala:26
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -510,72 +512,72 @@ msgstr "Přehrát / pozastavit"
 msgid "Play Next"
 msgstr "Přehrát další"
 
-#: src/ui/music-list.vala:73
+#: src/ui/music-list.vala:83
 msgid "Add _Files…"
 msgstr "Přidat _soubory…"
 
-#: src/ui/music-list.vala:77
+#: src/ui/music-list.vala:88
 msgid "_New Playlist"
 msgstr "_Nový seznam skladeb"
 
-#: src/ui/music-list.vala:78
+#: src/ui/music-list.vala:89
 msgid "_Open Playlist File…"
 msgstr "_Otevřít soubor seznamu skladeb…"
 
-#: src/ui/music-list.vala:371
+#: src/ui/music-list.vala:382
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Nový seznam skladeb není uložen. Chcete jej uložit?"
 
-#: src/ui/music-list.vala:402
+#: src/ui/music-list.vala:413
 msgid "Save playlist successfully"
 msgstr "Seznam skladeb byl úspěšně uložen"
 
-#: src/ui/music-list.vala:579
+#: src/ui/music-list.vala:598
 msgid "_Create Playlist…"
 msgstr "_Vytvořit seznam skladeb…"
 
-#: src/ui/music-list.vala:582
+#: src/ui/music-list.vala:601
 msgid "Add to _Known Playlist"
 msgstr "Přidat do _známého seznamu"
 
-#: src/ui/music-list.vala:583
+#: src/ui/music-list.vala:602
 msgid "Add to _Playlist…"
 msgstr "Přidat do _seznamu skladeb…"
 
-#: src/ui/music-list.vala:585 src/ui/music-list.vala:598
+#: src/ui/music-list.vala:604 src/ui/music-list.vala:617
 msgid "_Remove from Playlist"
 msgstr "_Odebrat ze seznamu skladeb"
 
-#: src/ui/music-list.vala:585
+#: src/ui/music-list.vala:604
 msgid "_Remove from Queue"
 msgstr "_Odebrat z fronty"
 
-#: src/ui/music-list.vala:599
+#: src/ui/music-list.vala:618
 msgid "Remove File to _Trash"
 msgstr "Přesunout soubor do _koše"
 
-#: src/ui/music-list.vala:935
+#: src/ui/music-list.vala:1012
 msgid "Select All"
 msgstr "Vybrat vše"
 
-#: src/ui/music-list.vala:952
+#: src/ui/music-list.vala:1029
 msgid "Create Playlist…"
 msgstr "Vytvořit seznam skladeb…"
 
-#: src/ui/music-list.vala:958 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Přidat do seznamu skladeb"
 
-#: src/ui/music-list.vala:965
+#: src/ui/music-list.vala:1042
 msgid "Remove from Playlist"
 msgstr "Odebrat ze seznamu skladeb"
 
-#: src/ui/music-list.vala:965
+#: src/ui/music-list.vala:1042
 msgid "Remove from Queue"
 msgstr "Odebrat z fronty"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:456
-#: src/ui/store-panel.vala:462
+#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Přehrát"
 
@@ -611,11 +613,15 @@ msgstr "Zobrazit _soubor přebalu"
 msgid "_Export Cover"
 msgstr "_Exportovat přebal"
 
-#: src/ui/music-widgets.vala:274
+#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+msgid "Edit Tags"
+msgstr "Upravit značky"
+
+#: src/ui/music-widgets.vala:276
 msgid "Show _Tags…"
 msgstr "Zobrazit š_títky…"
 
-#: src/ui/music-widgets.vala:275
+#: src/ui/music-widgets.vala:277
 msgid "Show Music _File"
 msgstr "Zobrazit _hudební soubor"
 
@@ -648,8 +654,7 @@ msgstr ""
 "Táhněte a pusťte sem soubory s hudbou,\n"
 "nebo změňte umístění hudby: "
 
-#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:708
-#: src/ui/store-panel.vala:822
+#: src/ui/playlist-dialog.vala:104 src/ui/store-panel.vala:727
 #, c-format
 msgid "No playlist found in %s"
 msgstr "V %s nebyl nalezen žádný seznam skladeb"
@@ -682,6 +687,26 @@ msgstr "Seznamy skladeb"
 msgid "_Multiple Select"
 msgstr "_Vícenásobný výběr"
 
+#: src/ui/tag-editor-dialog.vala:11
+msgid "Save"
+msgstr "Uložit"
+
+#: src/ui/tag-editor-dialog.vala:44
+msgid "Year"
+msgstr "Rok"
+
+#: src/ui/tag-editor-dialog.vala:76
+msgid "Invalid year"
+msgstr "Neplatný rok"
+
+#: src/ui/tag-editor-dialog.vala:90
+msgid "Tags saved"
+msgstr "Značky uloženy"
+
+#: src/ui/tag-editor-dialog.vala:92
+msgid "Failed to save tags"
+msgstr "Nepodařilo se uložit značky"
+
 #: src/ui/taglist-dialog.vala:125
 msgid "Copy"
 msgstr "Kopírovat"
@@ -692,11 +717,11 @@ msgstr "Kopírovat"
 msgid "Volume %d%%"
 msgstr "Hlasitost %d%%"
 
-#: src/ui/window.vala:147
+#: src/ui/window.vala:151
 msgid "Show"
 msgstr "Zobrazit"
 
-#: src/utils/music-library.vala:308
+#: src/utils/music-library.vala:353
 msgid "Untitled"
 msgstr "Bez názvu"
 
@@ -707,6 +732,10 @@ msgstr "Neznámé album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Neznámý umělec"
+
+#, fuzzy
+#~ msgid "_Edit Tags…"
+#~ msgstr "Zobrazit š_títky…"
 
 #~ msgid "No known playlists yet"
 #~ msgstr "Zatím žádné známé seznamy skladeb"

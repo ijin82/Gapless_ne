@@ -50,10 +50,14 @@ endif
 
 libm_dep = c_compiler.find_library('m', required: false)
 posix_dep = vala_compiler.find_library('posix', required: false)
+taglib_dep = dependency('taglib_c-0')
+
+add_project_arguments('--vapidir=' + meson.current_source_dir() + '/src/vapi', language: 'vala')
 
 dependencies = [
   dependency('gstreamer-1.0'),
   dependency('gstreamer-tag-1.0'),
+  taglib_dep,
   adw_dep,
   libm_dep,
   posix_dep,

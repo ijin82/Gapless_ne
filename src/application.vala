@@ -441,6 +441,30 @@ namespace G4 {
             return yield open_known_playlist_async (uri);
         }
 
+        public async bool edit_tags_async (Music music, string title, string artist, string album, uint year) {
+            var file = File.new_for_uri (music.uri);
+            var path = file.get_path ();
+            if (path == null || ((!)path).length == 0)
+                return false;
+
+            var saved = yield run_async<bool> (() => write_basic_tags ((! )path, title, artist, album, year), false, true);
+            if (!saved)
+                return false;
+
+            try {
+                var info = file.query_info (FileAttribute.TIME_MODIFIED, FileQueryInfoFlags.NONE);
+                music.modified_time = info.get_modification_date_time ()?.to_unix () ?? music.modified_time;
+            } catch (Error e) {
+            }
+
+            music.apply_basic_tags (title, artist, album, year);
+            _loader.add_to_cache (music);
+            Window.get_default ()?.refresh_music (music);
+            if (music == _current_music)
+                music_changed (music);
+            return true;
+        }
+
         public async void load_music_folder_async () {
             var files = new File[] { File.new_for_uri (music_folder) };
             var musics = new GenericArray<Music> (4096);

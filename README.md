@@ -29,6 +29,7 @@ Gapless_ne (Gapless Neuro) is a lightweight GTK4/Libadwaita music player focused
   - Create a new `.m3u` playlist from selected tracks (saved in `Music` or `$HOME`), append selected tracks to any playlist with deduplication, and reorder tracks inside playlists via directional drag-and-drop with target-block highlighting.
   - Existing playlists auto-save immediately after adding files, removing tracks, or drag-and-drop reordering; an unsaved `NEW PLAYLIST` still prompts before closing.
   - 4-state playback mode button: Normal (stop at end; manual Next still wraps to the first track), Repeat Playlist (loop forever), Shuffle Playlist (non-repeating random cycle with URI-based history — Previous/Next replay the exact shuffled order, then reshuffle forever), and Repeat Single Track.
+  - Edit basic track tags (title, artist, album, year) from the track context menu via TagLib; changes appear immediately and are written back to the file.
   - Live track title (`110%`) and artist (`100%`) font size settings in Preferences with one-click reset.
   - Layout-independent keyboard shortcuts (working on any keyboard layout, including `Ctrl+?` / `Ctrl+/` for Keyboard Shortcuts).
   - Single-click the Playing counter (e.g. `6/10`) in the header bar to jump to the active playing playlist and scroll to the current track; double-click to toggle compact mode.
@@ -65,19 +66,19 @@ No compilers, Meson, Vala, or `-devel`/`-dev` packages are required. You only ne
 
 - **ALT Linux:**
   ```bash
-  sudo apt-get install libgtk4 libadwaita glib2 gstreamer1.0 gst-plugins-base1.0 gst-plugins-good1.0 gst-plugins-bad1.0 gst-plugins-ugly1.0 gst-libav
+  sudo apt-get install libgtk4 libadwaita glib2 libtag gstreamer1.0 gst-plugins-base1.0 gst-plugins-good1.0 gst-plugins-bad1.0 gst-plugins-ugly1.0 gst-libav
   ```
 - **Ubuntu / Debian (24.04+ / Debian 13+):**
   ```bash
-  sudo apt install libgtk-4-1 libadwaita-1-0 libglib2.0-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
+  sudo apt install libgtk-4-1 libadwaita-1-0 libglib2.0-bin libtag1v5 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
   ```
 - **Fedora:**
   ```bash
-  sudo dnf install gtk4 libadwaita glib2 gstreamer1 gstreamer1-plugins-base gstreamer1-plugins-good gstreamer1-plugins-bad-free
+  sudo dnf install gtk4 libadwaita glib2 taglib gstreamer1 gstreamer1-plugins-base gstreamer1-plugins-good gstreamer1-plugins-bad-free
   ```
 - **Arch Linux:**
   ```bash
-  sudo pacman -S gtk4 libadwaita gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav
+  sudo pacman -S gtk4 libadwaita taglib gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav
   ```
 
 > [!TIP]
@@ -92,19 +93,19 @@ In addition to the runtime libraries above, building from source requires `meson
 
 - **ALT Linux:**
   ```bash
-  sudo apt-get install meson ninja-build vala gcc gettext-tools libgtk4-devel libadwaita-devel gstreamer1.0-devel gst-plugins1.0-devel
+  sudo apt-get install meson ninja-build vala gcc gettext-tools libgtk4-devel libadwaita-devel gstreamer1.0-devel gst-plugins1.0-devel libtag-devel
   ```
 - **Ubuntu / Debian:**
   ```bash
-  sudo apt install meson ninja-build valac gcc gettext libgtk-4-dev libadwaita-1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+  sudo apt install meson ninja-build valac gcc gettext libgtk-4-dev libadwaita-1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libtag1-dev
   ```
 - **Fedora:**
   ```bash
-  sudo dnf install meson ninja-build vala gcc gettext gtk4-devel libadwaita-devel gstreamer1-devel gstreamer1-plugins-base-devel
+  sudo dnf install meson ninja-build vala gcc gettext gtk4-devel libadwaita-devel gstreamer1-devel gstreamer1-plugins-base-devel taglib-devel
   ```
 - **Arch Linux:**
   ```bash
-  sudo pacman -S meson ninja vala gcc gettext gtk4 libadwaita gstreamer gst-plugins-base-libs
+  sudo pacman -S meson ninja vala gcc gettext gtk4 libadwaita gstreamer gst-plugins-base-libs taglib
   ```
 
 ### Build & Install Commands
