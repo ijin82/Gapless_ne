@@ -40,6 +40,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 17** — Home as Music Folder, Queue Removal, Playlists Tab Cleanup & Home Rename (+ manual tests)
 - [x] **Iteration 18 (`5.5.0`)** — Playlist Drag-and-Drop Reordering with Persisted Order (+ unit tests)
 - [x] **Iteration 19** — Manual Tag Editing (Title, Artist, Album, Year) via TagLib (+ unit test)
+- [x] **Iteration 20** — Search Cover via Browser & Context-Menu Cleanup (+ unit test)
 
 ---
 
@@ -367,6 +368,25 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - `./build.sh test`.
 - Right-click a local track → **Edit Tags** → change fields → Save → the row updates immediately and the values persist after restart.
 - Invalid year shows an error; unsupported/read-only files keep the dialog open with an error.
+
+---
+
+---
+
+## Iteration 20 — Search Cover via Browser & Context-Menu Cleanup (Completed)
+**Goal:** Replace the old in-app context-menu searches with a practical cover lookup that opens the user's browser, and keep the playback-panel search untouched.
+
+**Changes:**
+- [x] `src/utils/web-search.vala`: `build_cover_search_url()` builds encoded queries for Google, Yandex, DuckDuckGo and Bing.
+- [x] `src/action-handles.vala`: added `search-cover-*` actions that open the default browser via `AppInfo.launch_default_for_uri()`.
+- [x] `src/ui/music-widgets.vala`: added the **Search Cover** submenu and removed **Search Title / Search Album / Search Artist** from the track context menu.
+- [x] Kept the playback-panel click search: it filters the currently open playlist, or the Home folder if no playlist is open.
+- [x] Added unit test `/iter20/cover_search_url` and refreshed translations for the new label.
+
+**Verification:**
+- `./build.sh test`.
+- Right-click a track → **Search Cover** → Google/Yandex/DuckDuckGo/Bing opens in the default browser with a prefilled query.
+- The old Search items are gone from the context menu; clicking the title/artist/album on the playback panel still filters the library.
 
 ---
 

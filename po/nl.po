@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 16:28+0200\n"
+"POT-Creation-Date: 2026-12-02 17:12+0200\n"
 "PO-Revision-Date: 2024-10-30 18:08+0100\n"
 "Last-Translator: Nathan Follens <nfollens@gnome.org>\n"
 "Language-Team: GNOME-NL https://matrix.to/#/#nl:gnome.org\n"
@@ -147,19 +147,19 @@ msgstr "Afspeelweergave"
 msgid "Playlist view"
 msgstr "Afspeellijstweergave"
 
-#: src/action-handles.vala:119
+#: src/action-handles.vala:127
 msgid "Image Files"
 msgstr "Afbeeldingsbestanden"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover successfully"
 msgstr "Albumhoes geëxporteerd"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover failed"
 msgstr "Exporteren van hoes mislukt"
 
-#: src/action-handles.vala:141
+#: src/action-handles.vala:149
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -168,11 +168,11 @@ msgstr ""
 "Afspeellijstbestand “%s” naar de prullenbak verplaatsen?\n"
 "Audiobestanden in deze afspeellijst worden niet verwijderd."
 
-#: src/action-handles.vala:146
+#: src/action-handles.vala:154
 msgid "Playlist deleted"
 msgstr "Afspeellijst verwijderd"
 
-#: src/action-handles.vala:153
+#: src/action-handles.vala:161
 msgid "Removed from known playlists"
 msgstr "Verwijderd uit bekende afspeellijsten"
 
@@ -575,52 +575,44 @@ msgstr "Verwijderen uit afspeellijst"
 msgid "Remove from Queue"
 msgstr "Verwijderen uit wachtrij"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Afspelen"
 
-#: src/ui/music-widgets.vala:255
+#: src/ui/music-widgets.vala:249
 msgid "Show List _File"
 msgstr "Afspeellijst_bestand tonen"
 
-#: src/ui/music-widgets.vala:256
+#: src/ui/music-widgets.vala:250
 msgid "Remove from _Known Playlists"
 msgstr "Verwijderen uit _bekende afspeellijsten"
 
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:251
 msgid "_Delete Playlist File…"
 msgstr "Afspeellijstbestand _verwijderen…"
 
-#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:68
-msgid "Search Title"
-msgstr "Titel zoeken"
-
-#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:66
-msgid "Search Album"
-msgstr "Album zoeken"
-
-#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:67
-msgid "Search Artist"
-msgstr "Artiest zoeken"
-
-#: src/ui/music-widgets.vala:271
+#: src/ui/music-widgets.vala:261
 msgid "Show Cover _File"
 msgstr "Hoes_bestand tonen"
 
-#: src/ui/music-widgets.vala:273
+#: src/ui/music-widgets.vala:263
 msgid "_Export Cover"
 msgstr "Hoes _exporteren"
 
-#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:266 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Tags bewerken"
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:272
+msgid "Search Cover"
+msgstr "Hoes zoeken"
+
+#: src/ui/music-widgets.vala:273
 msgid "Show _Tags…"
 msgstr "_Tags tonen…"
 
-#: src/ui/music-widgets.vala:277
+#: src/ui/music-widgets.vala:274
 msgid "Show Music _File"
 msgstr "Muziek_bestand tonen"
 
@@ -644,6 +636,18 @@ msgstr "Normaal afspelen"
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "U luistert naar"
+
+#: src/ui/play-panel.vala:66
+msgid "Search Album"
+msgstr "Album zoeken"
+
+#: src/ui/play-panel.vala:67
+msgid "Search Artist"
+msgstr "Artiest zoeken"
+
+#: src/ui/play-panel.vala:68
+msgid "Search Title"
+msgstr "Titel zoeken"
 
 #: src/ui/play-panel.vala:271
 msgid ""

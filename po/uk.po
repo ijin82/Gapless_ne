@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 16:28+0200\n"
+"POT-Creation-Date: 2026-12-02 17:12+0200\n"
 "PO-Revision-Date: 2024-10-11 23:39+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -150,19 +150,19 @@ msgstr "Перегляд «Відтворення»"
 msgid "Playlist view"
 msgstr "Перегляд «Список відтворення»"
 
-#: src/action-handles.vala:119
+#: src/action-handles.vala:127
 msgid "Image Files"
 msgstr "файли зображень"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover successfully"
 msgstr "Обкладинку успішно експортовано"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover failed"
 msgstr "Не вдалося експортувати обкладинку"
 
-#: src/action-handles.vala:141
+#: src/action-handles.vala:149
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -171,11 +171,11 @@ msgstr ""
 "Перемістити файл списку відтворення «%s» до смітника?\n"
 "Аудіофайли в цьому списку не будуть видалені."
 
-#: src/action-handles.vala:146
+#: src/action-handles.vala:154
 msgid "Playlist deleted"
 msgstr "Список відтворення видалено"
 
-#: src/action-handles.vala:153
+#: src/action-handles.vala:161
 msgid "Removed from known playlists"
 msgstr "Вилучено з відомих списків відтворення"
 
@@ -579,52 +579,44 @@ msgstr "Вилучити зі списку"
 msgid "Remove from Queue"
 msgstr "Вилучити з черги"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Відтворити"
 
-#: src/ui/music-widgets.vala:255
+#: src/ui/music-widgets.vala:249
 msgid "Show List _File"
 msgstr "Показати _файл списку"
 
-#: src/ui/music-widgets.vala:256
+#: src/ui/music-widgets.vala:250
 msgid "Remove from _Known Playlists"
 msgstr "Вилучити з _відомих списків"
 
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:251
 msgid "_Delete Playlist File…"
 msgstr "_Видалити файл списку відтворення…"
 
-#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:68
-msgid "Search Title"
-msgstr "Шукати за назвою"
-
-#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:66
-msgid "Search Album"
-msgstr "Шукати альбом"
-
-#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:67
-msgid "Search Artist"
-msgstr "Шукати виконавця"
-
-#: src/ui/music-widgets.vala:271
+#: src/ui/music-widgets.vala:261
 msgid "Show Cover _File"
 msgstr "Показати файл _обкладинки"
 
-#: src/ui/music-widgets.vala:273
+#: src/ui/music-widgets.vala:263
 msgid "_Export Cover"
 msgstr "_Експортувати обкладинку"
 
-#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:266 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Редагувати теги"
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:272
+msgid "Search Cover"
+msgstr "Пошук обкладинки"
+
+#: src/ui/music-widgets.vala:273
 msgid "Show _Tags…"
 msgstr "Показати _мітки…"
 
-#: src/ui/music-widgets.vala:277
+#: src/ui/music-widgets.vala:274
 msgid "Show Music _File"
 msgstr "Показати файл _музики"
 
@@ -648,6 +640,18 @@ msgstr "Звичайне відтворення"
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Відтворення"
+
+#: src/ui/play-panel.vala:66
+msgid "Search Album"
+msgstr "Шукати альбом"
+
+#: src/ui/play-panel.vala:67
+msgid "Search Artist"
+msgstr "Шукати виконавця"
+
+#: src/ui/play-panel.vala:68
+msgid "Search Title"
+msgstr "Шукати за назвою"
 
 #: src/ui/play-panel.vala:271
 msgid ""

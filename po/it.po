@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 16:28+0200\n"
+"POT-Creation-Date: 2026-12-02 17:12+0200\n"
 "PO-Revision-Date: 2026-06-19 12:52+0200\n"
 "Last-Translator: Davide Ferracin <davide.ferracin@icloud.com>\n"
 "Language-Team: Italian <gnome-it-list@gnome.org>\n"
@@ -140,19 +140,19 @@ msgstr "Vista< riproduzione"
 msgid "Playlist view"
 msgstr "Vista scalette"
 
-#: src/action-handles.vala:119
+#: src/action-handles.vala:127
 msgid "Image Files"
 msgstr "File immagine"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover successfully"
 msgstr "Copertina esportata con successo"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover failed"
 msgstr "Esportazione della copertina non riuscita"
 
-#: src/action-handles.vala:141
+#: src/action-handles.vala:149
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -161,11 +161,11 @@ msgstr ""
 "Spostare il file della playlist «%s» nel cestino?\n"
 "I file audio contenuti in questa playlist non verranno eliminati."
 
-#: src/action-handles.vala:146
+#: src/action-handles.vala:154
 msgid "Playlist deleted"
 msgstr "Playlist eliminata"
 
-#: src/action-handles.vala:153
+#: src/action-handles.vala:161
 msgid "Removed from known playlists"
 msgstr "Rimossa dalle playlist conosciute"
 
@@ -566,52 +566,44 @@ msgstr "Rimuovi dalla playlist"
 msgid "Remove from Queue"
 msgstr "Rimuovi dalla coda"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Riproduci"
 
-#: src/ui/music-widgets.vala:255
+#: src/ui/music-widgets.vala:249
 msgid "Show List _File"
 msgstr "Mostra _file scaletta"
 
-#: src/ui/music-widgets.vala:256
+#: src/ui/music-widgets.vala:250
 msgid "Remove from _Known Playlists"
 msgstr "Rimuovi dalle playlist _conosciute"
 
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:251
 msgid "_Delete Playlist File…"
 msgstr "_Elimina file playlist…"
 
-#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:68
-msgid "Search Title"
-msgstr "Cerca titolo"
-
-#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:66
-msgid "Search Album"
-msgstr "Cerca album"
-
-#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:67
-msgid "Search Artist"
-msgstr "Cerca artista"
-
-#: src/ui/music-widgets.vala:271
+#: src/ui/music-widgets.vala:261
 msgid "Show Cover _File"
 msgstr "Mostra _file copertina"
 
-#: src/ui/music-widgets.vala:273
+#: src/ui/music-widgets.vala:263
 msgid "_Export Cover"
 msgstr "_Esporta copertina"
 
-#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:266 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Modifica etichette"
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:272
+msgid "Search Cover"
+msgstr "Cerca copertina"
+
+#: src/ui/music-widgets.vala:273
 msgid "Show _Tags…"
 msgstr "Mostra me_tadati…"
 
-#: src/ui/music-widgets.vala:277
+#: src/ui/music-widgets.vala:274
 msgid "Show Music _File"
 msgstr "Mostra _file brano"
 
@@ -635,6 +627,18 @@ msgstr "Riproduzione normale"
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Riproduzione"
+
+#: src/ui/play-panel.vala:66
+msgid "Search Album"
+msgstr "Cerca album"
+
+#: src/ui/play-panel.vala:67
+msgid "Search Artist"
+msgstr "Cerca artista"
+
+#: src/ui/play-panel.vala:68
+msgid "Search Title"
+msgstr "Cerca titolo"
 
 #: src/ui/play-panel.vala:271
 msgid ""

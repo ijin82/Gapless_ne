@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 16:28+0200\n"
+"POT-Creation-Date: 2026-12-02 17:12+0200\n"
 "PO-Revision-Date: 2024-11-04 09:02+0100\n"
 "Last-Translator: Patrik Tapušík <2tapusik00patrik6@gmail.com>\n"
 "Language-Team: Slovak <Slovak>\n"
@@ -143,19 +143,19 @@ msgstr "Prehrávanie"
 msgid "Playlist view"
 msgstr "Zoznamy"
 
-#: src/action-handles.vala:119
+#: src/action-handles.vala:127
 msgid "Image Files"
 msgstr "Obrázky"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover successfully"
 msgstr "Export obalu bol úspešný"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover failed"
 msgstr "Export obalu zlyhal"
 
-#: src/action-handles.vala:141
+#: src/action-handles.vala:149
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -164,11 +164,11 @@ msgstr ""
 "Presunúť súbor zoznamu skladieb „%s“ do koša?\n"
 "Zvukové súbory v tomto zozname nebudú odstránené."
 
-#: src/action-handles.vala:146
+#: src/action-handles.vala:154
 msgid "Playlist deleted"
 msgstr "Zoznam skladieb bol odstránený"
 
-#: src/action-handles.vala:153
+#: src/action-handles.vala:161
 msgid "Removed from known playlists"
 msgstr "Odobraté zo známych zoznamov skladieb"
 
@@ -570,52 +570,44 @@ msgstr "Odobrať zo zoznamu"
 msgid "Remove from Queue"
 msgstr "Odobrať z frontu"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Prehrať"
 
-#: src/ui/music-widgets.vala:255
+#: src/ui/music-widgets.vala:249
 msgid "Show List _File"
 msgstr "Zobraziť zoznam _súborov"
 
-#: src/ui/music-widgets.vala:256
+#: src/ui/music-widgets.vala:250
 msgid "Remove from _Known Playlists"
 msgstr "Odobrať zo _známych zoznamov"
 
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:251
 msgid "_Delete Playlist File…"
 msgstr "_Odstrániť súbor zoznamu skladieb…"
 
-#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:68
-msgid "Search Title"
-msgstr "Vyhľadať názov"
-
-#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:66
-msgid "Search Album"
-msgstr "Vyhľadať album"
-
-#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:67
-msgid "Search Artist"
-msgstr "Vyhľadať umelca"
-
-#: src/ui/music-widgets.vala:271
+#: src/ui/music-widgets.vala:261
 msgid "Show Cover _File"
 msgstr "Zobraziť obal _súboru"
 
-#: src/ui/music-widgets.vala:273
+#: src/ui/music-widgets.vala:263
 msgid "_Export Cover"
 msgstr "_Exportovať obal"
 
-#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:266 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Upraviť značky"
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:272
+msgid "Search Cover"
+msgstr "Hľadať obal"
+
+#: src/ui/music-widgets.vala:273
 msgid "Show _Tags…"
 msgstr "Zobraziť _štítky…"
 
-#: src/ui/music-widgets.vala:277
+#: src/ui/music-widgets.vala:274
 msgid "Show Music _File"
 msgstr "Zobraziť _hudobný súbor"
 
@@ -639,6 +631,18 @@ msgstr "Bežné prehrávanie"
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Práve hrá"
+
+#: src/ui/play-panel.vala:66
+msgid "Search Album"
+msgstr "Vyhľadať album"
+
+#: src/ui/play-panel.vala:67
+msgid "Search Artist"
+msgstr "Vyhľadať umelca"
+
+#: src/ui/play-panel.vala:68
+msgid "Search Title"
+msgstr "Vyhľadať názov"
 
 #: src/ui/play-panel.vala:271
 msgid ""

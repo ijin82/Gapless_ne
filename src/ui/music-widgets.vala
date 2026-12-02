@@ -233,12 +233,6 @@ namespace G4 {
         return false;
     }
 
-    public MenuItem create_menu_item_for_strv (string[] strv, string label, string action) {
-        var item = new MenuItem (label, null);
-        item.set_action_and_target_value (action, new Variant.strv (strv));
-        return item;
-    }
-
     public MenuItem create_menu_item_for_uri (string uri, string label, string action) {
         var item = new MenuItem (label, null);
         item.set_action_and_target_value (action, new Variant.string (uri));
@@ -261,10 +255,6 @@ namespace G4 {
     }
 
     public Menu create_menu_for_music (Music music, bool has_cover) {
-        var section = new Menu ();
-        section.append_item (create_menu_item_for_strv ({"title", music.title}, _("Search Title"), ACTION_WIN + ACTION_SEARCH));
-        section.append_item (create_menu_item_for_strv ({"album", music.album}, _("Search Album"), ACTION_WIN + ACTION_SEARCH));
-        section.append_item (create_menu_item_for_strv ({"artist", music.artist}, _("Search Artist"), ACTION_WIN + ACTION_SEARCH));
         unowned var uri = music.uri;
         var section2 = new Menu ();
         if (music.cover_uri != null)
@@ -274,10 +264,15 @@ namespace G4 {
         var file = File.new_for_uri (uri);
         if (file.is_native () && is_mp3_file (file))
             section2.append_item (create_menu_item_for_uri (uri, _("Edit Tags"), ACTION_APP + ACTION_EDIT_TAGS));
+        var cover_menu = new Menu ();
+        cover_menu.append_item (create_menu_item_for_uri (uri, "Google Images", ACTION_APP + ACTION_SEARCH_COVER_GOOGLE));
+        cover_menu.append_item (create_menu_item_for_uri (uri, "Yandex Images", ACTION_APP + ACTION_SEARCH_COVER_YANDEX));
+        cover_menu.append_item (create_menu_item_for_uri (uri, "DuckDuckGo Images", ACTION_APP + ACTION_SEARCH_COVER_DUCKDUCKGO));
+        cover_menu.append_item (create_menu_item_for_uri (uri, "Bing Images", ACTION_APP + ACTION_SEARCH_COVER_BING));
+        section2.append_submenu (_("Search Cover"), cover_menu);
         section2.append_item (create_menu_item_for_uri (uri, _("Show _Tags…"), ACTION_APP + ACTION_SHOW_TAGS));
         section2.append_item (create_menu_item_for_uri (uri, _("Show Music _File"), ACTION_APP + ACTION_SHOW_FILE));
         var menu = new Menu ();
-        menu.append_section (null, section);
         menu.append_section (null, section2);
         return menu;
     }

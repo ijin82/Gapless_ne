@@ -1340,6 +1340,25 @@ namespace G4 {
         assert_false (is_mp3_file (File.new_for_path ("/tmp/song.mp3.txt")));
     }
 
+    // --- Iteration 20: cover search URLs ---
+
+    private void test_iter20_cover_search_url () {
+        var music = new Music.titled ("Song", "file:///song.mp3");
+        music.artist = "Artist";
+        music.album = "Album";
+        var google = build_cover_search_url (music, CoverSearchEngine.GOOGLE);
+        assert_true (google.has_prefix ("https://www.google.com/search?tbm=isch&q="));
+        assert_true ("Artist%20Album%20cover" in google);
+        assert_true (build_cover_search_url (music, CoverSearchEngine.YANDEX).has_prefix ("https://yandex.ru/images/search?text="));
+        assert_true (build_cover_search_url (music, CoverSearchEngine.DUCKDUCKGO).has_prefix ("https://duckduckgo.com/?q="));
+        assert_true (build_cover_search_url (music, CoverSearchEngine.BING).has_prefix ("https://www.bing.com/images/search?q="));
+
+        var unknown = new Music.titled ("Song", "file:///unknown.mp3");
+        var fallback = build_cover_search_url (unknown, CoverSearchEngine.GOOGLE);
+        assert_true ("Song%20cover" in fallback);
+        assert_false ("Unknown" in fallback);
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1380,6 +1399,7 @@ namespace G4 {
         Test.add_func ("/iter18/playlist_reorder_direction", test_iter18_playlist_reorder_direction);
         Test.add_func ("/iter19/tag_writing", test_iter19_tag_writing);
         Test.add_func ("/iter19/mp3_only", test_iter19_mp3_only);
+        Test.add_func ("/iter20/cover_search_url", test_iter20_cover_search_url);
         Test.add_func ("/playback/boundaries", test_playback_boundaries);
         Test.add_func ("/playback/shuffle_history", test_playback_shuffle_history);
         Test.add_func ("/playback/shuffle_peek_and_manual_selection", test_playback_shuffle_peek_and_manual_selection);

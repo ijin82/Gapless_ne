@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 16:28+0200\n"
+"POT-Creation-Date: 2026-12-02 17:12+0200\n"
 "PO-Revision-Date: 2025-07-16 12:00+0600\n"
 "Last-Translator: AnmiTaliDev <anmitalli198@gmail.com>\n"
 "Language-Team: Kazakh <kk@li.org>\n"
@@ -143,19 +143,19 @@ msgstr "Ойнату көрінісі"
 msgid "Playlist view"
 msgstr "Плейлист көрінісі"
 
-#: src/action-handles.vala:119
+#: src/action-handles.vala:127
 msgid "Image Files"
 msgstr "Сурет файлдары"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover successfully"
 msgstr "Мұқаба сәтті экспортталды"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover failed"
 msgstr "Мұқабаны экспорттау сәтсіз аяқталды"
 
-#: src/action-handles.vala:141
+#: src/action-handles.vala:149
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -164,11 +164,11 @@ msgstr ""
 "«%s» ойнату тізімі файлын себетке жылжыту керек пе?\n"
 "Осы тізімдегі аудио файлдар өшірілмейді."
 
-#: src/action-handles.vala:146
+#: src/action-handles.vala:154
 msgid "Playlist deleted"
 msgstr "Ойнату тізімі өшірілді"
 
-#: src/action-handles.vala:153
+#: src/action-handles.vala:161
 msgid "Removed from known playlists"
 msgstr "Белгілі ойнату тізімдерінен алынды"
 
@@ -568,52 +568,44 @@ msgstr "Тізімнен алу"
 msgid "Remove from Queue"
 msgstr "Кезектен алу"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Ойнату"
 
-#: src/ui/music-widgets.vala:255
+#: src/ui/music-widgets.vala:249
 msgid "Show List _File"
 msgstr "Тізім _файлын көрсету"
 
-#: src/ui/music-widgets.vala:256
+#: src/ui/music-widgets.vala:250
 msgid "Remove from _Known Playlists"
 msgstr "_Белгілі тізімдерден алу"
 
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:251
 msgid "_Delete Playlist File…"
 msgstr "Тізім файлын _өшіру…"
 
-#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:68
-msgid "Search Title"
-msgstr "Атауын іздеу"
-
-#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:66
-msgid "Search Album"
-msgstr "Альбомды іздеу"
-
-#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:67
-msgid "Search Artist"
-msgstr "Орындаушыны іздеу"
-
-#: src/ui/music-widgets.vala:271
+#: src/ui/music-widgets.vala:261
 msgid "Show Cover _File"
 msgstr "Мұқаба _файлын көрсету"
 
-#: src/ui/music-widgets.vala:273
+#: src/ui/music-widgets.vala:263
 msgid "_Export Cover"
 msgstr "_Мұқабаны экспорттау"
 
-#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:266 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Тегтерді өңдеу"
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:272
+msgid "Search Cover"
+msgstr "Мұқабаны іздеу"
+
+#: src/ui/music-widgets.vala:273
 msgid "Show _Tags…"
 msgstr "_Тегтерді көрсету…"
 
-#: src/ui/music-widgets.vala:277
+#: src/ui/music-widgets.vala:274
 msgid "Show Music _File"
 msgstr "Музыка _файлын көрсету"
 
@@ -637,6 +629,18 @@ msgstr "Қалыпты ойнату"
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Ойнатылуда"
+
+#: src/ui/play-panel.vala:66
+msgid "Search Album"
+msgstr "Альбомды іздеу"
+
+#: src/ui/play-panel.vala:67
+msgid "Search Artist"
+msgstr "Орындаушыны іздеу"
+
+#: src/ui/play-panel.vala:68
+msgid "Search Title"
+msgstr "Атауын іздеу"
 
 #: src/ui/play-panel.vala:271
 msgid ""

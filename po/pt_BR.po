@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 16:28+0200\n"
+"POT-Creation-Date: 2026-12-02 17:12+0200\n"
 "PO-Revision-Date: 2024-10-13 00:14-0300\n"
 "Last-Translator: Rafael Fontenelle <rafaelff@gnome.org>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao>\n"
@@ -147,19 +147,19 @@ msgstr "Visão da reprodução"
 msgid "Playlist view"
 msgstr "Visão da lista de Reprodução"
 
-#: src/action-handles.vala:119
+#: src/action-handles.vala:127
 msgid "Image Files"
 msgstr "Arquivos de imagem"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover successfully"
 msgstr "Capa exportada com sucesso"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover failed"
 msgstr "Falha ao exportar a capa"
 
-#: src/action-handles.vala:141
+#: src/action-handles.vala:149
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -168,11 +168,11 @@ msgstr ""
 "Mover o arquivo de playlist \"%s\" para a lixeira?\n"
 "Os arquivos de áudio desta playlist não serão excluídos."
 
-#: src/action-handles.vala:146
+#: src/action-handles.vala:154
 msgid "Playlist deleted"
 msgstr "Playlist excluída"
 
-#: src/action-handles.vala:153
+#: src/action-handles.vala:161
 msgid "Removed from known playlists"
 msgstr "Removida das playlists conhecidas"
 
@@ -575,52 +575,44 @@ msgstr "Remover da playlist"
 msgid "Remove from Queue"
 msgstr "Remover da fila"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Reproduzir"
 
-#: src/ui/music-widgets.vala:255
+#: src/ui/music-widgets.vala:249
 msgid "Show List _File"
 msgstr "Mostrar _arquivo de lista"
 
-#: src/ui/music-widgets.vala:256
+#: src/ui/music-widgets.vala:250
 msgid "Remove from _Known Playlists"
 msgstr "Remover das playlists _conhecidas"
 
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:251
 msgid "_Delete Playlist File…"
 msgstr "_Excluir arquivo de playlist…"
 
-#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:68
-msgid "Search Title"
-msgstr "Procurar título"
-
-#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:66
-msgid "Search Album"
-msgstr "Procurar álbum"
-
-#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:67
-msgid "Search Artist"
-msgstr "Procurar artista"
-
-#: src/ui/music-widgets.vala:271
+#: src/ui/music-widgets.vala:261
 msgid "Show Cover _File"
 msgstr "Mostrar _arquivo de capa"
 
-#: src/ui/music-widgets.vala:273
+#: src/ui/music-widgets.vala:263
 msgid "_Export Cover"
 msgstr "_Exportar capa"
 
-#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:266 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Editar tags"
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:272
+msgid "Search Cover"
+msgstr "Pesquisar capa"
+
+#: src/ui/music-widgets.vala:273
 msgid "Show _Tags…"
 msgstr "Mostrar _tags…"
 
-#: src/ui/music-widgets.vala:277
+#: src/ui/music-widgets.vala:274
 msgid "Show Music _File"
 msgstr "Mostrar _arquivo de música"
 
@@ -644,6 +636,18 @@ msgstr "Reprodução normal"
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Tocando"
+
+#: src/ui/play-panel.vala:66
+msgid "Search Album"
+msgstr "Procurar álbum"
+
+#: src/ui/play-panel.vala:67
+msgid "Search Artist"
+msgstr "Procurar artista"
+
+#: src/ui/play-panel.vala:68
+msgid "Search Title"
+msgstr "Procurar título"
 
 #: src/ui/play-panel.vala:271
 msgid ""

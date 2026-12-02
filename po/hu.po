@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 16:28+0200\n"
+"POT-Creation-Date: 2026-12-02 17:12+0200\n"
 "PO-Revision-Date: 2025-09-11 09:31+0200\n"
 "Last-Translator: Balázs Úr <ur.balazs at fsf dot hu>\n"
 "Language-Team: Hungarian <openscope at fsf dot hu>\n"
@@ -146,19 +146,19 @@ msgstr "Lejátszás nézet"
 msgid "Playlist view"
 msgstr "Lejátszási lista nézet"
 
-#: src/action-handles.vala:119
+#: src/action-handles.vala:127
 msgid "Image Files"
 msgstr "Képfájlok"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover successfully"
 msgstr "A borító sikeresen exportálva"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover failed"
 msgstr "Nem sikerült a borító exportálása"
 
-#: src/action-handles.vala:141
+#: src/action-handles.vala:149
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -167,11 +167,11 @@ msgstr ""
 "Áthelyezi a(z) „%s” lejátszásilista-fájlt a kukába?\n"
 "A listában szereplő hangfájlok nem törlődnek."
 
-#: src/action-handles.vala:146
+#: src/action-handles.vala:154
 msgid "Playlist deleted"
 msgstr "Lejátszási lista törölve"
 
-#: src/action-handles.vala:153
+#: src/action-handles.vala:161
 msgid "Removed from known playlists"
 msgstr "Eltávolítva az ismert lejátszási listák közül"
 
@@ -571,52 +571,44 @@ msgstr "Eltávolítás a listáról"
 msgid "Remove from Queue"
 msgstr "Eltávolítás a sorból"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Lejátszás"
 
-#: src/ui/music-widgets.vala:255
+#: src/ui/music-widgets.vala:249
 msgid "Show List _File"
 msgstr "Lista_fájl megjelenítése"
 
-#: src/ui/music-widgets.vala:256
+#: src/ui/music-widgets.vala:250
 msgid "Remove from _Known Playlists"
 msgstr "Eltávolítás az _ismert listák közül"
 
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:251
 msgid "_Delete Playlist File…"
 msgstr "Lejátszásilista-fájl _törlése…"
 
-#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:68
-msgid "Search Title"
-msgstr "Cím keresése"
-
-#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:66
-msgid "Search Album"
-msgstr "Album keresése"
-
-#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:67
-msgid "Search Artist"
-msgstr "Előadó keresése"
-
-#: src/ui/music-widgets.vala:271
+#: src/ui/music-widgets.vala:261
 msgid "Show Cover _File"
 msgstr "Borító_fájl megjelenítése"
 
-#: src/ui/music-widgets.vala:273
+#: src/ui/music-widgets.vala:263
 msgid "_Export Cover"
 msgstr "Borító _exportálása"
 
-#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:266 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Címkék szerkesztése"
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:272
+msgid "Search Cover"
+msgstr "Borító keresése"
+
+#: src/ui/music-widgets.vala:273
 msgid "Show _Tags…"
 msgstr "_Címkék megjelenítése…"
 
-#: src/ui/music-widgets.vala:277
+#: src/ui/music-widgets.vala:274
 msgid "Show Music _File"
 msgstr "Zene_fájl megjelenítése"
 
@@ -640,6 +632,18 @@ msgstr "Normál lejátszás"
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Lejátszás"
+
+#: src/ui/play-panel.vala:66
+msgid "Search Album"
+msgstr "Album keresése"
+
+#: src/ui/play-panel.vala:67
+msgid "Search Artist"
+msgstr "Előadó keresése"
+
+#: src/ui/play-panel.vala:68
+msgid "Search Title"
+msgstr "Cím keresése"
 
 #: src/ui/play-panel.vala:271
 msgid ""

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 16:28+0200\n"
+"POT-Creation-Date: 2026-12-02 17:12+0200\n"
 "PO-Revision-Date: 2026-04-03 13:20+0200\n"
 "Last-Translator: Antonio Marin <gnmer.6qxyg@slmail.me>\n"
 "Language-Team: Romanian <gnomero-list@lists.sourceforge.net>\n"
@@ -148,19 +148,19 @@ msgstr "Redare"
 msgid "Playlist view"
 msgstr "Lista de redare"
 
-#: src/action-handles.vala:119
+#: src/action-handles.vala:127
 msgid "Image Files"
 msgstr "Fișiere imagine"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover successfully"
 msgstr "Copertă exportată cu succes"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover failed"
 msgstr "Nu s-a putut exporta coperta"
 
-#: src/action-handles.vala:141
+#: src/action-handles.vala:149
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -169,11 +169,11 @@ msgstr ""
 "Mutați fișierul listei „%s” la coșul de gunoi?\n"
 "Fișierele audio din această listă nu vor fi șterse."
 
-#: src/action-handles.vala:146
+#: src/action-handles.vala:154
 msgid "Playlist deleted"
 msgstr "Listă de redare ștearsă"
 
-#: src/action-handles.vala:153
+#: src/action-handles.vala:161
 msgid "Removed from known playlists"
 msgstr "Eliminată din listele cunoscute"
 
@@ -577,52 +577,44 @@ msgstr "Elimină din listă"
 msgid "Remove from Queue"
 msgstr "Elimină din coadă"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Redare"
 
-#: src/ui/music-widgets.vala:255
+#: src/ui/music-widgets.vala:249
 msgid "Show List _File"
 msgstr "Arată _fișierul listei"
 
-#: src/ui/music-widgets.vala:256
+#: src/ui/music-widgets.vala:250
 msgid "Remove from _Known Playlists"
 msgstr "Elimină din listele _cunoscute"
 
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:251
 msgid "_Delete Playlist File…"
 msgstr "_Șterge fișierul listei…"
 
-#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:68
-msgid "Search Title"
-msgstr "Caută titlul"
-
-#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:66
-msgid "Search Album"
-msgstr "Caută albumul"
-
-#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:67
-msgid "Search Artist"
-msgstr "Caută artistul"
-
-#: src/ui/music-widgets.vala:271
+#: src/ui/music-widgets.vala:261
 msgid "Show Cover _File"
 msgstr "Arată _fișierul copertei"
 
-#: src/ui/music-widgets.vala:273
+#: src/ui/music-widgets.vala:263
 msgid "_Export Cover"
 msgstr "_Exportă coperta"
 
-#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:266 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Editează etichetele"
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:272
+msgid "Search Cover"
+msgstr "Caută coperta"
+
+#: src/ui/music-widgets.vala:273
 msgid "Show _Tags…"
 msgstr "Arată e_tichetele…"
 
-#: src/ui/music-widgets.vala:277
+#: src/ui/music-widgets.vala:274
 msgid "Show Music _File"
 msgstr "Arată _fișierul cu muzică"
 
@@ -646,6 +638,18 @@ msgstr "Redare normală"
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Redare"
+
+#: src/ui/play-panel.vala:66
+msgid "Search Album"
+msgstr "Caută albumul"
+
+#: src/ui/play-panel.vala:67
+msgid "Search Artist"
+msgstr "Caută artistul"
+
+#: src/ui/play-panel.vala:68
+msgid "Search Title"
+msgstr "Caută titlul"
 
 #: src/ui/play-panel.vala:271
 msgid ""

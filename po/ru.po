@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 16:28+0200\n"
+"POT-Creation-Date: 2026-12-02 17:12+0200\n"
 "PO-Revision-Date: 2024-10-11 13:49+0300\n"
 "Last-Translator: Artur So <arturios2005@mail.ru>\n"
 "Language-Team: \n"
@@ -149,19 +149,19 @@ msgstr "Играет сейчас"
 msgid "Playlist view"
 msgstr "Список воспроизведения"
 
-#: src/action-handles.vala:119
+#: src/action-handles.vala:127
 msgid "Image Files"
 msgstr "Файлы изображения"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover successfully"
 msgstr "Обложка успешно экспортирована"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover failed"
 msgstr "Экспортировать обложку не удалось"
 
-#: src/action-handles.vala:141
+#: src/action-handles.vala:149
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -170,11 +170,11 @@ msgstr ""
 "Переместить файл плейлиста «%s» в корзину?\n"
 "Аудиофайлы внутри этого плейлиста не будут удалены."
 
-#: src/action-handles.vala:146
+#: src/action-handles.vala:154
 msgid "Playlist deleted"
 msgstr "Плейлист удалён"
 
-#: src/action-handles.vala:153
+#: src/action-handles.vala:161
 msgid "Removed from known playlists"
 msgstr "Удалено из известных плейлистов"
 
@@ -576,52 +576,44 @@ msgstr "Убрать из плейлиста"
 msgid "Remove from Queue"
 msgstr "Убрать из очереди"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Воспроизвести"
 
-#: src/ui/music-widgets.vala:255
+#: src/ui/music-widgets.vala:249
 msgid "Show List _File"
 msgstr "Показать список _файлов"
 
-#: src/ui/music-widgets.vala:256
+#: src/ui/music-widgets.vala:250
 msgid "Remove from _Known Playlists"
 msgstr "Убрать из _известных плейлистов"
 
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:251
 msgid "_Delete Playlist File…"
 msgstr "_Удалить файл плейлиста…"
 
-#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:68
-msgid "Search Title"
-msgstr "Поиск названия"
-
-#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:66
-msgid "Search Album"
-msgstr "Поиск альбома"
-
-#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:67
-msgid "Search Artist"
-msgstr "Поиск исполнителя"
-
-#: src/ui/music-widgets.vala:271
+#: src/ui/music-widgets.vala:261
 msgid "Show Cover _File"
 msgstr "Показать ф_айл обложки"
 
-#: src/ui/music-widgets.vala:273
+#: src/ui/music-widgets.vala:263
 msgid "_Export Cover"
 msgstr "_Экспортировать обложку"
 
-#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:266 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Редактировать теги"
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:272
+msgid "Search Cover"
+msgstr "Поиск обложки"
+
+#: src/ui/music-widgets.vala:273
 msgid "Show _Tags…"
 msgstr "Показать _метки…"
 
-#: src/ui/music-widgets.vala:277
+#: src/ui/music-widgets.vala:274
 msgid "Show Music _File"
 msgstr "_Показать музыкальный файл"
 
@@ -645,6 +637,18 @@ msgstr "Обычное воспроизведение"
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Играет сейчас"
+
+#: src/ui/play-panel.vala:66
+msgid "Search Album"
+msgstr "Поиск альбома"
+
+#: src/ui/play-panel.vala:67
+msgid "Search Artist"
+msgstr "Поиск исполнителя"
+
+#: src/ui/play-panel.vala:68
+msgid "Search Title"
+msgstr "Поиск названия"
 
 #: src/ui/play-panel.vala:271
 msgid ""

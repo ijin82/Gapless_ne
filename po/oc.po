@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 16:28+0200\n"
+"POT-Creation-Date: 2026-12-02 17:12+0200\n"
 "PO-Revision-Date: 2024-11-15 20:00+0100\n"
 "Last-Translator: Quentin PAGÈS\n"
 "Language-Team: \n"
@@ -145,19 +145,19 @@ msgstr "Vista lectura"
 msgid "Playlist view"
 msgstr "Vista lista de lectura"
 
-#: src/action-handles.vala:119
+#: src/action-handles.vala:127
 msgid "Image Files"
 msgstr "Fichièrs imatges"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover successfully"
 msgstr "Succès de l’expòrt de la pocheta"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover failed"
 msgstr "Fracàs de l’expòrt de la pocheta"
 
-#: src/action-handles.vala:141
+#: src/action-handles.vala:149
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -166,11 +166,11 @@ msgstr ""
 "Desplaçar lo fichièr de lista « %s » a l’escobilhièr ?\n"
 "Los fichièrs àudio d’aquesta lista seràn pas suprimits."
 
-#: src/action-handles.vala:146
+#: src/action-handles.vala:154
 msgid "Playlist deleted"
 msgstr "Lista de lectura suprimida"
 
-#: src/action-handles.vala:153
+#: src/action-handles.vala:161
 msgid "Removed from known playlists"
 msgstr "Levat de las listas conegudas"
 
@@ -571,52 +571,44 @@ msgstr "Levar de la lista"
 msgid "Remove from Queue"
 msgstr "Levar de la fila"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Lectura"
 
-#: src/ui/music-widgets.vala:255
+#: src/ui/music-widgets.vala:249
 msgid "Show List _File"
 msgstr "Afichar fichièr de lista"
 
-#: src/ui/music-widgets.vala:256
+#: src/ui/music-widgets.vala:250
 msgid "Remove from _Known Playlists"
 msgstr "Levar de las listas _conegudas"
 
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:251
 msgid "_Delete Playlist File…"
 msgstr "_Suprimir lo fichièr de lista…"
 
-#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:68
-msgid "Search Title"
-msgstr "Recercar de títols"
-
-#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:66
-msgid "Search Album"
-msgstr "Recercar d’albums"
-
-#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:67
-msgid "Search Artist"
-msgstr "Recercar d’artistas"
-
-#: src/ui/music-widgets.vala:271
+#: src/ui/music-widgets.vala:261
 msgid "Show Cover _File"
 msgstr "_Afichar fichièr de cobertura"
 
-#: src/ui/music-widgets.vala:273
+#: src/ui/music-widgets.vala:263
 msgid "_Export Cover"
 msgstr "_Exportar la pocheta"
 
-#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:266 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Modificar las etiquetas"
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:272
+msgid "Search Cover"
+msgstr "Recercar una cobèrta"
+
+#: src/ui/music-widgets.vala:273
 msgid "Show _Tags…"
 msgstr "Afichar las _etiquetas…"
 
-#: src/ui/music-widgets.vala:277
+#: src/ui/music-widgets.vala:274
 msgid "Show Music _File"
 msgstr "_Afichar fichièr musical"
 
@@ -640,6 +632,18 @@ msgstr "Lectura normala"
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "En lectura"
+
+#: src/ui/play-panel.vala:66
+msgid "Search Album"
+msgstr "Recercar d’albums"
+
+#: src/ui/play-panel.vala:67
+msgid "Search Artist"
+msgstr "Recercar d’artistas"
+
+#: src/ui/play-panel.vala:68
+msgid "Search Title"
+msgstr "Recercar de títols"
 
 #: src/ui/play-panel.vala:271
 msgid ""

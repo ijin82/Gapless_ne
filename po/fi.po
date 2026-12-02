@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 16:28+0200\n"
+"POT-Creation-Date: 2026-12-02 17:12+0200\n"
 "PO-Revision-Date: 2024-11-11 20:34+0200\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos+l10n@iki.fi>\n"
 "Language-Team: Finnish <lokalisointi-lista@googlegroups.com>\n"
@@ -142,19 +142,19 @@ msgstr "Toistonäkymä"
 msgid "Playlist view"
 msgstr "Soittolistanäkymä"
 
-#: src/action-handles.vala:119
+#: src/action-handles.vala:127
 msgid "Image Files"
 msgstr "Kuvatiedostot"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover successfully"
 msgstr "Kansi viety onnistuneesti"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover failed"
 msgstr "Kannen vienti epäonnistui"
 
-#: src/action-handles.vala:141
+#: src/action-handles.vala:149
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -163,11 +163,11 @@ msgstr ""
 "Siirretäänkö soittolistatiedosto \"%s\" roskakoriin?\n"
 "Soittolistan äänitiedostoja ei poisteta."
 
-#: src/action-handles.vala:146
+#: src/action-handles.vala:154
 msgid "Playlist deleted"
 msgstr "Soittolista poistettu"
 
-#: src/action-handles.vala:153
+#: src/action-handles.vala:161
 msgid "Removed from known playlists"
 msgstr "Poistettu tunnetuista soittolistoista"
 
@@ -567,52 +567,44 @@ msgstr "Poista soittolistalta"
 msgid "Remove from Queue"
 msgstr "Poista jonosta"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "Toista"
 
-#: src/ui/music-widgets.vala:255
+#: src/ui/music-widgets.vala:249
 msgid "Show List _File"
 msgstr "Näytä _listatiedosto"
 
-#: src/ui/music-widgets.vala:256
+#: src/ui/music-widgets.vala:250
 msgid "Remove from _Known Playlists"
 msgstr "Poista _tunnetuista soittolistoista"
 
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:251
 msgid "_Delete Playlist File…"
 msgstr "_Poista soittolistatiedosto…"
 
-#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:68
-msgid "Search Title"
-msgstr "Etsi nimeä"
-
-#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:66
-msgid "Search Album"
-msgstr "Etsi albumia"
-
-#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:67
-msgid "Search Artist"
-msgstr "Etsi esittäjää"
-
-#: src/ui/music-widgets.vala:271
+#: src/ui/music-widgets.vala:261
 msgid "Show Cover _File"
 msgstr "Näytä _kansitiedosto"
 
-#: src/ui/music-widgets.vala:273
+#: src/ui/music-widgets.vala:263
 msgid "_Export Cover"
 msgstr "_Vie kansi"
 
-#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:266 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Muokkaa tageja"
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:272
+msgid "Search Cover"
+msgstr "Etsi kansikuva"
+
+#: src/ui/music-widgets.vala:273
 msgid "Show _Tags…"
 msgstr "Näytä _tunnisteet…"
 
-#: src/ui/music-widgets.vala:277
+#: src/ui/music-widgets.vala:274
 msgid "Show Music _File"
 msgstr "Näytä _musiikkitiedosto"
 
@@ -636,6 +628,18 @@ msgstr "Normaali toisto"
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "Toistetaan"
+
+#: src/ui/play-panel.vala:66
+msgid "Search Album"
+msgstr "Etsi albumia"
+
+#: src/ui/play-panel.vala:67
+msgid "Search Artist"
+msgstr "Etsi esittäjää"
+
+#: src/ui/play-panel.vala:68
+msgid "Search Title"
+msgstr "Etsi nimeä"
 
 #: src/ui/play-panel.vala:271
 msgid ""

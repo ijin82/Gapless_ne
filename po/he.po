@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 16:28+0200\n"
+"POT-Creation-Date: 2026-12-02 17:12+0200\n"
 "PO-Revision-Date: 2025-01-09 09:25+0200\n"
 "Last-Translator: Yosef Or Boczko <yoseforb@gmail.com>\n"
 "Language-Team: Hebrew <yoseforb@gmail.com>\n"
@@ -142,19 +142,19 @@ msgstr "תצוגת נגינה"
 msgid "Playlist view"
 msgstr "תצוגת רשימת נגינה"
 
-#: src/action-handles.vala:119
+#: src/action-handles.vala:127
 msgid "Image Files"
 msgstr "קובצי תמונה"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover successfully"
 msgstr "העטיפה יוצאה בהצלחה"
 
-#: src/action-handles.vala:126
+#: src/action-handles.vala:134
 msgid "Export cover failed"
 msgstr "ייצוא עטיפה נכשל"
 
-#: src/action-handles.vala:141
+#: src/action-handles.vala:149
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -164,11 +164,11 @@ msgstr ""
 "קובצי השמע שברשימה זו לא יימחקו."
 
 # msgctxt "shortcut window"
-#: src/action-handles.vala:146
+#: src/action-handles.vala:154
 msgid "Playlist deleted"
 msgstr "רשימת ההשמעה נמחקה"
 
-#: src/action-handles.vala:153
+#: src/action-handles.vala:161
 msgid "Removed from known playlists"
 msgstr "הוסר מרשימות ההשמעה המוכרות"
 
@@ -585,53 +585,45 @@ msgstr "הסרה מהרשימה"
 msgid "Remove from Queue"
 msgstr "הסרה מהתור"
 
-#: src/ui/music-widgets.vala:251 src/ui/store-panel.vala:467
+#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
 #: src/ui/store-panel.vala:473
 msgid "Play"
 msgstr "ניגון"
 
-#: src/ui/music-widgets.vala:255
+#: src/ui/music-widgets.vala:249
 msgid "Show List _File"
 msgstr "הצגת _קובצי הרשימה"
 
-#: src/ui/music-widgets.vala:256
+#: src/ui/music-widgets.vala:250
 msgid "Remove from _Known Playlists"
 msgstr "הסרה מרשימות _מוכרות"
 
 # msgctxt "shortcut window"
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:251
 msgid "_Delete Playlist File…"
 msgstr "_מחיקת קובץ רשימת השמעה…"
 
-#: src/ui/music-widgets.vala:265 src/ui/play-panel.vala:68
-msgid "Search Title"
-msgstr "חיפוש כותרת"
-
-#: src/ui/music-widgets.vala:266 src/ui/play-panel.vala:66
-msgid "Search Album"
-msgstr "חיפוש אלבום"
-
-#: src/ui/music-widgets.vala:267 src/ui/play-panel.vala:67
-msgid "Search Artist"
-msgstr "חיפוש אומן"
-
-#: src/ui/music-widgets.vala:271
+#: src/ui/music-widgets.vala:261
 msgid "Show Cover _File"
 msgstr "הצגת קובץ _עטיפה"
 
-#: src/ui/music-widgets.vala:273
+#: src/ui/music-widgets.vala:263
 msgid "_Export Cover"
 msgstr "_ייצוא כיסוי אלבום"
 
-#: src/ui/music-widgets.vala:275 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:266 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "עריכת תגיות"
 
-#: src/ui/music-widgets.vala:276
+#: src/ui/music-widgets.vala:272
+msgid "Search Cover"
+msgstr "חיפוש עטיפה"
+
+#: src/ui/music-widgets.vala:273
 msgid "Show _Tags…"
 msgstr "הצגת _תגיות…"
 
-#: src/ui/music-widgets.vala:277
+#: src/ui/music-widgets.vala:274
 msgid "Show Music _File"
 msgstr "ה_צגת קובץ מוזיקה"
 
@@ -655,6 +647,18 @@ msgstr "ניגון רגיל"
 #: src/ui/play-panel.vala:56
 msgid "Playing"
 msgstr "נגינה"
+
+#: src/ui/play-panel.vala:66
+msgid "Search Album"
+msgstr "חיפוש אלבום"
+
+#: src/ui/play-panel.vala:67
+msgid "Search Artist"
+msgstr "חיפוש אומן"
+
+#: src/ui/play-panel.vala:68
+msgid "Search Title"
+msgstr "חיפוש כותרת"
 
 #: src/ui/play-panel.vala:271
 msgid ""

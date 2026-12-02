@@ -233,3 +233,14 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **MP3 only:** Edit Tags appears for `.mp3` / `.MP3` files and is absent for FLAC, M4A, OGG and other formats.
 - [ ] **Remote/non-local track:** No Edit Tags entry is offered.
 - [ ] **Currently playing track:** Edit the playing track and verify playback still works after saving (or note any problem).
+
+---
+
+## Iteration 20 — Search Cover via Browser & Context-Menu Cleanup
+
+- [ ] **Old search items removed:** Right-click a track in Home or a playlist → no `Search Title`, `Search Album` or `Search Artist` items.
+- [ ] **Search Cover submenu:** The context menu has `Search Cover` with Google, Yandex, DuckDuckGo and Bing.
+- [ ] **Google/Yandex:** Choosing either opens the default browser on the corresponding image search with `artist album cover` in the query.
+- [ ] **DuckDuckGo/Bing:** Choosing either opens the expected image search page.
+- [ ] **Unknown tags fallback:** For a track without artist/album, the query falls back to the title + `cover`.
+- [ ] **Playback panel search still works:** Click the title/artist/album in the playback panel → it filters the open playlist; from the Playlists overview it switches to Home and filters the folder. (Overlaps the older search checks.)

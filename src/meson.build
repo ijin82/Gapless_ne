@@ -43,6 +43,7 @@ sources = [
   'utils/tag-writer.vala',
   'utils/tag-cache.vala',
   'utils/thumbnailer.vala',
+  'utils/web-search.vala',
 ]
 
 conf = configuration_data()
@@ -89,6 +90,7 @@ core_test_sources = [
   'utils/selection-utils.vala',
   'utils/tag-writer.vala',
   'utils/tag-cache.vala',
+  'utils/web-search.vala',
 ]
 
 core_test_lib = static_library('gapless_ne_core_test', core_test_sources,

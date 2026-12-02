@@ -21,6 +21,10 @@ namespace G4 {
     public const string ACTION_SHOW_TAGS = "show-tags";
     public const string ACTION_SHOW_TAGS_CURRENT = "show-cur-tags";
     public const string ACTION_SORT = "sort";
+    public const string ACTION_SEARCH_COVER_GOOGLE = "search-cover-google";
+    public const string ACTION_SEARCH_COVER_YANDEX = "search-cover-yandex";
+    public const string ACTION_SEARCH_COVER_DUCKDUCKGO = "search-cover-duckduckgo";
+    public const string ACTION_SEARCH_COVER_BING = "search-cover-bing";
     public const string ACTION_TOGGLE_SORT = "toggle-sort";
     public const string ACTION_TRASH_FILE = "trash-file";
     public const string ACTION_QUIT = "quit";
@@ -59,6 +63,10 @@ namespace G4 {
                 { ACTION_PREV, () => _app.play_previous () },
                 { ACTION_PREFS, show_preferences },
                 { ACTION_RELOAD, () => _app.reload_library () },
+                { ACTION_SEARCH_COVER_GOOGLE, search_cover, "s" },
+                { ACTION_SEARCH_COVER_YANDEX, search_cover, "s" },
+                { ACTION_SEARCH_COVER_DUCKDUCKGO, search_cover, "s" },
+                { ACTION_SEARCH_COVER_BING, search_cover, "s" },
                 { ACTION_SCHEME, scheme, "s", "'0'" },
                 { ACTION_SHOW_FILE, show_file, "s" },
                 { ACTION_SHOW_TAGS, show_tags, "s" },
@@ -221,6 +229,28 @@ namespace G4 {
 
             var dialog = new TagEditorDialog (_app, target);
             dialog.present (Window.get_default ());
+        }
+
+        private void search_cover (SimpleAction action, Variant? parameter) {
+            var uri = parameter?.get_string ();
+            var music = uri != null ? _app.loader.find_cache ((! )uri) : _app.current_music;
+            if (music == null)
+                return;
+
+            var engine = CoverSearchEngine.GOOGLE;
+            if (strcmp (action.name, ACTION_SEARCH_COVER_YANDEX) == 0)
+                engine = CoverSearchEngine.YANDEX;
+            else if (strcmp (action.name, ACTION_SEARCH_COVER_DUCKDUCKGO) == 0)
+                engine = CoverSearchEngine.DUCKDUCKGO;
+            else if (strcmp (action.name, ACTION_SEARCH_COVER_BING) == 0)
+                engine = CoverSearchEngine.BING;
+
+            var url = build_cover_search_url ((! )music, engine);
+            try {
+                AppInfo.launch_default_for_uri (url, null);
+            } catch (Error e) {
+                Window.get_default ()?.show_toast (e.message);
+            }
         }
 
         private void show_tags (SimpleAction action, Variant? parameter) {
