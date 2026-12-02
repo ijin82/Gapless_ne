@@ -271,7 +271,8 @@ namespace G4 {
             section2.append_item (create_menu_item_for_uri ((!)music.cover_uri, _("Show Cover _File"), ACTION_APP + ACTION_SHOW_FILE));
         else if (has_cover)
             section2.append_item (create_menu_item_for_uri (uri, _("_Export Cover"), ACTION_APP + ACTION_EXPORT_COVER));
-        if (File.new_for_uri (uri).is_native ())
+        var file = File.new_for_uri (uri);
+        if (file.is_native () && is_mp3_file (file))
             section2.append_item (create_menu_item_for_uri (uri, _("Edit Tags"), ACTION_APP + ACTION_EDIT_TAGS));
         section2.append_item (create_menu_item_for_uri (uri, _("Show _Tags…"), ACTION_APP + ACTION_SHOW_TAGS));
         section2.append_item (create_menu_item_for_uri (uri, _("Show Music _File"), ACTION_APP + ACTION_SHOW_FILE));

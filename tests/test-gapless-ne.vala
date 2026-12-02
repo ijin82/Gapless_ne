@@ -1330,6 +1330,16 @@ namespace G4 {
         remove_dir_recursive (File.new_for_path (tmp));
     }
 
+
+    private void test_iter19_mp3_only () {
+        assert_true (is_mp3_file (File.new_for_path ("/tmp/song.mp3")));
+        assert_true (is_mp3_file (File.new_for_path ("/tmp/SONG.MP3")));
+        assert_false (is_mp3_file (File.new_for_path ("/tmp/song.flac")));
+        assert_false (is_mp3_file (File.new_for_path ("/tmp/song.m4a")));
+        assert_false (is_mp3_file (File.new_for_path ("/tmp/song.ogg")));
+        assert_false (is_mp3_file (File.new_for_path ("/tmp/song.mp3.txt")));
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1369,6 +1379,7 @@ namespace G4 {
         Test.add_func ("/iter18/playlist_order", test_iter18_playlist_order);
         Test.add_func ("/iter18/playlist_reorder_direction", test_iter18_playlist_reorder_direction);
         Test.add_func ("/iter19/tag_writing", test_iter19_tag_writing);
+        Test.add_func ("/iter19/mp3_only", test_iter19_mp3_only);
         Test.add_func ("/playback/boundaries", test_playback_boundaries);
         Test.add_func ("/playback/shuffle_history", test_playback_shuffle_history);
         Test.add_func ("/playback/shuffle_peek_and_manual_selection", test_playback_shuffle_peek_and_manual_selection);

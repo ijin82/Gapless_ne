@@ -209,7 +209,7 @@ namespace G4 {
                 return;
 
             var file = File.new_for_uri ((! )uri);
-            if (!file.is_native ())
+            if (!file.is_native () || !is_mp3_file (file))
                 return;
 
             var music = _app.loader.find_cache ((! )uri) ?? _app.current_music;

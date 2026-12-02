@@ -230,5 +230,6 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Invalid year:** Enter letters or a year above 9999 → an error appears and the dialog stays open.
 - [ ] **Cancel:** Change fields and press Cancel → nothing is written.
 - [ ] **Read-only file:** Try editing a read-only file → an error is shown.
+- [ ] **MP3 only:** Edit Tags appears for `.mp3` / `.MP3` files and is absent for FLAC, M4A, OGG and other formats.
 - [ ] **Remote/non-local track:** No Edit Tags entry is offered.
 - [ ] **Currently playing track:** Edit the playing track and verify playback still works after saving (or note any problem).

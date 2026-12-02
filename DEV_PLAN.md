@@ -356,10 +356,11 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 **Changes:**
 - [x] `meson.build`, `src/vapi/taglib_c-0.vapi`: added the TagLib C dependency (`taglib_c-0`) and vendored the matching Vala API name.
 - [x] `src/utils/tag-writer.vala`: `write_basic_tags()` sets title/artist/album/year through TagLib, serialized with a mutex.
+- [x] Tag editing is restricted to `.mp3` files (case-insensitive): `is_mp3_file()` gates both the context menu item and the action; other formats remain read-only.
 - [x] `src/ui/tag-editor-dialog.vala`: added a dialog with Title/Artist/Album/Year entries, validation, Save/Cancel and error feedback.
 - [x] `src/action-handles.vala`, `src/ui/music-widgets.vala`: added **Edit Tags** to the local-track context menu.
 - [x] `src/application.vala`, `src/ui/music-list.vala`, `src/ui/store-panel.vala`, `src/ui/window.vala`: refresh the file mtime/tag cache, update `Music`, rebind visible rows and notify the play panel after saving.
-- [x] Added unit test `/iter19/tag_writing` using `tests/data/sample.mp3`.
+- [x] Added unit tests `/iter19/tag_writing` and `/iter19/mp3_only` using `tests/data/sample.mp3` / `sample_cover.mp3`.
 - [x] Refreshed `po/gapless_ne.pot` and translated the new dialog strings in all languages.
 
 **Verification:**

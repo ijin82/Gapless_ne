@@ -2,6 +2,11 @@ namespace G4 {
 
     private static Mutex _write_mutex;
 
+    public bool is_mp3_file (File file) {
+        var name = file.get_basename () ?? "";
+        return name.down ().has_suffix (".mp3");
+    }
+
     // Writes the basic title/artist/album/year tags with TagLib.
     // Returns false when the file format is unsupported or TagLib cannot save.
     public bool write_basic_tags (string path, string title, string artist, string album, uint year) {
