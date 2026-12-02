@@ -65,6 +65,19 @@
     </screenshots>
 
     <releases>
+        <release version="5.6.0" date="2026-12-02">
+            <description translate="no">
+                <ul>
+                <li>Edit MP3 tags (title, artist, album, year) from the track context menu.</li>
+                <li>Change an MP3 cover with centered cropping, 320×320 downscaling and white-flattened JPEG output.</li>
+                <li>Search for cover art in Google, Yandex, DuckDuckGo or Bing from the context menu.</li>
+                <li>Playlists can contain repeated tracks; Only Unique Tracks removes duplicates, and Add Files is available from playlist track menus.</li>
+                <li>The Add to Playlist dialog follows the main playlist order and shows four cards per row.</li>
+                <li>Moving a file to Trash now asks for confirmation.</li>
+                <li>Fixed missing playlist covers after startup, centered cover cropping, and playlist save/Escape/click regressions.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.5.0" date="2026-12-02">
             <description translate="no">
                 <ul>
