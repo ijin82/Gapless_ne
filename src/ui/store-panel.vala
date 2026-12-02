@@ -751,10 +751,18 @@ namespace G4 {
         }
 
         private void on_playlist_added (Playlist playlist) {
-            var list = _playlist_stack.visible_child as MusicList;
-            var node = list?.music_node;
-            if (strcmp (playlist.list_uri, (node as Playlist)?.list_uri) == 0) {
-                playlist.overwrite_to (((!)list).data_store);
+            // Update every open page for this playlist, not only the visible
+            // one: a page opened earlier would otherwise keep a stale store
+            // until the user leaves and reopens it.
+            foreach (var child in _playlist_stack.get_children ()) {
+                if (child is MusicList) {
+                    var list = (MusicList) child;
+                    var node = list.music_node as Playlist;
+                    if (node != null && strcmp (((! )node).list_uri, playlist.list_uri) == 0) {
+                        playlist.overwrite_to (list.data_store);
+                        list.modified = false;
+                    }
+                }
             }
 
             refresh_playlist_store ();
