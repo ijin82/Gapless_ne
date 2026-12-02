@@ -31,6 +31,7 @@ Gapless_ne (Gapless Neuro) is a lightweight GTK4/Libadwaita music player focused
   - 4-state playback mode button: Normal (stop at end; manual Next still wraps to the first track), Repeat Playlist (loop forever), Shuffle Playlist (non-repeating random cycle with URI-based history — Previous/Next replay the exact shuffled order, then reshuffle forever), and Repeat Single Track.
   - Edit basic track tags (title, artist, album, year) for **MP3/ID3v2** files from the track context menu via TagLib; changes appear immediately and are written back to the file. Other formats stay read-only for now.
   - **Search Cover** submenu opens Google, Yandex, DuckDuckGo or Bing image search in the default browser with a prefilled `<artist> <album> cover` query.
+  - **Change Cover…** for MP3: picks an image, crops the largest centered square, shrinks it to at most 320×320 (no upscaling), and embeds it as an ID3 APIC picture (PNG when the source has transparency, JPEG q90 otherwise).
   - Live track title (`110%`) and artist (`100%`) font size settings in Preferences with one-click reset.
   - Layout-independent keyboard shortcuts (working on any keyboard layout, including `Ctrl+?` / `Ctrl+/` for Keyboard Shortcuts).
   - Single-click the Playing counter (e.g. `6/10`) in the header bar to jump to the active playing playlist and scroll to the current track; double-click to toggle compact mode.
@@ -90,19 +91,19 @@ No compilers, Meson, Vala, or `-devel`/`-dev` packages are required. You only ne
 It is written in Vala, simple and clean code, with few third-party dependencies.
 
 ### Build Dependencies
-In addition to the runtime libraries above, building from source requires `meson`, `ninja`, `valac`, a C compiler (`gcc`/`clang`), `gettext`, and development headers for GTK4, Libadwaita, GStreamer (`gstreamer-1.0`, `gstreamer-tag-1.0`), and the TagLib C bindings (`taglib_c`):
+In addition to the runtime libraries above, building from source requires `meson`, `ninja`, `valac`, a C compiler (`gcc`/`clang`), `gettext`, and development headers for GTK4, Libadwaita, GStreamer (`gstreamer-1.0`, `gstreamer-tag-1.0`), and the TagLib C/C++ bindings (`taglib_c`, `taglib`), plus a C++ compiler:
 
 - **ALT Linux:**
   ```bash
-  sudo apt-get install meson ninja-build vala gcc gettext-tools libgtk4-devel libadwaita-devel gstreamer1.0-devel gst-plugins1.0-devel libtag-devel
+  sudo apt-get install meson ninja-build vala gcc gcc-c++ gettext-tools libgtk4-devel libadwaita-devel gstreamer1.0-devel gst-plugins1.0-devel libtag-devel
   ```
 - **Ubuntu / Debian:**
   ```bash
-  sudo apt install meson ninja-build valac gcc gettext libgtk-4-dev libadwaita-1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libtag1-dev libtagc0-dev
+  sudo apt install meson ninja-build valac gcc g++ gettext libgtk-4-dev libadwaita-1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libtag1-dev libtagc0-dev
   ```
 - **Fedora:**
   ```bash
-  sudo dnf install meson ninja-build vala gcc gettext gtk4-devel libadwaita-devel gstreamer1-devel gstreamer1-plugins-base-devel taglib-devel
+  sudo dnf install meson ninja-build vala gcc g++ gettext gtk4-devel libadwaita-devel gstreamer1-devel gstreamer1-plugins-base-devel taglib-devel
   ```
 - **Arch Linux:**
   ```bash

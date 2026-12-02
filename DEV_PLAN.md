@@ -41,6 +41,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 18 (`5.5.0`)** — Playlist Drag-and-Drop Reordering with Persisted Order (+ unit tests)
 - [x] **Iteration 19** — Manual Tag Editing (Title, Artist, Album, Year) via TagLib (+ unit test)
 - [x] **Iteration 20** — Search Cover via Browser & Context-Menu Cleanup (+ unit test)
+- [x] **Iteration 21** — MP3 Cover Editing with Center Crop/Resize via TagLib C++ Bridge (+ unit tests)
 
 ---
 
@@ -387,6 +388,27 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - `./build.sh test`.
 - Right-click a track → **Search Cover** → Google/Yandex/DuckDuckGo/Bing opens in the default browser with a prefilled query.
 - The old Search items are gone from the context menu; clicking the title/artist/album on the playback panel still filters the library.
+
+---
+
+---
+
+## Iteration 21 — MP3 Cover Editing with Center Crop/Resize via TagLib C++ Bridge (Completed)
+**Goal:** Let users replace the embedded MP3 cover with a selected image, normalized to a centered square of at most 320×320.
+
+**Changes:**
+- [x] `src/gst/tag-cover.{h,cpp,vapi}`: C++ bridge that removes existing ID3v2 APIC frames and writes the new Front Cover picture via TagLib's C++ API.
+- [x] `src/utils/image-utils.vala`: center-crop to the largest square, downscale only when larger than 320×320, encode PNG for alpha images and JPEG q90 for opaque ones.
+- [x] `src/application.vala`: `change_cover_async()` loads/encodes the image, writes the APIC frame, refreshes the mtime/tag cache/`cover_key`, and notifies the UI.
+- [x] `src/action-handles.vala`, `src/ui/music-widgets.vala`, `src/ui/dialogs.vala`: **Change Cover…** for MP3 with an image file filter.
+- [x] `meson.build`: added the C++ language and TagLib C++ dependency (with `taglib`/`taglib-0` fallbacks).
+- [x] Added unit tests `/iter21/cover_processing` and `/iter21/cover_writing`.
+
+**Verification:**
+- `./build.sh test`.
+- Change Cover on an MP3 → the row and play panel show the new cover immediately and after restart.
+- Wide/tall images are center-cropped; images ≤320 are not upscaled; PNG transparency is preserved.
+- Non-MP3 files do not offer the menu item.
 
 ---
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:12+0200\n"
+"POT-Creation-Date: 2026-12-02 17:21+0200\n"
 "PO-Revision-Date: 2024-11-10 13:22+0100\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
@@ -146,19 +146,19 @@ msgstr "Uppspelningsvy"
 msgid "Playlist view"
 msgstr "Spellistevy"
 
-#: src/action-handles.vala:127
+#: src/action-handles.vala:129 src/ui/dialogs.vala:258
 msgid "Image Files"
 msgstr "Bildfiler"
 
-#: src/action-handles.vala:134
+#: src/action-handles.vala:136
 msgid "Export cover successfully"
 msgstr "Omslag exporterades"
 
-#: src/action-handles.vala:134
+#: src/action-handles.vala:136
 msgid "Export cover failed"
 msgstr "Omslagsexport misslyckades"
 
-#: src/action-handles.vala:149
+#: src/action-handles.vala:151
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -167,52 +167,60 @@ msgstr ""
 "Flytta spellistefilen ”%s” till papperskorgen?\n"
 "Ljudfiler i denna spellista kommer inte att tas bort."
 
-#: src/action-handles.vala:154
+#: src/action-handles.vala:156
 msgid "Playlist deleted"
 msgstr "Spellista borttagen"
 
-#: src/action-handles.vala:161
+#: src/action-handles.vala:163
 msgid "Removed from known playlists"
 msgstr "Borttagen från kända spellistor"
 
-#: src/application.vala:367 src/application.vala:674
+#: src/action-handles.vala:240
+msgid "Cover saved"
+msgstr "Omslag sparat"
+
+#: src/action-handles.vala:240
+msgid "Failed to change cover"
+msgstr "Det gick inte att byta omslag"
+
+#: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Sparning av spellista misslyckades"
 
-#: src/application.vala:508
+#: src/application.vala:550
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "Öppnade %u spellistor (%u spår)"
 msgstr[1] "Öppnade %u spellistor (%u spår)"
 
-#: src/application.vala:583 src/gtk/preferences.ui:116
+#: src/application.vala:625 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Fortsätt spela efter att fönstret har stängts"
 
-#: src/application.vala:615
+#: src/application.vala:657
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Spellistefilen ”%s” finns redan. Skriva över den?"
 
-#: src/application.vala:628
+#: src/application.vala:670
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Skapade spellistan ”%s”"
 
-#: src/application.vala:666
+#: src/application.vala:708
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "Lade till %u spår i ”%s”"
 msgstr[1] "Lade till %u spår i ”%s”"
 
-#: src/application.vala:670
+#: src/application.vala:712
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Finns redan i ”%s”"
 
-#: src/application.vala:824
+#: src/application.vala:866
 msgid "Keep playing"
 msgstr "Fortsätt spela"
 
@@ -490,7 +498,7 @@ msgstr "Spellistefiler"
 msgid "Audio Files"
 msgstr "Ljudfiler"
 
-#: src/ui/dialogs.vala:258
+#: src/ui/dialogs.vala:268
 msgid "All Files"
 msgstr "Alla filer"
 
@@ -600,15 +608,19 @@ msgstr "_Exportera omslag"
 msgid "Edit Tags"
 msgstr "Redigera taggar"
 
-#: src/ui/music-widgets.vala:272
+#: src/ui/music-widgets.vala:267
+msgid "Change Cover…"
+msgstr "Byt omslag…"
+
+#: src/ui/music-widgets.vala:274
 msgid "Search Cover"
 msgstr "Sök omslag"
 
-#: src/ui/music-widgets.vala:273
+#: src/ui/music-widgets.vala:275
 msgid "Show _Tags…"
 msgstr "Visa _taggar…"
 
-#: src/ui/music-widgets.vala:274
+#: src/ui/music-widgets.vala:276
 msgid "Show Music _File"
 msgstr "Visa musik_fil"
 

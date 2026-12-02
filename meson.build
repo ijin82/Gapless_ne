@@ -1,5 +1,5 @@
 project(
-  'gapless_ne', [ 'vala', 'c' ],
+  'gapless_ne', [ 'vala', 'c', 'cpp' ],
   version: '5.5.0',
   license: 'GPL3'
 )
@@ -54,16 +54,23 @@ posix_dep = vala_compiler.find_library('posix', required: false)
 # ALT Linux ships parallel TagLib versions with versioned pkg-config names
 # (taglib_c-0), while Debian/Fedora/Arch use the unversioned taglib_c.
 taglib_dep = dependency('taglib_c-0', required: false)
-if taglib_dep.found()
-  add_project_arguments('--vapidir=' + meson.current_source_dir() + '/src/vapi', language: 'vala')
-else
+if not taglib_dep.found()
   taglib_dep = dependency('taglib_c')
 endif
+
+# C++ TagLib is needed for embedding ID3 APIC pictures.
+taglib_cxx_dep = dependency('taglib-0', required: false)
+if not taglib_cxx_dep.found()
+  taglib_cxx_dep = dependency('taglib')
+endif
+
+add_project_arguments('--vapidir=' + meson.current_source_dir() + '/src/vapi', language: 'vala')
 
 dependencies = [
   dependency('gstreamer-1.0'),
   dependency('gstreamer-tag-1.0'),
   taglib_dep,
+  taglib_cxx_dep,
   adw_dep,
   libm_dep,
   posix_dep,

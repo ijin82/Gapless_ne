@@ -465,6 +465,48 @@ namespace G4 {
             return true;
         }
 
+        public async bool change_cover_async (Music music, File image) {
+            var file = File.new_for_uri (music.uri);
+            var path = file.get_path ();
+            if (path == null || ((! )path).length == 0)
+                return false;
+
+            CoverPayload? payload = null;
+            try {
+                payload = yield run_async<CoverPayload?> (() => {
+                    try {
+                        return create_cover_payload (image);
+                    } catch (Error e) {
+                        return null;
+                    }
+                }, false, true);
+            } catch (Error e) {
+            }
+            if (payload == null)
+                return false;
+
+            var data = ((! )payload).data;
+            var mime = ((! )payload).mime;
+            var saved = yield run_async<bool> (() => TagCover.write_mp3_cover ((! )path, data, data.length, mime), false, true);
+            if (!saved)
+                return false;
+
+            try {
+                var info = file.query_info (FileAttribute.TIME_MODIFIED, FileQueryInfoFlags.NONE);
+                music.modified_time = info.get_modification_date_time ()?.to_unix () ?? music.modified_time;
+            } catch (Error e) {
+            }
+
+            music.has_cover = true;
+            music.cover_uri = null;
+            music.cover_key = @"$(music.uri)#cover-$(music.modified_time)";
+            _loader.add_to_cache (music);
+            Window.get_default ()?.refresh_music (music);
+            if (music == _current_music)
+                music_changed (music);
+            return true;
+        }
+
         public async void load_music_folder_async () {
             var files = new File[] { File.new_for_uri (music_folder) };
             var musics = new GenericArray<Music> (4096);

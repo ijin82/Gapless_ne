@@ -244,3 +244,18 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **DuckDuckGo/Bing:** Choosing either opens the expected image search page.
 - [ ] **Unknown tags fallback:** For a track without artist/album, the query falls back to the title + `cover`.
 - [ ] **Playback panel search still works:** Click the title/artist/album in the playback panel → it filters the open playlist; from the Playlists overview it switches to Home and filters the folder. (Overlaps the older search checks.)
+
+---
+
+## Iteration 21 — MP3 Cover Editing
+
+- [ ] **MP3 only:** `Change Cover…` appears for MP3 files and is absent for FLAC/M4A/OGG.
+- [ ] **Basic replace:** Right-click an MP3 → Change Cover… → pick a JPG/PNG → Save → the row and playback panel show the new cover immediately.
+- [ ] **Persistence:** Restart → the new embedded cover is still shown.
+- [ ] **Center crop:** Use a wide image → the visible cover is a centered square, not stretched.
+- [ ] **Downscale:** Use an image larger than 320×320 → the stored cover is 320×320.
+- [ ] **No upscale:** Use an image smaller than 320×320 → it stays at its original size.
+- [ ] **Transparency:** Use a PNG with transparency → the cover keeps transparency (stored as PNG).
+- [ ] **Cancel:** Cancel the file chooser → the current cover is unchanged.
+- [ ] **Invalid file:** Pick a non-image file → an error/dialog path does not corrupt the MP3.
+- [ ] **Other tags survive:** After changing the cover, title/artist/album/year remain intact.

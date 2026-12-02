@@ -262,8 +262,10 @@ namespace G4 {
         else if (has_cover)
             section2.append_item (create_menu_item_for_uri (uri, _("_Export Cover"), ACTION_APP + ACTION_EXPORT_COVER));
         var file = File.new_for_uri (uri);
-        if (file.is_native () && is_mp3_file (file))
+        if (file.is_native () && is_mp3_file (file)) {
             section2.append_item (create_menu_item_for_uri (uri, _("Edit Tags"), ACTION_APP + ACTION_EDIT_TAGS));
+            section2.append_item (create_menu_item_for_uri (uri, _("Change Cover…"), ACTION_APP + ACTION_CHANGE_COVER));
+        }
         var cover_menu = new Menu ();
         cover_menu.append_item (create_menu_item_for_uri (uri, "Google Images", ACTION_APP + ACTION_SEARCH_COVER_GOOGLE));
         cover_menu.append_item (create_menu_item_for_uri (uri, "Yandex Images", ACTION_APP + ACTION_SEARCH_COVER_YANDEX));

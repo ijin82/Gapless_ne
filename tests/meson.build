@@ -6,6 +6,9 @@ test_exe = executable('test-gapless-ne',
   c_args: [
     '-I' + meson.project_build_root() / 'src',
   ],
+  vala_args: [
+    meson.project_source_root() / 'src' / 'gst' / 'tag-cover.vapi',
+  ],
   link_with: core_test_lib,
   dependencies: dependencies,
   build_by_default: false,

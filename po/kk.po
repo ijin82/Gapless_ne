@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:12+0200\n"
+"POT-Creation-Date: 2026-12-02 17:21+0200\n"
 "PO-Revision-Date: 2025-07-16 12:00+0600\n"
 "Last-Translator: AnmiTaliDev <anmitalli198@gmail.com>\n"
 "Language-Team: Kazakh <kk@li.org>\n"
@@ -143,19 +143,19 @@ msgstr "Ойнату көрінісі"
 msgid "Playlist view"
 msgstr "Плейлист көрінісі"
 
-#: src/action-handles.vala:127
+#: src/action-handles.vala:129 src/ui/dialogs.vala:258
 msgid "Image Files"
 msgstr "Сурет файлдары"
 
-#: src/action-handles.vala:134
+#: src/action-handles.vala:136
 msgid "Export cover successfully"
 msgstr "Мұқаба сәтті экспортталды"
 
-#: src/action-handles.vala:134
+#: src/action-handles.vala:136
 msgid "Export cover failed"
 msgstr "Мұқабаны экспорттау сәтсіз аяқталды"
 
-#: src/action-handles.vala:149
+#: src/action-handles.vala:151
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -164,52 +164,60 @@ msgstr ""
 "«%s» ойнату тізімі файлын себетке жылжыту керек пе?\n"
 "Осы тізімдегі аудио файлдар өшірілмейді."
 
-#: src/action-handles.vala:154
+#: src/action-handles.vala:156
 msgid "Playlist deleted"
 msgstr "Ойнату тізімі өшірілді"
 
-#: src/action-handles.vala:161
+#: src/action-handles.vala:163
 msgid "Removed from known playlists"
 msgstr "Белгілі ойнату тізімдерінен алынды"
 
-#: src/application.vala:367 src/application.vala:674
+#: src/action-handles.vala:240
+msgid "Cover saved"
+msgstr "Мұқаба сақталды"
+
+#: src/action-handles.vala:240
+msgid "Failed to change cover"
+msgstr "Мұқабаны өзгерту сәтсіз аяқталды"
+
+#: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Плейлистті сақтау сәтсіз аяқталды"
 
-#: src/application.vala:508
+#: src/application.vala:550
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u ойнату тізімі ашылды (%u трек)"
 msgstr[1] "%u ойнату тізімі ашылды (%u трек)"
 
-#: src/application.vala:583 src/gtk/preferences.ui:116
+#: src/application.vala:625 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Терезе жабылғаннан кейін ойнатуды жалғастыру"
 
-#: src/application.vala:615
+#: src/application.vala:657
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "«%s» ойнату тізімі файлы бұрыннан бар. Үстінен жазу керек пе?"
 
-#: src/application.vala:628
+#: src/application.vala:670
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "«%s» ойнату тізімі жасалды"
 
-#: src/application.vala:666
+#: src/application.vala:708
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "«%2$s» тізіміне %1$u трек қосылды"
 msgstr[1] "«%2$s» тізіміне %1$u трек қосылды"
 
-#: src/application.vala:670
+#: src/application.vala:712
 #, c-format
 msgid "Already in \"%s\""
 msgstr "«%s» тізімінде бар"
 
-#: src/application.vala:824
+#: src/application.vala:866
 msgid "Keep playing"
 msgstr "Ойнатуды жалғастыру"
 
@@ -487,7 +495,7 @@ msgstr "Плейлист файлдары"
 msgid "Audio Files"
 msgstr "Аудио файлдар"
 
-#: src/ui/dialogs.vala:258
+#: src/ui/dialogs.vala:268
 msgid "All Files"
 msgstr "Барлық файлдар"
 
@@ -597,15 +605,19 @@ msgstr "_Мұқабаны экспорттау"
 msgid "Edit Tags"
 msgstr "Тегтерді өңдеу"
 
-#: src/ui/music-widgets.vala:272
+#: src/ui/music-widgets.vala:267
+msgid "Change Cover…"
+msgstr "Мұқабаны өзгерту…"
+
+#: src/ui/music-widgets.vala:274
 msgid "Search Cover"
 msgstr "Мұқабаны іздеу"
 
-#: src/ui/music-widgets.vala:273
+#: src/ui/music-widgets.vala:275
 msgid "Show _Tags…"
 msgstr "_Тегтерді көрсету…"
 
-#: src/ui/music-widgets.vala:274
+#: src/ui/music-widgets.vala:276
 msgid "Show Music _File"
 msgstr "Музыка _файлын көрсету"
 

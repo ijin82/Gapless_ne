@@ -253,6 +253,16 @@ namespace G4 {
         return filter;
     }
 
+    public Gtk.FileFilter create_image_file_filter () {
+        var filter = new Gtk.FileFilter ();
+        filter.name = _("Image Files");
+        filter.add_mime_type ("image/*");
+        string[] exts = { "jpg", "jpeg", "png", "webp", "avif", "gif", "bmp" };
+        foreach (var ext in exts)
+            filter.add_suffix (ext);
+        return filter;
+    }
+
     public Gtk.FileFilter create_all_files_filter () {
         var filter = new Gtk.FileFilter ();
         filter.name = _("All Files");

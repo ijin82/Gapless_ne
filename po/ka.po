@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:12+0200\n"
+"POT-Creation-Date: 2026-12-02 17:21+0200\n"
 "PO-Revision-Date: 2026-04-25 12:16+0200\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
@@ -143,19 +143,19 @@ msgstr "დაკვრის ხედი"
 msgid "Playlist view"
 msgstr "დასაკრავი სიის ხედი"
 
-#: src/action-handles.vala:127
+#: src/action-handles.vala:129 src/ui/dialogs.vala:258
 msgid "Image Files"
 msgstr "გამოსახულების ფაილები"
 
-#: src/action-handles.vala:134
+#: src/action-handles.vala:136
 msgid "Export cover successfully"
 msgstr "ყდის გატანა წარმატებულია"
 
-#: src/action-handles.vala:134
+#: src/action-handles.vala:136
 msgid "Export cover failed"
 msgstr "ყდის გატანა ჩავარდა"
 
-#: src/action-handles.vala:149
+#: src/action-handles.vala:151
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -164,52 +164,60 @@ msgstr ""
 "გადავიტანო დასაკრავი სიის ფაილი „%s“ ნაგავში?\n"
 "ამ სიაში მყოფი აუდიოფაილები არ წაიშლება."
 
-#: src/action-handles.vala:154
+#: src/action-handles.vala:156
 msgid "Playlist deleted"
 msgstr "დასაკრავი სია წაიშალა"
 
-#: src/action-handles.vala:161
+#: src/action-handles.vala:163
 msgid "Removed from known playlists"
 msgstr "ამოშლილია ცნობილი სიებიდან"
 
-#: src/application.vala:367 src/application.vala:674
+#: src/action-handles.vala:240
+msgid "Cover saved"
+msgstr "ყდა შენახულია"
+
+#: src/action-handles.vala:240
+msgid "Failed to change cover"
+msgstr "ყდის შეცვლა ვერ მოხერხდა"
+
+#: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "დასაკრავი სიის შენახვა ჩავარდა"
 
-#: src/application.vala:508
+#: src/application.vala:550
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "გახსნილია %u სია (%u ტრეკი)"
 msgstr[1] "გახსნილია %u სია (%u ტრეკი)"
 
-#: src/application.vala:583 src/gtk/preferences.ui:116
+#: src/application.vala:625 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "დაკვრის გაგრძელება ფანჯრის დახურვის შემდეგ"
 
-#: src/application.vala:615
+#: src/application.vala:657
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "დასაკრავი სიის ფაილი „%s“ უკვე არსებობს. გადავაწერო?"
 
-#: src/application.vala:628
+#: src/application.vala:670
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "შეიქმნა დასაკრავი სია „%s“"
 
-#: src/application.vala:666
+#: src/application.vala:708
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "დაემატა %u ტრეკი სიაში „%s“"
 msgstr[1] "დაემატა %u ტრეკი სიაში „%s“"
 
-#: src/application.vala:670
+#: src/application.vala:712
 #, c-format
 msgid "Already in \"%s\""
 msgstr "უკვე არის სიაში „%s“"
 
-#: src/application.vala:824
+#: src/application.vala:866
 msgid "Keep playing"
 msgstr "დაკვრის გაგრძელება"
 
@@ -487,7 +495,7 @@ msgstr "დასაკრავი სიის ფაილები"
 msgid "Audio Files"
 msgstr "აუდიო ფაილები"
 
-#: src/ui/dialogs.vala:258
+#: src/ui/dialogs.vala:268
 msgid "All Files"
 msgstr "ყველა ფაილი"
 
@@ -597,15 +605,19 @@ msgstr "ყდის _ფაილის გატანა"
 msgid "Edit Tags"
 msgstr "ტეგების რედაქტირება"
 
-#: src/ui/music-widgets.vala:272
+#: src/ui/music-widgets.vala:267
+msgid "Change Cover…"
+msgstr "ყდის შეცვლა…"
+
+#: src/ui/music-widgets.vala:274
 msgid "Search Cover"
 msgstr "ყდის ძიება"
 
-#: src/ui/music-widgets.vala:273
+#: src/ui/music-widgets.vala:275
 msgid "Show _Tags…"
 msgstr "ჭ_დეების ჩვენება…"
 
-#: src/ui/music-widgets.vala:274
+#: src/ui/music-widgets.vala:276
 msgid "Show Music _File"
 msgstr "მ_უსიკის ფაილის ჩვენება"
 

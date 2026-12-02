@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:12+0200\n"
+"POT-Creation-Date: 2026-12-02 17:21+0200\n"
 "PO-Revision-Date: 2024-10-13 00:14-0300\n"
 "Last-Translator: Rafael Fontenelle <rafaelff@gnome.org>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao>\n"
@@ -147,19 +147,19 @@ msgstr "Visão da reprodução"
 msgid "Playlist view"
 msgstr "Visão da lista de Reprodução"
 
-#: src/action-handles.vala:127
+#: src/action-handles.vala:129 src/ui/dialogs.vala:258
 msgid "Image Files"
 msgstr "Arquivos de imagem"
 
-#: src/action-handles.vala:134
+#: src/action-handles.vala:136
 msgid "Export cover successfully"
 msgstr "Capa exportada com sucesso"
 
-#: src/action-handles.vala:134
+#: src/action-handles.vala:136
 msgid "Export cover failed"
 msgstr "Falha ao exportar a capa"
 
-#: src/action-handles.vala:149
+#: src/action-handles.vala:151
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -168,52 +168,60 @@ msgstr ""
 "Mover o arquivo de playlist \"%s\" para a lixeira?\n"
 "Os arquivos de áudio desta playlist não serão excluídos."
 
-#: src/action-handles.vala:154
+#: src/action-handles.vala:156
 msgid "Playlist deleted"
 msgstr "Playlist excluída"
 
-#: src/action-handles.vala:161
+#: src/action-handles.vala:163
 msgid "Removed from known playlists"
 msgstr "Removida das playlists conhecidas"
 
-#: src/application.vala:367 src/application.vala:674
+#: src/action-handles.vala:240
+msgid "Cover saved"
+msgstr "Capa salva"
+
+#: src/action-handles.vala:240
+msgid "Failed to change cover"
+msgstr "Falha ao alterar a capa"
+
+#: src/application.vala:367 src/application.vala:716
 msgid "Save playlist failed"
 msgstr "Falha ao salvar a lista de reprodução"
 
-#: src/application.vala:508
+#: src/application.vala:550
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u playlists abertas (%u faixa)"
 msgstr[1] "%u playlists abertas (%u faixas)"
 
-#: src/application.vala:583 src/gtk/preferences.ui:116
+#: src/application.vala:625 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Continuar reproduzindo após fechar a janela"
 
-#: src/application.vala:615
+#: src/application.vala:657
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "O arquivo de lista de reprodução \"%s\" já existe. Sobrescrevê-lo?"
 
-#: src/application.vala:628
+#: src/application.vala:670
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Playlist \"%s\" criada"
 
-#: src/application.vala:666
+#: src/application.vala:708
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "Adicionada %u faixa a \"%s\""
 msgstr[1] "Adicionadas %u faixas a \"%s\""
 
-#: src/application.vala:670
+#: src/application.vala:712
 #, c-format
 msgid "Already in \"%s\""
 msgstr "Já está em \"%s\""
 
-#: src/application.vala:824
+#: src/application.vala:866
 msgid "Keep playing"
 msgstr "Continuar tocando"
 
@@ -494,7 +502,7 @@ msgstr "Arquivos de lista de reprodução"
 msgid "Audio Files"
 msgstr "Arquivos de áudio"
 
-#: src/ui/dialogs.vala:258
+#: src/ui/dialogs.vala:268
 msgid "All Files"
 msgstr "Todos os arquivos"
 
@@ -604,15 +612,19 @@ msgstr "_Exportar capa"
 msgid "Edit Tags"
 msgstr "Editar tags"
 
-#: src/ui/music-widgets.vala:272
+#: src/ui/music-widgets.vala:267
+msgid "Change Cover…"
+msgstr "Alterar capa…"
+
+#: src/ui/music-widgets.vala:274
 msgid "Search Cover"
 msgstr "Pesquisar capa"
 
-#: src/ui/music-widgets.vala:273
+#: src/ui/music-widgets.vala:275
 msgid "Show _Tags…"
 msgstr "Mostrar _tags…"
 
-#: src/ui/music-widgets.vala:274
+#: src/ui/music-widgets.vala:276
 msgid "Show Music _File"
 msgstr "Mostrar _arquivo de música"
 

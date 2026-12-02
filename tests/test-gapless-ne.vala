@@ -1359,6 +1359,69 @@ namespace G4 {
         assert_false ("Unknown" in fallback);
     }
 
+    // --- Iteration 21: cover image processing and embedding ---
+
+    private void test_iter21_cover_processing () {
+        var opaque = new Gdk.Pixbuf (Gdk.Colorspace.RGB, false, 8, 400, 300);
+        opaque.fill (0xffffffffu);
+        var square = center_crop_square (opaque);
+        assert_cmpint (square.get_width (), CompareOperator.EQ, 300);
+        assert_cmpint (square.get_height (), CompareOperator.EQ, 300);
+
+        var large = new Gdk.Pixbuf (Gdk.Colorspace.RGB, false, 8, 800, 800);
+        large.fill (0xffffffffu);
+        var small = center_crop_square (large);
+        assert_cmpint (small.get_width (), CompareOperator.EQ, 320);
+        assert_cmpint (small.get_height (), CompareOperator.EQ, 320);
+
+        var tiny = new Gdk.Pixbuf (Gdk.Colorspace.RGB, false, 8, 100, 50);
+        tiny.fill (0xffffffffu);
+        var tiny_square = center_crop_square (tiny);
+        assert_cmpint (tiny_square.get_width (), CompareOperator.EQ, 50);
+        assert_cmpint (tiny_square.get_height (), CompareOperator.EQ, 50);
+
+        var alpha = new Gdk.Pixbuf (Gdk.Colorspace.RGB, true, 8, 100, 100);
+        alpha.fill (0xffffffffu);
+        string mime;
+        try {
+            pixbuf_to_cover_bytes (alpha, out mime);
+        } catch (Error e) {
+            error ("Failed to encode transparent cover: %s", e.message);
+        }
+        assert_cmpstr (mime, CompareOperator.EQ, "image/png");
+    }
+
+    private void test_iter21_cover_writing () {
+        var src_dir = Environment.get_variable ("GAPLESS_NE_SRC_DIR");
+        assert_nonnull (src_dir);
+        var source = File.new_for_path (Path.build_filename ((! )src_dir, "tests", "data", "sample.mp3"));
+        var cover = File.new_for_path (Path.build_filename ((! )src_dir, "tests", "data", "cover.png"));
+        assert_true (source.query_exists ());
+        assert_true (cover.query_exists ());
+
+        var tmp = make_temp_dir ("gapless-ne-cover");
+        var dest = File.new_for_path (tmp).get_child ("cover.mp3");
+        try {
+            source.copy (dest, FileCopyFlags.OVERWRITE, null, null);
+        } catch (Error e) {
+            error ("Failed to copy cover fixture: %s", e.message);
+        }
+
+        uint8[] cover_data;
+        try {
+            cover.load_contents (null, out cover_data, null);
+        } catch (Error e) {
+            error ("Failed to read cover fixture: %s", e.message);
+        }
+        assert_true (TagCover.write_mp3_cover (dest.get_path () ?? "", cover_data, cover_data.length, "image/png"));
+
+        var tags = parse_gst_tags (dest);
+        assert_nonnull (tags);
+        assert_nonnull (parse_image_from_tag_list ((! )tags));
+
+        remove_dir_recursive (File.new_for_path (tmp));
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1400,6 +1463,8 @@ namespace G4 {
         Test.add_func ("/iter19/tag_writing", test_iter19_tag_writing);
         Test.add_func ("/iter19/mp3_only", test_iter19_mp3_only);
         Test.add_func ("/iter20/cover_search_url", test_iter20_cover_search_url);
+        Test.add_func ("/iter21/cover_processing", test_iter21_cover_processing);
+        Test.add_func ("/iter21/cover_writing", test_iter21_cover_writing);
         Test.add_func ("/playback/boundaries", test_playback_boundaries);
         Test.add_func ("/playback/shuffle_history", test_playback_shuffle_history);
         Test.add_func ("/playback/shuffle_peek_and_manual_selection", test_playback_shuffle_peek_and_manual_selection);

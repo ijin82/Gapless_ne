@@ -5,6 +5,7 @@ namespace G4 {
     public const string ACTION_PREFS = "preferences";
     public const string ACTION_DELETE_PLAYLIST = "delete-playlist";
     public const string ACTION_EXPORT_COVER = "export-cover";
+    public const string ACTION_CHANGE_COVER = "change-cover";
     public const string ACTION_EDIT_TAGS = "edit-tags";
     public const string ACTION_FORGET_PLAYLIST = "forget-playlist";
     public const string ACTION_NEW_PLAYLIST = "new-playlist";
@@ -52,6 +53,7 @@ namespace G4 {
             ActionEntry[] action_entries = {
                 { ACTION_ABOUT, () => show_about_dialog (_app) },
                 { ACTION_DELETE_PLAYLIST, delete_playlist, "s" },
+                { ACTION_CHANGE_COVER, change_cover, "s" },
                 { ACTION_EDIT_TAGS, edit_tags, "s" },
                 { ACTION_EXPORT_COVER, export_cover, "s" },
                 { ACTION_FORGET_PLAYLIST, forget_playlist, "s" },
@@ -209,6 +211,33 @@ namespace G4 {
                     });
                 }
             }
+        }
+
+        private void change_cover (SimpleAction action, Variant? parameter) {
+            var uri = parameter?.get_string () ?? _app.current_music?.uri;
+            if (uri == null || ((! )uri).length == 0)
+                return;
+
+            var file = File.new_for_uri ((! )uri);
+            if (!file.is_native () || !is_mp3_file (file))
+                return;
+
+            var music = _app.loader.find_cache ((! )uri) ?? _app.current_music;
+            if (music == null)
+                return;
+            var target = (!)music;
+            if (strcmp (target.uri, (! )uri) != 0)
+                return;
+
+            _change_cover_async.begin (target, (obj, res) => _change_cover_async.end (res));
+        }
+
+        private async void _change_cover_async (Music music) {
+            var image = yield show_open_file_dialog (Window.get_default (), null, { create_image_file_filter () });
+            if (image == null)
+                return;
+            var saved = yield _app.change_cover_async (music, (! )image);
+            Window.get_default ()?.show_toast (saved ? _("Cover saved") : _("Failed to change cover"));
         }
 
         private void edit_tags (SimpleAction action, Variant? parameter) {
