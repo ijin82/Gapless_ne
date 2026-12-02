@@ -270,3 +270,14 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Home still trashes:** Right-click a Home track → `Remove File to Trash` is still available.
 - [ ] **Playlist Remove works:** Open a playlist, select tracks → `Remove from Playlist` and Delete still work; save state updates.
 - [ ] **No queue wording:** Search the UI for `Queue`; only unrelated GStreamer/GTK wording remains.
+
+---
+
+## Iteration 23 — Playlist Dedup and Reliable Auto-Save
+
+- [ ] **Immediate save after Remove:** Open an existing playlist, select a track → Remove from Playlist → switch pages or restart immediately; the track is gone from the file.
+- [ ] **Unique tracks:** Put the same file twice (or more) in a playlist → right-click a track → Only Unique Tracks → one copy remains in the first position; duplicates are gone.
+- [ ] **Unique in multi-selection:** Select several tracks → context menu has Only Unique Tracks; it applies to the whole playlist.
+- [ ] **Unique persistence:** After deduplication, restart → duplicates stay removed.
+- [ ] **No duplicates:** Running Only Unique Tracks on an already unique playlist does nothing and shows no misleading toast.
+- [ ] **Order kept:** After deduplication, the original order of the first occurrences is preserved.

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:39+0200\n"
+"POT-Creation-Date: 2026-12-02 17:46+0200\n"
 "PO-Revision-Date: 2024-01-30 09:43+0100\n"
 "Last-Translator: Daniel Mustieles <daniel.mustieles@gmail.com>\n"
 "Language-Team: Spanish - Spain <gnome-es-list@gnome.org>\n"
@@ -301,7 +301,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Salir de la selección múltiple"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1007
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1032
 #: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "Atras"
@@ -526,48 +526,56 @@ msgstr "_Nueva lista de reproducción"
 msgid "_Open Playlist File…"
 msgstr "_Abrir archivo de lista…"
 
-#: src/ui/music-list.vala:382
+#: src/ui/music-list.vala:347
+msgid "Removed duplicate tracks"
+msgstr "Pistas duplicadas eliminadas"
+
+#: src/ui/music-list.vala:398
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "La nueva lista de reproducción no está guardada. ¿Quiere guardarla?"
 
-#: src/ui/music-list.vala:413
+#: src/ui/music-list.vala:426
 msgid "Save playlist successfully"
 msgstr ""
 
-#: src/ui/music-list.vala:598
+#: src/ui/music-list.vala:620
 msgid "_Create Playlist…"
 msgstr "_Crear lista…"
 
-#: src/ui/music-list.vala:601
+#: src/ui/music-list.vala:623
 msgid "Add to _Known Playlist"
 msgstr "Añadir a lista _conocida"
 
-#: src/ui/music-list.vala:602
+#: src/ui/music-list.vala:624
 msgid "Add to _Playlist…"
 msgstr ""
 
-#: src/ui/music-list.vala:604 src/ui/music-list.vala:616
+#: src/ui/music-list.vala:626 src/ui/music-list.vala:639
+msgid "Only Unique Tracks"
+msgstr "Solo pistas únicas"
+
+#: src/ui/music-list.vala:627 src/ui/music-list.vala:640
 msgid "_Remove from Playlist"
 msgstr "_Quitar de la lista"
 
-#: src/ui/music-list.vala:617
+#: src/ui/music-list.vala:642
 msgid "Remove File to _Trash"
 msgstr "Mover archivo a la _papelera"
 
-#: src/ui/music-list.vala:1011
+#: src/ui/music-list.vala:1036
 msgid "Select All"
 msgstr ""
 
-#: src/ui/music-list.vala:1028
+#: src/ui/music-list.vala:1053
 msgid "Create Playlist…"
 msgstr "Crear lista…"
 
-#: src/ui/music-list.vala:1034 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1059 src/ui/playlist-dialog.vala:19
 #, fuzzy
 msgid "Add to Playlist"
 msgstr "Lista de Reproduccion"
 
-#: src/ui/music-list.vala:1041
+#: src/ui/music-list.vala:1066
 msgid "Remove from Playlist"
 msgstr "Quitar de la lista"
 
@@ -731,7 +739,7 @@ msgstr ""
 msgid "Cover image must be at least 200×200"
 msgstr "La portada debe ser de al menos 200×200"
 
-#: src/utils/music-library.vala:353
+#: src/utils/music-library.vala:372
 msgid "Untitled"
 msgstr "Sin título"
 

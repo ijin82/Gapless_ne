@@ -335,6 +335,20 @@ namespace G4 {
                     _app.show_add_playlist_dialog.begin (playlist, (obj, res) => _app.show_add_playlist_dialog.end (res));
                     break;
 
+                case Button.UNIQUE:
+                    if (_editable && _music_node is Playlist) {
+                        var removed = remove_duplicate_items_from_store (_data_store);
+                        if (removed > 0) {
+                            modified = true;
+                            _selection.unselect_all ();
+                            _selection_anchor = -1;
+                            on_selection_changed (0, 0);
+                            auto_save_if_existing_playlist ();
+                            Window.get_default ()?.show_toast (_("Removed duplicate tracks"));
+                        }
+                    }
+                    break;
+
                 case Button.REMOVE:
                     if (_editable && _music_node is Playlist) {
                         var removed = remove_items_from_store (_data_store, playlist.items);
@@ -371,20 +385,21 @@ namespace G4 {
         }
 
         private bool _saving = false;
+        private bool _save_pending = false;
 
         public virtual async Result save_if_modified (bool prompt = true) {
-            if (_saving)
+            if (_saving) {
+                _save_pending = true;
                 return Result.CANCEL;
+            }
             _saving = true;
-            var result = Result.OK;
             if (is_new_playlist && _music_node is Playlist) {
                 var want_save = !prompt || yield show_alert_dialog (
                     _("New playlist is not saved. Do you want to save it?"), root as Gtk.Window);
                 if (!want_save) {
                     is_new_playlist = false;
                     modified = false;
-                    _saving = false;
-                    return Result.OK;
+                    return finish_save (Result.OK);
                 }
                 var suggested = pending_save_name;
                 pending_save_name = null;
@@ -393,10 +408,8 @@ namespace G4 {
                     base_name = sanitize_playlist_filename ((!)suggested);
                 var initial = _app.get_default_playlist_dir ().get_child (@"$base_name.m3u");
                 var file = yield show_save_file_dialog (root as Gtk.Window, initial, { create_playlist_file_filter () });
-                if (file == null) {
-                    _saving = false;
-                    return Result.CANCEL;
-                }
+                if (file == null)
+                    return finish_save (Result.CANCEL);
 
                 var target_file = ensure_playlist_file_extension ((!)file);
                 var playlist = get_store_as_playlist ();
@@ -411,23 +424,32 @@ namespace G4 {
                     modified = false;
                     playlist_saved (node_pls);
                     Window.get_default ()?.show_toast (_("Save playlist successfully"), build_library_uri (node_pls));
-                    result = Result.OK;
-                } else {
-                    result = Result.FAILED;
+                    return finish_save (Result.OK);
                 }
-                _saving = false;
-                return result;
+                return finish_save (Result.FAILED);
             }
             if (_modified && _music_node is Playlist) {
                 var playlist = get_store_as_playlist ();
                 var ret = yield _app.add_playlist_to_file_async (playlist, false);
-                if (ret)
+                if (ret) {
                     modified = false;
-                _saving = false;
-                return ret ? Result.OK : Result.FAILED;
+                    var node_pls = (Playlist) _music_node;
+                    node_pls.copy_from (playlist);
+                }
+                return finish_save (ret ? Result.OK : Result.FAILED);
             }
+            return finish_save (_modified ? Result.CANCEL : Result.OK);
+        }
+
+        private Result finish_save (Result result) {
             _saving = false;
-            return _modified ? Result.CANCEL : Result.OK;
+            if (_save_pending) {
+                _save_pending = false;
+                if (_modified || is_new_playlist) {
+                    run_idle_once (() => save_if_modified.begin (false, (obj, res) => save_if_modified.end (res)));
+                }
+            }
+            return result;
         }
 
         private Adw.Animation? _scroll_animation = null;
@@ -601,6 +623,7 @@ namespace G4 {
                     menu.append_submenu (_("Add to _Known Playlist"), (!)known_submenu);
                 menu.append_item (create_menu_item_for_button (Button.ADDTO, _("Add to _Playlist…"), action));
                 if (_editable && _music_node is Playlist) {
+                    menu.append_item (create_menu_item_for_button (Button.UNIQUE, _("Only Unique Tracks"), action));
                     menu.append_item (create_menu_item_for_button (Button.REMOVE, _("_Remove from Playlist"), action));
                 }
                 return menu;
@@ -612,8 +635,10 @@ namespace G4 {
                 var menu = create_menu_for_music (music, _app.thumbnailer.find (music) is Gdk.Texture);
                 if (_editable) {
                     var section = new Menu ();
-                    if (_music_node is Playlist)
+                    if (_music_node is Playlist) {
+                        section.append_item (create_menu_item_for_button (Button.UNIQUE, _("Only Unique Tracks"), ACTION_WIN + ACTION_BUTTON));
                         section.append_item (create_menu_item_for_uri (uri, _("_Remove from Playlist"), ACTION_WIN + ACTION_REMOVE));
+                    }
                     section.append_item (create_menu_item_for_uri (uri, _("Remove File to _Trash"), ACTION_APP + ACTION_TRASH_FILE));
                     menu.append_section (null, section);
                 }
@@ -1083,6 +1108,7 @@ namespace G4 {
         public const string ADDTO = "add";
         public const string CREATE = "create";
         public const string REMOVE = "remove";
+        public const string UNIQUE = "unique";
     }
 
     public MenuItem create_menu_item_for_button (string button_name, string label, string action) {

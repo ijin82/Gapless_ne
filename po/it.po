@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:39+0200\n"
+"POT-Creation-Date: 2026-12-02 17:46+0200\n"
 "PO-Revision-Date: 2026-06-19 12:52+0200\n"
 "Last-Translator: Davide Ferracin <davide.ferracin@icloud.com>\n"
 "Language-Team: Italian <gnome-it-list@gnome.org>\n"
@@ -299,7 +299,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Esci dalla selezione multipla"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1007
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1032
 #: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "Indietro"
@@ -523,47 +523,55 @@ msgstr "_Nuova scaletta"
 msgid "_Open Playlist File…"
 msgstr "_Apri file playlist…"
 
-#: src/ui/music-list.vala:382
+#: src/ui/music-list.vala:347
+msgid "Removed duplicate tracks"
+msgstr "Brani duplicati rimossi"
+
+#: src/ui/music-list.vala:398
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "La nuova scaletta non è stata salvata. Salvarla?"
 
-#: src/ui/music-list.vala:413
+#: src/ui/music-list.vala:426
 msgid "Save playlist successfully"
 msgstr "Scaletta salvata con successo"
 
-#: src/ui/music-list.vala:598
+#: src/ui/music-list.vala:620
 msgid "_Create Playlist…"
 msgstr "_Crea playlist…"
 
-#: src/ui/music-list.vala:601
+#: src/ui/music-list.vala:623
 msgid "Add to _Known Playlist"
 msgstr "Aggiungi a playlist _conosciuta"
 
-#: src/ui/music-list.vala:602
+#: src/ui/music-list.vala:624
 msgid "Add to _Playlist…"
 msgstr "Aggiungi alla _scaletta…"
 
-#: src/ui/music-list.vala:604 src/ui/music-list.vala:616
+#: src/ui/music-list.vala:626 src/ui/music-list.vala:639
+msgid "Only Unique Tracks"
+msgstr "Solo brani unici"
+
+#: src/ui/music-list.vala:627 src/ui/music-list.vala:640
 msgid "_Remove from Playlist"
 msgstr "_Rimuovi dalla playlist"
 
-#: src/ui/music-list.vala:617
+#: src/ui/music-list.vala:642
 msgid "Remove File to _Trash"
 msgstr "Sposta file nel _cestino"
 
-#: src/ui/music-list.vala:1011
+#: src/ui/music-list.vala:1036
 msgid "Select All"
 msgstr "Seleziona tutto"
 
-#: src/ui/music-list.vala:1028
+#: src/ui/music-list.vala:1053
 msgid "Create Playlist…"
 msgstr "Crea playlist…"
 
-#: src/ui/music-list.vala:1034 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1059 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Aggiungi alla scaletta"
 
-#: src/ui/music-list.vala:1041
+#: src/ui/music-list.vala:1066
 msgid "Remove from Playlist"
 msgstr "Rimuovi dalla playlist"
 
@@ -724,7 +732,7 @@ msgstr "Mostra"
 msgid "Cover image must be at least 200×200"
 msgstr "La copertina deve essere almeno 200×200"
 
-#: src/utils/music-library.vala:353
+#: src/utils/music-library.vala:372
 msgid "Untitled"
 msgstr "Senza titolo"
 

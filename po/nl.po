@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:39+0200\n"
+"POT-Creation-Date: 2026-12-02 17:46+0200\n"
 "PO-Revision-Date: 2024-10-30 18:08+0100\n"
 "Last-Translator: Nathan Follens <nfollens@gnome.org>\n"
 "Language-Team: GNOME-NL https://matrix.to/#/#nl:gnome.org\n"
@@ -306,7 +306,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Meervoudige selectie verlaten"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1007
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1032
 #: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "Terug"
@@ -532,47 +532,55 @@ msgstr "_Nieuwe afspeellijst"
 msgid "_Open Playlist File…"
 msgstr "Afspeellijstbestand _openen…"
 
-#: src/ui/music-list.vala:382
+#: src/ui/music-list.vala:347
+msgid "Removed duplicate tracks"
+msgstr "Dubbele nummers verwijderd"
+
+#: src/ui/music-list.vala:398
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "De nieuwe afspeellijst is niet opgeslagen. Wilt u deze opslaan?"
 
-#: src/ui/music-list.vala:413
+#: src/ui/music-list.vala:426
 msgid "Save playlist successfully"
 msgstr "Afspeellijst opgeslagen"
 
-#: src/ui/music-list.vala:598
+#: src/ui/music-list.vala:620
 msgid "_Create Playlist…"
 msgstr "Afspeellijst _aanmaken…"
 
-#: src/ui/music-list.vala:601
+#: src/ui/music-list.vala:623
 msgid "Add to _Known Playlist"
 msgstr "Toevoegen aan _bekende afspeellijst"
 
-#: src/ui/music-list.vala:602
+#: src/ui/music-list.vala:624
 msgid "Add to _Playlist…"
 msgstr "Toevoegen aan afs_peellijst…"
 
-#: src/ui/music-list.vala:604 src/ui/music-list.vala:616
+#: src/ui/music-list.vala:626 src/ui/music-list.vala:639
+msgid "Only Unique Tracks"
+msgstr "Alleen unieke nummers"
+
+#: src/ui/music-list.vala:627 src/ui/music-list.vala:640
 msgid "_Remove from Playlist"
 msgstr "_Verwijderen uit afspeellijst"
 
-#: src/ui/music-list.vala:617
+#: src/ui/music-list.vala:642
 msgid "Remove File to _Trash"
 msgstr "Bestand naar _prullenbak verplaatsen"
 
-#: src/ui/music-list.vala:1011
+#: src/ui/music-list.vala:1036
 msgid "Select All"
 msgstr "Alles selecteren"
 
-#: src/ui/music-list.vala:1028
+#: src/ui/music-list.vala:1053
 msgid "Create Playlist…"
 msgstr "Afspeellijst aanmaken…"
 
-#: src/ui/music-list.vala:1034 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1059 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "Toevoegen aan afspeellijst"
 
-#: src/ui/music-list.vala:1041
+#: src/ui/music-list.vala:1066
 msgid "Remove from Playlist"
 msgstr "Verwijderen uit afspeellijst"
 
@@ -733,7 +741,7 @@ msgstr "Tonen"
 msgid "Cover image must be at least 200×200"
 msgstr "Hoes moet minimaal 200×200 zijn"
 
-#: src/utils/music-library.vala:353
+#: src/utils/music-library.vala:372
 msgid "Untitled"
 msgstr "Zonder titel"
 

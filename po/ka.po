@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:39+0200\n"
+"POT-Creation-Date: 2026-12-02 17:46+0200\n"
 "PO-Revision-Date: 2026-04-25 12:16+0200\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
@@ -302,7 +302,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "მრავალჯერადი არჩევიდან გასვლა"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1007
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1032
 #: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "უკან"
@@ -525,47 +525,55 @@ msgstr "_ახალი დასაკრავი სია"
 msgid "_Open Playlist File…"
 msgstr "_დასაკრავი სიის ფაილის გახსნა…"
 
-#: src/ui/music-list.vala:382
+#: src/ui/music-list.vala:347
+msgid "Removed duplicate tracks"
+msgstr "დუბლიკატები წაიშალა"
+
+#: src/ui/music-list.vala:398
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "ახალი დასაკრავი სია შენახული არ არის. გსურთ მისი შენახვა?"
 
-#: src/ui/music-list.vala:413
+#: src/ui/music-list.vala:426
 msgid "Save playlist successfully"
 msgstr "დასაკრავი სიის შენახვა წარმატებულია"
 
-#: src/ui/music-list.vala:598
+#: src/ui/music-list.vala:620
 msgid "_Create Playlist…"
 msgstr "_დასაკრავი სიის შექმნა…"
 
-#: src/ui/music-list.vala:601
+#: src/ui/music-list.vala:623
 msgid "Add to _Known Playlist"
 msgstr "დამატება _ცნობილ სიაში"
 
-#: src/ui/music-list.vala:602
+#: src/ui/music-list.vala:624
 msgid "Add to _Playlist…"
 msgstr "_დასაკრავი სიაში დამატება…"
 
-#: src/ui/music-list.vala:604 src/ui/music-list.vala:616
+#: src/ui/music-list.vala:626 src/ui/music-list.vala:639
+msgid "Only Unique Tracks"
+msgstr "მხოლოდ უნიკალური ტრეკები"
+
+#: src/ui/music-list.vala:627 src/ui/music-list.vala:640
 msgid "_Remove from Playlist"
 msgstr "_ამოშლა სიიდან"
 
-#: src/ui/music-list.vala:617
+#: src/ui/music-list.vala:642
 msgid "Remove File to _Trash"
 msgstr "ფაილის _ნაგავში გადატანა"
 
-#: src/ui/music-list.vala:1011
+#: src/ui/music-list.vala:1036
 msgid "Select All"
 msgstr "ყველას მონიშვნა"
 
-#: src/ui/music-list.vala:1028
+#: src/ui/music-list.vala:1053
 msgid "Create Playlist…"
 msgstr "დასაკრავი სიის შექმნა…"
 
-#: src/ui/music-list.vala:1034 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1059 src/ui/playlist-dialog.vala:19
 msgid "Add to Playlist"
 msgstr "დასაკრავი სიაში დამატება"
 
-#: src/ui/music-list.vala:1041
+#: src/ui/music-list.vala:1066
 msgid "Remove from Playlist"
 msgstr "ამოშლა სიიდან"
 
@@ -726,7 +734,7 @@ msgstr "ჩვენება"
 msgid "Cover image must be at least 200×200"
 msgstr "ყდა უნდა იყოს მინიმუმ 200×200"
 
-#: src/utils/music-library.vala:353
+#: src/utils/music-library.vala:372
 msgid "Untitled"
 msgstr "სათაურის გარეშე"
 

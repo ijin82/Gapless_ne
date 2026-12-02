@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 17:39+0200\n"
+"POT-Creation-Date: 2026-12-02 17:46+0200\n"
 "PO-Revision-Date: 2023-08-17 17:18+0700\n"
 "Last-Translator: Andika Triwidada <andika@gmail.com>\n"
 "Language-Team: Indonesian <gnome-l10n-id@googlegroups.com>\n"
@@ -297,7 +297,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Keluar dari pilihan ganda"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1007
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1032
 #: src/ui/store-panel.vala:451
 msgid "Back"
 msgstr "Kembali"
@@ -522,48 +522,56 @@ msgstr "Daftar Putar _Baru"
 msgid "_Open Playlist File…"
 msgstr "_Buka Berkas Daftar Putar…"
 
-#: src/ui/music-list.vala:382
+#: src/ui/music-list.vala:347
+msgid "Removed duplicate tracks"
+msgstr "Lagu duplikat dihapus"
+
+#: src/ui/music-list.vala:398
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Daftar putar baru belum disimpan. Apakah Anda ingin menyimpannya?"
 
-#: src/ui/music-list.vala:413
+#: src/ui/music-list.vala:426
 msgid "Save playlist successfully"
 msgstr ""
 
-#: src/ui/music-list.vala:598
+#: src/ui/music-list.vala:620
 msgid "_Create Playlist…"
 msgstr "_Buat Daftar Putar…"
 
-#: src/ui/music-list.vala:601
+#: src/ui/music-list.vala:623
 msgid "Add to _Known Playlist"
 msgstr "Tambahkan ke Daftar Putar _Dikenal"
 
-#: src/ui/music-list.vala:602
+#: src/ui/music-list.vala:624
 msgid "Add to _Playlist…"
 msgstr ""
 
-#: src/ui/music-list.vala:604 src/ui/music-list.vala:616
+#: src/ui/music-list.vala:626 src/ui/music-list.vala:639
+msgid "Only Unique Tracks"
+msgstr "Hanya lagu unik"
+
+#: src/ui/music-list.vala:627 src/ui/music-list.vala:640
 msgid "_Remove from Playlist"
 msgstr "_Hapus dari Daftar Putar"
 
-#: src/ui/music-list.vala:617
+#: src/ui/music-list.vala:642
 msgid "Remove File to _Trash"
 msgstr "Pindahkan Berkas ke _Tong Sampah"
 
-#: src/ui/music-list.vala:1011
+#: src/ui/music-list.vala:1036
 msgid "Select All"
 msgstr ""
 
-#: src/ui/music-list.vala:1028
+#: src/ui/music-list.vala:1053
 msgid "Create Playlist…"
 msgstr "Buat Daftar Putar…"
 
-#: src/ui/music-list.vala:1034 src/ui/playlist-dialog.vala:19
+#: src/ui/music-list.vala:1059 src/ui/playlist-dialog.vala:19
 #, fuzzy
 msgid "Add to Playlist"
 msgstr "Daftar Putar"
 
-#: src/ui/music-list.vala:1041
+#: src/ui/music-list.vala:1066
 msgid "Remove from Playlist"
 msgstr "Hapus dari Daftar Putar"
 
@@ -727,7 +735,7 @@ msgstr ""
 msgid "Cover image must be at least 200×200"
 msgstr "Sampul harus minimal 200×200"
 
-#: src/utils/music-library.vala:353
+#: src/utils/music-library.vala:372
 msgid "Untitled"
 msgstr "Tanpa judul"
 

@@ -310,6 +310,25 @@ public int remove_items_from_store (ListStore store, GenericArray<Music> arr, ou
         return removed;
     }
 
+    // Keeps the first occurrence of each URI and returns how many entries
+    // were removed. Order is preserved.
+    public uint remove_duplicate_items_from_store (ListStore store) {
+        var count = store.get_n_items ();
+        var seen = new GenericSet<string> (str_hash, str_equal);
+        var unique = new GenericArray<Music> (count);
+        for (var i = 0; i < count; i++) {
+            var music = (Music) store.get_item ((uint) i);
+            if (!seen.contains (music.uri)) {
+                seen.add (music.uri);
+                unique.add (music);
+            }
+        }
+        if (unique.length == count)
+            return 0;
+        store.splice (0, count, (Object[]) unique.data);
+        return count - unique.length;
+    }
+
     public void sort_music_array (GenericArray<Music> arr, uint sort_mode) {
         CompareFunc<Music> compare = Music.compare_by_order;
         switch (sort_mode) {

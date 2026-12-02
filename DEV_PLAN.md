@@ -43,6 +43,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 20** — Search Cover via Browser & Context-Menu Cleanup (+ unit test)
 - [x] **Iteration 21** — MP3 Cover Editing with Center Crop/Resize via TagLib C++ Bridge (+ unit tests)
 - [x] **Iteration 22** — Dead-Code Cleanup after Queue/Playlist Refactors (+ manual checks)
+- [x] **Iteration 23** — Playlist Dedup and Reliable Auto-Save (+ unit test)
 
 ---
 
@@ -430,6 +431,24 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - `./build.sh test`.
 - Home multi-selection shows Create/Add but no Remove; playlist pages still show Remove and respond to Delete.
 - Trash remains available from the Home track context menu.
+
+---
+
+---
+
+## Iteration 23 — Playlist Dedup and Reliable Auto-Save (Completed)
+**Goal:** Allow cleaning duplicate tracks in a playlist and make edits persist immediately.
+
+**Changes:**
+- [x] `src/utils/music-library.vala`: `remove_duplicate_items_from_store()` keeps the first occurrence of each URI, preserves order and returns the removed count.
+- [x] `src/ui/music-list.vala`: added **Only Unique Tracks** to the playlist track and multi-selection context menus; it updates the store, marks the playlist modified and saves immediately.
+- [x] `src/ui/music-list.vala`: `save_if_modified()` now queues a follow-up save when one is already running and copies the saved playlist back into the page node, so quick edits are not lost.
+- [x] Added unit test `/iter22/deduplicate_playlist`.
+
+**Verification:**
+- `./build.sh test`.
+- Add duplicate tracks to a playlist → **Only Unique Tracks** keeps one copy of each URI in original order and persists after restart.
+- Remove tracks → switch away and restart; the playlist file no longer contains them.
 
 ---
 

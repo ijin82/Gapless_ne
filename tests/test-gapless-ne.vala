@@ -1568,6 +1568,25 @@ namespace G4 {
         }
     }
 
+    private void test_iter22_deduplicate_playlist () {
+        var store = new ListStore (typeof (Music));
+        var a = new Music.titled ("A", "file:///a.mp3");
+        var b = new Music.titled ("B", "file:///b.mp3");
+        var c = new Music.titled ("C", "file:///c.mp3");
+        store.append (a);
+        store.append (b);
+        store.append (a);
+        store.append (c);
+        store.append (b);
+
+        assert_cmpuint (remove_duplicate_items_from_store (store), CompareOperator.EQ, 2);
+        assert_cmpuint (store.get_n_items (), CompareOperator.EQ, 3);
+        assert_cmpstr (((Music) store.get_item (0)).uri, CompareOperator.EQ, "file:///a.mp3");
+        assert_cmpstr (((Music) store.get_item (1)).uri, CompareOperator.EQ, "file:///b.mp3");
+        assert_cmpstr (((Music) store.get_item (2)).uri, CompareOperator.EQ, "file:///c.mp3");
+        assert_cmpuint (remove_duplicate_items_from_store (store), CompareOperator.EQ, 0);
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1612,6 +1631,7 @@ namespace G4 {
         Test.add_func ("/iter21/cover_processing", test_iter21_cover_processing);
         Test.add_func ("/iter21/cover_writing", test_iter21_cover_writing);
         Test.add_func ("/iter21/cover_fixtures", test_iter21_cover_fixtures);
+        Test.add_func ("/iter22/deduplicate_playlist", test_iter22_deduplicate_playlist);
         Test.add_func ("/playback/boundaries", test_playback_boundaries);
         Test.add_func ("/playback/shuffle_history", test_playback_shuffle_history);
         Test.add_func ("/playback/shuffle_peek_and_manual_selection", test_playback_shuffle_peek_and_manual_selection);
