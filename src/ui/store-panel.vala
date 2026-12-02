@@ -712,19 +712,31 @@ namespace G4 {
         private void refresh_playlist_store () {
             var order = get_playlist_order (_app.settings);
             _library.overwrite_playlists_to (_playlist_list.data_store, order);
-            save_playlist_order_from_store ();
+            sync_playlist_order_from_store ();
             refresh_playlist_subtitles ();
             var text = _("No playlist found in %s").printf (get_display_name (_app.music_folder));
             _playlist_list.set_empty_text (text);
         }
 
-        private void save_playlist_order_from_store () {
+        private string[] get_store_playlist_uris () {
             var store = _playlist_list.data_store;
             var count = store.get_n_items ();
             var uris = new string[count];
             for (uint i = 0; i < count; i++) {
                 uris[i] = ((Playlist) store.get_item (i)).list_uri;
             }
+            return uris;
+        }
+
+        // After a drag the store order is authoritative: use set_playlist_order()
+        // here, not sync_playlist_order(), which preserves the previous order.
+        private void save_playlist_order_from_store () {
+            var uris = get_store_playlist_uris ();
+            set_playlist_order (_app.settings, uris);
+        }
+
+        private void sync_playlist_order_from_store () {
+            var uris = get_store_playlist_uris ();
             sync_playlist_order (_app.settings, uris);
         }
 

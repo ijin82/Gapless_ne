@@ -337,6 +337,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] `src/ui/store-panel.vala`: applies the stored order when filling the Playlists tab and saves the order after a drop or playlist add/remove.
 - [x] Added unit tests `/iter18/playlist_order` and `/iter18/playlist_reorder_direction`.
 - [x] Fixed `update_visible_stack` re-filling the Playlists tab with alphabetical order when it became visible, which discarded the saved order after restart.
+- [x] Fixed the drop handler saving through `sync_playlist_order()` (which preserved the old order) instead of `set_playlist_order()`. After a drag the store order is now authoritative, while refresh still appends new playlists to the end.
 
 **Verification:**
 - `./build.sh test`.
