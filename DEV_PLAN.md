@@ -403,6 +403,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] `src/action-handles.vala`, `src/ui/music-widgets.vala`, `src/ui/dialogs.vala`: **Change Cover…** for MP3 with an image file filter.
 - [x] `meson.build`: added the C++ language and TagLib C++ dependency (with `taglib`/`taglib-0` fallbacks).
 - [x] Added unit tests `/iter21/cover_processing` and `/iter21/cover_writing`.
+- [x] Added `/iter21/cover_fixtures`: generates `build/cover-test-output/` with original/processed images and `index.html` for visual verification.
 
 **Verification:**
 - `./build.sh test`.

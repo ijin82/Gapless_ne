@@ -1436,6 +1436,126 @@ namespace G4 {
         remove_dir_recursive (File.new_for_path (tmp));
     }
 
+    private void write_test_bytes (File file, uint8[] data) {
+        try {
+            var stream = file.replace (null, false, FileCreateFlags.NONE);
+            size_t written = 0;
+            stream.write_all (data, out written);
+            stream.close ();
+        } catch (Error e) {
+            error ("Failed to write %s: %s", file.get_path () ?? "", e.message);
+        }
+    }
+
+    private Gdk.Pixbuf make_fixture_pixbuf (int width, int height, bool alpha, uint32 color) {
+        var pixbuf = new Gdk.Pixbuf (Gdk.Colorspace.RGB, alpha, 8, width, height);
+        pixbuf.fill (color);
+        var side = int.min (width, height) / 2;
+        if (!alpha && side > 0) {
+            var accent = new Gdk.Pixbuf (Gdk.Colorspace.RGB, false, 8, side, side);
+            accent.fill (0xff222222u);
+            accent.copy_area (0, 0, side, side, pixbuf, (width - side) / 2, (height - side) / 2);
+        }
+        return pixbuf;
+    }
+
+    private void test_iter21_cover_fixtures () {
+        var out_path = Environment.get_variable ("GAPLESS_NE_TEST_OUTPUT") ?? "/tmp/gapless_ne_cover_test";
+        var out_dir = File.new_for_path (out_path);
+        if (out_dir.query_exists ())
+            remove_dir_recursive (out_dir);
+        try {
+            out_dir.make_directory_with_parents ();
+        } catch (Error e) {
+            error ("Failed to create cover test output: %s", e.message);
+        }
+
+        var html = new StringBuilder ();
+        html.append ("<!doctype html><meta charset='utf-8'><title>Cover pipeline</title>");
+        html.append ("<style>body{font-family:sans-serif;background:#222;color:#eee}figure{display:inline-block;background:#333;padding:8px;margin:8px;vertical-align:top}img{image-rendering:auto;max-width:360px;max-height:360px}figcaption{max-width:360px}</style>");
+        html.append ("<h1>Cover pipeline</h1><p>Original → processed (center crop, white background, max 320, no upscale).</p>");
+
+        var cases = new GenericArray<string> ();
+        cases.add ("wide-600x300");
+        cases.add ("tall-300x800");
+        cases.add ("large-800x600");
+        cases.add ("medium-250x250");
+        cases.add ("exact-200x200");
+        cases.add ("too-small-100x100");
+
+        foreach (var name in cases) {
+            int width = 0, height = 0;
+            bool alpha = false;
+            if (name == "wide-600x300") { width = 600; height = 300; }
+            else if (name == "tall-300x800") { width = 300; height = 800; }
+            else if (name == "large-800x600") { width = 800; height = 600; }
+            else if (name == "medium-250x250") { width = 250; height = 250; }
+            else if (name == "exact-200x200") { width = 200; height = 200; }
+            else { width = 100; height = 100; }
+            alpha = name == "medium-250x250";
+
+            var source = make_fixture_pixbuf (width, height, alpha, alpha ? 0x00000000u : 0xff336699u);
+            if (alpha) {
+                var red = new Gdk.Pixbuf (Gdk.Colorspace.RGB, true, 8, 100, 100);
+                red.fill (0xcc2222ffu);
+                red.copy_area (0, 0, 100, 100, source, (width - 100) / 2, (height - 100) / 2);
+            }
+
+            var original_path = out_dir.get_child (name + ".png");
+            try {
+                source.savev (original_path.get_path () ?? "", "png", null, null);
+            } catch (Error e) {
+                error ("Failed to save %s: %s", name, e.message);
+            }
+
+            string processed_name = "";
+            string description = @"$(width)×$(height)";
+            var min_side = int.min (width, height);
+            if (min_side < COVER_MIN_SIZE) {
+                description += " — rejected (< 200×200)";
+            } else {
+                var square = center_crop_square (source);
+                string mime;
+                uint8[] data;
+                try {
+                    data = pixbuf_to_cover_bytes (square, out mime);
+                } catch (Error e) {
+                    error ("Failed to encode %s: %s", name, e.message);
+                }
+                processed_name = name + ".jpg";
+                write_test_bytes (out_dir.get_child (processed_name), data);
+                description += @" → $(square.get_width ())×$(square.get_height ()), $(mime)";
+                assert_cmpstr (mime, CompareOperator.EQ, "image/jpeg");
+                assert_true (square.get_width () <= 320 && square.get_height () <= 320);
+                assert_false (square.get_has_alpha ());
+                if (min_side > 320) {
+                    assert_cmpint (square.get_width (), CompareOperator.EQ, 320);
+                } else {
+                    assert_cmpint (square.get_width (), CompareOperator.EQ, min_side);
+                }
+            }
+
+            var original_name = original_path.get_basename () ?? "";
+            html.append (@"<figure><img src='$original_name'><br>");
+            if (processed_name.length > 0)
+                html.append (@"<img src='$processed_name'>");
+            html.append (@"<figcaption>$name<br>$description</figcaption></figure>");
+        }
+
+        // Verify that transparent areas become white.
+        var transparent = make_fixture_pixbuf (400, 200, true, 0x00000000u);
+        var flat = center_crop_square (transparent);
+        var pixels = flat.get_pixels_with_length ();
+        assert_true (pixels.length >= 3);
+        assert_true (pixels[0] == 255 && pixels[1] == 255 && pixels[2] == 255);
+
+        try {
+            FileUtils.set_contents (out_dir.get_child ("index.html").get_path () ?? "", html.str);
+        } catch (Error e) {
+            error ("Failed to write cover index: %s", e.message);
+        }
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1479,6 +1599,7 @@ namespace G4 {
         Test.add_func ("/iter20/cover_search_url", test_iter20_cover_search_url);
         Test.add_func ("/iter21/cover_processing", test_iter21_cover_processing);
         Test.add_func ("/iter21/cover_writing", test_iter21_cover_writing);
+        Test.add_func ("/iter21/cover_fixtures", test_iter21_cover_fixtures);
         Test.add_func ("/playback/boundaries", test_playback_boundaries);
         Test.add_func ("/playback/shuffle_history", test_playback_shuffle_history);
         Test.add_func ("/playback/shuffle_peek_and_manual_selection", test_playback_shuffle_peek_and_manual_selection);

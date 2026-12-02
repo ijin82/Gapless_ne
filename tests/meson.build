@@ -20,5 +20,6 @@ test('Gapless_ne unit tests', test_exe,
     'GSETTINGS_BACKEND': 'memory',
     'XDG_CACHE_HOME': meson.project_build_root() / 'test-cache',
     'GAPLESS_NE_SRC_DIR': meson.project_source_root(),
+    'GAPLESS_NE_TEST_OUTPUT': meson.project_build_root() / 'cover-test-output',
   },
 )

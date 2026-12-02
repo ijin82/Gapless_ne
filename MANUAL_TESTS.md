@@ -250,6 +250,7 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 ## Iteration 21 — MP3 Cover Editing
 
 - [ ] **MP3 only:** `Change Cover…` appears for MP3 files and is absent for FLAC/M4A/OGG.
+- [ ] **Automated fixture preview:** Run `./build.sh test` → open `build/cover-test-output/index.html` and verify originals vs processed covers (wide/tall/large/medium/exact/too-small, white transparency background).
 - [ ] **Basic replace:** Right-click an MP3 → Change Cover… → pick a JPG/PNG → Save → the row and playback panel show the new cover immediately.
 - [ ] **Persistence:** Restart → the new embedded cover is still shown.
 - [ ] **Center crop:** Use a wide image → the visible cover is a centered square, not stretched.
