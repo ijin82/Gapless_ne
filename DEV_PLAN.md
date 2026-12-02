@@ -36,6 +36,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 13 (`5.2.0`)** — Playlist-Only Directional Drag-and-Drop, Track/Artist Font Size Settings, Layout-Independent Shortcuts & Cleanup (+ unit tests)
 - [x] **Iteration 14 (`5.3.0`)** — URI-Based Shuffle History, Auto-Save Existing Playlists & Playing Badge Polish (+ unit tests)
 - [x] **Iteration 15 (`5.3.2`)** — Installer/Build Robustness, In-Folder Playlist Tag Parsing, Test & i18n Coverage (+ unit tests)
+- [x] **Iteration 16** — New Playlist Title Editing, Ctrl+S Save & Silent Missing-Playlist Cleanup (+ manual tests)
 
 ---
 
@@ -283,7 +284,24 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 ---
 
+---
+
+## Iteration 16 — New Playlist Title Editing, Ctrl+S Save & Silent Missing-Playlist Cleanup (Completed)
+**Goal:** Let users name a new playlist in place and save it immediately (even when empty) without leaving the page, and remove remembered playlists whose files disappeared instead of showing an error.
+
+**Changes:**
+- [x] `src/ui/store-panel.vala`: enabled inline title editing for `NEW PLAYLIST`; committing the title opens the Save File dialog prefilled with the typed name. The Save action is now enabled for new playlists and refreshed when switching pages.
+- [x] `src/ui/music-list.vala`: added `pending_save_name` so the typed title becomes the suggested `.m3u` filename; empty new playlists can be saved with `Ctrl+S`.
+- [x] `src/application.vala`: `open_known_playlist_async` silently forgets a remembered playlist when its file no longer exists (the `Playlist file not found` toast is gone).
+- [x] Updated `README.md`, `MANUAL_TESTS.md`, and the i18n template.
+
+**Verification:**
+- `./build.sh test`.
+- `NEW PLAYLIST`: click the title, type a name, press Enter → Save File dialog with that name; `Ctrl+S` opens the same dialog; saving an empty playlist creates a valid `.m3u`.
+- Opening a deleted remembered playlist removes it from Known Playlists silently.
+
+---
+
 ## Future Improvements (Backlog)
 - [ ] **Save Current Queue as Playlist:** Add **"Save Queue as Playlist…"** action (currently `Save List` only writes the internal `playing.m3u` cache).
 - [ ] **Playlist Playback Mode:** Optional **"Replace Queue & Play"** action when starting a playlist.
-- [ ] **Missing Playlist Recovery:** Offer a direct **"Remove from Known"** button on the `"Playlist file not found"` toast when a remembered playlist file was moved or deleted externally.

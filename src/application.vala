@@ -456,13 +456,14 @@ namespace G4 {
                 yield _loader.load_known_playlists_async ({ uri });
                 playlist = _loader.library.get_playlist (uri);
             }
-            if (playlist != null) {
+            if (playlist != null && File.new_for_uri (((!)playlist).list_uri).query_exists ()) {
                 remember_playlist (uri);
                 playlist_added ((!)playlist);
                 Window.get_default ()?.open_page (build_library_uri ((!)playlist), false);
                 return true;
             }
-            Window.get_default ()?.show_toast (_("Playlist file not found"));
+            // Stale remembered playlist: drop it from the list without a toast.
+            forget_playlist (uri);
             return false;
         }
 

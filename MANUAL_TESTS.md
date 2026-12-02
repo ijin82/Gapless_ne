@@ -171,3 +171,13 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Remove File to Trash from Playlist:** Right-click a track inside a saved playlist → **Remove File to _Trash** → the track disappears from the playlist view immediately, the `.m3u` is auto-saved without it, and the same track is removed from any other open playlist that contained it.
 - [ ] **Deleted Playlist Reload Is a No-Op:** Delete a remembered playlist file externally, then try to open it → no stale library entry is created.
 - [ ] **Checks:** `./build.sh test` is green and `po/ru.po` has no fuzzy or untranslated messages.
+
+---
+
+## Iteration 16 — New Playlist Title Editing, Ctrl+S & Silent Cleanup
+
+- [ ] **Inline title for `NEW PLAYLIST`:** Create a new playlist → click its title → the title becomes editable (like saved playlists) → type a name and press Enter → the Save File dialog opens with that name suggested; choosing a folder saves the playlist and the header shows the saved name.
+- [ ] **Cancel title save:** Repeat the step above and cancel the Save dialog → the header keeps `NEW PLAYLIST` and no file is created.
+- [ ] **Ctrl+S on empty new playlist:** Create `NEW PLAYLIST` without adding tracks → press `Ctrl+S` → the Save File dialog opens; saving creates a valid empty `.m3u` that appears in Known Playlists.
+- [ ] **Ctrl+S on existing playlist:** Edit an existing playlist (add/remove/reorder) → press `Ctrl+S` → no dialog is shown and the `.m3u` is saved immediately.
+- [ ] **Silent missing-playlist cleanup:** Delete a remembered `.m3u` file externally, then try to open it from Hamburger → `Playlists` → it disappears from Known Playlists without an error toast.

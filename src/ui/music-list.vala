@@ -143,6 +143,7 @@ namespace G4 {
         }
 
         public bool is_new_playlist { get; set; default = false; }
+        public string? pending_save_name = null;
 
         public bool modified {
             get {
@@ -373,7 +374,12 @@ namespace G4 {
                     _saving = false;
                     return Result.OK;
                 }
-                var initial = _app.get_default_playlist_dir ().get_child ("NEW PLAYLIST.m3u");
+                var suggested = pending_save_name;
+                pending_save_name = null;
+                var base_name = "NEW PLAYLIST";
+                if (suggested != null && ((!)suggested).strip ().length > 0)
+                    base_name = sanitize_playlist_filename ((!)suggested);
+                var initial = _app.get_default_playlist_dir ().get_child (@"$base_name.m3u");
                 var file = yield show_save_file_dialog (root as Gtk.Window, initial, { create_playlist_file_filter () });
                 if (file == null) {
                     _saving = false;

@@ -161,7 +161,8 @@ namespace G4 {
             }
             set {
                 indicator.visible = _current_list.modified;
-                root.action_set_enabled (ACTION_WIN + ACTION_SAVE_LIST, _current_list.modified);
+                root.action_set_enabled (ACTION_WIN + ACTION_SAVE_LIST,
+                    _current_list.modified || _current_list.is_new_playlist);
             }
         }
 
@@ -198,6 +199,8 @@ namespace G4 {
                 if (value is MusicList) {
                     var list = _current_list = (MusicList) value;
                     indicator.visible = _current_list.modified;
+                    root.action_set_enabled (ACTION_WIN + ACTION_SAVE_LIST,
+                        _current_list.modified || _current_list.is_new_playlist);
                     sort_btn.visible = _current_list.playable;
                     _search_mode = SearchMode.ANY;
                     on_search_btn_toggled ();
@@ -345,7 +348,7 @@ namespace G4 {
             }
         }
 
-        private Gtk.Box create_title_bar (string title, string? icon_name = null, Playlist? plist = null, out Gtk.Label? title_label = null) {
+        private Gtk.Box create_title_bar (string title, string? icon_name = null, Playlist? plist = null, MusicList? list = null, out Gtk.Label? title_label = null) {
             var label = new Gtk.Label (title);
             label.ellipsize = Pango.EllipsizeMode.MIDDLE;
             title_label = label;
@@ -355,8 +358,9 @@ namespace G4 {
             box.hexpand = true;
             box.append (icon);
             box.append (label);
-            if (plist != null && ((!)plist).list_uri.length > 0) {
+            if (plist != null && list != null) {
                 var playlist = (!)plist;
+                var mlist = (!)list;
                 var entry = new Gtk.Entry ();
                 entry.max_width_chars = 1024;
                 entry.text = title;
@@ -364,11 +368,24 @@ namespace G4 {
                 entry.activate.connect (() => {
                     entry.visible = false;
                     label.visible = true;
-                    var text = entry.text;
-                    if (text.length > 0 && text != playlist.title) {
-                        _app.rename_playlist_async.begin (playlist, text, (obj, res) => {
-                            var ret = _app.rename_playlist_async.end (res);
-                            if (ret)
+                    var text = entry.text.strip ();
+                    if (text.length == 0)
+                        return;
+                    if (playlist.list_uri.length > 0) {
+                        if (text != playlist.title) {
+                            _app.rename_playlist_async.begin (playlist, text, (obj, res) => {
+                                var ret = _app.rename_playlist_async.end (res);
+                                if (ret)
+                                    label.label = playlist.title;
+                            });
+                        }
+                    } else {
+                        // New playlist: the typed name becomes the suggested file
+                        // name and the save dialog lets the user pick a folder.
+                        mlist.pending_save_name = text;
+                        mlist.save_if_modified.begin (false, (obj, res) => {
+                            var ret = mlist.save_if_modified.end (res);
+                            if (ret != Result.OK)
                                 label.label = playlist.title;
                         });
                     }
@@ -387,6 +404,7 @@ namespace G4 {
                     entry.text = label.label;
                     entry.visible = true;
                     entry.grab_focus ();
+                    entry.select_region (0, -1);
                     label.visible = false;
                 });
                 box.append (entry);
@@ -414,7 +432,7 @@ namespace G4 {
             mlist.update_store ();
 
             Gtk.Label? title_label = null;
-            var header = create_title_bar (playlist.title, "x-office-document-symbolic", playlist, out title_label);
+            var header = create_title_bar (playlist.title, "x-office-document-symbolic", playlist, mlist, out title_label);
             if (is_new && title_label != null) {
                 var lbl = (!)title_label;
                 mlist.playlist_saved.connect ((saved_pls) => {
