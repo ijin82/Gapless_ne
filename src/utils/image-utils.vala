@@ -23,9 +23,18 @@ namespace G4 {
         var x = (width - side) / 2;
         var y = (height - side) / 2;
 
-        var square = new Gdk.Pixbuf (Gdk.Colorspace.RGB, false, 8, side, side);
-        square.fill (0xffffffffu);
-        pixbuf.composite (square, 0, 0, side, side, x, y, 1, 1, Gdk.InterpType.NEAREST, 255);
+        var cropped = new Gdk.Pixbuf (Gdk.Colorspace.RGB, pixbuf.get_has_alpha (), 8, side, side);
+        pixbuf.copy_area (x, y, side, side, cropped, 0, 0);
+
+        Gdk.Pixbuf square;
+        if (cropped.get_has_alpha ()) {
+            var flattened = new Gdk.Pixbuf (Gdk.Colorspace.RGB, false, 8, side, side);
+            flattened.fill (0xffffffffu);
+            cropped.composite (flattened, 0, 0, side, side, 0, 0, 1, 1, Gdk.InterpType.NEAREST, 255);
+            square = flattened;
+        } else {
+            square = cropped;
+        }
 
         if (side > max_size) {
             var scaled = square.scale_simple (max_size, max_size, Gdk.InterpType.BILINEAR);

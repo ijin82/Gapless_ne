@@ -1533,6 +1533,18 @@ namespace G4 {
                 } else {
                     assert_cmpint (square.get_width (), CompareOperator.EQ, min_side);
                 }
+                if (!alpha) {
+                    // The dark accent square must stay in the center: this catches
+                    // a crop that accidentally starts at the left/top edge.
+                    var pixels = square.get_pixels_with_length ();
+                    var channels = square.get_n_channels ();
+                    var stride = square.get_rowstride ();
+                    var center = (square.get_height () / 2) * stride + (square.get_width () / 2) * channels;
+                    assert_true (pixels.length > center);
+                    assert_cmpint (pixels[center], CompareOperator.EQ, 0xff);
+                    assert_cmpint (pixels[center + 1], CompareOperator.EQ, 0x22);
+                    assert_cmpint (pixels[center + 2], CompareOperator.EQ, 0x22);
+                }
             }
 
             var original_name = original_path.get_basename () ?? "";

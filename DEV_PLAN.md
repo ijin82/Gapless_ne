@@ -404,6 +404,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] `meson.build`: added the C++ language and TagLib C++ dependency (with `taglib`/`taglib-0` fallbacks).
 - [x] Added unit tests `/iter21/cover_processing` and `/iter21/cover_writing`.
 - [x] Added `/iter21/cover_fixtures`: generates `build/cover-test-output/` with original/processed images and `index.html` for visual verification.
+- [x] Fixed center cropping to use `copy_area()` (the previous `composite()` offset did not move the source, producing left/top-aligned crops); the fixture test now asserts the centered accent stays in the middle.
 
 **Verification:**
 - `./build.sh test`.
