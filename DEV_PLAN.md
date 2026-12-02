@@ -11,7 +11,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - **Display Name / Launcher Name:** `Gapless Neuro` (`Gapless NE` in application menu launcher)
 - **Executable / Project Name:** `gapless_ne` (installed to `~/.local/bin/gapless_ne`, keeping upstream `g4music` untouched for side-by-side comparison)
 - **Application ID (`app_id`):** `com.github.gapless_ne.GaplessNeuro` (isolated GSettings, D-Bus, MPRIS, and cache directories)
-- **Version:** `5.4.0` (forked from upstream `4.6.2`; classic SemVer `vMAJOR.MINOR.PATCH`, bumped only on explicit command)
+- **Version:** `5.5.0` (forked from upstream `4.6.2`; classic SemVer `vMAJOR.MINOR.PATCH`, bumped only on explicit command)
 - **App Icon:** Original green vinyl disc with a crisp dark `ne` mark centered inside the top-right light metallic tonearm pivot circle (`cx=116`, `cy=12`) for clean visual distinction.
 - **Hamburger → `Playlists` Click Behavior:** Opens the selected playlist as a library/browse view **without** interrupting or starting playback; if something is already playing, it continues playing. Must also provide a clear way to return to the main library (`Main Library`).
 - **Default Save Location for New Playlists:** Save new `.m3u` playlists in the user's `Music` folder (`UserDirectory.MUSIC`); if unavailable or non-existent, fall back to the user's home directory (`Environment.get_home_dir ()`).
@@ -38,7 +38,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 15 (`5.3.2`)** — Installer/Build Robustness, In-Folder Playlist Tag Parsing, Test & i18n Coverage (+ unit tests)
 - [x] **Iteration 16** — New Playlist Title Editing, Ctrl+S Save & Silent Missing-Playlist Cleanup (+ manual tests)
 - [x] **Iteration 17** — Home as Music Folder, Queue Removal, Playlists Tab Cleanup & Home Rename (+ manual tests)
-- [x] **Iteration 18** — Playlist Drag-and-Drop Reordering with Persisted Order (+ unit tests)
+- [x] **Iteration 18 (`5.5.0`)** — Playlist Drag-and-Drop Reordering with Persisted Order (+ unit tests)
 
 ---
 
@@ -326,7 +326,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 ---
 
-## Iteration 18 — Playlist Drag-and-Drop Reordering with Persisted Order (Completed)
+## Iteration 18 — Playlist Drag-and-Drop Reordering with Persisted Order (`5.5.0`) (Completed)
 **Goal:** Let users reorder the Playlists tab by dragging cards, like tracks inside a playlist, and keep that order across restarts.
 
 **Changes:**

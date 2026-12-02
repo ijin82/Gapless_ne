@@ -65,6 +65,16 @@
     </screenshots>
 
     <releases>
+        <release version="5.5.0" date="2026-12-02">
+            <description translate="no">
+                <ul>
+                <li>Playlists on the Playlists tab can now be reordered by drag-and-drop.</li>
+                <li>Dragging a playlist down places it after the target card, while dragging up places it before, matching track reordering.</li>
+                <li>The playlist order is persisted across restarts, and newly added playlists are appended to the end.</li>
+                <li>Fixed the saved order being discarded when the Playlists tab was shown or a playlist was dropped.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.4.0" date="2026-12-02">
             <description translate="no">
                 <ul>
