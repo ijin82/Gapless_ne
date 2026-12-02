@@ -65,12 +65,23 @@
     </screenshots>
 
     <releases>
+        <release version="5.4.0" date="2026-12-02">
+            <description translate="no">
+                <ul>
+                <li>Home is now a live view of the configured music folder and is refreshed with Ctrl+R; the old playback queue and playing.m3u restore were removed, and the tab was renamed from Playing to Home.</li>
+                <li>New playlists can be named directly in the title bar; Ctrl+S opens the Save dialog at any time, including for an empty playlist.</li>
+                <li>Removed the hamburger Playlists submenu and the Known Playlists dialog; playlist management now lives on the Playlists tab, with New Playlist and Open Playlist File in its context menu.</li>
+                <li>Fixed "Remove File to Trash" leaving the deleted track in the open playlist; it is now removed from the view and the playlist file is auto-saved.</li>
+                <li>Missing remembered playlist files are dropped silently instead of showing an error.</li>
+                <li>Completed common UI translations across all 36 languages.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.3.2" date="2026-11-28">
             <description translate="no">
                 <ul>
                 <li>Fixed playlist rows showing raw file names instead of artist/title when the playlist is located inside the music folder or opened together with audio files.</li>
                 <li>Hardened Shuffle Previous/Next history handling when tracks are removed, and expanded unit coverage for playback modes, playlist cleanup, font settings and in-folder playlists.</li>
-                <li>Fixed "Remove File to Trash" leaving the deleted track in the open playlist; it is now removed from the view and the playlist file is auto-saved.</li>
                 <li>Refreshed the translation template and all 36 translations, and documented the 5.3.0/5.3.1 behavior and manual test checklists.</li>
                 </ul>
             </description>
