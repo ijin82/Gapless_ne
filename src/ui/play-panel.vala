@@ -169,6 +169,7 @@ namespace G4 {
                 return;
 
             music_album.label = music?.album ?? "";
+            music_album.visible = music != null && ((! )music).has_known_album;
             music_artist.label = music?.artist ?? "";
             music_title.label = music?.title ?? "";
 

@@ -346,3 +346,12 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Ctrl+M:** Press `Ctrl+M` repeatedly → only Artist and Title alternate.
 - [ ] **Legacy setting migration:** Launch once with `sort-mode=2` in dconf → the app starts in Title mode and rewrites the setting to `3`.
 - [ ] **Persistence:** Choose Artist, restart → Artist mode is restored; choose Title, restart → Title mode is restored.
+
+---
+
+## Iteration 29 — Hide Unknown Album in the Playback Panel
+
+- [ ] **No album tag:** Play an MP3 whose album tag is empty → the playback panel shows title and artist only, without `Unknown Album`.
+- [ ] **Real album:** Play a track with an album tag → the album line is visible.
+- [ ] **Track switch:** Switch between a track without an album and one with an album several times → the album line appears and disappears correctly without leftover spacing.
+- [ ] **No current track:** Stop playback or start with an empty library → no empty/unknown album line appears.

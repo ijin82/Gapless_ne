@@ -1624,6 +1624,20 @@ namespace G4 {
         assert_cmpuint (settings.get_uint ("sort-mode"), CompareOperator.EQ, SortMode.TITLE);
     }
 
+    // --- Iteration 29: known album helper for the play panel ---
+
+    private void test_iter29_known_album () {
+        var music = new Music.titled ("Song", "file:///song.mp3");
+        music.apply_basic_tags ("Song", "Artist", "", 0);
+        assert_false (music.has_known_album);
+
+        music.album = UNKNOWN_ALBUM;
+        assert_false (music.has_known_album);
+
+        music.album = "Real Album";
+        assert_true (music.has_known_album);
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1672,6 +1686,7 @@ namespace G4 {
         Test.add_func ("/iter26/cover_search_modes", test_iter26_cover_search_modes);
         Test.add_func ("/iter27/bulk_tag_fields", test_iter27_bulk_tag_fields);
         Test.add_func ("/iter28/sort_modes", test_iter28_sort_modes);
+        Test.add_func ("/iter29/known_album", test_iter29_known_album);
         Test.add_func ("/playback/boundaries", test_playback_boundaries);
         Test.add_func ("/playback/shuffle_history", test_playback_shuffle_history);
         Test.add_func ("/playback/shuffle_peek_and_manual_selection", test_playback_shuffle_peek_and_manual_selection);

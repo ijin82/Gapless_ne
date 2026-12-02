@@ -49,6 +49,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 26** — Cover Search by Artist + Album or Artist + Title (+ unit test)
 - [x] **Iteration 27** — Bulk Change of Album / Artist Tags for Multi-Selection (+ unit test)
 - [x] **Iteration 28** — Title/Artist-Only Sorting and Uniform Track Rows (+ unit test)
+- [x] **Iteration 29** — Hide Unknown Album in the Playback Panel (+ unit test)
 
 ---
 
@@ -556,6 +557,24 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - Open Home → Sort By → only Artist and Title; no album or recent modes.
 - Tracks always show title first and artist second; no `1. `, `2. ` or similar prefixes.
 - Old `sort-mode=2` setting switches to Title on the next launch.
+
+---
+
+---
+
+## Iteration 29 — Hide Unknown Album in the Playback Panel (Completed)
+**Goal:** Do not show the synthetic `Unknown Album` placeholder in the now-playing panel when the file has no album tag.
+
+**Changes:**
+- [x] `src/utils/music.vala`: added `has_known_album`, treating both an empty album and `UNKNOWN_ALBUM` as missing.
+- [x] `src/ui/play-panel.vala`: the album label is hidden unless `has_known_album` is true, so the title/artist layout closes up cleanly.
+- [x] `src/utils/web-search.vala`: reused `has_known_album` for cover search query construction.
+- [x] Added `/iter29/known_album`.
+
+**Verification:**
+- `./build.sh test`.
+- Play an MP3 without an album tag → the playback panel shows title and artist only, with no `Unknown Album` line.
+- Play a track with a real album tag → the album line appears as before.
 
 ---
 

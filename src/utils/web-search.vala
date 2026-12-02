@@ -14,7 +14,7 @@ namespace G4 {
 
     public string build_cover_search_url (Music music, string engine, CoverSearchMode mode = CoverSearchMode.ARTIST_ALBUM) {
         var has_artist = music.artist.length > 0 && strcmp (music.artist, UNKNOWN_ARTIST) != 0;
-        var has_album = music.album.length > 0 && strcmp (music.album, UNKNOWN_ALBUM) != 0;
+        var has_album = music.has_known_album;
         var has_title = music.title.length > 0;
 
         var query = new StringBuilder ();

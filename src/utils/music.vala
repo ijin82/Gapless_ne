@@ -45,6 +45,12 @@ namespace G4 {
             }
         }
 
+        public bool has_known_album {
+            get {
+                return album.length > 0 && strcmp (album, UNKNOWN_ALBUM) != 0;
+            }
+        }
+
         public unowned string cover_key {
             get {
                 return _cover_key ?? uri;
