@@ -31,7 +31,7 @@ Gapless_ne (Gapless Neuro) is a lightweight GTK4/Libadwaita music player focused
   - 4-state playback mode button: Normal (stop at end; manual Next still wraps to the first track), Repeat Playlist (loop forever), Shuffle Playlist (non-repeating random cycle with URI-based history — Previous/Next replay the exact shuffled order, then reshuffle forever), and Repeat Single Track.
   - Edit basic track tags (title, artist, album, year) for **MP3/ID3v2** files from the track context menu via TagLib; changes appear immediately and are written back to the file. Other formats stay read-only for now.
   - **Search Cover** submenu opens Google, Yandex, DuckDuckGo or Bing image search in the default browser with a prefilled `<artist> <album> cover` query.
-  - Playlists allow repeated tracks (via Add Files… or Add to Playlist); **Only Unique Tracks** optionally removes duplicates while keeping the first occurrence and the playlist order.
+  - Moving a track file to Trash asks for confirmation with its filename; removing it from a playlist stays immediate. Playlists allow repeated tracks; **Only Unique Tracks** removes duplicates while keeping the first occurrence and order.
   - **Change Cover…** for MP3: picks an image, crops the largest centered square, shrinks it to at most 320×320 (no upscaling), flattens transparency onto white and embeds it as a JPEG q90 ID3 APIC picture. Images smaller than 200×200 are rejected.
   - Live track title (`110%`) and artist (`100%`) font size settings in Preferences with one-click reset.
   - Layout-independent keyboard shortcuts (working on any keyboard layout, including `Ctrl+?` / `Ctrl+/` for Keyboard Shortcuts).

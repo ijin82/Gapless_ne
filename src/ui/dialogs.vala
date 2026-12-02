@@ -237,6 +237,55 @@ namespace G4 {
 #endif
     }
 
+    public async bool show_confirmation_dialog (string heading, string body, string confirm_label, Gtk.Window? parent = null) {
+#if ADW_1_5
+        var result = false;
+        var dialog = new Adw.AlertDialog (heading, body);
+        dialog.add_response ("cancel", _("Cancel"));
+        dialog.add_response ("confirm", confirm_label);
+        dialog.set_response_appearance ("confirm", Adw.ResponseAppearance.DESTRUCTIVE);
+        dialog.default_response = "cancel";
+        dialog.close_response = "cancel";
+        dialog.response.connect ((id) => {
+            result = id == "confirm";
+            Idle.add (show_confirmation_dialog.callback);
+        });
+        dialog.present (parent);
+        yield;
+        return result;
+#elif GTK_4_10
+        var dialog = new Gtk.AlertDialog (heading);
+        dialog.detail = body;
+        dialog.buttons = { _("Cancel"), confirm_label };
+        dialog.cancel_button = 0;
+        dialog.default_button = 0;
+        dialog.modal = true;
+        try {
+            var btn = yield dialog.choose (parent, null);
+            return btn == 1;
+        } catch (Error e) {
+        }
+        return false;
+#else
+        var result = false;
+        var dialog = new Gtk.MessageDialog (parent, Gtk.DialogFlags.MODAL | Gtk.DialogFlags.DESTROY_WITH_PARENT,
+                                            Gtk.MessageType.QUESTION, Gtk.ButtonsType.NONE, heading);
+        dialog.secondary_text = body;
+        dialog.add_button (_("Cancel"), Gtk.ResponseType.CANCEL);
+        var confirm = dialog.add_button (confirm_label, Gtk.ResponseType.OK);
+        confirm.add_css_class ("destructive-action");
+        dialog.response.connect ((id) => {
+            result = id == Gtk.ResponseType.OK;
+            dialog.destroy ();
+            Idle.add (show_confirmation_dialog.callback);
+        });
+        dialog.set_titlebar (new Adw.Bin ());
+        dialog.present ();
+        yield;
+        return result;
+#endif
+    }
+
     public Gtk.FileFilter create_playlist_file_filter () {
         var filter = new Gtk.FileFilter ();
         filter.name = _("Playlist Files");

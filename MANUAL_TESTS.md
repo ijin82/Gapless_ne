@@ -297,3 +297,13 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **No Add to Known Playlist:** Multi-selection menu has Add to Playlist but no Add to Known Playlist.
 - [ ] **Covers on startup:** Open a playlist immediately after launch → the first visible rows show covers, not gray dots.
 - [ ] **Covers after restart:** Repeat startup 2–3 times; covers still load without Ctrl+R.
+
+---
+
+## Iteration 25 — Trash Confirmation
+
+- [ ] **Confirmation appears:** Right-click a track → Remove File to Trash → dialog shows the filename with Cancel and Move to Trash.
+- [ ] **Cancel is safe:** Press Cancel or Esc → file stays, playlist unchanged.
+- [ ] **Confirm trashes:** Press Move to Trash → file goes to Trash and disappears from lists/playlists.
+- [ ] **Playlist removal is immediate:** Remove from Playlist does not show the confirmation dialog.
+- [ ] **Default is Cancel:** Press Enter without choosing → the file is not deleted.

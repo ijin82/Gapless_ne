@@ -326,17 +326,30 @@ namespace G4 {
 
         private void trash_file (SimpleAction action, Variant? parameter) {
             var uri = parameter?.get_string ();
-            if (uri != null) {
-                _portal.trash_file_async.begin ((!)uri, (obj, res) => {
-                    try {
-                        if (_portal.trash_file_async.end (res)) {
-                            _app.loader.on_file_removed.begin (File.new_for_uri ((!)uri),
-                                (obj, res) => _app.loader.on_file_removed.end (res));
-                        }
-                    } catch (Error e) {
-                        Window.get_default ()?.show_toast (e.message);
-                    }
-                });
+            if (uri == null)
+                return;
+
+            var file = File.new_for_uri ((! )uri);
+            var name = file.get_basename () ?? ((! )uri);
+            _trash_file_async.begin ((! )uri, name, (obj, res) => _trash_file_async.end (res));
+        }
+
+        private async void _trash_file_async (string uri, string name) {
+            var confirmed = yield show_confirmation_dialog (
+                _("Move to Trash?"),
+                _("Move “%s” to Trash?").printf (name),
+                _("Move to Trash"),
+                Window.get_default ()
+            );
+            if (!confirmed)
+                return;
+
+            try {
+                if (yield _portal.trash_file_async (uri)) {
+                    yield _app.loader.on_file_removed (File.new_for_uri (uri));
+                }
+            } catch (Error e) {
+                Window.get_default ()?.show_toast (e.message);
             }
         }
     }

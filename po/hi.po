@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:29+0200\n"
+"POT-Creation-Date: 2026-12-02 18:49+0200\n"
 "PO-Revision-Date: 2024-07-21 09:56+0530\n"
 "Last-Translator: Scrambled777 <weblate.scrambled777@simplelogin.com>\n"
 "Language-Team: Hindi <indlinux-hindi@lists.sourceforge.net>\n"
@@ -142,7 +142,7 @@ msgstr "बज रहा है"
 msgid "Playlist view"
 msgstr "प्लेलिस्ट"
 
-#: src/action-handles.vala:128 src/ui/dialogs.vala:267
+#: src/action-handles.vala:128 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr ""
 
@@ -175,6 +175,19 @@ msgstr "ज्ञात प्लेलिस्ट से हटाया ग�
 #: src/action-handles.vala:241
 msgid "Cover saved"
 msgstr "कवर सहेजा गया"
+
+#: src/action-handles.vala:339
+msgid "Move to Trash?"
+msgstr "ट्रैश में ले जाएँ?"
+
+#: src/action-handles.vala:340
+#, c-format
+msgid "Move “%s” to Trash?"
+msgstr "“%s” को ट्रैश में ले जाएँ?"
+
+#: src/action-handles.vala:341
+msgid "Move to Trash"
+msgstr "ट्रैश में ले जाएँ"
 
 #: src/application.vala:367 src/application.vala:716
 #, fuzzy
@@ -298,8 +311,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "बहु चयन से बाहर निकलें"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1026
-#: src/ui/store-panel.vala:451
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1008
+#: src/ui/store-panel.vala:452
 msgid "Back"
 msgstr "पीछे"
 
@@ -468,7 +481,8 @@ msgstr "प्लेलिस्ट का नाम"
 msgid "New Playlist"
 msgstr "प्लेलिस्ट"
 
-#: src/ui/dialogs.vala:119 src/ui/dialogs.vala:165
+#: src/ui/dialogs.vala:119 src/ui/dialogs.vala:165 src/ui/dialogs.vala:244
+#: src/ui/dialogs.vala:259 src/ui/dialogs.vala:274
 #: src/ui/tag-editor-dialog.vala:26
 msgid "Cancel"
 msgstr "रद्द करें"
@@ -485,16 +499,16 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: src/ui/dialogs.vala:242
+#: src/ui/dialogs.vala:291
 #, fuzzy
 msgid "Playlist Files"
 msgstr "प्लेलिस्ट"
 
-#: src/ui/dialogs.vala:254
+#: src/ui/dialogs.vala:303
 msgid "Audio Files"
 msgstr "ऑडियो फ़ाइलें"
 
-#: src/ui/dialogs.vala:277
+#: src/ui/dialogs.vala:326
 msgid "All Files"
 msgstr "सभी फ़ाइलें"
 
@@ -511,70 +525,71 @@ msgstr "बजाएं/रोकें"
 msgid "Play Next"
 msgstr "अगला बजाएं"
 
-#: src/ui/music-list.vala:97
+#: src/ui/music-list.vala:83 src/ui/music-list.vala:577
+#: src/ui/music-list.vala:591
 msgid "Add _Files…"
 msgstr "_फ़ाइलें जोड़ें…"
 
-#: src/ui/music-list.vala:102
+#: src/ui/music-list.vala:88
 msgid "_New Playlist"
 msgstr "_नई प्लेलिस्ट"
 
-#: src/ui/music-list.vala:103
+#: src/ui/music-list.vala:89
 msgid "_Open Playlist File…"
 msgstr "प्लेलिस्ट फ़ाइल _खोलें…"
 
-#: src/ui/music-list.vala:356
+#: src/ui/music-list.vala:327
 msgid "Removed duplicate tracks"
 msgstr "डुप्लिकेट ट्रैक हटाए गए"
 
-#: src/ui/music-list.vala:407
+#: src/ui/music-list.vala:378
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "नई प्लेलिस्ट सहेजी नहीं गई है। क्या आप इसे सहेजना चाहते हैं?"
 
-#: src/ui/music-list.vala:435
+#: src/ui/music-list.vala:406
 msgid "Save playlist successfully"
 msgstr ""
 
-#: src/ui/music-list.vala:603
+#: src/ui/music-list.vala:574
 msgid "_Create Playlist…"
 msgstr "प्लेलिस्ट _बनाएँ…"
 
-#: src/ui/music-list.vala:604
+#: src/ui/music-list.vala:575
 msgid "Add to _Playlist…"
 msgstr ""
 
-#: src/ui/music-list.vala:606 src/ui/music-list.vala:619
-#: src/ui/music-list.vala:1007
+#: src/ui/music-list.vala:578 src/ui/music-list.vala:592
+#: src/ui/music-list.vala:989
 msgid "Only Unique Tracks"
 msgstr "केवल अद्वितीय ट्रैक"
 
-#: src/ui/music-list.vala:607 src/ui/music-list.vala:620
+#: src/ui/music-list.vala:579 src/ui/music-list.vala:593
 msgid "_Remove from Playlist"
 msgstr "प्लेलिस्ट से _हटाएँ"
 
-#: src/ui/music-list.vala:622
+#: src/ui/music-list.vala:595
 msgid "Remove File to _Trash"
 msgstr "फ़ाइल को _रद्दी में भेजें"
 
-#: src/ui/music-list.vala:1030
+#: src/ui/music-list.vala:1012
 msgid "Select All"
 msgstr ""
 
-#: src/ui/music-list.vala:1047
+#: src/ui/music-list.vala:1029
 msgid "Create Playlist…"
 msgstr "प्लेलिस्ट बनाएँ…"
 
-#: src/ui/music-list.vala:1053 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1035 src/ui/playlist-dialog.vala:21
 #, fuzzy
 msgid "Add to Playlist"
 msgstr "प्लेलिस्ट"
 
-#: src/ui/music-list.vala:1060
+#: src/ui/music-list.vala:1042
 msgid "Remove from Playlist"
 msgstr "प्लेलिस्ट से हटाएँ"
 
-#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:467
-#: src/ui/store-panel.vala:473
+#: src/ui/music-widgets.vala:245 src/ui/store-panel.vala:468
+#: src/ui/store-panel.vala:474
 msgid "Play"
 msgstr "बजाएं"
 
@@ -638,7 +653,7 @@ msgstr "एक ट्रैक दोहराएँ"
 msgid "Normal Playback"
 msgstr "सामान्य प्लेबैक"
 
-#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:731
+#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:732
 #, c-format
 msgid "No playlist found in %s"
 msgstr ""
@@ -683,15 +698,15 @@ msgstr "केवल कला"
 msgid "Track"
 msgstr "ट्रैक"
 
-#: src/ui/store-panel.vala:75
+#: src/ui/store-panel.vala:76
 msgid "Home"
 msgstr "होम"
 
-#: src/ui/store-panel.vala:80
+#: src/ui/store-panel.vala:81
 msgid "Playlists"
 msgstr "प्लेलिस्ट"
 
-#: src/ui/store-panel.vala:122
+#: src/ui/store-panel.vala:123
 msgid "_Multiple Select"
 msgstr "_बहु-चयन"
 

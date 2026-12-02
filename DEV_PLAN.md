@@ -45,6 +45,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 22** — Dead-Code Cleanup after Queue/Playlist Refactors (+ manual checks)
 - [x] **Iteration 23** — Playlist Dedup and Reliable Auto-Save (+ unit test)
 - [x] **Iteration 24** — Duplicate-Friendly Playlists, Add Files Everywhere, Thumbnail Broadcast (+ tests)
+- [x] **Iteration 25** — Confirmation Before Moving Files to Trash
 
 ---
 
@@ -474,6 +475,24 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - Add the same file several times via Add Files / Add to Playlist; repeats are kept and persisted.
 - Only Unique Tracks removes repeats.
 - Opening a playlist right after startup shows all covers without Ctrl+R.
+
+---
+
+---
+
+## Iteration 25 — Confirmation Before Moving Files to Trash (Completed)
+**Goal:** Prevent accidental destructive file operations while keeping playlist removal quick.
+
+**Changes:**
+- [x] `src/ui/dialogs.vala`: added `show_confirmation_dialog()` with a cancel default and a destructive confirm response.
+- [x] `src/action-handles.vala`: `Remove File to Trash` now asks `Move “<filename>” to Trash?` before calling the portal.
+- [x] Playlist removal remains immediate and is intentionally not confirmed.
+- [x] Translated the heading, body and confirm button.
+
+**Verification:**
+- `./build.sh test`.
+- Cancel keeps the file; confirming moves it to Trash and removes its playlist entries.
+- Remove from Playlist does not show a confirmation dialog.
 
 ---
 
