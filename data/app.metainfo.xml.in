@@ -65,6 +65,17 @@
     </screenshots>
 
     <releases>
+        <release version="5.7.0" date="2026-12-03">
+            <description translate="no">
+                <ul>
+                <li>Search Cover now lets you choose Artist + Album or Artist + Title before picking Google, Yandex, DuckDuckGo or Bing.</li>
+                <li>Change the album or artist tag for all selected MP3 tracks at once while preserving their other tags and covers.</li>
+                <li>Sort By now offers only Title and Artist; every track row consistently shows the title above the artist without track-number prefixes.</li>
+                <li>The playback panel no longer shows Unknown Album when a track has no album tag.</li>
+                <li>Improved build dependency documentation and C++ compiler detection on ALT Linux.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.6.0" date="2026-12-02">
             <description translate="no">
                 <ul>
