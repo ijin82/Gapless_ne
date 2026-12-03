@@ -221,6 +221,7 @@ namespace G4 {
         unowned var list_uri = playlist.list_uri;
         if (list_uri.length > 0) {
             var section = new Menu ();
+            section.append_item (create_menu_item_for_uri (list_uri, _("Export Playlist…"), ACTION_APP + ACTION_EXPORT_PLAYLIST));
             section.append_item (create_menu_item_for_uri (list_uri, _("Show List _File"), ACTION_APP + ACTION_SHOW_FILE));
             section.append_item (create_menu_item_for_uri (list_uri, _("Remove from _Known Playlists"), ACTION_APP + ACTION_FORGET_PLAYLIST));
             section.append_item (create_menu_item_for_uri (list_uri, _("_Delete Playlist File…"), ACTION_APP + ACTION_DELETE_PLAYLIST));

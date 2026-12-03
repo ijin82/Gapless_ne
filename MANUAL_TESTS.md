@@ -355,3 +355,16 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Real album:** Play a track with an album tag → the album line is visible.
 - [ ] **Track switch:** Switch between a track without an album and one with an album several times → the album line appears and disappears correctly without leftover spacing.
 - [ ] **No current track:** Stop playback or start with an empty library → no empty/unknown album line appears.
+
+---
+
+## Iteration 31 — Export Playlist Files
+
+- [ ] **Menu item:** Right-click a saved playlist on the Playlists tab → `Export Playlist…` is present.
+- [ ] **Folder chooser:** Choosing a folder starts the export; cancelling writes nothing.
+- [ ] **Files copied:** All local audio files from the playlist appear in the chosen folder.
+- [ ] **Portable playlist:** A `<Playlist title>.m3u8` is created next to the files and references them by relative path.
+- [ ] **No overwrite:** If the destination already has `Ameno.mp3`, the export writes `Ameno (2).mp3` and leaves the original untouched.
+- [ ] **Repeated tracks:** A playlist containing the same file twice exports it once but keeps both entries in the `.m3u8`.
+- [ ] **Missing/remote tracks:** They are skipped; the toast reports how many tracks were exported and skipped.
+- [ ] **Long export:** The window stays responsive while copying large files.

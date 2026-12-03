@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 01:48+0200\n"
+"POT-Creation-Date: 2026-12-03 02:16+0200\n"
 "PO-Revision-Date: 2024-10-11 14:31+0200\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <gnome-si@googlegroups.com>\n"
@@ -146,19 +146,19 @@ msgstr "Predvajalni pogled"
 msgid "Playlist view"
 msgstr "Pogled seznama predvajanja"
 
-#: src/action-handles.vala:136 src/ui/dialogs.vala:316
+#: src/action-handles.vala:138 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr "Slikovne datoteke"
 
-#: src/action-handles.vala:143
+#: src/action-handles.vala:145
 msgid "Export cover successfully"
 msgstr "Izvoz ovitka je uspešno zaključen"
 
-#: src/action-handles.vala:143
+#: src/action-handles.vala:145
 msgid "Export cover failed"
 msgstr "Izvoz ovitka je spodletel"
 
-#: src/action-handles.vala:158
+#: src/action-handles.vala:160
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -167,28 +167,51 @@ msgstr ""
 "Premakni datoteko seznama predvajanja »%s« v smeti?\n"
 "Zvočne datoteke v tem seznamu ne bodo izbrisane."
 
-#: src/action-handles.vala:163
+#: src/action-handles.vala:165
 msgid "Playlist deleted"
 msgstr "Seznam predvajanja je izbrisan"
 
-#: src/action-handles.vala:170
+#: src/action-handles.vala:184
+#, fuzzy
+msgid "Exporting playlist…"
+msgstr "Ustvari seznam…"
+
+#: src/action-handles.vala:188
+msgid "No files were exported"
+msgstr ""
+
+#: src/action-handles.vala:192
+#, fuzzy, c-format
+msgid "Exported %u track"
+msgid_plural "Exported %u tracks"
+msgstr[0] "Dodana %u skladba v »%s«"
+msgstr[1] "Dodani %u skladbi v »%s«"
+msgstr[2] "Dodane %u skladbe v »%s«"
+msgstr[3] "Dodanih %u skladb v »%s«"
+
+#: src/action-handles.vala:194
+#, c-format
+msgid "%u skipped"
+msgstr ""
+
+#: src/action-handles.vala:201
 msgid "Removed from known playlists"
 msgstr "Odstranjeno s poznanih seznamov"
 
-#: src/action-handles.vala:249
+#: src/action-handles.vala:280
 msgid "Cover saved"
 msgstr "Ovitka shranjen"
 
-#: src/action-handles.vala:347
+#: src/action-handles.vala:378
 msgid "Move to Trash?"
 msgstr "Premakni v smetnjak?"
 
-#: src/action-handles.vala:348
+#: src/action-handles.vala:379
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Premakni »%s« v smetnjak?"
 
-#: src/action-handles.vala:349
+#: src/action-handles.vala:380
 msgid "Move to Trash"
 msgstr "V smetnjak"
 
@@ -317,7 +340,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Zapusti večkratno izbiro"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1038
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1036
 #: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Nazaj"
@@ -517,8 +540,8 @@ msgstr "Predvajaj / premor"
 msgid "Play Next"
 msgstr "Predvajaj naslednje"
 
-#: src/ui/music-list.vala:83 src/ui/music-list.vala:592
-#: src/ui/music-list.vala:606
+#: src/ui/music-list.vala:83 src/ui/music-list.vala:590
+#: src/ui/music-list.vala:604
 msgid "Add _Files…"
 msgstr "Dodaj _datoteke…"
 
@@ -530,62 +553,62 @@ msgstr "_Nov seznam predvajanja"
 msgid "_Open Playlist File…"
 msgstr "_Odpri datoteko seznama…"
 
-#: src/ui/music-list.vala:336
+#: src/ui/music-list.vala:334
 msgid "Removed duplicate tracks"
 msgstr "Podvojene skladbe odstranjene"
 
-#: src/ui/music-list.vala:387
+#: src/ui/music-list.vala:385
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Nov seznam predvajanja ni shranjen. Ali ga želite shraniti?"
 
-#: src/ui/music-list.vala:415
+#: src/ui/music-list.vala:413
 msgid "Save playlist successfully"
 msgstr "Seznam predvajanja uspešno shranjen"
 
-#: src/ui/music-list.vala:583
+#: src/ui/music-list.vala:581
 msgid "_Create Playlist…"
 msgstr "_Ustvari seznam…"
 
-#: src/ui/music-list.vala:584
+#: src/ui/music-list.vala:582
 msgid "Add to _Playlist…"
 msgstr "Dodaj na seznam _predvajanja …"
 
-#: src/ui/music-list.vala:587
+#: src/ui/music-list.vala:585
 #, fuzzy
 msgid "Change Album…"
 msgstr "Spremeni ovitek…"
 
-#: src/ui/music-list.vala:588
+#: src/ui/music-list.vala:586
 #, fuzzy
 msgid "Change Artist…"
 msgstr "Spremeni ovitek…"
 
-#: src/ui/music-list.vala:593 src/ui/music-list.vala:607
-#: src/ui/music-list.vala:1019
+#: src/ui/music-list.vala:591 src/ui/music-list.vala:605
+#: src/ui/music-list.vala:1017
 msgid "Only Unique Tracks"
 msgstr "Samo edinstvene skladbe"
 
-#: src/ui/music-list.vala:594 src/ui/music-list.vala:608
+#: src/ui/music-list.vala:592 src/ui/music-list.vala:606
 msgid "_Remove from Playlist"
 msgstr "_Odstrani s seznama"
 
-#: src/ui/music-list.vala:610
+#: src/ui/music-list.vala:608
 msgid "Remove File to _Trash"
 msgstr "Premakni datoteko v _smeti"
 
-#: src/ui/music-list.vala:1042
+#: src/ui/music-list.vala:1040
 msgid "Select All"
 msgstr "Izberi vse"
 
-#: src/ui/music-list.vala:1059
+#: src/ui/music-list.vala:1057
 msgid "Create Playlist…"
 msgstr "Ustvari seznam…"
 
-#: src/ui/music-list.vala:1065 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1063 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "Dodaj na seznam predvajanja"
 
-#: src/ui/music-list.vala:1072
+#: src/ui/music-list.vala:1070
 msgid "Remove from Playlist"
 msgstr "Odstrani s seznama"
 
@@ -595,50 +618,55 @@ msgid "Play"
 msgstr "Predvajaj"
 
 #: src/ui/music-widgets.vala:224
+#, fuzzy
+msgid "Export Playlist…"
+msgstr "Ustvari seznam…"
+
+#: src/ui/music-widgets.vala:225
 msgid "Show List _File"
 msgstr "Pokaži _datoteko seznama"
 
-#: src/ui/music-widgets.vala:225
+#: src/ui/music-widgets.vala:226
 msgid "Remove from _Known Playlists"
 msgstr "Odstrani s _poznanih seznamov"
 
-#: src/ui/music-widgets.vala:226
+#: src/ui/music-widgets.vala:227
 msgid "_Delete Playlist File…"
 msgstr "_Izbriši datoteko seznama…"
 
-#: src/ui/music-widgets.vala:236
+#: src/ui/music-widgets.vala:237
 msgid "Show Cover _File"
 msgstr "Pokaži datoteko _ovitka"
 
-#: src/ui/music-widgets.vala:238
+#: src/ui/music-widgets.vala:239
 msgid "_Export Cover"
 msgstr "_Izvozi ovitek"
 
-#: src/ui/music-widgets.vala:241 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:242 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Uredi oznake"
 
-#: src/ui/music-widgets.vala:242
+#: src/ui/music-widgets.vala:243
 msgid "Change Cover…"
 msgstr "Spremeni ovitek…"
 
-#: src/ui/music-widgets.vala:250
+#: src/ui/music-widgets.vala:251
 msgid "Artist + Album"
 msgstr "Izvajalec + Album"
 
-#: src/ui/music-widgets.vala:256
+#: src/ui/music-widgets.vala:257
 msgid "Artist + Title"
 msgstr "Izvajalec + Naslov"
 
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:258
 msgid "Search Cover"
 msgstr "Iskanje ovitka"
 
-#: src/ui/music-widgets.vala:258
+#: src/ui/music-widgets.vala:259
 msgid "Show _Tags…"
 msgstr "Pokaži _značke ..."
 
-#: src/ui/music-widgets.vala:259
+#: src/ui/music-widgets.vala:260
 msgid "Show Music _File"
 msgstr "Pokaži _glasbeno datoteko"
 
@@ -680,7 +708,7 @@ msgstr "Iskanje po izvajalcu"
 msgid "Search Title"
 msgstr "Iskanje po naslovu"
 
-#: src/ui/play-panel.vala:271
+#: src/ui/play-panel.vala:272
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -790,7 +818,7 @@ msgstr "Pokaži"
 msgid "Cover image must be at least 200×200"
 msgstr "Ovitek mora biti velik vsaj 200×200"
 
-#: src/utils/music-library.vala:355
+#: src/utils/music-library.vala:355 src/utils/playlist-file.vala:288
 msgid "Untitled"
 msgstr "Brez naslova"
 

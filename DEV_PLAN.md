@@ -51,6 +51,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 28** — Title/Artist-Only Sorting and Uniform Track Rows (+ unit test)
 - [x] **Iteration 29** — Hide Unknown Album in the Playback Panel (+ unit test)
 - [x] **Iteration 30** — Dead-Code Cleanup after Sort-Mode Removal (no UI change)
+- [x] **Iteration 31** — Export Playlist Files to a Chosen Folder (+ unit test)
 
 ---
 
@@ -594,6 +595,26 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 **Verification:**
 - `./build.sh clean && ./build.sh test`.
 - Playback, tag editing, cover lookup and all existing unit tests still pass.
+
+---
+
+---
+
+## Iteration 31 — Export Playlist Files to a Chosen Folder (Completed)
+**Goal:** Copy every audio file of a saved playlist into a user-selected folder (USB drive, phone, etc.) without hunting for files on disk.
+
+**Changes:**
+- [x] `src/utils/playlist-file.vala`: added `PlaylistExportResult`, `build_unique_file()` and `export_playlist_files()`; exports local files, reuses one copy for repeated source URIs, avoids overwriting existing files with `(2)`, and writes a portable `.m3u8` next to them.
+- [x] `src/action-handles.vala`: added the `export-playlist` action with a folder chooser, background copy via `run_async`, and summary toast.
+- [x] `src/ui/music-widgets.vala`: added **Export Playlist…** to the saved-playlist context menu; the playlist header split menu inherits it automatically.
+- [x] `po/POTFILES.in`: registered `src/utils/playlist-file.vala` for the new user-visible strings.
+- [x] Added `/iter31/playlist_export` covering collision-safe names, repeated source entries, missing files and the generated `.m3u8`.
+
+**Verification:**
+- `./build.sh test`.
+- Right-click a saved playlist → **Export Playlist…** → choose a folder → files and a `.m3u8` appear in it.
+- Existing files with the same names are not overwritten; repeated playlist entries share one exported file.
+- Remote or missing tracks are skipped and reported in the toast.
 
 ---
 

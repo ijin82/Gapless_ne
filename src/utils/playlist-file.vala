@@ -6,6 +6,12 @@ namespace G4 {
         public const uint PLS = 2;
     }
 
+    public class PlaylistExportResult : Object {
+        public uint copied = 0;
+        public uint skipped = 0;
+        public string? playlist_uri = null;
+    }
+
     public uint get_playlist_type (string mimetype) {
         switch (mimetype) {
             case "audio/x-mpegurl":
@@ -211,6 +217,23 @@ namespace G4 {
         return true;
     }
 
+    public File build_unique_file (File dir, string name) {
+        var candidate = dir.get_child (name);
+        if (!candidate.query_exists ())
+            return candidate;
+
+        var dot = name.last_index_of_char ('.');
+        var stem = dot > 0 ? name.substring (0, dot) : name;
+        var ext = dot > 0 ? name.substring (dot) : "";
+        var index = 2;
+        while (true) {
+            candidate = dir.get_child (@"$stem ($index)$ext");
+            if (!candidate.query_exists ())
+                return candidate;
+            index++;
+        }
+    }
+
     public bool save_playlist_file (File file, GenericArray<string> uris, string? title = null, bool with_titles = true) {
         var bname = file.get_basename () ?? "";
         var pos = bname.last_index_of_char ('.');
@@ -230,5 +253,43 @@ namespace G4 {
             print ("Save playlist %s: %s\n", file.get_parse_name (), e.message);
         }
         return false;
+    }
+
+    public PlaylistExportResult export_playlist_files (Playlist playlist, File destination) {
+        var result = new PlaylistExportResult ();
+        var exported_uris = new GenericArray<string> (playlist.length);
+        var destination_by_source = new HashTable<string, string> (str_hash, str_equal);
+
+        foreach (var music in playlist.items) {
+            var source = File.new_for_uri (music.uri);
+            if (!source.is_native () || !source.query_exists ()) {
+                result.skipped++;
+                continue;
+            }
+
+            string? exported_uri = destination_by_source[music.uri];
+            if (exported_uri == null) {
+                var name = source.get_basename () ?? "track";
+                var target = build_unique_file (destination, name);
+                try {
+                    source.copy (target, FileCopyFlags.NONE, null, null);
+                    exported_uri = target.get_uri ();
+                    destination_by_source[music.uri] = (!)exported_uri;
+                    result.copied++;
+                } catch (Error e) {
+                    result.skipped++;
+                    continue;
+                }
+            }
+            exported_uris.add ((! )exported_uri);
+        }
+
+        if (exported_uris.length > 0) {
+            var title = playlist.title.length > 0 ? playlist.title : _("Untitled");
+            var target = build_unique_playlist_file (destination, title, "m3u8");
+            if (save_playlist_file (target, exported_uris, title))
+                result.playlist_uri = target.get_uri ();
+        }
+        return result;
     }
 }

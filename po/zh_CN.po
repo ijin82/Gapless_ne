@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 01:48+0200\n"
+"POT-Creation-Date: 2026-12-03 02:16+0200\n"
 "PO-Revision-Date: 2026-08-15 17:57+0800\n"
 "Last-Translator: lumingzh <lumingzh@qq.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
@@ -136,19 +136,19 @@ msgstr "正在播放视图"
 msgid "Playlist view"
 msgstr "播放列表视图"
 
-#: src/action-handles.vala:136 src/ui/dialogs.vala:316
+#: src/action-handles.vala:138 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr "图像文件"
 
-#: src/action-handles.vala:143
+#: src/action-handles.vala:145
 msgid "Export cover successfully"
 msgstr "导出封面成功"
 
-#: src/action-handles.vala:143
+#: src/action-handles.vala:145
 msgid "Export cover failed"
 msgstr "导出封面失败"
 
-#: src/action-handles.vala:158
+#: src/action-handles.vala:160
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -157,28 +157,48 @@ msgstr ""
 "将播放列表文件“%s”移至回收站？\n"
 "此播放列表中的音频文件不会被删除。"
 
-#: src/action-handles.vala:163
+#: src/action-handles.vala:165
 msgid "Playlist deleted"
 msgstr "已删除播放列表"
 
-#: src/action-handles.vala:170
+#: src/action-handles.vala:184
+#, fuzzy
+msgid "Exporting playlist…"
+msgstr "创建播放列表…"
+
+#: src/action-handles.vala:188
+msgid "No files were exported"
+msgstr ""
+
+#: src/action-handles.vala:192
+#, fuzzy, c-format
+msgid "Exported %u track"
+msgid_plural "Exported %u tracks"
+msgstr[0] "已添加 %u 首曲目到“%s”"
+
+#: src/action-handles.vala:194
+#, c-format
+msgid "%u skipped"
+msgstr ""
+
+#: src/action-handles.vala:201
 msgid "Removed from known playlists"
 msgstr "已从已知播放列表中移除"
 
-#: src/action-handles.vala:249
+#: src/action-handles.vala:280
 msgid "Cover saved"
 msgstr "封面已保存"
 
-#: src/action-handles.vala:347
+#: src/action-handles.vala:378
 msgid "Move to Trash?"
 msgstr "移到回收站？"
 
-#: src/action-handles.vala:348
+#: src/action-handles.vala:379
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "将“%s”移到回收站？"
 
-#: src/action-handles.vala:349
+#: src/action-handles.vala:380
 msgid "Move to Trash"
 msgstr "移到回收站"
 
@@ -301,7 +321,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "退出多选"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1038
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1036
 #: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "返回"
@@ -503,8 +523,8 @@ msgstr "播放/暂停"
 msgid "Play Next"
 msgstr "播放下一首"
 
-#: src/ui/music-list.vala:83 src/ui/music-list.vala:592
-#: src/ui/music-list.vala:606
+#: src/ui/music-list.vala:83 src/ui/music-list.vala:590
+#: src/ui/music-list.vala:604
 msgid "Add _Files…"
 msgstr "添加文件(_F)…"
 
@@ -516,62 +536,62 @@ msgstr "新建播放列表(_N)"
 msgid "_Open Playlist File…"
 msgstr "打开播放列表文件(_O)…"
 
-#: src/ui/music-list.vala:336
+#: src/ui/music-list.vala:334
 msgid "Removed duplicate tracks"
 msgstr "已删除重复音轨"
 
-#: src/ui/music-list.vala:387
+#: src/ui/music-list.vala:385
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "新播放列表尚未保存。是否保存？"
 
-#: src/ui/music-list.vala:415
+#: src/ui/music-list.vala:413
 msgid "Save playlist successfully"
 msgstr "保存播放列表成功"
 
-#: src/ui/music-list.vala:583
+#: src/ui/music-list.vala:581
 msgid "_Create Playlist…"
 msgstr "创建播放列表(_C)…"
 
-#: src/ui/music-list.vala:584
+#: src/ui/music-list.vala:582
 msgid "Add to _Playlist…"
 msgstr "添加到播放列表(_P)…"
 
-#: src/ui/music-list.vala:587
+#: src/ui/music-list.vala:585
 #, fuzzy
 msgid "Change Album…"
 msgstr "更换封面…"
 
-#: src/ui/music-list.vala:588
+#: src/ui/music-list.vala:586
 #, fuzzy
 msgid "Change Artist…"
 msgstr "更换封面…"
 
-#: src/ui/music-list.vala:593 src/ui/music-list.vala:607
-#: src/ui/music-list.vala:1019
+#: src/ui/music-list.vala:591 src/ui/music-list.vala:605
+#: src/ui/music-list.vala:1017
 msgid "Only Unique Tracks"
 msgstr "仅保留唯一音轨"
 
-#: src/ui/music-list.vala:594 src/ui/music-list.vala:608
+#: src/ui/music-list.vala:592 src/ui/music-list.vala:606
 msgid "_Remove from Playlist"
 msgstr "从播放列表中移除(_R)"
 
-#: src/ui/music-list.vala:610
+#: src/ui/music-list.vala:608
 msgid "Remove File to _Trash"
 msgstr "将文件移到回收站(_T)"
 
-#: src/ui/music-list.vala:1042
+#: src/ui/music-list.vala:1040
 msgid "Select All"
 msgstr "全选"
 
-#: src/ui/music-list.vala:1059
+#: src/ui/music-list.vala:1057
 msgid "Create Playlist…"
 msgstr "创建播放列表…"
 
-#: src/ui/music-list.vala:1065 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1063 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "添加到播放列表"
 
-#: src/ui/music-list.vala:1072
+#: src/ui/music-list.vala:1070
 msgid "Remove from Playlist"
 msgstr "从播放列表中移除"
 
@@ -581,50 +601,55 @@ msgid "Play"
 msgstr "播放"
 
 #: src/ui/music-widgets.vala:224
+#, fuzzy
+msgid "Export Playlist…"
+msgstr "创建播放列表…"
+
+#: src/ui/music-widgets.vala:225
 msgid "Show List _File"
 msgstr "显示列表文件(_F)"
 
-#: src/ui/music-widgets.vala:225
+#: src/ui/music-widgets.vala:226
 msgid "Remove from _Known Playlists"
 msgstr "从已知播放列表中移除(_K)"
 
-#: src/ui/music-widgets.vala:226
+#: src/ui/music-widgets.vala:227
 msgid "_Delete Playlist File…"
 msgstr "删除播放列表文件(_D)…"
 
-#: src/ui/music-widgets.vala:236
+#: src/ui/music-widgets.vala:237
 msgid "Show Cover _File"
 msgstr "显示封面文件(_F)"
 
-#: src/ui/music-widgets.vala:238
+#: src/ui/music-widgets.vala:239
 msgid "_Export Cover"
 msgstr "导出封面(_E)"
 
-#: src/ui/music-widgets.vala:241 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:242 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "编辑标签"
 
-#: src/ui/music-widgets.vala:242
+#: src/ui/music-widgets.vala:243
 msgid "Change Cover…"
 msgstr "更换封面…"
 
-#: src/ui/music-widgets.vala:250
+#: src/ui/music-widgets.vala:251
 msgid "Artist + Album"
 msgstr "艺术家 + 专辑"
 
-#: src/ui/music-widgets.vala:256
+#: src/ui/music-widgets.vala:257
 msgid "Artist + Title"
 msgstr "艺术家 + 标题"
 
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:258
 msgid "Search Cover"
 msgstr "搜索封面"
 
-#: src/ui/music-widgets.vala:258
+#: src/ui/music-widgets.vala:259
 msgid "Show _Tags…"
 msgstr "显示标签(_T)…"
 
-#: src/ui/music-widgets.vala:259
+#: src/ui/music-widgets.vala:260
 msgid "Show Music _File"
 msgstr "显示音乐文件(_F)"
 
@@ -666,7 +691,7 @@ msgstr "搜索艺术家"
 msgid "Search Title"
 msgstr "搜索标题"
 
-#: src/ui/play-panel.vala:271
+#: src/ui/play-panel.vala:272
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -770,7 +795,7 @@ msgstr "显示"
 msgid "Cover image must be at least 200×200"
 msgstr "封面必须至少为 200×200"
 
-#: src/utils/music-library.vala:355
+#: src/utils/music-library.vala:355 src/utils/playlist-file.vala:288
 msgid "Untitled"
 msgstr "未命名"
 

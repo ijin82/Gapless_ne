@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 01:48+0200\n"
+"POT-Creation-Date: 2026-12-03 02:16+0200\n"
 "PO-Revision-Date: 2025-09-23 16:19-0300\n"
 "Last-Translator: Emilio Sepúlveda <emism.translations@gmail.com>\n"
 "Language-Team: Interlingua <softinterlingua@gmail.com>\n"
@@ -138,19 +138,19 @@ msgstr "Vista de reproduction"
 msgid "Playlist view"
 msgstr "Vista de lista de reproduction"
 
-#: src/action-handles.vala:136 src/ui/dialogs.vala:316
+#: src/action-handles.vala:138 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr "Files de imagine"
 
-#: src/action-handles.vala:143
+#: src/action-handles.vala:145
 msgid "Export cover successfully"
 msgstr ""
 
-#: src/action-handles.vala:143
+#: src/action-handles.vala:145
 msgid "Export cover failed"
 msgstr ""
 
-#: src/action-handles.vala:158
+#: src/action-handles.vala:160
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -159,28 +159,49 @@ msgstr ""
 "Displaciar le file de lista \"%s\" al corbe?\n"
 "Le files audio in iste lista non essera delite."
 
-#: src/action-handles.vala:163
+#: src/action-handles.vala:165
 msgid "Playlist deleted"
 msgstr "Lista de reproduction delite"
 
-#: src/action-handles.vala:170
+#: src/action-handles.vala:184
+#, fuzzy
+msgid "Exporting playlist…"
+msgstr "Crear lista…"
+
+#: src/action-handles.vala:188
+msgid "No files were exported"
+msgstr ""
+
+#: src/action-handles.vala:192
+#, fuzzy, c-format
+msgid "Exported %u track"
+msgid_plural "Exported %u tracks"
+msgstr[0] "%u pista addite a \"%s\""
+msgstr[1] "%u pistas addite a \"%s\""
+
+#: src/action-handles.vala:194
+#, c-format
+msgid "%u skipped"
+msgstr ""
+
+#: src/action-handles.vala:201
 msgid "Removed from known playlists"
 msgstr "Removite del listas cognoscite"
 
-#: src/action-handles.vala:249
+#: src/action-handles.vala:280
 msgid "Cover saved"
 msgstr "Coperta salvate"
 
-#: src/action-handles.vala:347
+#: src/action-handles.vala:378
 msgid "Move to Trash?"
 msgstr "Mover al corbe?"
 
-#: src/action-handles.vala:348
+#: src/action-handles.vala:379
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Mover “%s” al corbe?"
 
-#: src/action-handles.vala:349
+#: src/action-handles.vala:380
 msgid "Move to Trash"
 msgstr "Al corbe"
 
@@ -305,7 +326,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Exir del selection multiple"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1038
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1036
 #: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Retro"
@@ -505,8 +526,8 @@ msgstr "Reproducer/Pausar"
 msgid "Play Next"
 msgstr "Reproducer sequente"
 
-#: src/ui/music-list.vala:83 src/ui/music-list.vala:592
-#: src/ui/music-list.vala:606
+#: src/ui/music-list.vala:83 src/ui/music-list.vala:590
+#: src/ui/music-list.vala:604
 msgid "Add _Files…"
 msgstr "Adder _files…"
 
@@ -518,62 +539,62 @@ msgstr "_Nove lista de reproduction"
 msgid "_Open Playlist File…"
 msgstr "_Aperir file de lista…"
 
-#: src/ui/music-list.vala:336
+#: src/ui/music-list.vala:334
 msgid "Removed duplicate tracks"
 msgstr "Pistas duplicate removite"
 
-#: src/ui/music-list.vala:387
+#: src/ui/music-list.vala:385
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Le nove lista de reproduction non es salvate. Vole tu salvar lo?"
 
-#: src/ui/music-list.vala:415
+#: src/ui/music-list.vala:413
 msgid "Save playlist successfully"
 msgstr ""
 
-#: src/ui/music-list.vala:583
+#: src/ui/music-list.vala:581
 msgid "_Create Playlist…"
 msgstr "_Crear lista…"
 
-#: src/ui/music-list.vala:584
+#: src/ui/music-list.vala:582
 msgid "Add to _Playlist…"
 msgstr "Adder al lista de re_production"
 
-#: src/ui/music-list.vala:587
+#: src/ui/music-list.vala:585
 #, fuzzy
 msgid "Change Album…"
 msgstr "Cambiar coperta…"
 
-#: src/ui/music-list.vala:588
+#: src/ui/music-list.vala:586
 #, fuzzy
 msgid "Change Artist…"
 msgstr "Cambiar coperta…"
 
-#: src/ui/music-list.vala:593 src/ui/music-list.vala:607
-#: src/ui/music-list.vala:1019
+#: src/ui/music-list.vala:591 src/ui/music-list.vala:605
+#: src/ui/music-list.vala:1017
 msgid "Only Unique Tracks"
 msgstr "Solmente pistas unic"
 
-#: src/ui/music-list.vala:594 src/ui/music-list.vala:608
+#: src/ui/music-list.vala:592 src/ui/music-list.vala:606
 msgid "_Remove from Playlist"
 msgstr "_Remover del lista"
 
-#: src/ui/music-list.vala:610
+#: src/ui/music-list.vala:608
 msgid "Remove File to _Trash"
 msgstr "Mover le file al _corbe"
 
-#: src/ui/music-list.vala:1042
+#: src/ui/music-list.vala:1040
 msgid "Select All"
 msgstr "Seliger toto"
 
-#: src/ui/music-list.vala:1059
+#: src/ui/music-list.vala:1057
 msgid "Create Playlist…"
 msgstr "Crear lista…"
 
-#: src/ui/music-list.vala:1065 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1063 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "Adder al lista de reproduction"
 
-#: src/ui/music-list.vala:1072
+#: src/ui/music-list.vala:1070
 msgid "Remove from Playlist"
 msgstr "Remover del lista"
 
@@ -583,50 +604,55 @@ msgid "Play"
 msgstr "Reproducer"
 
 #: src/ui/music-widgets.vala:224
+#, fuzzy
+msgid "Export Playlist…"
+msgstr "Crear lista…"
+
+#: src/ui/music-widgets.vala:225
 msgid "Show List _File"
 msgstr ""
 
-#: src/ui/music-widgets.vala:225
+#: src/ui/music-widgets.vala:226
 msgid "Remove from _Known Playlists"
 msgstr "Remover del listas _cognoscite"
 
-#: src/ui/music-widgets.vala:226
+#: src/ui/music-widgets.vala:227
 msgid "_Delete Playlist File…"
 msgstr "_Deler file de lista…"
 
-#: src/ui/music-widgets.vala:236
+#: src/ui/music-widgets.vala:237
 msgid "Show Cover _File"
 msgstr ""
 
-#: src/ui/music-widgets.vala:238
+#: src/ui/music-widgets.vala:239
 msgid "_Export Cover"
 msgstr ""
 
-#: src/ui/music-widgets.vala:241 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:242 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Modificar etiquettas"
 
-#: src/ui/music-widgets.vala:242
+#: src/ui/music-widgets.vala:243
 msgid "Change Cover…"
 msgstr "Cambiar coperta…"
 
-#: src/ui/music-widgets.vala:250
+#: src/ui/music-widgets.vala:251
 msgid "Artist + Album"
 msgstr "Artista + Album"
 
-#: src/ui/music-widgets.vala:256
+#: src/ui/music-widgets.vala:257
 msgid "Artist + Title"
 msgstr "Artista + Titulo"
 
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:258
 msgid "Search Cover"
 msgstr "Cercar coperta"
 
-#: src/ui/music-widgets.vala:258
+#: src/ui/music-widgets.vala:259
 msgid "Show _Tags…"
 msgstr ""
 
-#: src/ui/music-widgets.vala:259
+#: src/ui/music-widgets.vala:260
 msgid "Show Music _File"
 msgstr "Monstrar _file de musica"
 
@@ -668,7 +694,7 @@ msgstr ""
 msgid "Search Title"
 msgstr ""
 
-#: src/ui/play-panel.vala:271
+#: src/ui/play-panel.vala:272
 msgid ""
 "Drag and drop music files here,\n"
 "or change music location: "
@@ -772,7 +798,7 @@ msgstr "Monstrar"
 msgid "Cover image must be at least 200×200"
 msgstr "Le coperta debe esser al minus 200×200"
 
-#: src/utils/music-library.vala:355
+#: src/utils/music-library.vala:355 src/utils/playlist-file.vala:288
 msgid "Untitled"
 msgstr "Sin titulo"
 

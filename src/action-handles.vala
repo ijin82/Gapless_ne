@@ -5,6 +5,7 @@ namespace G4 {
     public const string ACTION_PREFS = "preferences";
     public const string ACTION_DELETE_PLAYLIST = "delete-playlist";
     public const string ACTION_EXPORT_COVER = "export-cover";
+    public const string ACTION_EXPORT_PLAYLIST = "export-playlist";
     public const string ACTION_CHANGE_COVER = "change-cover";
     public const string ACTION_EDIT_TAGS = "edit-tags";
     public const string ACTION_FORGET_PLAYLIST = "forget-playlist";
@@ -59,6 +60,7 @@ namespace G4 {
                 { ACTION_CHANGE_COVER, change_cover, "s" },
                 { ACTION_EDIT_TAGS, edit_tags, "s" },
                 { ACTION_EXPORT_COVER, export_cover, "s" },
+                { ACTION_EXPORT_PLAYLIST, export_playlist, "s" },
                 { ACTION_FORGET_PLAYLIST, forget_playlist, "s" },
                 { ACTION_NEW_PLAYLIST, () => Window.get_default ()?.open_new_playlist () },
                 { ACTION_NEXT, () => _app.play_next () },
@@ -162,6 +164,37 @@ namespace G4 {
                 if (deleted)
                     Window.get_default ()?.show_toast (_("Playlist deleted"));
             }
+        }
+
+        private void export_playlist (SimpleAction action, Variant? parameter) {
+            var uri = parameter?.get_string ();
+            if (uri != null && ((! )uri).length > 0)
+                _export_playlist_async.begin ((! )uri, (obj, res) => _export_playlist_async.end (res));
+        }
+
+        private async void _export_playlist_async (string uri) {
+            var playlist = _app.loader.library.get_playlist (uri);
+            if (playlist == null)
+                return;
+
+            var playlist_file = File.new_for_uri (((! )playlist).list_uri);
+            var initial = playlist_file.get_parent () ?? File.new_for_uri (_app.music_folder);
+            var folder = yield show_select_folder_dialog (_app.active_window, initial);
+            if (folder == null)
+                return;
+
+            Window.get_default ()?.show_toast (_("Exporting playlist…"));
+            var result = yield run_async<PlaylistExportResult> (
+                () => export_playlist_files ((! )playlist, (! )folder), false, true);
+            if (result.copied == 0) {
+                Window.get_default ()?.show_toast (_("No files were exported"));
+                return;
+            }
+
+            var msg = ngettext ("Exported %u track", "Exported %u tracks", result.copied).printf (result.copied);
+            if (result.skipped > 0)
+                msg += " " + _("%u skipped").printf (result.skipped);
+            Window.get_default ()?.show_toast (msg, result.playlist_uri);
         }
 
         private void forget_playlist (SimpleAction action, Variant? parameter) {

@@ -1638,6 +1638,69 @@ namespace G4 {
         assert_true (music.has_known_album);
     }
 
+    // --- Iteration 31: playlist export ---
+
+    private void test_iter31_playlist_export () {
+        var tmp = make_temp_dir ("gapless-ne-export");
+        var root = File.new_for_path (tmp);
+        var source_dir = root.get_child ("source");
+        var dest_dir = root.get_child ("dest");
+        try {
+            source_dir.make_directory ();
+            dest_dir.make_directory ();
+        } catch (Error e) {
+            error ("Failed to make export dirs: %s", e.message);
+        }
+
+        var a = source_dir.get_child ("Ameno.mp3");
+        var b = source_dir.get_child ("Numb.mp3");
+        var missing = source_dir.get_child ("Missing.mp3");
+        write_dummy_file (a, "audio-a");
+        write_dummy_file (b, "audio-b");
+
+        // A pre-existing file with the same name must not be overwritten.
+        var existing = dest_dir.get_child ("Ameno.mp3");
+        write_dummy_file (existing, "keep-me");
+
+        var playlist = new Playlist ("Road Trip", "file:///tmp/road-trip.m3u");
+        assert_true (playlist.add_music (new Music.titled ("Ameno", a.get_uri ())));
+        assert_true (playlist.add_music (new Music.titled ("Numb", b.get_uri ())));
+        // Repeated source entries share one exported file.
+        assert_true (playlist.add_music (new Music.titled ("Ameno again", a.get_uri ())));
+        assert_true (playlist.add_music (new Music.titled ("Gone", missing.get_uri ())));
+
+        var result = export_playlist_files (playlist, dest_dir);
+        assert_cmpuint (result.copied, CompareOperator.EQ, 2);
+        assert_cmpuint (result.skipped, CompareOperator.EQ, 1);
+        assert_nonnull (result.playlist_uri);
+
+        var copied_a = dest_dir.get_child ("Ameno (2).mp3");
+        assert_true (copied_a.query_exists ());
+        assert_true (dest_dir.get_child ("Numb.mp3").query_exists ());
+
+        string existing_content = "";
+        try {
+            FileUtils.get_contents (existing.get_path () ?? "", out existing_content);
+        } catch (Error e) {
+            error ("Failed to read pre-existing export file: %s", e.message);
+        }
+        assert_cmpstr (existing_content, CompareOperator.EQ, "keep-me");
+
+        var exported_playlist = File.new_for_uri ((! )result.playlist_uri);
+        assert_true (exported_playlist.query_exists ());
+        string playlist_text = "";
+        try {
+            FileUtils.get_contents (exported_playlist.get_path () ?? "", out playlist_text);
+        } catch (Error e) {
+            error ("Failed to read exported playlist: %s", e.message);
+        }
+        assert_true ("Ameno (2).mp3" in playlist_text);
+        assert_true ("Numb.mp3" in playlist_text);
+        assert_false ("Missing.mp3" in playlist_text);
+
+        remove_dir_recursive (root);
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1687,6 +1750,7 @@ namespace G4 {
         Test.add_func ("/iter27/bulk_tag_fields", test_iter27_bulk_tag_fields);
         Test.add_func ("/iter28/sort_modes", test_iter28_sort_modes);
         Test.add_func ("/iter29/known_album", test_iter29_known_album);
+        Test.add_func ("/iter31/playlist_export", test_iter31_playlist_export);
         Test.add_func ("/playback/boundaries", test_playback_boundaries);
         Test.add_func ("/playback/shuffle_history", test_playback_shuffle_history);
         Test.add_func ("/playback/shuffle_peek_and_manual_selection", test_playback_shuffle_peek_and_manual_selection);
