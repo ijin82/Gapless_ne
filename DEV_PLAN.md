@@ -50,6 +50,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 27** — Bulk Change of Album / Artist Tags for Multi-Selection (+ unit test)
 - [x] **Iteration 28** — Title/Artist-Only Sorting and Uniform Track Rows (+ unit test)
 - [x] **Iteration 29** — Hide Unknown Album in the Playback Panel (+ unit test)
+- [x] **Iteration 30** — Dead-Code Cleanup after Sort-Mode Removal (no UI change)
 
 ---
 
@@ -575,6 +576,24 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - `./build.sh test`.
 - Play an MP3 without an album tag → the playback panel shows title and artist only, with no `Unknown Album` line.
 - Play a track with a real album tag → the album line appears as before.
+
+---
+
+---
+
+## Iteration 30 — Dead-Code Cleanup after Sort-Mode Removal (Completed)
+**Goal:** Remove metadata and helpers that became unused after album/recent sorting was deleted.
+
+**Changes:**
+- [x] `src/utils/music.vala`: removed the unused `genre`, `track` and `disc` fields, their GStreamer tag updates and their tag-cache serialization; filename numeric-prefix stripping is preserved without storing a track number.
+- [x] `src/utils/tag-cache.vala`: bumped `MAGIC` to `TAG4` so caches written with the old field layout are rebuilt instead of misread.
+- [x] `src/utils/music.vala`: dropped the unnecessary `virtual` modifier from `get_abbreviation()` (no overrides exist).
+- [x] `src/ui/music-list.vala`: removed the unused `node` / `node_uri` locals in `button_command()`.
+- [x] Audited declarations, constants, signals and fields for remaining unreferenced symbols; only the MPRIS `raise()` export and the test-facing `is_known_playlist_uri()` remain intentionally unreferenced by application code.
+
+**Verification:**
+- `./build.sh clean && ./build.sh test`.
+- Playback, tag editing, cover lookup and all existing unit tests still pass.
 
 ---
 

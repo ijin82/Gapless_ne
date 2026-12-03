@@ -8,9 +8,6 @@ namespace G4 {
         public string title = "";
         public string album_artist = "";
         public uint32 date = 0;
-        public string genre = "";
-        public int track = 0;
-        public int disc = 0;
         public bool has_cover = false;
         public int64 modified_time = 0;
         public string uri = "";
@@ -64,7 +61,7 @@ namespace G4 {
             return artist == UNKNOWN_ARTIST ? title : @"$artist - $title";
         }
 
-        public virtual string get_abbreviation () {
+        public string get_abbreviation () {
             return parse_abbreviation (album);
         }
 
@@ -80,7 +77,7 @@ namespace G4 {
 
         public bool from_gst_tags (Gst.TagList tags) {
             var changed = false;
-            unowned string? al = null, ar = null, ti = null, aa = null, ge = null;
+            unowned string? al = null, ar = null, ti = null, aa = null;
             if (tags.peek_string_index (Gst.Tags.ALBUM, 0, out al)
                     && al != null && strcmp (album, al) != 0) {
                 album = (!)al;
@@ -103,11 +100,6 @@ namespace G4 {
                 album_artist = (!)aa;
                 changed = true;
             }
-            if (tags.peek_string_index (Gst.Tags.GENRE, 0, out ge)
-                    && ge != null && strcmp (genre, ge) != 0) {
-                genre = (!)ge;
-                changed = true;
-            }
             Gst.DateTime? dt = null;
             uint dtu = 0;
             if (tags.get_date_time (Gst.Tags.DATE_TIME, out dt)
@@ -118,17 +110,6 @@ namespace G4 {
             if ((dt = parse_gst_original_date (tags)) != null
                     && dt != null && (dtu = gst_date_time_to_uint (dt)) != date) {
                 date = dtu;
-                changed = true;
-            }
-            uint tn = 0, avn = 0;
-            if (tags.get_uint (Gst.Tags.TRACK_NUMBER, out tn)
-                    && (int) tn > 0 && track != tn) {
-                track = (int) tn;
-                changed = true;
-            }
-            if (tags.get_uint (Gst.Tags.ALBUM_VOLUME_NUMBER, out avn)
-                && (int) avn > 0 && disc != avn) {
-                disc = (int) avn;
                 changed = true;
             }
             Gst.Sample? sample = null;
@@ -157,9 +138,6 @@ namespace G4 {
 
             album_artist = dis.read_string ();
             date = dis.read_uint32 ();
-            genre = dis.read_string ();
-            track = (int) dis.read_size ();
-            disc = (int) dis.read_size ();
 
             update_album_key ();
             _artist_key = artist.collate_key_for_filename ();
@@ -176,9 +154,6 @@ namespace G4 {
 
             dos.write_string (album_artist);
             dos.write_uint32 (date);
-            dos.write_string (genre);
-            dos.write_size (track);
-            dos.write_size (disc);
         }
 
         public void parse_tags () {
@@ -199,11 +174,11 @@ namespace G4 {
                     name = name.substring (0, end);
                 }
 
-                int track_index = 0;
                 var pos = name.index_of_char ('.');
                 if (pos > 0 && pos < name.length - 1) {
-                    // assume prefix number as track index
-                    if (int.try_parse (name.substring (0, pos), out track_index, null, 10))
+                    int prefix_number = 0;
+                    // Strip a leading track number from the file name.
+                    if (int.try_parse (name.substring (0, pos), out prefix_number, null, 10) && prefix_number > 0)
                         name = name.substring (pos + 1);
                 }
 
@@ -217,12 +192,6 @@ namespace G4 {
                 if (artist.length == 0) {
                     artist = len >= 2 ? sa[len - 2].strip () : UNKNOWN_ARTIST;
                     _artist_key = artist.collate_key_for_filename ();
-                }
-                if (track_index == 0) {
-                    if (track_index == 0 && len >= 3)
-                        int.try_parse (sa[0].strip (), out track_index, null, 10);
-                    if (track_index > 0)
-                        this.track = track_index;
                 }
             }
             if (album.length == 0) {

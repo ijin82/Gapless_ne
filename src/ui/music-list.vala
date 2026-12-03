@@ -300,8 +300,6 @@ namespace G4 {
         }
 
         public void button_command (string name) {
-            var node = _music_node as Playlist;
-            var node_uri = node != null ? ((! )node).list_uri : "";
             var playlist = create_playlist_for_selection ();
             switch (name) {
                 case Button.CREATE:
