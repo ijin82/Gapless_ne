@@ -1643,48 +1643,46 @@ namespace G4 {
     private void test_iter31_playlist_export () {
         var tmp = make_temp_dir ("gapless-ne-export");
         var root = File.new_for_path (tmp);
-        var source_dir = root.get_child ("source");
-        var dest_dir = root.get_child ("dest");
+        var source1 = root.get_child ("source1");
+        var source2 = root.get_child ("source2");
+        var direct_dest = root.get_child ("direct");
+        var parent_dest = root.get_child ("parent");
+        var existing_dest = root.get_child ("existing");
         try {
-            source_dir.make_directory ();
-            dest_dir.make_directory ();
+            source1.make_directory ();
+            source2.make_directory ();
+            direct_dest.make_directory ();
+            parent_dest.make_directory ();
+            existing_dest.make_directory ();
         } catch (Error e) {
             error ("Failed to make export dirs: %s", e.message);
         }
 
-        var a = source_dir.get_child ("Ameno.mp3");
-        var b = source_dir.get_child ("Numb.mp3");
-        var missing = source_dir.get_child ("Missing.mp3");
-        write_dummy_file (a, "audio-a");
+        var a1 = source1.get_child ("Ameno.mp3");
+        var a2 = source2.get_child ("Ameno.mp3");
+        var b = source2.get_child ("Numb.mp3");
+        var missing = source1.get_child ("Missing.mp3");
+        write_dummy_file (a1, "audio-a1");
+        write_dummy_file (a2, "audio-a2");
         write_dummy_file (b, "audio-b");
 
-        // A pre-existing file with the same name must not be overwritten.
-        var existing = dest_dir.get_child ("Ameno.mp3");
-        write_dummy_file (existing, "keep-me");
-
         var playlist = new Playlist ("Road Trip", "file:///tmp/road-trip.m3u");
-        assert_true (playlist.add_music (new Music.titled ("Ameno", a.get_uri ())));
+        assert_true (playlist.add_music (new Music.titled ("Ameno", a1.get_uri ())));
+        assert_true (playlist.add_music (new Music.titled ("Ameno 2", a2.get_uri ())));
         assert_true (playlist.add_music (new Music.titled ("Numb", b.get_uri ())));
         // Repeated source entries share one exported file.
-        assert_true (playlist.add_music (new Music.titled ("Ameno again", a.get_uri ())));
+        assert_true (playlist.add_music (new Music.titled ("Ameno again", a1.get_uri ())));
         assert_true (playlist.add_music (new Music.titled ("Gone", missing.get_uri ())));
 
-        var result = export_playlist_files (playlist, dest_dir);
-        assert_cmpuint (result.copied, CompareOperator.EQ, 2);
+        // Empty folder: files go directly into it.
+        var result = export_playlist_files (playlist, direct_dest);
+        assert_cmpuint (result.copied, CompareOperator.EQ, 3);
         assert_cmpuint (result.skipped, CompareOperator.EQ, 1);
         assert_nonnull (result.playlist_uri);
-
-        var copied_a = dest_dir.get_child ("Ameno (2).mp3");
-        assert_true (copied_a.query_exists ());
-        assert_true (dest_dir.get_child ("Numb.mp3").query_exists ());
-
-        string existing_content = "";
-        try {
-            FileUtils.get_contents (existing.get_path () ?? "", out existing_content);
-        } catch (Error e) {
-            error ("Failed to read pre-existing export file: %s", e.message);
-        }
-        assert_cmpstr (existing_content, CompareOperator.EQ, "keep-me");
+        assert_false (direct_dest.get_child ("Road Trip").query_exists ());
+        assert_true (direct_dest.get_child ("Ameno.mp3").query_exists ());
+        assert_true (direct_dest.get_child ("Ameno (2).mp3").query_exists ());
+        assert_true (direct_dest.get_child ("Numb.mp3").query_exists ());
 
         var exported_playlist = File.new_for_uri ((! )result.playlist_uri);
         assert_true (exported_playlist.query_exists ());
@@ -1697,6 +1695,34 @@ namespace G4 {
         assert_true ("Ameno (2).mp3" in playlist_text);
         assert_true ("Numb.mp3" in playlist_text);
         assert_false ("Missing.mp3" in playlist_text);
+
+        // Non-empty folder: a new playlist-named subfolder is created.
+        var keep = parent_dest.get_child ("existing.txt");
+        write_dummy_file (keep, "keep-me");
+        var parent_result = export_playlist_files (playlist, parent_dest);
+        assert_cmpuint (parent_result.copied, CompareOperator.EQ, 3);
+        var export_dir = parent_dest.get_child ("Road Trip");
+        assert_true (export_dir.query_exists ());
+        assert_true (export_dir.get_child ("Ameno.mp3").query_exists ());
+        assert_true (export_dir.get_child ("Numb.mp3").query_exists ());
+        assert_true (export_dir.get_child ("Road Trip.m3u8").query_exists ());
+        string existing_content = "";
+        try {
+            FileUtils.get_contents (keep.get_path () ?? "", out existing_content);
+        } catch (Error e) {
+            error ("Failed to read pre-existing export file: %s", e.message);
+        }
+        assert_cmpstr (existing_content, CompareOperator.EQ, "keep-me");
+
+        // An existing subfolder with the same name gets a (2) suffix.
+        try {
+            existing_dest.get_child ("Road Trip").make_directory ();
+        } catch (Error e) {
+            error ("Failed to create existing export subfolder: %s", e.message);
+        }
+        var existing_result = export_playlist_files (playlist, existing_dest);
+        assert_nonnull (existing_result.playlist_uri);
+        assert_true (existing_dest.get_child ("Road Trip (2)").query_exists ());
 
         remove_dir_recursive (root);
     }

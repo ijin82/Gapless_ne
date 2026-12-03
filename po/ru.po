@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 02:16+0200\n"
+"POT-Creation-Date: 2026-12-03 02:20+0200\n"
 "PO-Revision-Date: 2024-10-11 13:49+0300\n"
 "Last-Translator: Artur So <arturios2005@mail.ru>\n"
 "Language-Team: \n"
@@ -173,15 +173,15 @@ msgstr ""
 msgid "Playlist deleted"
 msgstr "Плейлист удалён"
 
-#: src/action-handles.vala:184
+#: src/action-handles.vala:186
 msgid "Exporting playlist…"
 msgstr "Экспорт плейлиста…"
 
-#: src/action-handles.vala:188
+#: src/action-handles.vala:194
 msgid "No files were exported"
 msgstr "Файлы не экспортированы"
 
-#: src/action-handles.vala:192
+#: src/action-handles.vala:198
 #, c-format
 msgid "Exported %u track"
 msgid_plural "Exported %u tracks"
@@ -189,29 +189,29 @@ msgstr[0] "Экспортирован %u трек"
 msgstr[1] "Экспортировано %u трека"
 msgstr[2] "Экспортировано %u треков"
 
-#: src/action-handles.vala:194
+#: src/action-handles.vala:200
 #, c-format
 msgid "%u skipped"
 msgstr "Пропущено: %u"
 
-#: src/action-handles.vala:201
+#: src/action-handles.vala:207
 msgid "Removed from known playlists"
 msgstr "Удалено из известных плейлистов"
 
-#: src/action-handles.vala:280
+#: src/action-handles.vala:286
 msgid "Cover saved"
 msgstr "Обложка сохранена"
 
-#: src/action-handles.vala:378
+#: src/action-handles.vala:384
 msgid "Move to Trash?"
 msgstr "Переместить в корзину?"
 
-#: src/action-handles.vala:379
+#: src/action-handles.vala:385
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Переместить «%s» в корзину?"
 
-#: src/action-handles.vala:380
+#: src/action-handles.vala:386
 msgid "Move to Trash"
 msgstr "В корзину"
 
@@ -810,7 +810,12 @@ msgstr "Показать"
 msgid "Cover image must be at least 200×200"
 msgstr "Обложка должна быть не меньше 200×200"
 
-#: src/utils/music-library.vala:355 src/utils/playlist-file.vala:288
+#. An empty folder receives the files directly. A non-empty folder is
+#. treated as a parent, so the export gets its own subfolder instead of
+#. mixing with unrelated files (including an existing `System Volume
+#. Information` on removable drives).
+#: src/utils/music-library.vala:355 src/utils/playlist-file.vala:289
+#: src/utils/playlist-file.vala:328
 msgid "Untitled"
 msgstr "Без названия"
 

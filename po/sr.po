@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 02:16+0200\n"
+"POT-Creation-Date: 2026-12-03 02:20+0200\n"
 "PO-Revision-Date: 2026-03-25 21:32+0100\n"
 "Last-Translator: Марко М. Костић <marko.m.kostic@gmail.com>\n"
 "Language-Team: Serbian <Serbian>\n"
@@ -171,16 +171,16 @@ msgstr ""
 msgid "Playlist deleted"
 msgstr "Листа нумера је обрисана"
 
-#: src/action-handles.vala:184
+#: src/action-handles.vala:186
 #, fuzzy
 msgid "Exporting playlist…"
 msgstr "Направи листу…"
 
-#: src/action-handles.vala:188
+#: src/action-handles.vala:194
 msgid "No files were exported"
 msgstr ""
 
-#: src/action-handles.vala:192
+#: src/action-handles.vala:198
 #, fuzzy, c-format
 msgid "Exported %u track"
 msgid_plural "Exported %u tracks"
@@ -189,29 +189,29 @@ msgstr[1] "Додате %u нумере у „%s“"
 msgstr[2] "Додато %u нумера у „%s“"
 msgstr[3] "Додата %u нумера у „%s“"
 
-#: src/action-handles.vala:194
+#: src/action-handles.vala:200
 #, c-format
 msgid "%u skipped"
 msgstr ""
 
-#: src/action-handles.vala:201
+#: src/action-handles.vala:207
 msgid "Removed from known playlists"
 msgstr "Уклоњено са познатих листа"
 
-#: src/action-handles.vala:280
+#: src/action-handles.vala:286
 msgid "Cover saved"
 msgstr "Омот је сачуван"
 
-#: src/action-handles.vala:378
+#: src/action-handles.vala:384
 msgid "Move to Trash?"
 msgstr "Премести у корпу?"
 
-#: src/action-handles.vala:379
+#: src/action-handles.vala:385
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Премести „%s” у корпу?"
 
-#: src/action-handles.vala:380
+#: src/action-handles.vala:386
 msgid "Move to Trash"
 msgstr "У корпу"
 
@@ -820,7 +820,12 @@ msgstr "Прикажи"
 msgid "Cover image must be at least 200×200"
 msgstr "Омот мора бити најмање 200×200"
 
-#: src/utils/music-library.vala:355 src/utils/playlist-file.vala:288
+#. An empty folder receives the files directly. A non-empty folder is
+#. treated as a parent, so the export gets its own subfolder instead of
+#. mixing with unrelated files (including an existing `System Volume
+#. Information` on removable drives).
+#: src/utils/music-library.vala:355 src/utils/playlist-file.vala:289
+#: src/utils/playlist-file.vala:328
 msgid "Untitled"
 msgstr "Без наслова"
 

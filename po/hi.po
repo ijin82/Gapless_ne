@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 02:16+0200\n"
+"POT-Creation-Date: 2026-12-03 02:20+0200\n"
 "PO-Revision-Date: 2024-07-21 09:56+0530\n"
 "Last-Translator: Scrambled777 <weblate.scrambled777@simplelogin.com>\n"
 "Language-Team: Hindi <indlinux-hindi@lists.sourceforge.net>\n"
@@ -169,45 +169,45 @@ msgstr ""
 msgid "Playlist deleted"
 msgstr "प्लेलिस्ट हटाई गई"
 
-#: src/action-handles.vala:184
+#: src/action-handles.vala:186
 #, fuzzy
 msgid "Exporting playlist…"
 msgstr "प्लेलिस्ट बनाएँ…"
 
-#: src/action-handles.vala:188
+#: src/action-handles.vala:194
 msgid "No files were exported"
 msgstr ""
 
-#: src/action-handles.vala:192
+#: src/action-handles.vala:198
 #, fuzzy, c-format
 msgid "Exported %u track"
 msgid_plural "Exported %u tracks"
 msgstr[0] "\"%2$s\" में %1$u ट्रैक जोड़ा गया"
 msgstr[1] "\"%2$s\" में %1$u ट्रैक जोड़े गए"
 
-#: src/action-handles.vala:194
+#: src/action-handles.vala:200
 #, c-format
 msgid "%u skipped"
 msgstr ""
 
-#: src/action-handles.vala:201
+#: src/action-handles.vala:207
 msgid "Removed from known playlists"
 msgstr "ज्ञात प्लेलिस्ट से हटाया गया"
 
-#: src/action-handles.vala:280
+#: src/action-handles.vala:286
 msgid "Cover saved"
 msgstr "कवर सहेजा गया"
 
-#: src/action-handles.vala:378
+#: src/action-handles.vala:384
 msgid "Move to Trash?"
 msgstr "ट्रैश में ले जाएँ?"
 
-#: src/action-handles.vala:379
+#: src/action-handles.vala:385
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "“%s” को ट्रैश में ले जाएँ?"
 
-#: src/action-handles.vala:380
+#: src/action-handles.vala:386
 msgid "Move to Trash"
 msgstr "ट्रैश में ले जाएँ"
 
@@ -813,7 +813,12 @@ msgstr ""
 msgid "Cover image must be at least 200×200"
 msgstr "कवर कम से कम 200×200 होना चाहिए"
 
-#: src/utils/music-library.vala:355 src/utils/playlist-file.vala:288
+#. An empty folder receives the files directly. A non-empty folder is
+#. treated as a parent, so the export gets its own subfolder instead of
+#. mixing with unrelated files (including an existing `System Volume
+#. Information` on removable drives).
+#: src/utils/music-library.vala:355 src/utils/playlist-file.vala:289
+#: src/utils/playlist-file.vala:328
 msgid "Untitled"
 msgstr "बिना शीर्षक"
 

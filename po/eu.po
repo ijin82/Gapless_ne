@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 02:16+0200\n"
+"POT-Creation-Date: 2026-12-03 02:20+0200\n"
 "PO-Revision-Date: 2023-08-18 18:04+0000\n"
 "Last-Translator: Asier Sarasua Garmendia <asiersarasua@ni.eus>\n"
 "Language-Team: Basque <librezale@librezale.eus>\n"
@@ -165,45 +165,45 @@ msgstr ""
 msgid "Playlist deleted"
 msgstr "Erreprodukzio-zerrenda ezabatuta"
 
-#: src/action-handles.vala:184
+#: src/action-handles.vala:186
 #, fuzzy
 msgid "Exporting playlist…"
 msgstr "Sortu zerrenda…"
 
-#: src/action-handles.vala:188
+#: src/action-handles.vala:194
 msgid "No files were exported"
 msgstr ""
 
-#: src/action-handles.vala:192
+#: src/action-handles.vala:198
 #, fuzzy, c-format
 msgid "Exported %u track"
 msgid_plural "Exported %u tracks"
 msgstr[0] "Pista %u gehituta \"%s\" zerrendara"
 msgstr[1] "%u pista gehituta \"%s\" zerrendara"
 
-#: src/action-handles.vala:194
+#: src/action-handles.vala:200
 #, c-format
 msgid "%u skipped"
 msgstr ""
 
-#: src/action-handles.vala:201
+#: src/action-handles.vala:207
 msgid "Removed from known playlists"
 msgstr "Zerrenda ezagunetatik kenduta"
 
-#: src/action-handles.vala:280
+#: src/action-handles.vala:286
 msgid "Cover saved"
 msgstr "Azala gordeta"
 
-#: src/action-handles.vala:378
+#: src/action-handles.vala:384
 msgid "Move to Trash?"
 msgstr "Zakarrontzira mugitu?"
 
-#: src/action-handles.vala:379
+#: src/action-handles.vala:385
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "«%s» zakarrontzira mugitu?"
 
-#: src/action-handles.vala:380
+#: src/action-handles.vala:386
 msgid "Move to Trash"
 msgstr "Zakarrontzira"
 
@@ -810,7 +810,12 @@ msgstr ""
 msgid "Cover image must be at least 200×200"
 msgstr "Azalak gutxienez 200×200 izan behar du"
 
-#: src/utils/music-library.vala:355 src/utils/playlist-file.vala:288
+#. An empty folder receives the files directly. A non-empty folder is
+#. treated as a parent, so the export gets its own subfolder instead of
+#. mixing with unrelated files (including an existing `System Volume
+#. Information` on removable drives).
+#: src/utils/music-library.vala:355 src/utils/playlist-file.vala:289
+#: src/utils/playlist-file.vala:328
 msgid "Untitled"
 msgstr "Izenik gabe"
 

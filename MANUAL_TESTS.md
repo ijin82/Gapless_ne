@@ -362,7 +362,9 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 
 - [ ] **Menu item:** Right-click a saved playlist on the Playlists tab → `Export Playlist…` is present.
 - [ ] **Folder chooser:** Choosing a folder starts the export; cancelling writes nothing.
-- [ ] **Files copied:** All local audio files from the playlist appear in the chosen folder.
+- [ ] **Empty destination:** Choose an empty folder → audio files and the `.m3u8` are written directly into it, with no extra subfolder.
+- [ ] **Non-empty destination:** Choose a folder that already contains files or folders → a new `<Playlist title>` subfolder is created and receives the files; existing content stays untouched.
+- [ ] **Existing subfolder:** Export into a folder where `<Playlist title>` already exists → the export goes to `<Playlist title> (2)`.
 - [ ] **Portable playlist:** A `<Playlist title>.m3u8` is created next to the files and references them by relative path.
 - [ ] **No overwrite:** If the destination already has `Ameno.mp3`, the export writes `Ameno (2).mp3` and leaves the original untouched.
 - [ ] **Repeated tracks:** A playlist containing the same file twice exports it once but keeps both entries in the `.m3u8`.

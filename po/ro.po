@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 02:16+0200\n"
+"POT-Creation-Date: 2026-12-03 02:20+0200\n"
 "PO-Revision-Date: 2026-04-03 13:20+0200\n"
 "Last-Translator: Antonio Marin <gnmer.6qxyg@slmail.me>\n"
 "Language-Team: Romanian <gnomero-list@lists.sourceforge.net>\n"
@@ -172,16 +172,16 @@ msgstr ""
 msgid "Playlist deleted"
 msgstr "Listă de redare ștearsă"
 
-#: src/action-handles.vala:184
+#: src/action-handles.vala:186
 #, fuzzy
 msgid "Exporting playlist…"
 msgstr "Creează listă…"
 
-#: src/action-handles.vala:188
+#: src/action-handles.vala:194
 msgid "No files were exported"
 msgstr ""
 
-#: src/action-handles.vala:192
+#: src/action-handles.vala:198
 #, fuzzy, c-format
 msgid "Exported %u track"
 msgid_plural "Exported %u tracks"
@@ -189,29 +189,29 @@ msgstr[0] "S-a adăugat %u piesă în „%s”"
 msgstr[1] "S-au adăugat %u piese în „%s”"
 msgstr[2] "S-au adăugat %u de piese în „%s”"
 
-#: src/action-handles.vala:194
+#: src/action-handles.vala:200
 #, c-format
 msgid "%u skipped"
 msgstr ""
 
-#: src/action-handles.vala:201
+#: src/action-handles.vala:207
 msgid "Removed from known playlists"
 msgstr "Eliminată din listele cunoscute"
 
-#: src/action-handles.vala:280
+#: src/action-handles.vala:286
 msgid "Cover saved"
 msgstr "Coperta salvată"
 
-#: src/action-handles.vala:378
+#: src/action-handles.vala:384
 msgid "Move to Trash?"
 msgstr "Mută în coșul de gunoi?"
 
-#: src/action-handles.vala:379
+#: src/action-handles.vala:385
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Mută „%s” în coșul de gunoi?"
 
-#: src/action-handles.vala:380
+#: src/action-handles.vala:386
 msgid "Move to Trash"
 msgstr "În coș"
 
@@ -816,7 +816,12 @@ msgstr "Arată"
 msgid "Cover image must be at least 200×200"
 msgstr "Coperta trebuie să aibă cel puțin 200×200"
 
-#: src/utils/music-library.vala:355 src/utils/playlist-file.vala:288
+#. An empty folder receives the files directly. A non-empty folder is
+#. treated as a parent, so the export gets its own subfolder instead of
+#. mixing with unrelated files (including an existing `System Volume
+#. Information` on removable drives).
+#: src/utils/music-library.vala:355 src/utils/playlist-file.vala:289
+#: src/utils/playlist-file.vala:328
 msgid "Untitled"
 msgstr "Fără titlu"
 

@@ -604,7 +604,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 **Goal:** Copy every audio file of a saved playlist into a user-selected folder (USB drive, phone, etc.) without hunting for files on disk.
 
 **Changes:**
-- [x] `src/utils/playlist-file.vala`: added `PlaylistExportResult`, `build_unique_file()` and `export_playlist_files()`; exports local files, reuses one copy for repeated source URIs, avoids overwriting existing files with `(2)`, and writes a portable `.m3u8` next to them.
+- [x] `src/utils/playlist-file.vala`: added `PlaylistExportResult`, `build_unique_file()`, `build_unique_directory()` and `export_playlist_files()`; an empty destination receives files directly, a non-empty one gets a unique playlist-named subfolder, repeated source URIs share one copy, existing files get a `(2)` suffix, and a portable `.m3u8` is written next to the files.
 - [x] `src/action-handles.vala`: added the `export-playlist` action with a folder chooser, background copy via `run_async`, and summary toast.
 - [x] `src/ui/music-widgets.vala`: added **Export Playlist…** to the saved-playlist context menu; the playlist header split menu inherits it automatically.
 - [x] `po/POTFILES.in`: registered `src/utils/playlist-file.vala` for the new user-visible strings.

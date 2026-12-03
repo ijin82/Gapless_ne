@@ -186,6 +186,10 @@ namespace G4 {
             Window.get_default ()?.show_toast (_("Exporting playlist…"));
             var result = yield run_async<PlaylistExportResult> (
                 () => export_playlist_files ((! )playlist, (! )folder), false, true);
+            if (result.error != null) {
+                Window.get_default ()?.show_toast ((! )result.error);
+                return;
+            }
             if (result.copied == 0) {
                 Window.get_default ()?.show_toast (_("No files were exported"));
                 return;

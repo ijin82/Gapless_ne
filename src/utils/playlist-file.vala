@@ -10,6 +10,7 @@ namespace G4 {
         public uint copied = 0;
         public uint skipped = 0;
         public string? playlist_uri = null;
+        public string? error = null;
     }
 
     public uint get_playlist_type (string mimetype) {
@@ -234,6 +235,26 @@ namespace G4 {
         }
     }
 
+    private bool directory_is_empty (File dir) {
+        try {
+            var enumerator = dir.enumerate_children (FileAttribute.STANDARD_NAME, FileQueryInfoFlags.NONE);
+            return enumerator.next_file () == null;
+        } catch (Error e) {
+        }
+        return false;
+    }
+
+    public File build_unique_directory (File parent, string name) {
+        var base_name = sanitize_playlist_filename (name);
+        var candidate = parent.get_child (base_name);
+        var index = 2;
+        while (candidate.query_exists ()) {
+            candidate = parent.get_child (@"$base_name ($index)");
+            index++;
+        }
+        return candidate;
+    }
+
     public bool save_playlist_file (File file, GenericArray<string> uris, string? title = null, bool with_titles = true) {
         var bname = file.get_basename () ?? "";
         var pos = bname.last_index_of_char ('.');
@@ -257,6 +278,25 @@ namespace G4 {
 
     public PlaylistExportResult export_playlist_files (Playlist playlist, File destination) {
         var result = new PlaylistExportResult ();
+        var target_dir = destination;
+        var created_subdirectory = false;
+
+        // An empty folder receives the files directly. A non-empty folder is
+        // treated as a parent, so the export gets its own subfolder instead of
+        // mixing with unrelated files (including an existing `System Volume
+        // Information` on removable drives).
+        if (!directory_is_empty (destination)) {
+            var title = playlist.title.length > 0 ? playlist.title : _("Untitled");
+            target_dir = build_unique_directory (destination, title);
+            try {
+                target_dir.make_directory ();
+                created_subdirectory = true;
+            } catch (Error e) {
+                result.error = e.message;
+                return result;
+            }
+        }
+
         var exported_uris = new GenericArray<string> (playlist.length);
         var destination_by_source = new HashTable<string, string> (str_hash, str_equal);
 
@@ -270,7 +310,7 @@ namespace G4 {
             string? exported_uri = destination_by_source[music.uri];
             if (exported_uri == null) {
                 var name = source.get_basename () ?? "track";
-                var target = build_unique_file (destination, name);
+                var target = build_unique_file (target_dir, name);
                 try {
                     source.copy (target, FileCopyFlags.NONE, null, null);
                     exported_uri = target.get_uri ();
@@ -286,9 +326,14 @@ namespace G4 {
 
         if (exported_uris.length > 0) {
             var title = playlist.title.length > 0 ? playlist.title : _("Untitled");
-            var target = build_unique_playlist_file (destination, title, "m3u8");
+            var target = build_unique_playlist_file (target_dir, title, "m3u8");
             if (save_playlist_file (target, exported_uris, title))
                 result.playlist_uri = target.get_uri ();
+        } else if (created_subdirectory) {
+            try {
+                target_dir.delete ();
+            } catch (Error e) {
+            }
         }
         return result;
     }
