@@ -65,6 +65,15 @@
     </screenshots>
 
     <releases>
+        <release version="5.8.0" date="2026-12-03">
+            <description translate="no">
+                <ul>
+                <li>Export Playlist copies every local track and a portable m3u8 file to a chosen folder, making it easy to prepare a USB drive or phone.</li>
+                <li>An empty destination receives the files directly; a non-empty destination gets a playlist-named subfolder, and existing files are never overwritten.</li>
+                <li>Repeated playlist entries share one exported file, while missing and remote tracks are skipped and reported.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.7.0" date="2026-12-03">
             <description translate="no">
                 <ul>
