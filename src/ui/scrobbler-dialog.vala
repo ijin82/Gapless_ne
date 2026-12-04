@@ -10,27 +10,29 @@ namespace G4 {
         public signal void remove_requested ();
 
         public ScrobblerMappingRow (string[] sources, string[] labels) {
-            orientation = Gtk.Orientation.HORIZONTAL;
-            spacing = 6;
+            orientation = Gtk.Orientation.VERTICAL;
+            spacing = 4;
             _sources = sources;
 
+            var top = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6);
             name_entry.placeholder_text = _("Target name");
             name_entry.hexpand = true;
             name_entry.width_chars = 16;
-            append (name_entry);
+            top.append (name_entry);
 
             source_dropdown = new Gtk.DropDown.from_strings (labels);
             source_dropdown.width_request = 170;
-            append (source_dropdown);
-
-            literal_entry.placeholder_text = _("Value");
-            literal_entry.hexpand = true;
-            append (literal_entry);
+            top.append (source_dropdown);
 
             remove_button.add_css_class ("flat");
             remove_button.tooltip_text = _("Remove");
             remove_button.clicked.connect (() => remove_requested ());
-            append (remove_button);
+            top.append (remove_button);
+            append (top);
+
+            literal_entry.placeholder_text = _("Value");
+            literal_entry.hexpand = true;
+            append (literal_entry);
 
             source_dropdown.notify["selected"].connect (() => {
                 literal_entry.visible = source_dropdown.selected == 0;
@@ -82,7 +84,7 @@ namespace G4 {
         public ScrobblerDialog (Application app) {
             _app = app;
             _settings = app.settings;
-            min_width = 480;
+            min_width = 720;
             min_height = 700;
 
             var content = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
