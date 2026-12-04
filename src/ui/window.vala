@@ -344,7 +344,8 @@ namespace G4 {
                     list.hide_focus ();
                     return true;
                 }
-                if (mods == 0 && (keyval == Gdk.Key.Up || keyval == Gdk.Key.Down
+                if (mods == 0 && !(focus_widget is Gtk.Editable)
+                        && (keyval == Gdk.Key.Up || keyval == Gdk.Key.Down
                         || keyval == Gdk.Key.Left || keyval == Gdk.Key.Right)) {
                     if (_store_panel.handle_focus_arrow (keyval))
                         return true;

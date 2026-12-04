@@ -556,7 +556,7 @@ namespace G4 {
                 focus_item (_remembered_focus);
                 return true;
             }
-            if (!_grid_view.has_focus || visible_count == 0)
+            if (visible_count == 0)
                 return false;
 
             var count = (int) visible_count;
