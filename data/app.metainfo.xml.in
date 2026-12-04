@@ -65,6 +65,17 @@
     </screenshots>
 
     <releases>
+        <release version="5.9.1" date="2026-12-04">
+            <description translate="no">
+                <ul>
+                <li>Reworked list focus: the highlighted row is drawn by the app, Escape hides it, and arrows restore the exact position.</li>
+                <li>The focused row stays visible while scrolling long Home and playlist lists.</li>
+                <li>Enter activates the highlighted track instead of the previous internal grid focus.</li>
+                <li>Home, playlist and playlist-list focus now follows the requested playback-aware rules, including playlist focus reset after visiting the list.</li>
+                <li>Ctrl+Tab and Alt+Up focus the correct destination view.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.9.0" date="2026-12-04">
             <description translate="no">
                 <ul>
