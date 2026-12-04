@@ -65,6 +65,17 @@
     </screenshots>
 
     <releases>
+        <release version="5.10.0" date="2026-12-04">
+            <description translate="no">
+                <ul>
+                <li>Configurable scrobbling: send played tracks to a custom HTTP endpoint with GET, form POST or JSON POST, arbitrary headers and fields, tag variables and a 320 px JPEG cover.</li>
+                <li>Scrobbles are sent after 20 seconds of continuous playback; failures retry three times and server errors are shown in Preferences.</li>
+                <li>Repeat One sends once per new pass without duplicate requests, and UTF-8 metadata is preserved.</li>
+                <li>Track context menus open safely on right-button release with grouped secondary actions.</li>
+                <li>Preferences and scrobbler dialogs are wider and mapping values use full-width rows.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.9.1" date="2026-12-04">
             <description translate="no">
                 <ul>
