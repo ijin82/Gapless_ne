@@ -133,10 +133,10 @@ sudo ./install.sh system   # Системная установка (/usr)
   sudo apt-get install meson ninja-build vala pkg-config gcc gcc-c++ gettext-tools libgtk4-devel libadwaita-devel gstreamer1.0-devel gst-plugins1.0-devel libtag-devel
   ```
 
-  > [!IMPORTANT]
-  > В ALT Linux нет пакета `g++`, а `gcc-c++` устанавливает только версионированные бинарники (`g++-13`, `x86_64-alt-linux-g++`) без симлинка `/usr/bin/g++`, который ищет Meson. `./build.sh` находит эти имена автоматически; при прямом вызове Meson передайте `CXX=x86_64-alt-linux-g++` (или `CXX=g++-13`).
-  >
-  > В ALT также есть два конфликтующих пакета разработки TagLib. Устанавливайте `libtag-devel` (TagLib 1.x, предоставляет `taglib_c-0` и `taglib-0`, которые использует проект). **Не** устанавливайте `taglib-devel` (TagLib 2.x): он конфликтует с `libtag-devel` и предоставляет только `taglib-2` / `taglib_c-2`, которые сборка пока не ищет.
+> [!IMPORTANT]
+> В ALT Linux нет пакета `g++`, а `gcc-c++` устанавливает только версионированные бинарники (`g++-13`, `x86_64-alt-linux-g++`) без симлинка `/usr/bin/g++`, который ищет Meson. `./build.sh` находит эти имена автоматически; при прямом вызове Meson передайте `CXX=x86_64-alt-linux-g++` (или `CXX=g++-13`).
+>
+> В ALT также есть два конфликтующих пакета разработки TagLib. Устанавливайте `libtag-devel` (TagLib 1.x, предоставляет `taglib_c-0` и `taglib-0`, которые использует проект). **Не** устанавливайте `taglib-devel` (TagLib 2.x): он конфликтует с `libtag-devel` и предоставляет только `taglib-2` / `taglib_c-2`, которые сборка пока не ищет.
 - **Ubuntu / Debian:**
 
   ```bash

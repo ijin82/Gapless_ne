@@ -132,10 +132,10 @@ In addition to the runtime libraries above, building from source requires `meson
   sudo apt-get install meson ninja-build vala pkg-config gcc gcc-c++ gettext-tools libgtk4-devel libadwaita-devel gstreamer1.0-devel gst-plugins1.0-devel libtag-devel
   ```
 
-  > [!IMPORTANT]
-  > ALT Linux has no `g++` package, and `gcc-c++` installs only versioned binaries (`g++-13`, `x86_64-alt-linux-g++`) without the unversioned `/usr/bin/g++` symlink that Meson looks for. `./build.sh` detects these names automatically; when running Meson directly, pass `CXX=x86_64-alt-linux-g++` (or `CXX=g++-13`).
-  >
-  > ALT also ships two conflicting TagLib development packages. Install `libtag-devel` (TagLib 1.x, provides `taglib_c-0` and `taglib-0`, which this project uses). Do **not** install `taglib-devel` (TagLib 2.x): it conflicts with `libtag-devel` and exposes only `taglib-2` / `taglib_c-2`, which the build does not look for yet.
+> [!IMPORTANT]
+> ALT Linux has no `g++` package, and `gcc-c++` installs only versioned binaries (`g++-13`, `x86_64-alt-linux-g++`) without the unversioned `/usr/bin/g++` symlink that Meson looks for. `./build.sh` detects these names automatically; when running Meson directly, pass `CXX=x86_64-alt-linux-g++` (or `CXX=g++-13`).
+>
+> ALT also ships two conflicting TagLib development packages. Install `libtag-devel` (TagLib 1.x, provides `taglib_c-0` and `taglib-0`, which this project uses). Do **not** install `taglib-devel` (TagLib 2.x): it conflicts with `libtag-devel` and exposes only `taglib-2` / `taglib_c-2`, which the build does not look for yet.
 - **Ubuntu / Debian:**
 
   ```bash
