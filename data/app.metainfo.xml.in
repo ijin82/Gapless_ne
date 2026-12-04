@@ -65,6 +65,14 @@
     </screenshots>
 
     <releases>
+        <release version="5.10.3" date="2026-12-05">
+            <description translate="no">
+                <ul>
+                <li>Esc now closes one layer at a time: the orange focus ring, then multi-selection, then the search field.</li>
+                <li>Closing search returns focus and scrolls to the currently playing track when it belongs to the active Home or playlist view.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.10.2" date="2026-12-04">
             <description translate="no">
                 <ul>
