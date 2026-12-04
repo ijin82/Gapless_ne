@@ -1808,6 +1808,46 @@ namespace G4 {
         assert_true (query.contains ("title=A%20%22B%22%0AC"));
     }
 
+    private void test_scrobbler_tracker () {
+        var tracker = new ScrobblerTracker ();
+        tracker.enabled = true;
+        assert_false (tracker.update ("a", true, 0, 100, 0));
+        assert_false (tracker.update ("a", true, 10, 100, 10 * 1000000));
+        assert_true (tracker.update ("a", true, 20, 100, 20 * 1000000));
+        tracker.on_success ();
+        assert_true (tracker.sent);
+        assert_false (tracker.update ("a", true, 21, 100, 21 * 1000000));
+        assert_false (tracker.update ("a", true, 0, 100, 22 * 1000000));
+        assert_false (tracker.update ("a", true, 1, 100, 23 * 1000000));
+        assert_false (tracker.sent);
+        assert_true (tracker.update ("a", true, 20, 100, 43 * 1000000));
+
+        var failing = new ScrobblerTracker ();
+        failing.enabled = true;
+        assert_false (failing.update ("b", true, 0, 100, 0));
+        assert_true (failing.update ("b", true, 20, 100, 20 * 1000000));
+        failing.on_failure ();
+        assert_true (failing.update ("b", true, 25, 100, 25 * 1000000));
+        failing.on_failure ();
+        assert_true (failing.update ("b", true, 30, 100, 30 * 1000000));
+        failing.on_failure ();
+        assert_true (failing.failed);
+        assert_false (failing.update ("b", true, 60, 100, 60 * 1000000));
+
+        var paused = new ScrobblerTracker ();
+        paused.enabled = true;
+        assert_false (paused.update ("c", true, 0, 100, 0));
+        assert_false (paused.update ("c", false, 10, 100, 10 * 1000000));
+        assert_false (paused.update ("c", true, 11, 100, 11 * 1000000));
+        assert_false (paused.update ("c", true, 30, 100, 30 * 1000000));
+        assert_true (paused.update ("c", true, 31, 100, 31 * 1000000));
+
+        var short_track = new ScrobblerTracker ();
+        short_track.enabled = true;
+        assert_false (short_track.update ("d", true, 0, 10, 0));
+        assert_false (short_track.update ("d", true, 20, 10, 20 * 1000000));
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1856,6 +1896,7 @@ namespace G4 {
         Test.add_func ("/iter26/unique_mp3_selection", test_iter26_unique_mp3_selection);
         Test.add_func ("/iter27/scrobbler_value_encoding", test_scrobbler_value_encoding);
         Test.add_func ("/iter27/scrobbler_payload", test_scrobbler_payload);
+        Test.add_func ("/iter27/scrobbler_tracker", test_scrobbler_tracker);
         Test.add_func ("/iter26/shuffled_indices", test_iter26_shuffled_indices);
         Test.add_func ("/iter26/cover_search_modes", test_iter26_cover_search_modes);
         Test.add_func ("/iter27/bulk_tag_fields", test_iter27_bulk_tag_fields);

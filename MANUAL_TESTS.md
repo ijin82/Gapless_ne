@@ -487,3 +487,14 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] `./build.sh test` covers JSON escaping, numeric values, form/query encoding and GET cover omission.
 - [ ] The cover variable is a 320×320 JPEG, base64-encoded without a data URI prefix.
 - [ ] `player` reports `Gapless Neuro 5.9.1`, and `artist_title` is available for compatibility.
+
+### Step 3–4 — HTTP, trigger and errors
+
+- [ ] A test endpoint receives exactly one request after 20 seconds of continuous playback.
+- [ ] Pausing resets the 20-second counter; resuming waits 20 seconds again.
+- [ ] HTTP error status and body appear in the scrobbler dialog; changing/saving settings clears them.
+- [ ] Three consecutive failures stop scrobbler attempts for the session.
+- [ ] A successful request is not repeated until the track changes or restarts from the beginning.
+- [ ] Repeat One sends once per new pass after 20 seconds, not on every position update.
+- [ ] GET omits the cover field; POST form and POST JSON include it.
+- [ ] JSON numeric fields (`year`, `duration`, `bitrate`, `sample_rate`) are unquoted numbers.

@@ -23,6 +23,7 @@ namespace G4 {
         private bool _store_external_changed = false;
         private Thumbnailer _thumbnailer = new Thumbnailer ();
         private Gtk.CssProvider _font_css_provider = new Gtk.CssProvider ();
+        private Scrobbler? _scrobbler = null;
         private bool _window_inited = false;
 
         public signal void index_changed (int index, uint size);
@@ -33,6 +34,10 @@ namespace G4 {
         public signal void playlist_added (Playlist playlist);
         public signal void thumbnail_changed (Music music, Gdk.Paintable paintable);
         public string? scrobbler_error { get; set; default = null; }
+
+        public Scrobbler? scrobbler {
+            get { return _scrobbler; }
+        }
 
         public Application () {
             Object (application_id: Config.APP_ID, flags: ApplicationFlags.HANDLES_OPEN);
@@ -62,6 +67,7 @@ namespace G4 {
             _player.next_uri_request.connect (on_player_next_uri_request);
             _player.next_uri_start.connect (on_player_next_uri_start);
             _player.state_changed.connect (on_player_state_changed);
+            _player.position_updated.connect (on_player_position_updated);
             _player.tag_parsed.connect (on_player_tag_parsed);
 
             _mpris_id = Bus.own_name (BusType.SESSION,
@@ -92,6 +98,11 @@ namespace G4 {
             settings.changed["title-font-size"].connect (update_font_css);
             settings.changed["artist-font-size"].connect (update_font_css);
             update_font_css ();
+
+            var scrobbler = new Scrobbler (settings);
+            _scrobbler = scrobbler;
+            scrobbler.error_changed.connect ((message) => scrobbler_error = message);
+            music_changed.connect (update_scrobbler);
         }
 
         private void update_font_css () {
@@ -997,7 +1008,27 @@ namespace G4 {
 
         private uint _inhibit_id = 0;
 
+        private void on_player_position_updated (Gst.ClockTime position) {
+            update_scrobbler ();
+        }
+
+        private void update_scrobbler () {
+            if (_scrobbler != null) {
+                ((! )_scrobbler).update (_current_music, _player.position, _player.duration,
+                    _player.state == Gst.State.PLAYING);
+            }
+        }
+
+        public void scrobbler_settings_changed () {
+            _scrobbler?.reload_settings ();
+            scrobbler_error = null;
+            if (_scrobbler != null && _current_music != null && _player.state == Gst.State.PLAYING) {
+                ((! )_scrobbler).force_if_ready ((! )_current_music, _player.position, _player.duration);
+            }
+        }
+
         private void on_player_state_changed (Gst.State state) {
+            update_scrobbler ();
             if (state == Gst.State.PLAYING && _inhibit_id == 0) {
                 _inhibit_id = this.inhibit (Window.get_default (), Gtk.ApplicationInhibitFlags.SUSPEND, _("Keep playing"));
             } else if (state != Gst.State.PLAYING && _inhibit_id != 0) {

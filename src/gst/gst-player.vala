@@ -203,6 +203,10 @@ namespace G4 {
             }
         }
 
+        public Gst.ClockTime duration {
+            get { return _duration; }
+        }
+
         public double volume { get; set; }
 
         public void play () {

@@ -70,6 +70,7 @@ dependencies = [
   dependency('gstreamer-1.0'),
   dependency('gstreamer-tag-1.0'),
   dependency('gstreamer-pbutils-1.0'),
+  dependency('libsoup-3.0'),
   taglib_dep,
   taglib_cxx_dep,
   adw_dep,

@@ -171,6 +171,11 @@ namespace G4 {
 
             load_rows ();
             _status.label = _app.scrobbler_error ?? "";
+            if (_app.scrobbler != null) {
+                ((! )_app.scrobbler).error_changed.connect ((message) => {
+                    _status.label = message ?? "";
+                });
+            }
             update_mode_hint ();
         }
 
@@ -294,7 +299,7 @@ namespace G4 {
             _settings.set_strv ("scrobbler-header-values", header_values);
             _settings.set_strv ("scrobbler-field-names", field_names);
             _settings.set_strv ("scrobbler-field-values", field_values);
-            _app.scrobbler_error = null;
+            _app.scrobbler_settings_changed ();
             close ();
         }
     }
