@@ -2,7 +2,7 @@
 <interface>
   <requires lib="gtk" version="4.0"/>
   <template class="G4PreferencesWindow" parent="AdwPreferencesWindow">
-    <property name="default-width">480</property>
+    <property name="default-width">580</property>
     <child>
       <object class="AdwPreferencesPage">
         <child>

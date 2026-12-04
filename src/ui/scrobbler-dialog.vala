@@ -84,7 +84,7 @@ namespace G4 {
         public ScrobblerDialog (Application app) {
             _app = app;
             _settings = app.settings;
-            min_width = 720;
+            min_width = 820;
             min_height = 700;
 
             var content = new Gtk.Box (Gtk.Orientation.VERTICAL, 0);
