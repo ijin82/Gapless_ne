@@ -535,3 +535,5 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] Search closes with `Esc` even when focus is on a track/card rather than inside the search entry.
 - [ ] After closing search, typing starts a new search again.
 - [ ] `Esc` in the search entry closes the search instead of leaving it open.
+- [ ] Play a track from the current Home/playlist, open search, then press `Esc` → the view scrolls to the playing track and restores the orange focus ring.
+- [ ] Open search in a view where the playing track is not present, then `Esc` → no unrelated track is focused; the view stays usable.

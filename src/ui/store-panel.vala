@@ -833,6 +833,9 @@ namespace G4 {
             search_entry.text = "";
             search_btn.active = false;
             on_search_text_changed ();
+            // Bring the playing track back into view and restore the focus
+            // ring after the search filter has been removed.
+            _current_list.focus_current ();
             return true;
         }
 

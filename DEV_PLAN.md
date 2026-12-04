@@ -740,11 +740,13 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] `src/ui/music-list.vala`: `hide_focus()` now reports whether the orange focus ring was actually visible and cleared.
 - [x] `src/ui/store-panel.vala`: added `close_search()` to deactivate the search bar and clear the query.
 - [x] `src/ui/window.vala`: `Esc` now handles exactly one step per press: focus ring → multi-selection → open search.
+- [x] `src/ui/store-panel.vala`: after closing search, focus and scroll to the currently playing track when it belongs to the current view.
 
 **Verification:**
 - `./build.sh test`.
 - With the focus ring, multi-selection and search open together, each `Esc` removes one layer in that order.
 - Search closes reliably even when focus is elsewhere in the window.
+- Closing search while a track is playing in the current Home/playlist restores the focus ring and scrolls to that track.
 
 ---
 
