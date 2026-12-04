@@ -443,8 +443,10 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] Trash confirmation still appears; playlist removal is immediate.
 - [ ] Start the app twice and open a playlist: covers and playlists remain correct.
 
-### Step 6 — Focus after Ctrl+Tab
+### Step 6 — Focus after Ctrl+Tab / Alt+Up
 
-- [ ] Ctrl+Tab from Home to a playlist → focus ring is on the first track.
-- [ ] Ctrl+Tab from a playlist to Home → focus ring is on the first Home track.
-- [ ] Ctrl+Tab from Home to the playlists overview → focus ring is on the first playlist card.
+- [ ] Ctrl+Tab to Home → focus ring on the first Home track.
+- [ ] Ctrl+Tab to the playlists overview → focus ring on the first playlist card.
+- [ ] Ctrl+Tab to an already opened playlist while it is playing → focus ring on the currently playing track.
+- [ ] Ctrl+Tab to an opened playlist while nothing from it is playing → focus ring on its first track.
+- [ ] Alt+Up from a playlist → focus ring on the playlist card that was left.

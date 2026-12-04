@@ -677,7 +677,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Step 3:** Remove the sort control from playlist pages and the playlists overview; keep it only in Home. Remove `Ctrl+M` and its help entry.
 - [x] **Step 4:** Remove `Ctrl+F` (add type-to-search mention), remove `Ctrl+S` shortcut, Save List action and hamburger entry; add `Ctrl+Click` help; add `Ctrl+Tab` Home ↔ last Playlists view; add `Alt+Up` playlist → playlist list.
 - [x] **Step 5:** Documentation, manual test checklist, full regression run.
-- [x] **Step 6:** After Ctrl+Tab, focus the first item in the destination view (Home track, playlist track, or playlist card).
+- [x] **Step 6:** After Ctrl+Tab/Alt+Up, focus Home first track, playlist current track (or first), playlist list first card, or the playlist card left via Alt+Up.
 
 **Verification:**
 - `./build.sh test`.

@@ -507,15 +507,52 @@ namespace G4 {
             _scrolling_item = index;
         }
 
-        public void focus_first_item () {
+        public void focus_item (int index) {
             if (visible_count == 0)
                 return;
+            var position = (uint) index.clamp (0, (int) visible_count - 1);
 #if GTK_4_12
-            _grid_view.scroll_to (0, Gtk.ListScrollFlags.FOCUS, null);
+            _grid_view.scroll_to (position, Gtk.ListScrollFlags.FOCUS, null);
+            _grid_view.grab_focus ();
 #else
-            scroll_to_directly (0);
+            scroll_to_directly (position);
             _grid_view.grab_focus ();
 #endif
+        }
+
+        public void focus_first_item () {
+            focus_item (0);
+        }
+
+        public bool focus_by_uri (string uri) {
+            var count = _filter_model.get_n_items ();
+            for (var i = 0; i < count; i++) {
+                var music = _filter_model.get_item ((uint) i) as Music;
+                if (music != null && strcmp (((! )music).uri, uri) == 0) {
+                    focus_item (i);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public bool focus_playlist_uri (string uri) {
+            var count = _filter_model.get_n_items ();
+            for (var i = 0; i < count; i++) {
+                var playlist = _filter_model.get_item ((uint) i) as Playlist;
+                if (playlist != null && strcmp (((! )playlist).list_uri, uri) == 0) {
+                    focus_item (i);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public void focus_current_or_first () {
+            var current = _app.current_music;
+            if (_app.player.playing && current != null && focus_by_uri (((! )current).uri))
+                return;
+            focus_first_item ();
         }
 
         public void scroll_to_directly (uint index) {
