@@ -6,6 +6,7 @@ namespace G4 {
         private Gtk.ProgressBar _progress_bar = new Gtk.ProgressBar ();
         private PlayPanel _play_panel;
         private StorePanel _store_panel;
+        private Gtk.ShortcutsWindow? _help_overlay = null;
 
         private int _blur_size = 512;
         private uint _bkgnd_blur = BlurMode.ALWAYS;
@@ -32,6 +33,7 @@ namespace G4 {
                 { ACTION_SAVE_LIST, save_list },
                 { ACTION_SEARCH, search_by, "as" },
                 { ACTION_SELECT, start_select },
+                { ACTION_SHOW_SHORTCUTS, show_shortcuts },
                 { ACTION_TOGGLE_SEARCH, toggle_search },
             };
             add_action_entries (action_entries, this);
@@ -58,6 +60,7 @@ namespace G4 {
             setup_drop_target ();
             setup_focus_controller ();
             setup_key_controller ();
+            setup_help_overlay ();
 
             var settings = app.settings;
             settings.bind ("leaflet-mode", _leaflet, "visible-mode", SettingsBindFlags.DEFAULT);
@@ -284,6 +287,20 @@ namespace G4 {
             this.bind_property ("focus_widget", this, "focused_widget");
         }
 
+        private void setup_help_overlay () {
+            var builder = new Gtk.Builder.from_resource ("/com/github/gapless_ne/GaplessNeuro/gtk/help-overlay.ui");
+            var overlay = builder.get_object ("help_overlay") as Gtk.ShortcutsWindow;
+            if (overlay != null) {
+                _help_overlay = overlay;
+                ((! )overlay).transient_for = this;
+                ((! )overlay).hide_on_close = true;
+            }
+        }
+
+        private void show_shortcuts () {
+            _help_overlay?.present ();
+        }
+
         private static uint to_latin_keyval (uint keyval, uint keycode) {
             if (keyval >= 0xFF00)
                 return keyval;
@@ -324,7 +341,7 @@ namespace G4 {
                 var latin = to_latin_keyval (keyval, keycode);
 
                 if (keyval == Gdk.Key.question || latin == Gdk.Key.question || latin == Gdk.Key.slash) {
-                    this.activate_action (ACTION_WIN + "show-help-overlay", null);
+                    this.activate_action (ACTION_WIN + ACTION_SHOW_SHORTCUTS, null);
                     return true;
                 }
                 if (shift)

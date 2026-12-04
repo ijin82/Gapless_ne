@@ -370,3 +370,13 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Repeated tracks:** A playlist containing the same file twice exports it once but keeps both entries in the `.m3u8`.
 - [ ] **Missing/remote tracks:** They are skipped; the toast reports how many tracks were exported and skipped.
 - [ ] **Long export:** The window stays responsive while copying large files.
+
+---
+
+## Iteration 32 — Keyboard Shortcuts Dialog
+
+- [ ] **Ctrl+/? opens:** Press `Ctrl+/` or `Ctrl+?` → the Keyboard Shortcuts window opens.
+- [ ] **Menu opens:** Open the app menu → `Keyboard Shortcuts` → the same window opens.
+- [ ] **Reopen:** Close the window with Esc or the close button, then open it again with `Ctrl+/` → it opens again.
+- [ ] **Accelerators listed:** The window shows the current shortcuts, including the one for opening this window.
+- [ ] **No duplicate windows:** Pressing the shortcut twice does not stack multiple shortcut windows.

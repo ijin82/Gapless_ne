@@ -40,6 +40,7 @@ namespace G4 {
     public const string ACTION_BUTTON = "button";
     public const string ACTION_SEARCH = "search";
     public const string ACTION_SELECT = "select";
+    public const string ACTION_SHOW_SHORTCUTS = "show-shortcuts";
     public const string ACTION_TOGGLE_SEARCH = "toggle-search";
 
     struct ActionShortKey {
@@ -110,7 +111,7 @@ namespace G4 {
             foreach (var item in win_keys) {
                 app.set_accels_for_action (ACTION_WIN + item.name, {item.key});
             }
-            app.set_accels_for_action (ACTION_WIN + "show-help-overlay", { "<primary>question", "<primary>slash" });
+            app.set_accels_for_action (ACTION_WIN + ACTION_SHOW_SHORTCUTS, { "<primary>question", "<primary>slash" });
         }
 
         public Portal portal {

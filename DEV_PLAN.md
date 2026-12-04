@@ -52,6 +52,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 29** — Hide Unknown Album in the Playback Panel (+ unit test)
 - [x] **Iteration 30** — Dead-Code Cleanup after Sort-Mode Removal (no UI change)
 - [x] **Iteration 31** — Export Playlist Files to a Chosen Folder (+ unit test)
+- [x] **Iteration 32** — Fix Ctrl+/ Keyboard Shortcuts Dialog (+ manual check)
 
 ---
 
@@ -615,6 +616,28 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - Right-click a saved playlist → **Export Playlist…** → choose a folder → files and a `.m3u8` appear in it.
 - Existing files with the same names are not overwritten; repeated playlist entries share one exported file.
 - Remote or missing tracks are skipped and reported in the toast.
+
+---
+
+---
+
+## Iteration 32 — Fix Ctrl+/ Keyboard Shortcuts Dialog (Completed)
+**Goal:** Make the shortcuts window actually open from `Ctrl+/`, `Ctrl+?` and the application menu.
+
+**Root cause:** `src/gtk/help-overlay.ui` was embedded in GResource, but no `GtkShortcutsWindow` instance was ever loaded or attached to the window. The built-in `win.show-help-overlay` action therefore had nothing to display.
+
+**Changes:**
+- [x] `src/ui/window.vala`: load `help-overlay.ui`, keep one `Gtk.ShortcutsWindow`, set it transient for the main window, and hide (not destroy) it on close.
+- [x] Replaced the built-in/undocumented action with an explicit `win.show-shortcuts` action that presents the loaded window.
+- [x] `src/action-handles.vala`: registered `Ctrl+?` / `Ctrl+/` accelerators for the new action.
+- [x] Updated the keyboard-shortcuts menu item and the shortcut-window self-reference to `win.show-shortcuts`.
+- [x] Removed reliance on the GTK 4.18-deprecated `set_help_overlay()` API.
+
+**Verification:**
+- `./build.sh test`.
+- Press `Ctrl+/` or `Ctrl+?` → the Keyboard Shortcuts window opens.
+- Menu → **Keyboard Shortcuts** → the same window opens.
+- Close it and open it again from either entry point.
 
 ---
 
