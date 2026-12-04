@@ -33,7 +33,6 @@ namespace G4 {
                 { ACTION_SAVE_LIST, save_list },
                 { ACTION_SEARCH, search_by, "as" },
                 { ACTION_SELECT, start_select },
-                { ACTION_SHOW_SHORTCUTS, show_shortcuts },
                 { ACTION_TOGGLE_SEARCH, toggle_search },
             };
             add_action_entries (action_entries, this);
@@ -297,7 +296,7 @@ namespace G4 {
             }
         }
 
-        private void show_shortcuts () {
+        public void show_shortcuts () {
             _help_overlay?.present ();
         }
 
@@ -350,10 +349,9 @@ namespace G4 {
 
                 var shift = (mods & Gdk.ModifierType.SHIFT_MASK) != 0;
                 var latin = to_latin_keyval (keyval, keycode);
-
                 if (keyval == Gdk.Key.question || latin == Gdk.Key.question || latin == Gdk.Key.slash
                         || keyval == Gdk.Key.KP_Divide || latin == Gdk.Key.KP_Divide) {
-                    this.activate_action (ACTION_WIN + ACTION_SHOW_SHORTCUTS, null);
+                    application.activate_action (ACTION_SHOW_SHORTCUTS, null);
                     return true;
                 }
                 if (shift)

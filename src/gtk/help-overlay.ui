@@ -12,7 +12,7 @@
             <child>
               <object class="GtkShortcutsShortcut">
                 <property name="title" translatable="yes" context="shortcut window">Show Shortcuts</property>
-                <property name="action-name">win.show-shortcuts</property>
+                <property name="action-name">app.show-shortcuts</property>
               </object>
             </child>
             <child>

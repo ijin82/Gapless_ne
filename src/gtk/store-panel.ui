@@ -105,7 +105,7 @@
       </item>
       <item>
         <attribute name="label" translatable="yes">_Keyboard Shortcuts</attribute>
-        <attribute name="action">win.show-shortcuts</attribute>
+        <attribute name="action">app.show-shortcuts</attribute>
       </item>
       <item>
         <attribute name="label" translatable="yes">_About</attribute>

@@ -34,13 +34,13 @@ namespace G4 {
     public const string ACTION_TOGGLE_SORT = "toggle-sort";
     public const string ACTION_TRASH_FILE = "trash-file";
     public const string ACTION_QUIT = "quit";
+    public const string ACTION_SHOW_SHORTCUTS = "show-shortcuts";
 
     public const string ACTION_WIN = "win.";
     public const string ACTION_ADD_FILES = "add-files";
     public const string ACTION_BUTTON = "button";
     public const string ACTION_SEARCH = "search";
     public const string ACTION_SELECT = "select";
-    public const string ACTION_SHOW_SHORTCUTS = "show-shortcuts";
     public const string ACTION_TOGGLE_SEARCH = "toggle-search";
 
     struct ActionShortKey {
@@ -71,6 +71,7 @@ namespace G4 {
                 { ACTION_PREV, () => _app.play_previous () },
                 { ACTION_PREFS, show_preferences },
                 { ACTION_RELOAD, () => _app.reload_library () },
+                { ACTION_SHOW_SHORTCUTS, show_shortcuts },
                 { ACTION_SEARCH_COVER_GOOGLE, search_cover, "s" },
                 { ACTION_SEARCH_COVER_YANDEX, search_cover, "s" },
                 { ACTION_SEARCH_COVER_DUCKDUCKGO, search_cover, "s" },
@@ -111,7 +112,7 @@ namespace G4 {
             foreach (var item in win_keys) {
                 app.set_accels_for_action (ACTION_WIN + item.name, {item.key});
             }
-            app.set_accels_for_action (ACTION_WIN + ACTION_SHOW_SHORTCUTS, { "<primary>question", "<primary>slash" });
+            app.set_accels_for_action (ACTION_APP + ACTION_SHOW_SHORTCUTS, { "<primary>question", "<primary>slash" });
         }
 
         public Portal portal {
@@ -357,6 +358,10 @@ namespace G4 {
                 return false;
             });
             win.present ();
+        }
+
+        private void show_shortcuts () {
+            Window.get_default ()?.show_shortcuts ();
         }
 
         private void sort_by (SimpleAction action, Variant? state) {
