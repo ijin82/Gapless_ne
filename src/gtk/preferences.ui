@@ -226,6 +226,25 @@
             </child>
           </object>
         </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Scrobbling</property>
+            <child>
+              <object class="AdwActionRow">
+                <property name="icon-name">network-transmit-receive-symbolic</property>
+                <property name="title" translatable="yes">Scrobble played tracks</property>
+                <property name="subtitle" translatable="yes">Send track data to a custom HTTP endpoint</property>
+                <property name="activatable_widget">scrobbler_btn</property>
+                <child>
+                  <object class="GtkButton" id="scrobbler_btn">
+                    <property name="label" translatable="yes">Configure…</property>
+                    <property name="valign">center</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
       </object>
     </child>
   </template>

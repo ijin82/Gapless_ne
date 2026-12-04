@@ -117,5 +117,33 @@
     <key name="volume" type="d">
       <default>1</default>
     </key>
+    <key name="scrobbler-enabled" type="b">
+      <default>false</default>
+      <summary>Enable scrobbling</summary>
+    </key>
+    <key name="scrobbler-url" type="s">
+      <default>'https://example.com/api/now-playing'</default>
+      <summary>Scrobbler endpoint URL</summary>
+    </key>
+    <key name="scrobbler-mode" type="s">
+      <default>'json'</default>
+      <summary>Scrobbler request mode (get, form, json)</summary>
+    </key>
+    <key name="scrobbler-header-names" type="as">
+      <default>['X-Secret-Key']</default>
+      <summary>Scrobbler header names</summary>
+    </key>
+    <key name="scrobbler-header-values" type="as">
+      <default>['lit:']</default>
+      <summary>Scrobbler header values</summary>
+    </key>
+    <key name="scrobbler-field-names" type="as">
+      <default>['song_title', 'duration']</default>
+      <summary>Scrobbler field names</summary>
+    </key>
+    <key name="scrobbler-field-values" type="as">
+      <default>['var:artist_title', 'var:duration']</default>
+      <summary>Scrobbler field values</summary>
+    </key>
   </schema>
 </schemalist>

@@ -32,6 +32,7 @@ namespace G4 {
         public signal void music_library_changed (bool external);
         public signal void playlist_added (Playlist playlist);
         public signal void thumbnail_changed (Music music, Gdk.Paintable paintable);
+        public string? scrobbler_error { get; set; default = null; }
 
         public Application () {
             Object (application_id: Config.APP_ID, flags: ApplicationFlags.HANDLES_OPEN);

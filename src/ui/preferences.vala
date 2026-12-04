@@ -41,6 +41,8 @@ namespace G4 {
         unowned Adw.ExpanderRow peak_row;
         [GtkChild]
         unowned Gtk.Entry peak_entry;
+        [GtkChild]
+        unowned Gtk.Button scrobbler_btn;
 
         private GenericArray<Gst.ElementFactory> _audio_sinks = new GenericArray<Gst.ElementFactory> (8);
 
@@ -96,6 +98,11 @@ namespace G4 {
 
             settings.bind ("show-peak", peak_row, "enable_expansion", SettingsBindFlags.DEFAULT);
             settings.bind ("peak-characters", peak_entry, "text", SettingsBindFlags.DEFAULT);
+
+            scrobbler_btn.clicked.connect (() => {
+                var dialog = new ScrobblerDialog (app);
+                dialog.present (this);
+            });
 
             GstPlayer.get_audio_sinks (_audio_sinks);
             var sink_names = new string[_audio_sinks.length];

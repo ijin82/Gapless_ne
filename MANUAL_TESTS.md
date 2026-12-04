@@ -467,3 +467,17 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] Reopen the same playlist (even if it is playing) → focus is on the first track.
 - [ ] The playlist list keeps its own focus position.
 - [ ] Ctrl+Tab directly between Home and an open playlist (without visiting the list) still applies the playback-aware focus rules.
+
+---
+
+## Iteration 27 — Configurable Scrobbler
+
+### Step 1 — Settings and dialog
+
+- [ ] Preferences → Scrobbling → Configure… opens the dialog.
+- [ ] The default preset shows the example URL, `X-Secret-Key` header, and `song_title` / `duration` fields.
+- [ ] Add/remove headers and fields; literal and tag-variable values both work.
+- [ ] GET mode shows the cover-image warning; cover is available only in fields.
+- [ ] Duplicate or empty header/field names show a validation error.
+- [ ] An invalid URL shows an error and the dialog stays open.
+- [ ] Save, reopen the dialog, and verify all values are restored.

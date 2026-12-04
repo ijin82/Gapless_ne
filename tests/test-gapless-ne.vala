@@ -1761,6 +1761,32 @@ namespace G4 {
         }
     }
 
+    private void test_scrobbler_value_encoding () {
+        assert_true (scrobbler_value_is_variable (scrobbler_variable (ScrobblerSource.ARTIST_TITLE)));
+        assert_cmpstr (scrobbler_value_source (scrobbler_variable (ScrobblerSource.DURATION)), CompareOperator.EQ, ScrobblerSource.DURATION);
+        assert_cmpstr (scrobbler_value_literal_text (scrobbler_literal ("hello: world")), CompareOperator.EQ, "hello: world");
+        assert_false (scrobbler_value_is_variable (scrobbler_literal ("var:title")));
+
+        var headers = get_scrobbler_sources (false);
+        var fields = get_scrobbler_sources (true);
+        var header_has_cover = false;
+        var field_has_cover = false;
+        var field_has_player = false;
+        foreach (var source in headers) {
+            if (strcmp (source, ScrobblerSource.COVER) == 0)
+                header_has_cover = true;
+        }
+        foreach (var source in fields) {
+            if (strcmp (source, ScrobblerSource.COVER) == 0)
+                field_has_cover = true;
+            if (strcmp (source, ScrobblerSource.PLAYER) == 0)
+                field_has_player = true;
+        }
+        assert_false (header_has_cover);
+        assert_true (field_has_cover);
+        assert_true (field_has_player);
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1807,6 +1833,7 @@ namespace G4 {
         Test.add_func ("/iter22/deduplicate_playlist", test_iter22_deduplicate_playlist);
         Test.add_func ("/iter23/allow_duplicate_playlist_items", test_iter23_allow_duplicate_playlist_items);
         Test.add_func ("/iter26/unique_mp3_selection", test_iter26_unique_mp3_selection);
+        Test.add_func ("/iter27/scrobbler_value_encoding", test_scrobbler_value_encoding);
         Test.add_func ("/iter26/shuffled_indices", test_iter26_shuffled_indices);
         Test.add_func ("/iter26/cover_search_modes", test_iter26_cover_search_modes);
         Test.add_func ("/iter27/bulk_tag_fields", test_iter27_bulk_tag_fields);
