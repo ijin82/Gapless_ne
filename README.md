@@ -3,6 +3,8 @@
   Gapless_ne (Gapless Neuro)
 </h1>
 
+**English** | [Русский](README_ru.md)
+
 Play your music elegantly — with extended playlist management.
 
 > [!NOTE]

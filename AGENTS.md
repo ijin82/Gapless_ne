@@ -7,6 +7,8 @@ This document defines the architecture, coding standards, and workflow rules for
 ## 1. Language & Documentation Policy
 
 - **All code, identifiers, comments, UI source strings (`_("...")`), GSettings summaries, commit messages, and technical documentation in the repository MUST be written in English.**
+- **`README.md` (English) and `README_ru.md` (Russian) are both first-class project documentation and MUST be kept in sync.** Any user-facing change to one README must be reflected in the other in the same change.
+- **`README_ru.md` is the only place where Russian prose is allowed outside localization files (`po/*.po`).** Do not write Russian in code, comments, UI strings, GSettings summaries, other documentation, or commit messages.
 - Localization belongs strictly in `po/*.po` files. Wrap every user-visible string in `_("...")` (in `.vala`) or set `translatable="yes"` (in `.ui`).
 - Whenever you add a new `.vala` or `.ui` file containing translatable strings, register it in both `src/meson.build` and `po/POTFILES.in`.
 

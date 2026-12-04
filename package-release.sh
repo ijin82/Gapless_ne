@@ -128,7 +128,7 @@ rm -f "${STAGE_DIR}/share/applications/mimeinfo.cache"
 cp -p "install.sh" "${STAGE_DIR}/install.sh"
 chmod 755 "${STAGE_DIR}/install.sh"
 
-for f in README.md COPYING; do
+for f in README.md README_ru.md COPYING; do
     if [ -e "${f}" ]; then
         cp -p "${f}" "${STAGE_DIR}/${f}"
     fi
