@@ -378,7 +378,7 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Ctrl+/? opens:** Press `Ctrl+/` or `Ctrl+?` → the Keyboard Shortcuts window opens.
 - [ ] **Menu opens:** Open the app menu → `Keyboard Shortcuts` → the same window opens.
 - [ ] **Reopen:** Close the window with Esc or the close button, then open it again with `Ctrl+/` → it opens again.
-- [ ] **Accelerators listed:** The window shows the current shortcuts, including the one for opening this window.
+- [ ] **Accelerators listed:** The window shows the key combinations next to every label, including `Ctrl+?` and `Ctrl+/` for opening this window.
 - [ ] **No duplicate windows:** Pressing the shortcut twice does not stack multiple shortcut windows.
 - [ ] **Russian layout:** Switch to the Russian layout and press `Ctrl+/` → the window still opens.
 - [ ] **Keypad slash:** Press `Ctrl` + the keypad `/` key → the window opens.

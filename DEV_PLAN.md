@@ -630,7 +630,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] `src/ui/window.vala`: load `help-overlay.ui`, keep one `Gtk.ShortcutsWindow`, set it transient for the main window, and hide (not destroy) it on close.
 - [x] Replaced the built-in/undocumented action with an explicit `app.show-shortcuts` action that presents the loaded window.
 - [x] `src/action-handles.vala`: registered `Ctrl+?` / `Ctrl+/` accelerators for the new action.
-- [x] Updated the keyboard-shortcuts menu item and the shortcut-window self-reference to `app.show-shortcuts`.
+- [x] Updated the keyboard-shortcuts menu item to `app.show-shortcuts` and replaced action-name lookups inside `help-overlay.ui` with explicit accelerators, so GTK renders the key combinations even though the shortcuts window is presented standalone.
 - [x] Removed reliance on the GTK 4.18-deprecated `set_help_overlay()` API.
 - [x] `to_latin_keyval()` now searches all configured keyboard groups for an ASCII mapping, so shortcuts work when a Cyrillic layout is active.
 - [x] `Ctrl+/` also accepts the keypad divide key (`KP_Divide`).
@@ -638,7 +638,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 **Verification:**
 - `./build.sh test`.
-- Press `Ctrl+/` or `Ctrl+?` → the Keyboard Shortcuts window opens.
+- Press `Ctrl+/` or `Ctrl+?` → the Keyboard Shortcuts window opens with accelerators visible next to every label.
 - Repeat with the Russian layout active and with the keypad `/` key.
 - Menu → **Keyboard Shortcuts** → the same window opens.
 - Close it and open it again from either entry point.
