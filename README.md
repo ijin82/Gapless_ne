@@ -16,6 +16,16 @@ Play your music elegantly — with extended playlist management.
 
 Gapless_ne (Gapless Neuro) is a lightweight GTK4/Libadwaita music player focused on large music collections and fast, effortless playlist management.
 
+## A Different Way to Think About Your Music
+
+Gapless_ne separates two ideas that most players mix together: **Home** is a live, recursive view of the music folder selected in *Load music from folder* — the whole library or just the part you keep there. **Playlists** are independent: they can reference files from any disk, in any number and configuration, and they are saved as ordinary `.m3u` / `.pls` files.
+
+A useful way to picture it is a folder of **portable music** — the set you synchronize with your phone. Playlists can be assembled from files located anywhere, while Home represents the folder you actually sync; if you prefer, point Home at your entire collection instead. Home is therefore a real folder view, not a playback queue, and it always reflects what is on disk.
+
+This model makes it practical to keep a curated portable selection, a huge home library, and playlists that borrow from both. Gapless_ne also includes bulk artist/album tag editing, bulk and random cover assignment, full playlist import, quick cover search for selected tracks, duplicate-friendly playlists with optional **Only Unique Tracks** cleanup, and immediate auto-saving of playlist edits.
+
+Enjoy your music!
+
 ## Features
 - **Gapless_ne extensions & improvements:**
   - Streamlined two-tab sidebar: **Home** (a live view of the folder selected in *Load music from folder*) and **Playlists** with a card-grid overview.
@@ -26,7 +36,7 @@ Gapless_ne (Gapless Neuro) is a lightweight GTK4/Libadwaita music player focused
   - Rename a new playlist directly in the title bar — pressing Enter opens the Save dialog prefilled with the typed name; existing playlists save automatically.
   - Externally opened audio files (file manager, CLI, or drag-and-drop) always open and append in an unsaved `NEW PLAYLIST` and start playing immediately without polluting Home; opening a `.m3u` / `.pls` playlist file remembers it, opens its playlist view, and starts playback.
   - Desktop multi-selection via `Ctrl+Click`, `Shift+Click` (range), `Ctrl+Shift+Click`, `Delete` to remove selected tracks from a playlist, and `Escape` to exit selection.
-  - Create a new `.m3u` playlist from selected tracks (saved in `Music` or `$HOME`), append selected tracks to any playlist with deduplication, and reorder tracks inside playlists via directional drag-and-drop with target-block highlighting.
+  - Create a new `.m3u` playlist from selected tracks (saved in `Music` or `$HOME`), append selected tracks to any playlist (repeated entries are allowed), and reorder tracks inside playlists via directional drag-and-drop with target-block highlighting.
   - **Export Playlist…** copies every local audio file of a saved playlist and a portable `.m3u8` into a folder chosen by the user (for example a USB drive). An empty destination receives the files directly; a non-empty one gets a playlist-named subfolder so existing content is not mixed or overwritten. Remote or missing tracks are skipped.
   - Existing playlists auto-save immediately after adding files, removing tracks, or drag-and-drop reordering; an unsaved `NEW PLAYLIST` still prompts before closing.
   - 4-state playback mode button: Normal (stop at end; manual Next still wraps to the first track), Repeat Playlist (loop forever), Shuffle Playlist (non-repeating random cycle with URI-based history — Previous/Next replay the exact shuffled order, then reshuffle forever), and Repeat Single Track.
