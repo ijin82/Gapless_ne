@@ -41,6 +41,7 @@ namespace G4 {
         private bool _focus_hidden = false;
         private int _remembered_focus = 0;
         private bool _reset_focus_on_open = false;
+        private Gtk.Widget? _focus_widget = null;
 
         public signal void item_activated (uint position, Object? obj);
         public signal void item_binded (Gtk.ListItem item);
@@ -514,19 +515,80 @@ namespace G4 {
             _scrolling_item = index;
         }
 
+        private void ensure_item_visible (int index) {
+            var adj = _scroll_view.vadjustment;
+            var viewport = _grid_view.get_height ();
+            var item_size = Graphene.Size ();
+            var cell_size = Graphene.Size ();
+            _columns = get_grid_view_item_size (_grid_view, ref item_size, ref cell_size);
+            if (_columns == 0 || cell_size.height <= 0 || viewport <= 0)
+                return;
+            var row = index / (int) _columns;
+            var top = row * cell_size.height;
+            var bottom = top + cell_size.height;
+            if (top < adj.value)
+                adj.value = double.max (top, 0);
+            else if (bottom > adj.value + viewport)
+                adj.value = double.min (bottom - viewport, adj.upper - adj.page_size);
+        }
+
         public void focus_item (int index) {
             if (visible_count == 0)
                 return;
             var position = (uint) index.clamp (0, (int) visible_count - 1);
             _remembered_focus = (int) position;
-            set_focus_hidden (false);
-#if GTK_4_12
-            _grid_view.scroll_to (position, Gtk.ListScrollFlags.FOCUS, null);
-            _grid_view.grab_focus ();
-#else
-            scroll_to_directly (position);
-            _grid_view.grab_focus ();
-#endif
+            _focus_hidden = false;
+            highlight_focus ((int) position);
+            if (_focus_widget == null) {
+                run_idle_once (() => {
+                    if (_remembered_focus == (int) position)
+                        highlight_focus ((int) position);
+                });
+            }
+            scroll_to_item ((int) position, false);
+            ensure_item_visible ((int) position);
+            run_idle_once (() => {
+                if (_remembered_focus == (int) position)
+                    ensure_item_visible ((int) position);
+            });
+            grab_item_focus (position);
+        }
+
+        private void highlight_focus (int index) {
+            if (_focus_widget != null) {
+                ((! )_focus_widget).remove_css_class ("focus-item");
+                _focus_widget = null;
+            }
+            var music = _filter_model.get_item ((uint) index) as Music;
+            if (music == null)
+                return;
+            var item = _binding_items[(! )music];
+            if (item is Gtk.ListItem) {
+                var widget = ((Gtk.ListItem) item).child;
+                _focus_widget = widget;
+                widget.add_css_class ("focus-item");
+            }
+        }
+
+        private void clear_focus_highlight () {
+            if (_focus_widget != null) {
+                ((! )_focus_widget).remove_css_class ("focus-item");
+                _focus_widget = null;
+            }
+        }
+
+        private void grab_item_focus (uint position) {
+            var child = _grid_view.get_first_child ();
+            uint index = 0;
+            while (child != null) {
+                if (index == position) {
+                    var item_widget = (Gtk.Widget) child;
+                    item_widget.grab_focus ();
+                    return;
+                }
+                index++;
+                child = ((! )child).get_next_sibling ();
+            }
         }
 
         public void focus_first_item () {
@@ -535,21 +597,26 @@ namespace G4 {
 
         public void remember_focus (int index) {
             _remembered_focus = index;
-            set_focus_hidden (false);
-        }
-
-        private void set_focus_hidden (bool hidden) {
-            _focus_hidden = hidden;
-            if (hidden)
-                _grid_view.add_css_class ("focus-hidden");
-            else
-                _grid_view.remove_css_class ("focus-hidden");
+            _focus_hidden = false;
+            highlight_focus (index);
         }
 
         public void hide_focus () {
             if (visible_count == 0)
                 return;
-            set_focus_hidden (true);
+            _focus_hidden = true;
+            clear_focus_highlight ();
+        }
+
+        public bool activate_focused () {
+            if (visible_count == 0)
+                return false;
+            var index = _remembered_focus.clamp (0, (int) visible_count - 1);
+            var obj = _filter_model.get_item ((uint) index);
+            if (obj == null)
+                return false;
+            item_activated ((uint) index, obj);
+            return true;
         }
 
         public bool handle_focus_arrow (uint keyval) {
@@ -600,34 +667,35 @@ namespace G4 {
             return false;
         }
 
-        public bool focus_playlist_uri (string uri) {
-            var count = _filter_model.get_n_items ();
-            for (var i = 0; i < count; i++) {
-                var playlist = _filter_model.get_item ((uint) i) as Playlist;
-                if (playlist != null && strcmp (((! )playlist).list_uri, uri) == 0) {
-                    focus_item (i);
-                    return true;
-                }
-            }
-            return false;
+        public bool focus_current () {
+            var current = _app.current_music;
+            if (!_app.player.playing || current == null)
+                return false;
+            return focus_by_uri (((! )current).uri);
         }
 
-        public void focus_current_or_first () {
+        public void focus_remembered () {
+            focus_item (_remembered_focus);
+        }
+
+        public void focus_on_open (bool playing_this) {
+            if (playing_this && focus_current ()) {
+                _reset_focus_on_open = false;
+                return;
+            }
             if (_reset_focus_on_open) {
                 _reset_focus_on_open = false;
                 focus_first_item ();
                 return;
             }
-            var current = _app.current_music;
-            if (_app.player.playing && current != null && focus_by_uri (((! )current).uri))
-                return;
-            focus_first_item ();
+            focus_remembered ();
         }
 
         public void reset_focus_for_next_open () {
             _remembered_focus = 0;
             _reset_focus_on_open = true;
-            set_focus_hidden (false);
+            _focus_hidden = false;
+            clear_focus_highlight ();
         }
 
         public void scroll_to_directly (uint index) {
@@ -838,6 +906,9 @@ namespace G4 {
         private void on_unbind_item (Object obj) {
             var item = (Gtk.ListItem) obj;
             var child = (MusicWidget) item.child;
+            child.remove_css_class ("focus-item");
+            if (_focus_widget != null && _focus_widget == child)
+                _focus_widget = null;
             child.paintable = null;
             child.disconnect_first_draw ();
             item_unbinded (item);
