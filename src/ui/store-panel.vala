@@ -827,6 +827,15 @@ namespace G4 {
             on_search_text_changed ();
         }
 
+        public bool close_search () {
+            if (!search_btn.active)
+                return false;
+            search_entry.text = "";
+            search_btn.active = false;
+            on_search_text_changed ();
+            return true;
+        }
+
         private bool on_search_match (Object obj) {
             unowned var music = (Music) obj;
             unowned var text = _search_text;

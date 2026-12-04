@@ -523,3 +523,15 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] While navigating with arrows, the ring stays visible and the timer restarts.
 - [ ] After the ring disappears, `Esc`/an arrow restores the same remembered position.
 - [ ] `Enter` after auto-hide activates the remembered track.
+
+---
+
+## Bug Fix — Layered Escape Priority
+
+- [ ] Focus a track so the orange ring is visible, then `Esc` → only the ring disappears.
+- [ ] With multi-selection active and the orange ring visible, first `Esc` hides the ring, second `Esc` exits multi-selection.
+- [ ] With search open and multi-selection active, `Esc` first exits multi-selection, then closes search.
+- [ ] If only search is open, one `Esc` closes it and clears the query.
+- [ ] Search closes with `Esc` even when focus is on a track/card rather than inside the search entry.
+- [ ] After closing search, typing starts a new search again.
+- [ ] `Esc` in the search entry closes the search instead of leaving it open.

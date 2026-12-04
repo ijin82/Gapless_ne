@@ -335,14 +335,20 @@ namespace G4 {
                 var alt = (mods & Gdk.ModifierType.ALT_MASK) != 0;
 
                 // Handle Escape before GridView/children can consume it.
-                if (keyval == Gdk.Key.Escape && !(focus_widget is Gtk.Editable)) {
+                // Close one layer at a time: orange focus ring, then
+                // multi-selection, then the open search field.
+                if (keyval == Gdk.Key.Escape) {
                     var list = _store_panel.current_list;
+                    if (list.hide_focus ())
+                        return true;
                     if (list.multi_selection) {
                         list.cancel_multi_selection ();
                         return true;
                     }
-                    list.hide_focus ();
-                    return true;
+                    if (_store_panel.close_search ())
+                        return true;
+                    if (!(focus_widget is Gtk.Editable))
+                        return true;
                 }
                 if (mods == 0 && !(focus_widget is Gtk.Editable)
                         && (keyval == Gdk.Key.Up || keyval == Gdk.Key.Down

@@ -613,15 +613,17 @@ namespace G4 {
             highlight_focus (index);
         }
 
-        public void hide_focus () {
+        public bool hide_focus () {
+            var had_highlight = _focus_widget != null;
             if (_focus_hide_timeout != 0) {
                 Source.remove (_focus_hide_timeout);
                 _focus_hide_timeout = 0;
             }
             if (visible_count == 0)
-                return;
+                return had_highlight;
             _focus_hidden = true;
             clear_focus_highlight ();
+            return had_highlight;
         }
 
         public bool activate_focused () {

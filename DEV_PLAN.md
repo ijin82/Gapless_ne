@@ -731,5 +731,22 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 ---
 
+---
+
+## Bug Fix — Layered Escape Priority (Completed)
+**Goal:** Make `Esc` close one layer at a time in a predictable order.
+
+**Changes:**
+- [x] `src/ui/music-list.vala`: `hide_focus()` now reports whether the orange focus ring was actually visible and cleared.
+- [x] `src/ui/store-panel.vala`: added `close_search()` to deactivate the search bar and clear the query.
+- [x] `src/ui/window.vala`: `Esc` now handles exactly one step per press: focus ring → multi-selection → open search.
+
+**Verification:**
+- `./build.sh test`.
+- With the focus ring, multi-selection and search open together, each `Esc` removes one layer in that order.
+- Search closes reliably even when focus is elsewhere in the window.
+
+---
+
 ## Future Improvements (Backlog)
 - None currently.
