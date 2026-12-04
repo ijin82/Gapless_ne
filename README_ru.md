@@ -34,6 +34,7 @@ Gapless_ne разделяет две идеи, которые большинст
 Приятного прослушивания!
 
 ## Возможности
+
 - **Расширения и улучшения Gapless_ne:**
   - Компактная двухвкладочная боковая панель: **Home** (живое представление папки из *Load music from folder*) и **Playlists** с сеткой карточек.
   - Home — реальное представление папки, а не очередь: файлы, добавленные в папку, появляются сразу, `Ctrl+R` пересканирует её, а при запуске всегда показывается текущее содержимое папки без восстановления прежней очереди.
@@ -88,21 +89,29 @@ sudo ./install.sh system   # Системная установка (/usr)
 > Лучше распаковывать через `tar -xzf`. Некоторые графические архиваторы теряют биты выполнения, и тогда `./install.sh` может завершиться с «Permission denied». В этом случае запустите `bash install.sh local` (или сначала `chmod +x install.sh`). Установщик всегда восстанавливает бит выполнения у входящего в архив `bin/gapless_ne` перед установкой.
 
 ### Зависимости для запуска готового бинарника
+
 Компиляторы, Meson, Vala и пакеты `-devel`/`-dev` не нужны. Нужны только стандартные библиотеки рабочего стола (`x86_64`, `glibc >= 2.34`, `GTK >= 4.12`, `Libadwaita >= 1.6`), аудиоплагины GStreamer и `glib-compile-schemas`:
 
 - **ALT Linux:**
+
   ```bash
   sudo apt-get install libgtk4 libadwaita glib2 libtag gstreamer1.0 gst-plugins-base1.0 gst-plugins-good1.0 gst-plugins-bad1.0 gst-plugins-ugly1.0 gst-libav
   ```
+
 - **Ubuntu / Debian (24.04+ / Debian 13+):**
+
   ```bash
   sudo apt install libgtk-4-1 libadwaita-1-0 libglib2.0-bin libtag1v5 libtagc0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
   ```
+
 - **Fedora:**
+
   ```bash
   sudo dnf install gtk4 libadwaita glib2 taglib gstreamer1 gstreamer1-plugins-base gstreamer1-plugins-good gstreamer1-plugins-bad-free
   ```
+
 - **Arch Linux:**
+
   ```bash
   sudo pacman -S gtk4 libadwaita taglib gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav
   ```
@@ -115,25 +124,33 @@ sudo ./install.sh system   # Системная установка (/usr)
 Проект написан на Vala: простой и аккуратный код, минимум сторонних зависимостей.
 
 ### Зависимости для сборки
+
 Помимо библиотек для запуска, для сборки нужны `meson`, `ninja`, `valac`, `pkg-config`, `gettext`, компилятор C (`gcc`/`clang`), **компилятор C++** и заголовки разработки для GTK4, Libadwaita, GStreamer (`gstreamer-1.0`, `gstreamer-tag-1.0`) и C/C++-биндингов TagLib (`taglib_c`, `taglib`). Компилятор C++ — отдельный пакет: установки только C-компилятора недостаточно.
 
 - **ALT Linux:**
+
   ```bash
   sudo apt-get install meson ninja-build vala pkg-config gcc gcc-c++ gettext-tools libgtk4-devel libadwaita-devel gstreamer1.0-devel gst-plugins1.0-devel libtag-devel
   ```
+
   > [!IMPORTANT]
   > В ALT Linux нет пакета `g++`, а `gcc-c++` устанавливает только версионированные бинарники (`g++-13`, `x86_64-alt-linux-g++`) без симлинка `/usr/bin/g++`, который ищет Meson. `./build.sh` находит эти имена автоматически; при прямом вызове Meson передайте `CXX=x86_64-alt-linux-g++` (или `CXX=g++-13`).
   >
   > В ALT также есть два конфликтующих пакета разработки TagLib. Устанавливайте `libtag-devel` (TagLib 1.x, предоставляет `taglib_c-0` и `taglib-0`, которые использует проект). **Не** устанавливайте `taglib-devel` (TagLib 2.x): он конфликтует с `libtag-devel` и предоставляет только `taglib-2` / `taglib_c-2`, которые сборка пока не ищет.
 - **Ubuntu / Debian:**
+
   ```bash
   sudo apt install meson ninja-build valac gcc g++ gettext libgtk-4-dev libadwaita-1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libtag1-dev libtagc0-dev
   ```
+
 - **Fedora:**
+
   ```bash
   sudo dnf install meson ninja-build vala gcc g++ gettext gtk4-devel libadwaita-devel gstreamer1-devel gstreamer1-plugins-base-devel taglib-devel
   ```
+
 - **Arch Linux:**
+
   ```bash
   sudo pacman -S meson ninja vala gcc gettext gtk4 libadwaita gstreamer gst-plugins-base-libs taglib
   ```
@@ -165,8 +182,10 @@ sudo ./install.sh system   # Системная установка (/usr)
 - **`ERROR: Unknown compiler(s): [['c++'], ['g++'], ...]`** — не установлен компилятор C++. В ALT Linux установите `gcc-c++` (`sudo apt-get install gcc-c++`); `./build.sh` затем сам найдёт `g++-13` / `x86_64-alt-linux-g++`. При прямом вызове Meson используйте `CXX=x86_64-alt-linux-g++ meson setup build`.
 - **`Run-time dependency taglib_c-0 found: NO`** или **`taglib-0 found: NO`** — не установлены заголовки TagLib или установлена неподходящая мажорная версия. В ALT Linux ставьте `libtag-devel` (не `taglib-devel`); в Debian/Ubuntu — `libtag1-dev libtagc0-dev`; в Fedora — `taglib-devel`; в Arch — `taglib`.
 - **Проверьте зависимости перед сборкой:**
+
   ```bash
   command -v g++ || command -v x86_64-alt-linux-g++ || command -v g++-13
   pkg-config --modversion gtk4 libadwaita-1 gstreamer-1.0 gstreamer-tag-1.0 taglib_c-0 taglib-0
   ```
+
   Если `pkg-config` сообщает об отсутствующем модуле, установите соответствующий пакет `-devel`, указанный выше.
