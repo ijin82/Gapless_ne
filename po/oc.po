@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:26+0200\n"
+"POT-Creation-Date: 2026-12-04 20:42+0200\n"
 "PO-Revision-Date: 2024-11-15 20:00+0100\n"
 "Last-Translator: Quentin PAGÈS\n"
 "Language-Team: \n"
@@ -341,8 +341,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Sortir de la seleccion multipla"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1076
-#: src/ui/store-panel.vala:444
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1276
+#: src/ui/store-panel.vala:493
 msgid "Back"
 msgstr "Tornar"
 
@@ -538,144 +538,153 @@ msgstr "Lectura/Pausa"
 msgid "Play Next"
 msgstr "Legir la seguenta"
 
-#: src/ui/music-list.vala:83 src/ui/music-list.vala:630
-#: src/ui/music-list.vala:644
+#: src/ui/music-list.vala:91 src/ui/music-list.vala:821
+#: src/ui/music-list.vala:837
 msgid "Add _Files…"
 msgstr "Apondre de _fichièrs…"
 
-#: src/ui/music-list.vala:88
+#: src/ui/music-list.vala:96
 msgid "_New Playlist"
 msgstr "_Lista de lectura novèla"
 
-#: src/ui/music-list.vala:89
+#: src/ui/music-list.vala:97
 msgid "_Open Playlist File…"
 msgstr "_Dobrir un fichièr de lista…"
 
-#: src/ui/music-list.vala:310 src/ui/music-list.vala:324
+#: src/ui/music-list.vala:318 src/ui/music-list.vala:332
 msgid "Covers updated"
 msgstr "Cobèrtas actualizadas"
 
-#: src/ui/music-list.vala:372
+#: src/ui/music-list.vala:380
 msgid "Removed duplicate tracks"
 msgstr "Pistas duplicadas suprimidas"
 
-#: src/ui/music-list.vala:423
+#: src/ui/music-list.vala:431
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr ""
 "La lista de lectura novèla es pas enregistrada. La volètz enregistrar ?"
 
-#: src/ui/music-list.vala:451
+#: src/ui/music-list.vala:459
 msgid "Save playlist successfully"
 msgstr "Succès de l’enregistrament de la lista de lectura"
 
-#: src/ui/music-list.vala:619
+#: src/ui/music-list.vala:810
 msgid "_Create Playlist…"
 msgstr "_Crear una lista…"
 
-#: src/ui/music-list.vala:620
+#: src/ui/music-list.vala:811
 msgid "Add to _Playlist…"
 msgstr "_Apondre a la lista de lectura…"
 
-#: src/ui/music-list.vala:623
+#: src/ui/music-list.vala:814
 #, fuzzy
 msgid "Change Album…"
 msgstr "Cambiar la cobèrta…"
 
-#: src/ui/music-list.vala:624
+#: src/ui/music-list.vala:815
 #, fuzzy
 msgid "Change Artist…"
 msgstr "Cambiar la cobèrta…"
 
-#: src/ui/music-list.vala:625 src/ui/music-widgets.vala:243
+#: src/ui/music-list.vala:816 src/ui/music-widgets.vala:256
 msgid "Change Cover…"
 msgstr "Cambiar la cobèrta…"
 
-#: src/ui/music-list.vala:626
+#: src/ui/music-list.vala:817
 msgid "Random Covers from Folder…"
 msgstr "Cobèrtas aleatòrias d’un dorsièr…"
 
-#: src/ui/music-list.vala:631 src/ui/music-list.vala:645
-#: src/ui/music-list.vala:1057
+#: src/ui/music-list.vala:823 src/ui/music-list.vala:839
+#: src/ui/music-list.vala:1257
 msgid "Only Unique Tracks"
 msgstr "Sonque de pistas unicatas"
 
-#: src/ui/music-list.vala:632 src/ui/music-list.vala:646
+#: src/ui/music-list.vala:824 src/ui/music-list.vala:840
 msgid "_Remove from Playlist"
 msgstr "_Levar de la lista"
 
-#: src/ui/music-list.vala:648
+#: src/ui/music-list.vala:825 src/ui/music-list.vala:841
+#, fuzzy
+msgid "Playlist"
+msgstr "Lista de lectura"
+
+#: src/ui/music-list.vala:843
 msgid "Remove File to _Trash"
 msgstr "Metre lo fichièr a l’_escobilhièr"
 
-#: src/ui/music-list.vala:1080
+#: src/ui/music-list.vala:1280
 msgid "Select All"
 msgstr "Tot seleccionar"
 
-#: src/ui/music-list.vala:1097
+#: src/ui/music-list.vala:1297
 msgid "Create Playlist…"
 msgstr "Crear una lista…"
 
-#: src/ui/music-list.vala:1103 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1303 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "Apondre a la lista de lectura"
 
-#: src/ui/music-list.vala:1110
+#: src/ui/music-list.vala:1310
 msgid "Remove from Playlist"
 msgstr "Levar de la lista"
 
-#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:460
-#: src/ui/store-panel.vala:466
+#: src/ui/music-widgets.vala:233 src/ui/store-panel.vala:503
+#: src/ui/store-panel.vala:509
 msgid "Play"
 msgstr "Lectura"
 
-#: src/ui/music-widgets.vala:224
+#: src/ui/music-widgets.vala:237
 #, fuzzy
 msgid "Export Playlist…"
 msgstr "Crear una lista…"
 
-#: src/ui/music-widgets.vala:225
+#: src/ui/music-widgets.vala:238
 msgid "Show List _File"
 msgstr "Afichar fichièr de lista"
 
-#: src/ui/music-widgets.vala:226
+#: src/ui/music-widgets.vala:239
 msgid "Remove from _Known Playlists"
 msgstr "Levar de las listas _conegudas"
 
-#: src/ui/music-widgets.vala:227
+#: src/ui/music-widgets.vala:240
 msgid "_Delete Playlist File…"
 msgstr "_Suprimir lo fichièr de lista…"
 
-#: src/ui/music-widgets.vala:237
+#: src/ui/music-widgets.vala:250
 msgid "Show Cover _File"
 msgstr "_Afichar fichièr de cobertura"
 
-#: src/ui/music-widgets.vala:239
+#: src/ui/music-widgets.vala:252
 msgid "_Export Cover"
 msgstr "_Exportar la pocheta"
 
-#: src/ui/music-widgets.vala:242 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:255 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Modificar las etiquetas"
 
-#: src/ui/music-widgets.vala:251
+#: src/ui/music-widgets.vala:264
 msgid "Artist + Album"
 msgstr "Artista + Album"
 
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:270
 msgid "Artist + Title"
 msgstr "Artista + Títol"
 
-#: src/ui/music-widgets.vala:258
+#: src/ui/music-widgets.vala:271
 msgid "Search Cover"
 msgstr "Recercar una cobèrta"
 
-#: src/ui/music-widgets.vala:259
+#: src/ui/music-widgets.vala:273
 msgid "Show _Tags…"
 msgstr "Afichar las _etiquetas…"
 
-#: src/ui/music-widgets.vala:260
+#: src/ui/music-widgets.vala:274
 msgid "Show Music _File"
 msgstr "_Afichar fichièr musical"
+
+#: src/ui/music-widgets.vala:275
+msgid "More"
+msgstr "Mai"
 
 #: src/ui/play-bar.vala:141
 msgid "Repeat Playlist"
@@ -694,7 +703,7 @@ msgstr "Repetir una sola pista"
 msgid "Normal Playback"
 msgstr "Lectura normala"
 
-#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:724
+#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:779
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Cap de lista de lectura pas trobada dins %s"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:26+0200\n"
+"POT-Creation-Date: 2026-12-04 20:42+0200\n"
 "PO-Revision-Date: 2024-12-25 18:49+0100\n"
 "Last-Translator: twlvnn kraftwerk <kraft_werk@tutanota.com>\n"
 "Language-Team: Bulgarian <dict-notifications@fsa-bg.org>\n"
@@ -344,8 +344,8 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Изход от множественото избиране"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1076
-#: src/ui/store-panel.vala:444
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1276
+#: src/ui/store-panel.vala:493
 msgid "Back"
 msgstr "Назад"
 
@@ -547,143 +547,152 @@ msgstr "Изпълнение/Пауза"
 msgid "Play Next"
 msgstr "Следваща"
 
-#: src/ui/music-list.vala:83 src/ui/music-list.vala:630
-#: src/ui/music-list.vala:644
+#: src/ui/music-list.vala:91 src/ui/music-list.vala:821
+#: src/ui/music-list.vala:837
 msgid "Add _Files…"
 msgstr "Добавяне на _файлове…"
 
-#: src/ui/music-list.vala:88
+#: src/ui/music-list.vala:96
 msgid "_New Playlist"
 msgstr "_Нов списък за изпълнение"
 
-#: src/ui/music-list.vala:89
+#: src/ui/music-list.vala:97
 msgid "_Open Playlist File…"
 msgstr "_Отваряне на файл с плейлист…"
 
-#: src/ui/music-list.vala:310 src/ui/music-list.vala:324
+#: src/ui/music-list.vala:318 src/ui/music-list.vala:332
 msgid "Covers updated"
 msgstr "Обложките са обновени"
 
-#: src/ui/music-list.vala:372
+#: src/ui/music-list.vala:380
 msgid "Removed duplicate tracks"
 msgstr "Дублиращите песни са премахнати"
 
-#: src/ui/music-list.vala:423
+#: src/ui/music-list.vala:431
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Новият списък за изпълнение не е запазен. Искате ли да го запазите?"
 
-#: src/ui/music-list.vala:451
+#: src/ui/music-list.vala:459
 msgid "Save playlist successfully"
 msgstr "Списъкът е успешно запазен"
 
-#: src/ui/music-list.vala:619
+#: src/ui/music-list.vala:810
 msgid "_Create Playlist…"
 msgstr "_Създаване на плейлист…"
 
-#: src/ui/music-list.vala:620
+#: src/ui/music-list.vala:811
 msgid "Add to _Playlist…"
 msgstr "Добавяне в _списък…"
 
-#: src/ui/music-list.vala:623
+#: src/ui/music-list.vala:814
 #, fuzzy
 msgid "Change Album…"
 msgstr "Смяна на обложка…"
 
-#: src/ui/music-list.vala:624
+#: src/ui/music-list.vala:815
 #, fuzzy
 msgid "Change Artist…"
 msgstr "Смяна на обложка…"
 
-#: src/ui/music-list.vala:625 src/ui/music-widgets.vala:243
+#: src/ui/music-list.vala:816 src/ui/music-widgets.vala:256
 msgid "Change Cover…"
 msgstr "Смяна на обложка…"
 
-#: src/ui/music-list.vala:626
+#: src/ui/music-list.vala:817
 msgid "Random Covers from Folder…"
 msgstr "Случайни обложки от папка…"
 
-#: src/ui/music-list.vala:631 src/ui/music-list.vala:645
-#: src/ui/music-list.vala:1057
+#: src/ui/music-list.vala:823 src/ui/music-list.vala:839
+#: src/ui/music-list.vala:1257
 msgid "Only Unique Tracks"
 msgstr "Само уникални песни"
 
-#: src/ui/music-list.vala:632 src/ui/music-list.vala:646
+#: src/ui/music-list.vala:824 src/ui/music-list.vala:840
 msgid "_Remove from Playlist"
 msgstr "_Премахване от плейлиста"
 
-#: src/ui/music-list.vala:648
+#: src/ui/music-list.vala:825 src/ui/music-list.vala:841
+#, fuzzy
+msgid "Playlist"
+msgstr "Списък с песни"
+
+#: src/ui/music-list.vala:843
 msgid "Remove File to _Trash"
 msgstr "Премахване на файла в _кошчето"
 
-#: src/ui/music-list.vala:1080
+#: src/ui/music-list.vala:1280
 msgid "Select All"
 msgstr "Избор на всички"
 
-#: src/ui/music-list.vala:1097
+#: src/ui/music-list.vala:1297
 msgid "Create Playlist…"
 msgstr "Създаване на плейлист…"
 
-#: src/ui/music-list.vala:1103 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1303 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "Добавяне в списък"
 
-#: src/ui/music-list.vala:1110
+#: src/ui/music-list.vala:1310
 msgid "Remove from Playlist"
 msgstr "Премахване от плейлиста"
 
-#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:460
-#: src/ui/store-panel.vala:466
+#: src/ui/music-widgets.vala:233 src/ui/store-panel.vala:503
+#: src/ui/store-panel.vala:509
 msgid "Play"
 msgstr "Изпълнение"
 
-#: src/ui/music-widgets.vala:224
+#: src/ui/music-widgets.vala:237
 #, fuzzy
 msgid "Export Playlist…"
 msgstr "Създаване на плейлист…"
 
-#: src/ui/music-widgets.vala:225
+#: src/ui/music-widgets.vala:238
 msgid "Show List _File"
 msgstr "Показване на _файла на списъка"
 
-#: src/ui/music-widgets.vala:226
+#: src/ui/music-widgets.vala:239
 msgid "Remove from _Known Playlists"
 msgstr "Премахване от _известните плейлисти"
 
-#: src/ui/music-widgets.vala:227
+#: src/ui/music-widgets.vala:240
 msgid "_Delete Playlist File…"
 msgstr "_Изтриване на файла на плейлиста…"
 
-#: src/ui/music-widgets.vala:237
+#: src/ui/music-widgets.vala:250
 msgid "Show Cover _File"
 msgstr "Показване на _файла на обложката"
 
-#: src/ui/music-widgets.vala:239
+#: src/ui/music-widgets.vala:252
 msgid "_Export Cover"
 msgstr "_Изнасяне на обложката"
 
-#: src/ui/music-widgets.vala:242 src/ui/tag-editor-dialog.vala:23
+#: src/ui/music-widgets.vala:255 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Редактиране на тагове"
 
-#: src/ui/music-widgets.vala:251
+#: src/ui/music-widgets.vala:264
 msgid "Artist + Album"
 msgstr "Автор + Албум"
 
-#: src/ui/music-widgets.vala:257
+#: src/ui/music-widgets.vala:270
 msgid "Artist + Title"
 msgstr "Автор + Заглавие"
 
-#: src/ui/music-widgets.vala:258
+#: src/ui/music-widgets.vala:271
 msgid "Search Cover"
 msgstr "Търсене на обложка"
 
-#: src/ui/music-widgets.vala:259
+#: src/ui/music-widgets.vala:273
 msgid "Show _Tags…"
 msgstr "Показване на _етикетите…"
 
-#: src/ui/music-widgets.vala:260
+#: src/ui/music-widgets.vala:274
 msgid "Show Music _File"
 msgstr "Показване на музикалния _файл"
+
+#: src/ui/music-widgets.vala:275
+msgid "More"
+msgstr "Още"
 
 #: src/ui/play-bar.vala:141
 msgid "Repeat Playlist"
@@ -702,7 +711,7 @@ msgstr "Повтаряне на една песен"
 msgid "Normal Playback"
 msgstr "Нормално възпроизвеждане"
 
-#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:724
+#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:779
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Няма намерен списък за песни в %s"

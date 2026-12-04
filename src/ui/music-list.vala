@@ -819,8 +819,10 @@ namespace G4 {
                 }
                 if (_editable && _music_node is Playlist) {
                     menu.append (_("Add _Files…"), ACTION_WIN + ACTION_ADD_FILES);
-                    menu.append_item (create_menu_item_for_button (Button.UNIQUE, _("Only Unique Tracks"), action));
-                    menu.append_item (create_menu_item_for_button (Button.REMOVE, _("_Remove from Playlist"), action));
+                    var playlist_menu = new Menu ();
+                    playlist_menu.append_item (create_menu_item_for_button (Button.UNIQUE, _("Only Unique Tracks"), action));
+                    playlist_menu.append_item (create_menu_item_for_button (Button.REMOVE, _("_Remove from Playlist"), action));
+                    menu.append_submenu (_("Playlist"), playlist_menu);
                 }
                 return menu;
             } else if (node is Playlist) {
@@ -833,8 +835,10 @@ namespace G4 {
                     var section = new Menu ();
                     if (_music_node is Playlist) {
                         section.append (_("Add _Files…"), ACTION_WIN + ACTION_ADD_FILES);
-                        section.append_item (create_menu_item_for_button (Button.UNIQUE, _("Only Unique Tracks"), ACTION_WIN + ACTION_BUTTON));
-                        section.append_item (create_menu_item_for_uri (uri, _("_Remove from Playlist"), ACTION_WIN + ACTION_REMOVE));
+                        var playlist_menu = new Menu ();
+                        playlist_menu.append_item (create_menu_item_for_button (Button.UNIQUE, _("Only Unique Tracks"), ACTION_WIN + ACTION_BUTTON));
+                        playlist_menu.append_item (create_menu_item_for_uri (uri, _("_Remove from Playlist"), ACTION_WIN + ACTION_REMOVE));
+                        section.append_submenu (_("Playlist"), playlist_menu);
                     }
                     section.append_item (create_menu_item_for_uri (uri, _("Remove File to _Trash"), ACTION_APP + ACTION_TRASH_FILE));
                     menu.append_section (null, section);

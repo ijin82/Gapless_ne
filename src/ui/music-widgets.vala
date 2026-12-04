@@ -269,8 +269,10 @@ namespace G4 {
         title_query_menu.append_item (create_menu_item_for_uri (uri, "Bing Images", ACTION_APP + ACTION_SEARCH_COVER_TITLE_BING));
         cover_menu.append_submenu (_("Artist + Title"), title_query_menu);
         section2.append_submenu (_("Search Cover"), cover_menu);
-        section2.append_item (create_menu_item_for_uri (uri, _("Show _Tags…"), ACTION_APP + ACTION_SHOW_TAGS));
-        section2.append_item (create_menu_item_for_uri (uri, _("Show Music _File"), ACTION_APP + ACTION_SHOW_FILE));
+        var more_menu = new Menu ();
+        more_menu.append_item (create_menu_item_for_uri (uri, _("Show _Tags…"), ACTION_APP + ACTION_SHOW_TAGS));
+        more_menu.append_item (create_menu_item_for_uri (uri, _("Show Music _File"), ACTION_APP + ACTION_SHOW_FILE));
+        section2.append_submenu (_("More"), more_menu);
         var menu = new Menu ();
         menu.append_section (null, section2);
         return menu;
