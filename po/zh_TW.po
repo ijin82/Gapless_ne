@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 20:42+0200\n"
+"POT-Creation-Date: 2026-12-04 20:58+0200\n"
 "PO-Revision-Date: 2024-10-11 09:36+0800\n"
 "Last-Translator: Nanling <neithern@outlook.com>\n"
 "Language-Team: Chinese - China <i18n-zh@googlegroups.com>\n"
@@ -34,9 +34,10 @@ msgstr "優雅地播放您的音樂"
 
 #: data/app.desktop.in:12
 msgid "music;sound;player;media;audio;playlist;"
-msgstr "music;sound;player;media;audio;playlist;音樂;聲音;播放器;媒體;音訊;播放列表"
+msgstr ""
+"music;sound;player;media;audio;playlist;音樂;聲音;播放器;媒體;音訊;播放列表"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:275 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:287 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -46,8 +47,8 @@ msgid ""
 "lightweight GTK4 music player focused on large music collections with "
 "extended playlist management."
 msgstr ""
-"Gapless Neuro (Gapless_ne) 是 Gapless (G4Music) v4.6.2 "
-"的分支，一款專為大型音樂收藏設計、具備擴充播放清單管理功能的輕量級 GTK4 音樂播放器。"
+"Gapless Neuro (Gapless_ne) 是 Gapless (G4Music) v4.6.2 的分支，一款專為大型音"
+"樂收藏設計、具備擴充播放清單管理功能的輕量級 GTK4 音樂播放器。"
 
 #: data/app.metainfo.xml.in:25
 msgid "Features"
@@ -57,7 +58,9 @@ msgstr "特點"
 msgid ""
 "Supports most music file types, Samba and any other remote protocols "
 "(depends on GIO and GStreamer)."
-msgstr "支援大多數音樂檔案類型、Samba 及任何其他遠端通訊協定 (取決於 GIO 及 GStreamer)。"
+msgstr ""
+"支援大多數音樂檔案類型、Samba 及任何其他遠端通訊協定 (取決於 GIO 及 "
+"GStreamer)。"
 
 #: data/app.metainfo.xml.in:28
 msgid ""
@@ -69,7 +72,9 @@ msgstr "在幾秒鐘內快速載入和解析數以千計的音樂檔案，監控
 msgid ""
 "Low memory usage for large music collection with album covers (embedded and "
 "external), no thumbnail caches to store."
-msgstr "對於包含專輯封面 (內嵌與外接) 的大型音樂收藏，記憶體使用量低，無須儲存縮圖快取。"
+msgstr ""
+"對於包含專輯封面 (內嵌與外接) 的大型音樂收藏，記憶體使用量低，無須儲存縮圖快"
+"取。"
 
 #: data/app.metainfo.xml.in:30
 msgid ""
@@ -81,7 +86,8 @@ msgstr ""
 msgid ""
 "Fluent adaptive user interface for different screen (Desktop, Tablet, "
 "Mobile)."
-msgstr "適用於不同螢幕 (桌上型電腦、平板電腦、行動裝置) 的流暢自適應使用者介面。"
+msgstr ""
+"適用於不同螢幕 (桌上型電腦、平板電腦、行動裝置) 的流暢自適應使用者介面。"
 
 #: data/app.metainfo.xml.in:32
 msgid "Gaussian blurred cover as background, follows GNOME light/dark mode."
@@ -133,7 +139,7 @@ msgstr "正在播放檢視"
 msgid "Playlist view"
 msgstr "播放清單檢視"
 
-#: src/action-handles.vala:133 src/ui/dialogs.vala:316
+#: src/action-handles.vala:133 src/ui/dialogs.vala:321
 msgid "Image Files"
 msgstr "圖像檔案"
 
@@ -199,46 +205,46 @@ msgstr "將「%s」移到回收站？"
 msgid "Move to Trash"
 msgstr "移到回收站"
 
-#: src/application.vala:371 src/application.vala:851
+#: src/application.vala:383 src/application.vala:863
 msgid "Save playlist failed"
 msgstr "儲存播放清單失敗"
 
-#: src/application.vala:547 src/application.vala:552 src/application.vala:571
+#: src/application.vala:559 src/application.vala:564 src/application.vala:583
 #: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "無法更換封面"
 
-#: src/application.vala:598 src/application.vala:601
+#: src/application.vala:610 src/application.vala:613
 msgid "No images found in the selected folder"
 msgstr "所選資料夾中未找到圖片"
 
-#: src/application.vala:685
+#: src/application.vala:697
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "已開啟 %u 個播放清單（共 %u 首曲目）"
 
-#: src/application.vala:760 src/gtk/preferences.ui:116
+#: src/application.vala:772 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "關閉視窗後繼續播放"
 
-#: src/application.vala:792
+#: src/application.vala:804
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "播放清單檔案「%s」已存在。是否覆寫？"
 
-#: src/application.vala:805
+#: src/application.vala:817
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "已建立播放清單「%s」"
 
-#: src/application.vala:845
+#: src/application.vala:857
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "已將 %u 首曲目加入「%s」"
 
-#: src/application.vala:1001
+#: src/application.vala:1033
 msgid "Keep playing"
 msgstr "持續播放"
 
@@ -332,7 +338,7 @@ msgstr "結束多重選取"
 msgid "Back"
 msgstr "返回"
 
-#: src/gtk/preferences.ui:10
+#: src/gtk/preferences.ui:10 src/ui/scrobbler-dialog.vala:109
 msgid "General"
 msgstr "一般"
 
@@ -408,6 +414,23 @@ msgstr "使用 ReplayGain 正規化音量"
 msgid "Prefer audio sink of GStreamer"
 msgstr "首選音訊輸出"
 
+#: src/gtk/preferences.ui:231 src/ui/scrobbler-dialog.vala:93
+msgid "Scrobbling"
+msgstr ""
+
+#: src/gtk/preferences.ui:235
+#, fuzzy
+msgid "Scrobble played tracks"
+msgstr "已刪除重複曲目"
+
+#: src/gtk/preferences.ui:236
+msgid "Send track data to a custom HTTP endpoint"
+msgstr ""
+
+#: src/gtk/preferences.ui:240
+msgid "Configure…"
+msgstr ""
+
 #: src/gtk/store-panel.ui:23
 msgid "Main Menu"
 msgstr "主選單"
@@ -452,64 +475,65 @@ msgstr "快捷鍵(_K)"
 msgid "_About"
 msgstr "關於(_A)"
 
-#: src/gtk/store-panel.ui:116 src/ui/tag-editor-dialog.vala:40
-#: src/ui/tag-editor-dialog.vala:134
+#: src/gtk/store-panel.ui:116 src/ui/scrobbler-dialog.vala:201
+#: src/ui/tag-editor-dialog.vala:40 src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "藝術家"
 
-#: src/gtk/store-panel.ui:121 src/ui/tag-editor-dialog.vala:38
+#: src/gtk/store-panel.ui:121 src/ui/scrobbler-dialog.vala:200
+#: src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "歌名"
 
-#. Translators: Replace "translator-credits" with your names, one name per
-#. line
-#: src/ui/dialogs.vala:65
+#. Translators: Replace "translator-credits" with your names, one name per line
+#: src/ui/dialogs.vala:70
 msgid "translator-credits"
 msgstr ""
 "Julian\n"
 "Nanling"
 
-#: src/ui/dialogs.vala:109
+#: src/ui/dialogs.vala:114
 #, c-format
 msgid "Save in %s"
 msgstr "儲存於 %s"
 
-#: src/ui/dialogs.vala:111
+#: src/ui/dialogs.vala:116
 msgid "Playlist name"
 msgstr "播放清單名稱"
 
-#: src/ui/dialogs.vala:117 src/ui/dialogs.vala:145
+#: src/ui/dialogs.vala:122 src/ui/dialogs.vala:150
 #: src/ui/playlist-dialog.vala:26
 msgid "New Playlist"
 msgstr "新建播放清單"
 
-#: src/ui/dialogs.vala:119 src/ui/dialogs.vala:165 src/ui/dialogs.vala:244
-#: src/ui/dialogs.vala:259 src/ui/dialogs.vala:274
-#: src/ui/tag-editor-dialog.vala:26 src/ui/tag-editor-dialog.vala:122
+#: src/ui/dialogs.vala:124 src/ui/dialogs.vala:170 src/ui/dialogs.vala:249
+#: src/ui/dialogs.vala:264 src/ui/dialogs.vala:279
+#: src/ui/scrobbler-dialog.vala:96 src/ui/tag-editor-dialog.vala:26
+#: src/ui/tag-editor-dialog.vala:122
 msgid "Cancel"
 msgstr "取消"
 
-#: src/ui/dialogs.vala:120 src/ui/dialogs.vala:166
+#: src/ui/dialogs.vala:125 src/ui/dialogs.vala:171
 msgid "Create"
 msgstr "建立"
 
-#: src/ui/dialogs.vala:202 src/ui/dialogs.vala:214
+#: src/ui/dialogs.vala:207 src/ui/dialogs.vala:219
 msgid "No"
 msgstr "否"
 
-#: src/ui/dialogs.vala:203 src/ui/dialogs.vala:214
+#: src/ui/dialogs.vala:208 src/ui/dialogs.vala:219
 msgid "Yes"
 msgstr "是"
 
-#: src/ui/dialogs.vala:291
+#: src/ui/dialogs.vala:296
 msgid "Playlist Files"
 msgstr "播放清單檔案"
 
-#: src/ui/dialogs.vala:303
+#: src/ui/dialogs.vala:308
 msgid "Audio Files"
 msgstr "音訊檔案"
 
-#: src/ui/dialogs.vala:326
+#: src/ui/dialogs.vala:331
 msgid "All Files"
 msgstr "所有檔案"
 
@@ -653,7 +677,7 @@ msgstr "編輯標籤"
 msgid "Artist + Album"
 msgstr "藝術家 + 專輯"
 
-#: src/ui/music-widgets.vala:270
+#: src/ui/music-widgets.vala:270 src/ui/scrobbler-dialog.vala:209
 msgid "Artist + Title"
 msgstr "藝術家 + 歌名"
 
@@ -719,26 +743,143 @@ msgstr ""
 "將音樂拖曳至這裡，\n"
 "或者修改音樂庫位置："
 
-#: src/ui/preferences.vala:50 src/ui/preferences.vala:92
+#: src/ui/preferences.vala:52 src/ui/preferences.vala:94
 msgid "Never"
 msgstr "從不"
 
-#: src/ui/preferences.vala:50
+#: src/ui/preferences.vala:52
 msgid "Always"
 msgstr "總是"
 
-#: src/ui/preferences.vala:50
+#: src/ui/preferences.vala:52
 msgid "Art Only"
 msgstr "僅封面"
 
-#: src/ui/preferences.vala:92
+#: src/ui/preferences.vala:94
 msgid "Track"
 msgstr "曲目"
 
-#: src/ui/preferences.vala:92 src/ui/tag-editor-dialog.vala:42
-#: src/ui/tag-editor-dialog.vala:134
+#: src/ui/preferences.vala:94 src/ui/scrobbler-dialog.vala:202
+#: src/ui/tag-editor-dialog.vala:42 src/ui/tag-editor-dialog.vala:134
 msgid "Album"
 msgstr "專輯"
+
+#: src/ui/scrobbler-dialog.vala:17
+msgid "Target name"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:26
+msgid "Value"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:31
+msgid "Remove"
+msgstr "移除"
+
+#: src/ui/scrobbler-dialog.vala:100 src/ui/tag-editor-dialog.vala:11
+#: src/ui/tag-editor-dialog.vala:104
+msgid "Save"
+msgstr "儲存"
+
+#: src/ui/scrobbler-dialog.vala:110
+msgid "Enable scrobbling"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:114
+msgid "Endpoint URL"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:118
+msgid "Request mode"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:119
+msgid "GET"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:119
+msgid "POST (form)"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:119
+msgid "POST (JSON)"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:135
+msgid "Headers"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:136
+msgid ""
+"Name and value pairs sent as HTTP headers. Use a literal value or a track "
+"variable."
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:138
+msgid "Add Header"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:146
+msgid "Fields"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:147
+msgid ""
+"Name and value pairs sent in the request. Every field can be a literal or a "
+"track variable."
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:149
+#, fuzzy
+msgid "Add Field"
+msgstr "加入檔案(_F)…"
+
+#: src/ui/scrobbler-dialog.vala:203 src/ui/tag-editor-dialog.vala:44
+msgid "Year"
+msgstr "年份"
+
+#: src/ui/scrobbler-dialog.vala:204
+msgid "Duration"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:205
+msgid "Bitrate"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:206
+msgid "Sample rate"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:207
+#, fuzzy
+msgid "Cover"
+msgstr "封面已儲存"
+
+#: src/ui/scrobbler-dialog.vala:208
+#, fuzzy
+msgid "Player"
+msgstr "播放"
+
+#: src/ui/scrobbler-dialog.vala:216
+msgid "Literal"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:251
+msgid "GET requests cannot include the cover image; a mapped cover is omitted."
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:264
+msgid "Every header and field needs a name."
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:268
+#, c-format
+msgid "Names must be unique: %s"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:283
+msgid "Enter a valid endpoint URL."
+msgstr ""
 
 #: src/ui/store-panel.vala:68
 msgid "Home"
@@ -751,14 +892,6 @@ msgstr "播放清單"
 #: src/ui/store-panel.vala:115
 msgid "_Multiple Select"
 msgstr "多選(_M)"
-
-#: src/ui/tag-editor-dialog.vala:11 src/ui/tag-editor-dialog.vala:104
-msgid "Save"
-msgstr "儲存"
-
-#: src/ui/tag-editor-dialog.vala:44
-msgid "Year"
-msgstr "年份"
 
 #: src/ui/tag-editor-dialog.vala:76
 msgid "Invalid year"
@@ -831,6 +964,11 @@ msgstr "未知專輯"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "未知藝術家"
+
+#: src/utils/scrobbler.vala:67
+#, fuzzy
+msgid "Invalid scrobbler URL"
+msgstr "年份無效"
 
 #~ msgctxt "shortcut window"
 #~ msgid "Search"
@@ -948,13 +1086,12 @@ msgstr "未知藝術家"
 #~ msgid ""
 #~ "Gapless (AKA: G4Music) is a light weight music player written in GTK4, "
 #~ "focuses on large music collection."
-#~ msgstr "無暇 (又名: G4Music) 是以 GTK4 寫成的輕量級音樂播放器，專注於大型音樂收藏。"
+#~ msgstr ""
+#~ "無暇 (又名: G4Music) 是以 GTK4 寫成的輕量級音樂播放器，專注於大型音樂收"
+#~ "藏。"
 
 #~ msgid "A fast, fluent, light weight music player written in GTK4."
 #~ msgstr "一個快速、流暢、輕量，基於 GTK4 的音樂播放軟體。"
-
-#~ msgid "Remove"
-#~ msgstr "移除"
 
 #~ msgid "Play music"
 #~ msgstr "播放音樂"

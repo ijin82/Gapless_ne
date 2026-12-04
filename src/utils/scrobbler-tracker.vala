@@ -60,8 +60,9 @@ namespace G4 {
             _waiting = false;
         }
 
-        public void on_failure () {
+        public void on_failure (int64 now_us = 0) {
             _waiting = false;
+            _next_attempt_us = now_us > 0 ? now_us + RETRY_DELAY_US : get_monotonic_time () + RETRY_DELAY_US;
             if (attempts >= MAX_ATTEMPTS)
                 failed = true;
         }

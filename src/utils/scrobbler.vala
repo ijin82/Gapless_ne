@@ -54,7 +54,14 @@ namespace G4 {
             var uri = music.uri;
             string? error = null;
             try {
-                var variables = yield collect_scrobbler_variables (music, duration);
+                File? external_cover = null;
+                var cover_uri = music.cover_uri;
+                if (cover_uri != null && ((! )cover_uri).length > 0) {
+                    var file = File.new_for_uri ((! )cover_uri);
+                    if (file.is_native ())
+                        external_cover = file;
+                }
+                var variables = yield collect_scrobbler_variables (music, duration, external_cover);
                 var header_names = settings.get_strv ("scrobbler-header-names");
                 var header_values = settings.get_strv ("scrobbler-header-values");
                 var field_names = settings.get_strv ("scrobbler-field-names");
@@ -112,7 +119,7 @@ namespace G4 {
                     tracker.on_success ();
                     set_error (null);
                 } else {
-                    tracker.on_failure ();
+                    tracker.on_failure (get_monotonic_time ());
                     set_error (error);
                 }
             }

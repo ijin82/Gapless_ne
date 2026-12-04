@@ -498,3 +498,9 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] Repeat One sends once per new pass after 20 seconds, not on every position update.
 - [ ] GET omits the cover field; POST form and POST JSON include it.
 - [ ] JSON numeric fields (`year`, `duration`, `bitrate`, `sample_rate`) are unquoted numbers.
+
+### Step 5 — Documentation and localization
+
+- [ ] `README.md` and `README_ru.md` both describe scrobbling and the new libsoup/GStreamer pbutils dependencies.
+- [ ] Scrobbler UI strings are translated in Russian; other locales fall back to English until translated.
+- [ ] `./build.sh test` passes all validation and unit tests.

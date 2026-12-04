@@ -37,7 +37,7 @@ namespace G4 {
             if (bitrate > 0)
                 values[0] = (bitrate / 1000).to_string ();
             if (sample_rate > 0)
-                values[1] = "%.1f".printf (sample_rate / 1000.0);
+                values[1] = "%.1f".printf (sample_rate / 1000.0).replace (",", ".");
 
             Gdk.Pixbuf? pixbuf = null;
             if (cover_path != null && ((! )cover_path).length > 0) {

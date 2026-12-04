@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 20:42+0200\n"
+"POT-Creation-Date: 2026-12-04 20:58+0200\n"
 "PO-Revision-Date: 2024-11-10 13:22+0100\n"
 "Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
@@ -37,7 +37,7 @@ msgid "music;sound;player;media;audio;playlist;"
 msgstr "musik;ljud;spelare;media;audio;spelningslista;spellista;"
 
 # Namnet på spelaren.
-#: data/app.metainfo.xml.in:4 src/application.vala:275 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:287 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -76,8 +76,8 @@ msgid ""
 "Low memory usage for large music collection with album covers (embedded and "
 "external), no thumbnail caches to store."
 msgstr ""
-"Låg minnesanvändning för stora musiksamlingar med albumomslag (inbäddade och"
-" externa), inga miniatyrbildscachar att lagra."
+"Låg minnesanvändning för stora musiksamlingar med albumomslag (inbäddade och "
+"externa), inga miniatyrbildscachar att lagra."
 
 #: data/app.metainfo.xml.in:30
 msgid ""
@@ -95,8 +95,7 @@ msgstr ""
 
 #: data/app.metainfo.xml.in:32
 msgid "Gaussian blurred cover as background, follows GNOME light/dark mode."
-msgstr ""
-"Gaussiskt oskärpt omslag som bakgrund, följer GNOMEs ljusa/mörka läge."
+msgstr "Gaussiskt oskärpt omslag som bakgrund, följer GNOMEs ljusa/mörka läge."
 
 #: data/app.metainfo.xml.in:33
 msgid ""
@@ -146,7 +145,7 @@ msgstr "Uppspelningsvy"
 msgid "Playlist view"
 msgstr "Spellistevy"
 
-#: src/action-handles.vala:133 src/ui/dialogs.vala:316
+#: src/action-handles.vala:133 src/ui/dialogs.vala:321
 msgid "Image Files"
 msgstr "Bildfiler"
 
@@ -213,48 +212,48 @@ msgstr "Flytta ”%s” till papperskorgen?"
 msgid "Move to Trash"
 msgstr "Till papperskorgen"
 
-#: src/application.vala:371 src/application.vala:851
+#: src/application.vala:383 src/application.vala:863
 msgid "Save playlist failed"
 msgstr "Sparning av spellista misslyckades"
 
-#: src/application.vala:547 src/application.vala:552 src/application.vala:571
+#: src/application.vala:559 src/application.vala:564 src/application.vala:583
 #: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "Det gick inte att byta omslag"
 
-#: src/application.vala:598 src/application.vala:601
+#: src/application.vala:610 src/application.vala:613
 msgid "No images found in the selected folder"
 msgstr "Inga bilder hittades i den valda mappen"
 
-#: src/application.vala:685
+#: src/application.vala:697
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "Öppnade %u spellistor (%u spår)"
 msgstr[1] "Öppnade %u spellistor (%u spår)"
 
-#: src/application.vala:760 src/gtk/preferences.ui:116
+#: src/application.vala:772 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Fortsätt spela efter att fönstret har stängts"
 
-#: src/application.vala:792
+#: src/application.vala:804
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Spellistefilen ”%s” finns redan. Skriva över den?"
 
-#: src/application.vala:805
+#: src/application.vala:817
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Skapade spellistan ”%s”"
 
-#: src/application.vala:845
+#: src/application.vala:857
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "Lade till %u spår i ”%s”"
 msgstr[1] "Lade till %u spår i ”%s”"
 
-#: src/application.vala:1001
+#: src/application.vala:1033
 msgid "Keep playing"
 msgstr "Fortsätt spela"
 
@@ -348,7 +347,7 @@ msgstr "Avsluta flerurval"
 msgid "Back"
 msgstr "Bakåt"
 
-#: src/gtk/preferences.ui:10
+#: src/gtk/preferences.ui:10 src/ui/scrobbler-dialog.vala:109
 msgid "General"
 msgstr "Allmänt"
 
@@ -424,6 +423,23 @@ msgstr "Normalisera volym med ReplayGain"
 msgid "Prefer audio sink of GStreamer"
 msgstr "Föredra ljudutgång för GStreamer"
 
+#: src/gtk/preferences.ui:231 src/ui/scrobbler-dialog.vala:93
+msgid "Scrobbling"
+msgstr ""
+
+#: src/gtk/preferences.ui:235
+#, fuzzy
+msgid "Scrobble played tracks"
+msgstr "Dubbletter borttagna"
+
+#: src/gtk/preferences.ui:236
+msgid "Send track data to a custom HTTP endpoint"
+msgstr ""
+
+#: src/gtk/preferences.ui:240
+msgid "Configure…"
+msgstr ""
+
 #: src/gtk/store-panel.ui:23
 msgid "Main Menu"
 msgstr "Huvudmeny"
@@ -468,62 +484,63 @@ msgstr "_Tangentbordsgenvägar"
 msgid "_About"
 msgstr "_Om"
 
-#: src/gtk/store-panel.ui:116 src/ui/tag-editor-dialog.vala:40
-#: src/ui/tag-editor-dialog.vala:134
+#: src/gtk/store-panel.ui:116 src/ui/scrobbler-dialog.vala:201
+#: src/ui/tag-editor-dialog.vala:40 src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "Artist"
 
-#: src/gtk/store-panel.ui:121 src/ui/tag-editor-dialog.vala:38
+#: src/gtk/store-panel.ui:121 src/ui/scrobbler-dialog.vala:200
+#: src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Titel"
 
-#. Translators: Replace "translator-credits" with your names, one name per
-#. line
-#: src/ui/dialogs.vala:65
+#. Translators: Replace "translator-credits" with your names, one name per line
+#: src/ui/dialogs.vala:70
 msgid "translator-credits"
 msgstr "Åke Engelbrektson"
 
-#: src/ui/dialogs.vala:109
+#: src/ui/dialogs.vala:114
 #, c-format
 msgid "Save in %s"
 msgstr "Spara i %s"
 
-#: src/ui/dialogs.vala:111
+#: src/ui/dialogs.vala:116
 msgid "Playlist name"
 msgstr "Spellistans namn"
 
-#: src/ui/dialogs.vala:117 src/ui/dialogs.vala:145
+#: src/ui/dialogs.vala:122 src/ui/dialogs.vala:150
 #: src/ui/playlist-dialog.vala:26
 msgid "New Playlist"
 msgstr "Ny spellista"
 
-#: src/ui/dialogs.vala:119 src/ui/dialogs.vala:165 src/ui/dialogs.vala:244
-#: src/ui/dialogs.vala:259 src/ui/dialogs.vala:274
-#: src/ui/tag-editor-dialog.vala:26 src/ui/tag-editor-dialog.vala:122
+#: src/ui/dialogs.vala:124 src/ui/dialogs.vala:170 src/ui/dialogs.vala:249
+#: src/ui/dialogs.vala:264 src/ui/dialogs.vala:279
+#: src/ui/scrobbler-dialog.vala:96 src/ui/tag-editor-dialog.vala:26
+#: src/ui/tag-editor-dialog.vala:122
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: src/ui/dialogs.vala:120 src/ui/dialogs.vala:166
+#: src/ui/dialogs.vala:125 src/ui/dialogs.vala:171
 msgid "Create"
 msgstr "Skapa"
 
-#: src/ui/dialogs.vala:202 src/ui/dialogs.vala:214
+#: src/ui/dialogs.vala:207 src/ui/dialogs.vala:219
 msgid "No"
 msgstr "Nej"
 
-#: src/ui/dialogs.vala:203 src/ui/dialogs.vala:214
+#: src/ui/dialogs.vala:208 src/ui/dialogs.vala:219
 msgid "Yes"
 msgstr "Ja"
 
-#: src/ui/dialogs.vala:291
+#: src/ui/dialogs.vala:296
 msgid "Playlist Files"
 msgstr "Spellistefiler"
 
-#: src/ui/dialogs.vala:303
+#: src/ui/dialogs.vala:308
 msgid "Audio Files"
 msgstr "Ljudfiler"
 
-#: src/ui/dialogs.vala:326
+#: src/ui/dialogs.vala:331
 msgid "All Files"
 msgstr "Alla filer"
 
@@ -667,7 +684,7 @@ msgstr "Redigera taggar"
 msgid "Artist + Album"
 msgstr "Artist + Album"
 
-#: src/ui/music-widgets.vala:270
+#: src/ui/music-widgets.vala:270 src/ui/scrobbler-dialog.vala:209
 msgid "Artist + Title"
 msgstr "Artist + Titel"
 
@@ -733,26 +750,143 @@ msgstr ""
 "Dra och släpp musikfiler här,\n"
 "eller ändra musikplats: "
 
-#: src/ui/preferences.vala:50 src/ui/preferences.vala:92
+#: src/ui/preferences.vala:52 src/ui/preferences.vala:94
 msgid "Never"
 msgstr "Aldrig"
 
-#: src/ui/preferences.vala:50
+#: src/ui/preferences.vala:52
 msgid "Always"
 msgstr "Alltid"
 
-#: src/ui/preferences.vala:50
+#: src/ui/preferences.vala:52
 msgid "Art Only"
 msgstr "Endast omslag"
 
-#: src/ui/preferences.vala:92
+#: src/ui/preferences.vala:94
 msgid "Track"
 msgstr "Spår"
 
-#: src/ui/preferences.vala:92 src/ui/tag-editor-dialog.vala:42
-#: src/ui/tag-editor-dialog.vala:134
+#: src/ui/preferences.vala:94 src/ui/scrobbler-dialog.vala:202
+#: src/ui/tag-editor-dialog.vala:42 src/ui/tag-editor-dialog.vala:134
 msgid "Album"
 msgstr "Album"
+
+#: src/ui/scrobbler-dialog.vala:17
+msgid "Target name"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:26
+msgid "Value"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:31
+msgid "Remove"
+msgstr "Ta bort"
+
+#: src/ui/scrobbler-dialog.vala:100 src/ui/tag-editor-dialog.vala:11
+#: src/ui/tag-editor-dialog.vala:104
+msgid "Save"
+msgstr "Spara"
+
+#: src/ui/scrobbler-dialog.vala:110
+msgid "Enable scrobbling"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:114
+msgid "Endpoint URL"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:118
+msgid "Request mode"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:119
+msgid "GET"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:119
+msgid "POST (form)"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:119
+msgid "POST (JSON)"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:135
+msgid "Headers"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:136
+msgid ""
+"Name and value pairs sent as HTTP headers. Use a literal value or a track "
+"variable."
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:138
+msgid "Add Header"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:146
+msgid "Fields"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:147
+msgid ""
+"Name and value pairs sent in the request. Every field can be a literal or a "
+"track variable."
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:149
+#, fuzzy
+msgid "Add Field"
+msgstr "Lägg till _filer…"
+
+#: src/ui/scrobbler-dialog.vala:203 src/ui/tag-editor-dialog.vala:44
+msgid "Year"
+msgstr "År"
+
+#: src/ui/scrobbler-dialog.vala:204
+msgid "Duration"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:205
+msgid "Bitrate"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:206
+msgid "Sample rate"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:207
+#, fuzzy
+msgid "Cover"
+msgstr "Omslag sparat"
+
+#: src/ui/scrobbler-dialog.vala:208
+#, fuzzy
+msgid "Player"
+msgstr "Spela"
+
+#: src/ui/scrobbler-dialog.vala:216
+msgid "Literal"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:251
+msgid "GET requests cannot include the cover image; a mapped cover is omitted."
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:264
+msgid "Every header and field needs a name."
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:268
+#, c-format
+msgid "Names must be unique: %s"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:283
+msgid "Enter a valid endpoint URL."
+msgstr ""
 
 #: src/ui/store-panel.vala:68
 msgid "Home"
@@ -765,14 +899,6 @@ msgstr "Spellistor"
 #: src/ui/store-panel.vala:115
 msgid "_Multiple Select"
 msgstr "_Flerval"
-
-#: src/ui/tag-editor-dialog.vala:11 src/ui/tag-editor-dialog.vala:104
-msgid "Save"
-msgstr "Spara"
-
-#: src/ui/tag-editor-dialog.vala:44
-msgid "Year"
-msgstr "År"
 
 #: src/ui/tag-editor-dialog.vala:76
 msgid "Invalid year"
@@ -847,6 +973,11 @@ msgstr "Okänt album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Okänd artist"
+
+#: src/utils/scrobbler.vala:67
+#, fuzzy
+msgid "Invalid scrobbler URL"
+msgstr "Ogiltigt år"
 
 #~ msgctxt "shortcut window"
 #~ msgid "Search"
@@ -969,14 +1100,11 @@ msgstr "Okänd artist"
 #~ "Gapless (AKA: G4Music) is a light weight music player written in GTK4, "
 #~ "focuses on large music collection."
 #~ msgstr ""
-#~ "Gapless (även kallad G4Music) är en lättviktig musikspelare skriven i GTK4 "
-#~ "som fokuserar på stora musiksamlingar."
+#~ "Gapless (även kallad G4Music) är en lättviktig musikspelare skriven i "
+#~ "GTK4 som fokuserar på stora musiksamlingar."
 
 #~ msgid "A fast, fluent, light weight music player written in GTK4."
 #~ msgstr "En snabb lättflytande musikspelare skriven i GTK4."
-
-#~ msgid "Remove"
-#~ msgstr "Ta bort"
 
 #~ msgid "Play music"
 #~ msgstr "Spela musik"

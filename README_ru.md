@@ -56,6 +56,7 @@ Gapless_ne разделяет две идеи, которые большинст
   - **Change Cover…** для MP3: выбирает изображение, обрезает максимальный центральный квадрат, уменьшает до 320×320 (без апскейла), накладывает прозрачность на белый фон и встраивает JPEG q90 как ID3 APIC. Изображения меньше 200×200 отклоняются.
   - **Bulk Change Cover…** применяет выбранное изображение ко всем выбранным MP3; остальные форматы пропускаются.
   - **Random Covers from Folder…** назначает перемешанные изображения из выбранной папки выбранным MP3, повторяя их только после исчерпания папки.
+  - Необязательный скробблинг на произвольный HTTP-эндпоинт: `GET`, `POST (form)` или `POST (JSON)`, произвольные заголовки и поля, сопоставление с тегами трека, именем и версией плеера или обложкой 320×320 JPEG; ошибки сервера показываются прямо в Preferences.
   - Настройки размера шрифта названия трека (`110%`) и исполнителя (`100%`) в Preferences со сбросом одним нажатием.
   - Независимые от раскладки горячие клавиши, поиск при вводе текста, `Ctrl+Tab` для переключения Home/Playlists и `Alt+Up` для выхода из плейлиста; `Ctrl+?` / `Ctrl+/` открывает Keyboard Shortcuts.
   - Клавиатурный фокус: стрелки двигают явную подсветку, `Esc` скрывает её и запоминает точную позицию, следующая стрелка восстанавливает позицию, а `Enter` запускает трек или открывает плейлист под подсветкой.
@@ -95,25 +96,25 @@ sudo ./install.sh system   # Системная установка (/usr)
 - **ALT Linux:**
 
   ```bash
-  sudo apt-get install libgtk4 libadwaita glib2 libtag gstreamer1.0 gst-plugins-base1.0 gst-plugins-good1.0 gst-plugins-bad1.0 gst-plugins-ugly1.0 gst-libav
+  sudo apt-get install libgtk4 libadwaita glib2 libtag libsoup3 gstreamer1.0 gst-plugins-base1.0 gst-plugins-good1.0 gst-plugins-bad1.0 gst-plugins-ugly1.0 gst-libav
   ```
 
 - **Ubuntu / Debian (24.04+ / Debian 13+):**
 
   ```bash
-  sudo apt install libgtk-4-1 libadwaita-1-0 libglib2.0-bin libtag1v5 libtagc0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
+  sudo apt install libgtk-4-1 libadwaita-1-0 libglib2.0-bin libtag1v5 libtagc0 libsoup-3.0-0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
   ```
 
 - **Fedora:**
 
   ```bash
-  sudo dnf install gtk4 libadwaita glib2 taglib gstreamer1 gstreamer1-plugins-base gstreamer1-plugins-good gstreamer1-plugins-bad-free
+  sudo dnf install gtk4 libadwaita glib2 taglib libsoup3 gstreamer1 gstreamer1-plugins-base gstreamer1-plugins-good gstreamer1-plugins-bad-free
   ```
 
 - **Arch Linux:**
 
   ```bash
-  sudo pacman -S gtk4 libadwaita taglib gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav
+  sudo pacman -S gtk4 libadwaita taglib libsoup3 gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav
   ```
 
 > [!TIP]
@@ -125,12 +126,12 @@ sudo ./install.sh system   # Системная установка (/usr)
 
 ### Зависимости для сборки
 
-Помимо библиотек для запуска, для сборки нужны `meson`, `ninja`, `valac`, `pkg-config`, `gettext`, компилятор C (`gcc`/`clang`), **компилятор C++** и заголовки разработки для GTK4, Libadwaita, GStreamer (`gstreamer-1.0`, `gstreamer-tag-1.0`) и C/C++-биндингов TagLib (`taglib_c`, `taglib`). Компилятор C++ — отдельный пакет: установки только C-компилятора недостаточно.
+Помимо библиотек для запуска, для сборки нужны `meson`, `ninja`, `valac`, `pkg-config`, `gettext`, компилятор C (`gcc`/`clang`), **компилятор C++** и заголовки разработки для GTK4, Libadwaita, GStreamer (`gstreamer-1.0`, `gstreamer-tag-1.0`, `gstreamer-pbutils-1.0`), libsoup 3 и C/C++-биндингов TagLib (`taglib_c`, `taglib`). Компилятор C++ — отдельный пакет: установки только C-компилятора недостаточно.
 
 - **ALT Linux:**
 
   ```bash
-  sudo apt-get install meson ninja-build vala pkg-config gcc gcc-c++ gettext-tools libgtk4-devel libadwaita-devel gstreamer1.0-devel gst-plugins1.0-devel libtag-devel
+  sudo apt-get install meson ninja-build vala pkg-config gcc gcc-c++ gettext-tools libgtk4-devel libadwaita-devel gstreamer1.0-devel gst-plugins1.0-devel libsoup3-devel libtag-devel
   ```
 
 > [!IMPORTANT]
@@ -140,19 +141,19 @@ sudo ./install.sh system   # Системная установка (/usr)
 - **Ubuntu / Debian:**
 
   ```bash
-  sudo apt install meson ninja-build valac gcc g++ gettext libgtk-4-dev libadwaita-1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libtag1-dev libtagc0-dev
+  sudo apt install meson ninja-build valac gcc g++ gettext libgtk-4-dev libadwaita-1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libsoup-3.0-dev libtag1-dev libtagc0-dev
   ```
 
 - **Fedora:**
 
   ```bash
-  sudo dnf install meson ninja-build vala gcc g++ gettext gtk4-devel libadwaita-devel gstreamer1-devel gstreamer1-plugins-base-devel taglib-devel
+  sudo dnf install meson ninja-build vala gcc g++ gettext gtk4-devel libadwaita-devel gstreamer1-devel gstreamer1-plugins-base-devel libsoup3-devel taglib-devel
   ```
 
 - **Arch Linux:**
 
   ```bash
-  sudo pacman -S meson ninja vala gcc gettext gtk4 libadwaita gstreamer gst-plugins-base-libs taglib
+  sudo pacman -S meson ninja vala gcc gettext gtk4 libadwaita gstreamer gst-plugins-base-libs libsoup3 taglib
   ```
 
 ### Команды сборки и установки

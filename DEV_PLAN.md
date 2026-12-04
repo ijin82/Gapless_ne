@@ -695,7 +695,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Step 2:** Payload builder: title/artist/album/year/duration/bitrate/sample rate/cover/player/artist_title variables, numeric JSON values, URL-encoded GET/query and form bodies, cover as 320×320 JPEG base64.
 - [x] **Step 3:** HTTP client with 7 s timeout, 20 s continuous-play trigger, 3 attempts 5 s apart, per-track success and repeat detection; testable transport/state machine.
 - [x] **Step 4:** Application integration, per-session failure stop, in-memory error surface, settings-change reset and manual local-server verification.
-- [ ] **Step 5:** Bilingual README, DEV_PLAN, MANUAL_TESTS and regression run.
+- [x] **Step 5:** Bilingual README, DEV_PLAN, MANUAL_TESTS and regression run.
 
 **Verification:**
 - `./build.sh test`.

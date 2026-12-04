@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 20:42+0200\n"
+"POT-Creation-Date: 2026-12-04 20:58+0200\n"
 "PO-Revision-Date: 2024-10-22 16:13+0300\n"
 "Last-Translator: Yuras Shumovich <shumovichy@gmail.com>\n"
 "Language-Team: Belarusian <i18n-bel-gnome@googlegroups.com>\n"
@@ -15,7 +15,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
+"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.5\n"
 
 #: data/app.desktop.in:3
@@ -33,10 +34,10 @@ msgstr "Вытанчанае прайграванне музыкі"
 #: data/app.desktop.in:12
 msgid "music;sound;player;media;audio;playlist;"
 msgstr ""
-"music;sound;player;media;audio;playlist;музыка;гук;прайгравальнік;плэер;мультымедыя;аўдыя;спіс"
-" прайгравання;плэйліст;плэй-ліст;"
+"music;sound;player;media;audio;playlist;музыка;гук;прайгравальнік;плэер;"
+"мультымедыя;аўдыя;спіс прайгравання;плэйліст;плэй-ліст;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:275 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:287 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -146,7 +147,7 @@ msgstr "Акно «Прайграванне»"
 msgid "Playlist view"
 msgstr "Акно «Спіс прайгравання»"
 
-#: src/action-handles.vala:133 src/ui/dialogs.vala:316
+#: src/action-handles.vala:133 src/ui/dialogs.vala:321
 msgid "Image Files"
 msgstr "Файлы выяў"
 
@@ -214,20 +215,20 @@ msgstr "Перамясціць «%s» у кошык?"
 msgid "Move to Trash"
 msgstr "У кошык"
 
-#: src/application.vala:371 src/application.vala:851
+#: src/application.vala:383 src/application.vala:863
 msgid "Save playlist failed"
 msgstr "Не ўдалося захаваць спіс прайгравання"
 
-#: src/application.vala:547 src/application.vala:552 src/application.vala:571
+#: src/application.vala:559 src/application.vala:564 src/application.vala:583
 #: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "Не ўдалося змяніць вокладку"
 
-#: src/application.vala:598 src/application.vala:601
+#: src/application.vala:610 src/application.vala:613
 msgid "No images found in the selected folder"
 msgstr "У выбранай папцы не знойдзены выявы"
 
-#: src/application.vala:685
+#: src/application.vala:697
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
@@ -235,21 +236,21 @@ msgstr[0] "Адкрыта плэйлістоў: %u (%u трэк)"
 msgstr[1] "Адкрыта плэйлістоў: %u (%u трэкі)"
 msgstr[2] "Адкрыта плэйлістоў: %u (%u трэкаў)"
 
-#: src/application.vala:760 src/gtk/preferences.ui:116
+#: src/application.vala:772 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Працягваць прайграванне пасля закрыцця акна"
 
-#: src/application.vala:792
+#: src/application.vala:804
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Файл плэйліста «%s» ужо існуе. Перазапісаць яго?"
 
-#: src/application.vala:805
+#: src/application.vala:817
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Створаны плэйліст «%s»"
 
-#: src/application.vala:845
+#: src/application.vala:857
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -257,7 +258,7 @@ msgstr[0] "Дададзены %u трэк у «%s»"
 msgstr[1] "Дададзена %u трэкі ў «%s»"
 msgstr[2] "Дададзена %u трэкаў у «%s»"
 
-#: src/application.vala:1001
+#: src/application.vala:1033
 msgid "Keep playing"
 msgstr "Працягваць прайграванне"
 
@@ -351,7 +352,7 @@ msgstr "Выйсці з рэжыму множнага выбару"
 msgid "Back"
 msgstr "Назад"
 
-#: src/gtk/preferences.ui:10
+#: src/gtk/preferences.ui:10 src/ui/scrobbler-dialog.vala:109
 msgid "General"
 msgstr "Агульныя"
 
@@ -427,6 +428,23 @@ msgstr "Нармалізацыя гучнасці праз ReplayGain"
 msgid "Prefer audio sink of GStreamer"
 msgstr "Пераважны прыёмнік сігналу GStreamer"
 
+#: src/gtk/preferences.ui:231 src/ui/scrobbler-dialog.vala:93
+msgid "Scrobbling"
+msgstr ""
+
+#: src/gtk/preferences.ui:235
+#, fuzzy
+msgid "Scrobble played tracks"
+msgstr "Дублікаты выдалены"
+
+#: src/gtk/preferences.ui:236
+msgid "Send track data to a custom HTTP endpoint"
+msgstr ""
+
+#: src/gtk/preferences.ui:240
+msgid "Configure…"
+msgstr ""
+
 #: src/gtk/store-panel.ui:23
 msgid "Main Menu"
 msgstr "Галоўнае меню"
@@ -471,62 +489,63 @@ msgstr "_Спалучэнні клавіш"
 msgid "_About"
 msgstr "_Аб праграме"
 
-#: src/gtk/store-panel.ui:116 src/ui/tag-editor-dialog.vala:40
-#: src/ui/tag-editor-dialog.vala:134
+#: src/gtk/store-panel.ui:116 src/ui/scrobbler-dialog.vala:201
+#: src/ui/tag-editor-dialog.vala:40 src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "Выканаўца"
 
-#: src/gtk/store-panel.ui:121 src/ui/tag-editor-dialog.vala:38
+#: src/gtk/store-panel.ui:121 src/ui/scrobbler-dialog.vala:200
+#: src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Назва"
 
-#. Translators: Replace "translator-credits" with your names, one name per
-#. line
-#: src/ui/dialogs.vala:65
+#. Translators: Replace "translator-credits" with your names, one name per line
+#: src/ui/dialogs.vala:70
 msgid "translator-credits"
 msgstr "Юрась Шумовіч <shumovichy@gmail.com>"
 
-#: src/ui/dialogs.vala:109
+#: src/ui/dialogs.vala:114
 #, c-format
 msgid "Save in %s"
 msgstr "Захаваць у %s"
 
-#: src/ui/dialogs.vala:111
+#: src/ui/dialogs.vala:116
 msgid "Playlist name"
 msgstr "Назва плэйліста"
 
-#: src/ui/dialogs.vala:117 src/ui/dialogs.vala:145
+#: src/ui/dialogs.vala:122 src/ui/dialogs.vala:150
 #: src/ui/playlist-dialog.vala:26
 msgid "New Playlist"
 msgstr "Новы спіс прайгравання"
 
-#: src/ui/dialogs.vala:119 src/ui/dialogs.vala:165 src/ui/dialogs.vala:244
-#: src/ui/dialogs.vala:259 src/ui/dialogs.vala:274
-#: src/ui/tag-editor-dialog.vala:26 src/ui/tag-editor-dialog.vala:122
+#: src/ui/dialogs.vala:124 src/ui/dialogs.vala:170 src/ui/dialogs.vala:249
+#: src/ui/dialogs.vala:264 src/ui/dialogs.vala:279
+#: src/ui/scrobbler-dialog.vala:96 src/ui/tag-editor-dialog.vala:26
+#: src/ui/tag-editor-dialog.vala:122
 msgid "Cancel"
 msgstr "Скасаваць"
 
-#: src/ui/dialogs.vala:120 src/ui/dialogs.vala:166
+#: src/ui/dialogs.vala:125 src/ui/dialogs.vala:171
 msgid "Create"
 msgstr "Стварыць"
 
-#: src/ui/dialogs.vala:202 src/ui/dialogs.vala:214
+#: src/ui/dialogs.vala:207 src/ui/dialogs.vala:219
 msgid "No"
 msgstr "Не"
 
-#: src/ui/dialogs.vala:203 src/ui/dialogs.vala:214
+#: src/ui/dialogs.vala:208 src/ui/dialogs.vala:219
 msgid "Yes"
 msgstr "Так"
 
-#: src/ui/dialogs.vala:291
+#: src/ui/dialogs.vala:296
 msgid "Playlist Files"
 msgstr "Файлы спісаў прайгравання"
 
-#: src/ui/dialogs.vala:303
+#: src/ui/dialogs.vala:308
 msgid "Audio Files"
 msgstr "Аўдыяфайлы"
 
-#: src/ui/dialogs.vala:326
+#: src/ui/dialogs.vala:331
 msgid "All Files"
 msgstr "Усе файлы"
 
@@ -670,7 +689,7 @@ msgstr "Рэдагаваць тэгі"
 msgid "Artist + Album"
 msgstr "Выканаўца + Альбом"
 
-#: src/ui/music-widgets.vala:270
+#: src/ui/music-widgets.vala:270 src/ui/scrobbler-dialog.vala:209
 msgid "Artist + Title"
 msgstr "Выканаўца + Назва"
 
@@ -736,26 +755,143 @@ msgstr ""
 "Перацягніце сюды аўдыяфайлы або \n"
 "змяніце месца размяшчэння музыкі: "
 
-#: src/ui/preferences.vala:50 src/ui/preferences.vala:92
+#: src/ui/preferences.vala:52 src/ui/preferences.vala:94
 msgid "Never"
 msgstr "Ніколі"
 
-#: src/ui/preferences.vala:50
+#: src/ui/preferences.vala:52
 msgid "Always"
 msgstr "Заўсёды"
 
-#: src/ui/preferences.vala:50
+#: src/ui/preferences.vala:52
 msgid "Art Only"
 msgstr "Толькі з вокладкай"
 
-#: src/ui/preferences.vala:92
+#: src/ui/preferences.vala:94
 msgid "Track"
 msgstr "Дарожка"
 
-#: src/ui/preferences.vala:92 src/ui/tag-editor-dialog.vala:42
-#: src/ui/tag-editor-dialog.vala:134
+#: src/ui/preferences.vala:94 src/ui/scrobbler-dialog.vala:202
+#: src/ui/tag-editor-dialog.vala:42 src/ui/tag-editor-dialog.vala:134
 msgid "Album"
 msgstr "Альбом"
+
+#: src/ui/scrobbler-dialog.vala:17
+msgid "Target name"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:26
+msgid "Value"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:31
+msgid "Remove"
+msgstr "Выдаліць"
+
+#: src/ui/scrobbler-dialog.vala:100 src/ui/tag-editor-dialog.vala:11
+#: src/ui/tag-editor-dialog.vala:104
+msgid "Save"
+msgstr "Захаваць"
+
+#: src/ui/scrobbler-dialog.vala:110
+msgid "Enable scrobbling"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:114
+msgid "Endpoint URL"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:118
+msgid "Request mode"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:119
+msgid "GET"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:119
+msgid "POST (form)"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:119
+msgid "POST (JSON)"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:135
+msgid "Headers"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:136
+msgid ""
+"Name and value pairs sent as HTTP headers. Use a literal value or a track "
+"variable."
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:138
+msgid "Add Header"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:146
+msgid "Fields"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:147
+msgid ""
+"Name and value pairs sent in the request. Every field can be a literal or a "
+"track variable."
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:149
+#, fuzzy
+msgid "Add Field"
+msgstr "Дадаць _файлы…"
+
+#: src/ui/scrobbler-dialog.vala:203 src/ui/tag-editor-dialog.vala:44
+msgid "Year"
+msgstr "Год"
+
+#: src/ui/scrobbler-dialog.vala:204
+msgid "Duration"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:205
+msgid "Bitrate"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:206
+msgid "Sample rate"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:207
+#, fuzzy
+msgid "Cover"
+msgstr "Вокладка захавана"
+
+#: src/ui/scrobbler-dialog.vala:208
+#, fuzzy
+msgid "Player"
+msgstr "Прайграць"
+
+#: src/ui/scrobbler-dialog.vala:216
+msgid "Literal"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:251
+msgid "GET requests cannot include the cover image; a mapped cover is omitted."
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:264
+msgid "Every header and field needs a name."
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:268
+#, c-format
+msgid "Names must be unique: %s"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:283
+msgid "Enter a valid endpoint URL."
+msgstr ""
 
 #: src/ui/store-panel.vala:68
 msgid "Home"
@@ -768,14 +904,6 @@ msgstr "Спісы прайгравання"
 #: src/ui/store-panel.vala:115
 msgid "_Multiple Select"
 msgstr "_Множны выбар"
-
-#: src/ui/tag-editor-dialog.vala:11 src/ui/tag-editor-dialog.vala:104
-msgid "Save"
-msgstr "Захаваць"
-
-#: src/ui/tag-editor-dialog.vala:44
-msgid "Year"
-msgstr "Год"
 
 #: src/ui/tag-editor-dialog.vala:76
 msgid "Invalid year"
@@ -852,6 +980,11 @@ msgstr "Невядомы альбом"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Невядомы выканаўца"
+
+#: src/utils/scrobbler.vala:67
+#, fuzzy
+msgid "Invalid scrobbler URL"
+msgstr "Няправільны год"
 
 #~ msgctxt "shortcut window"
 #~ msgid "Search"
@@ -979,9 +1112,6 @@ msgstr "Невядомы выканаўца"
 
 #~ msgid "A fast, fluent, light weight music player written in GTK4."
 #~ msgstr "Хуткі плаўны і лёгкі прайгравальнік музыкі напісаны на аснове GTK4."
-
-#~ msgid "Remove"
-#~ msgstr "Выдаліць"
 
 #~ msgid "Play music"
 #~ msgstr "Прайграванне музыкі"

@@ -1826,11 +1826,11 @@ namespace G4 {
         failing.enabled = true;
         assert_false (failing.update ("b", true, 0, 100, 0));
         assert_true (failing.update ("b", true, 20, 100, 20 * 1000000));
-        failing.on_failure ();
+        failing.on_failure (20 * 1000000);
         assert_true (failing.update ("b", true, 25, 100, 25 * 1000000));
-        failing.on_failure ();
+        failing.on_failure (25 * 1000000);
         assert_true (failing.update ("b", true, 30, 100, 30 * 1000000));
-        failing.on_failure ();
+        failing.on_failure (30 * 1000000);
         assert_true (failing.failed);
         assert_false (failing.update ("b", true, 60, 100, 60 * 1000000));
 

@@ -15,6 +15,7 @@ src/ui/play-bar.vala
 src/ui/playlist-dialog.vala
 src/ui/play-panel.vala
 src/ui/preferences.vala
+src/ui/scrobbler-dialog.vala
 src/ui/store-panel.vala
 src/ui/tag-editor-dialog.vala
 src/ui/taglist-dialog.vala
@@ -24,3 +25,4 @@ src/utils/image-utils.vala
 src/utils/music-library.vala
 src/utils/music.vala
 src/utils/playlist-file.vala
+src/utils/scrobbler.vala

@@ -56,6 +56,7 @@ Enjoy your music!
   - **Change Cover…** for MP3: picks an image, crops the largest centered square, shrinks it to at most 320×320 (no upscaling), flattens transparency onto white and embeds it as a JPEG q90 ID3 APIC picture. Images smaller than 200×200 are rejected.
   - **Bulk Change Cover…** applies one selected image to all selected MP3 tracks; other formats are skipped.
   - **Random Covers from Folder…** assigns shuffled images from a chosen folder to selected MP3 tracks, reusing images only after exhausting the folder.
+  - Optional scrobbling to a custom HTTP endpoint: choose `GET`, `POST (form)` or `POST (JSON)`, define arbitrary headers and fields, map them to track metadata, player name/version or a 320×320 JPEG cover, and see server errors directly in Preferences.
   - Live track title (`110%`) and artist (`100%`) font size settings in Preferences with one-click reset.
   - Layout-independent keyboard shortcuts, type-to-search, `Ctrl+Tab` to switch Home/Playlists and `Alt+Up` to leave a playlist; `Ctrl+?` / `Ctrl+/` opens Keyboard Shortcuts.
   - Keyboard-first focus: arrows move an explicit focus highlight, `Esc` hides it and remembers the exact position, the next arrow restores that position, and `Enter` activates the highlighted track or playlist.
@@ -95,25 +96,25 @@ No compilers, Meson, Vala, or `-devel`/`-dev` packages are required. You only ne
 - **ALT Linux:**
 
   ```bash
-  sudo apt-get install libgtk4 libadwaita glib2 libtag gstreamer1.0 gst-plugins-base1.0 gst-plugins-good1.0 gst-plugins-bad1.0 gst-plugins-ugly1.0 gst-libav
+  sudo apt-get install libgtk4 libadwaita glib2 libtag libsoup3 gstreamer1.0 gst-plugins-base1.0 gst-plugins-good1.0 gst-plugins-bad1.0 gst-plugins-ugly1.0 gst-libav
   ```
 
 - **Ubuntu / Debian (24.04+ / Debian 13+):**
 
   ```bash
-  sudo apt install libgtk-4-1 libadwaita-1-0 libglib2.0-bin libtag1v5 libtagc0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
+  sudo apt install libgtk-4-1 libadwaita-1-0 libglib2.0-bin libtag1v5 libtagc0 libsoup-3.0-0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
   ```
 
 - **Fedora:**
 
   ```bash
-  sudo dnf install gtk4 libadwaita glib2 taglib gstreamer1 gstreamer1-plugins-base gstreamer1-plugins-good gstreamer1-plugins-bad-free
+  sudo dnf install gtk4 libadwaita glib2 taglib libsoup3 gstreamer1 gstreamer1-plugins-base gstreamer1-plugins-good gstreamer1-plugins-bad-free
   ```
 
 - **Arch Linux:**
 
   ```bash
-  sudo pacman -S gtk4 libadwaita taglib gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav
+  sudo pacman -S gtk4 libadwaita taglib libsoup3 gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav
   ```
 
 > [!TIP]
@@ -124,7 +125,7 @@ No compilers, Meson, Vala, or `-devel`/`-dev` packages are required. You only ne
 It is written in Vala, simple and clean code, with few third-party dependencies.
 
 ### Build Dependencies
-In addition to the runtime libraries above, building from source requires `meson`, `ninja`, `valac`, `pkg-config`, `gettext`, a C compiler (`gcc`/`clang`), **a C++ compiler**, and development headers for GTK4, Libadwaita, GStreamer (`gstreamer-1.0`, `gstreamer-tag-1.0`), and the TagLib C/C++ bindings (`taglib_c`, `taglib`). The C++ compiler is a separate package: installing the C compiler alone is not enough.
+In addition to the runtime libraries above, building from source requires `meson`, `ninja`, `valac`, `pkg-config`, `gettext`, a C compiler (`gcc`/`clang`), **a C++ compiler**, and development headers for GTK4, Libadwaita, GStreamer (`gstreamer-1.0`, `gstreamer-tag-1.0`, `gstreamer-pbutils-1.0`), libsoup 3, and the TagLib C/C++ bindings (`taglib_c`, `taglib`). The C++ compiler is a separate package: installing the C compiler alone is not enough.
 
 - **ALT Linux:**
 
@@ -139,19 +140,19 @@ In addition to the runtime libraries above, building from source requires `meson
 - **Ubuntu / Debian:**
 
   ```bash
-  sudo apt install meson ninja-build valac gcc g++ gettext libgtk-4-dev libadwaita-1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libtag1-dev libtagc0-dev
+  sudo apt install meson ninja-build valac gcc g++ gettext libgtk-4-dev libadwaita-1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libsoup-3.0-dev libtag1-dev libtagc0-dev
   ```
 
 - **Fedora:**
 
   ```bash
-  sudo dnf install meson ninja-build vala gcc g++ gettext gtk4-devel libadwaita-devel gstreamer1-devel gstreamer1-plugins-base-devel taglib-devel
+  sudo dnf install meson ninja-build vala gcc g++ gettext gtk4-devel libadwaita-devel gstreamer1-devel gstreamer1-plugins-base-devel libsoup3-devel taglib-devel
   ```
 
 - **Arch Linux:**
 
   ```bash
-  sudo pacman -S meson ninja vala gcc gettext gtk4 libadwaita gstreamer gst-plugins-base-libs taglib
+  sudo pacman -S meson ninja vala gcc gettext gtk4 libadwaita gstreamer gst-plugins-base-libs libsoup3 taglib
   ```
 
 ### Build & Install Commands
