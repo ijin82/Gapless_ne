@@ -518,7 +518,7 @@ namespace G4 {
                 return;
             var position = (uint) index.clamp (0, (int) visible_count - 1);
             _remembered_focus = (int) position;
-            _focus_hidden = false;
+            set_focus_hidden (false);
 #if GTK_4_12
             _grid_view.scroll_to (position, Gtk.ListScrollFlags.FOCUS, null);
             _grid_view.grab_focus ();
@@ -534,14 +534,21 @@ namespace G4 {
 
         public void remember_focus (int index) {
             _remembered_focus = index;
-            _focus_hidden = false;
+            set_focus_hidden (false);
+        }
+
+        private void set_focus_hidden (bool hidden) {
+            _focus_hidden = hidden;
+            if (hidden)
+                _grid_view.add_css_class ("focus-hidden");
+            else
+                _grid_view.remove_css_class ("focus-hidden");
         }
 
         public void hide_focus () {
             if (visible_count == 0)
                 return;
-            _focus_hidden = true;
-            Window.get_default ()?.set_focus (null);
+            set_focus_hidden (true);
         }
 
         public bool handle_focus_arrow (uint keyval) {

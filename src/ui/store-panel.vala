@@ -177,6 +177,13 @@ namespace G4 {
             }
         }
 
+        public bool handle_focus_arrow (uint keyval) {
+            if (stack_view.visible_child == _main_list)
+                return _main_list.handle_focus_arrow (keyval);
+            var list = _playlist_stack.visible_child as MusicList;
+            return list?.handle_focus_arrow (keyval) ?? false;
+        }
+
         public void leave_playlist_page () {
             if (stack_view.visible_child != _playlist_stack.widget)
                 return;

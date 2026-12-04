@@ -456,6 +456,6 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] Playing from a playlist → Ctrl+Tab to Home → focus ring on the first Home track.
 - [ ] Playing from Home → Ctrl+Tab to Home → focus ring on the current playing Home track.
 - [ ] In Home, playlist or playlists overview, press Esc → focus ring disappears but the app stays in the same mode.
-- [ ] After Esc, press any arrow key → focus returns to the exact item that had focus before hiding, and subsequent arrows move from that position.
+- [ ] After Esc, press any arrow key → focus returns to the exact item that had focus before hiding, and subsequent arrows move from that position in the visible view (Home, open playlist, or playlist list).
 - [ ] Ctrl+Tab to a playlist playing from that playlist → focus ring on the current track; otherwise on its first track.
 - [ ] Alt+Up from a playlist → focus ring on the playlist card that was left.
