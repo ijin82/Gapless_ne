@@ -450,3 +450,12 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] Ctrl+Tab to an already opened playlist while it is playing → focus ring on the currently playing track.
 - [ ] Ctrl+Tab to an opened playlist while nothing from it is playing → focus ring on its first track.
 - [ ] Alt+Up from a playlist → focus ring on the playlist card that was left.
+
+### Step 7 — Focus hiding and Home playback rules
+
+- [ ] Playing from a playlist → Ctrl+Tab to Home → focus ring on the first Home track.
+- [ ] Playing from Home → Ctrl+Tab to Home → focus ring on the current playing Home track.
+- [ ] In Home, playlist or playlists overview, press Esc → focus ring disappears but the app stays in the same mode.
+- [ ] After Esc, press any arrow key → focus returns to the exact item that had focus before hiding.
+- [ ] Ctrl+Tab to a playlist playing from that playlist → focus ring on the current track; otherwise on its first track.
+- [ ] Alt+Up from a playlist → focus ring on the playlist card that was left.

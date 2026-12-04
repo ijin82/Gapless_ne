@@ -149,14 +149,31 @@ namespace G4 {
                 stack_view.visible_child = _playlist_stack.widget;
                 run_idle_once (() => {
                     var list = _playlist_stack.visible_child as MusicList;
-                    if (list == _playlist_list)
+                    if (list == _playlist_list) {
                         list?.focus_first_item ();
+                        return;
+                    }
+                    var target = list?.music_node as Playlist;
+                    var playing_this = _app.player.playing
+                        && target != null
+                        && _playing_playlist_uri != null
+                        && strcmp (((! )target).list_uri, (!)_playing_playlist_uri) == 0;
+                    if (playing_this && list != null)
+                        ((! )list).focus_current_or_first ();
                     else
-                        list?.focus_current_or_first ();
+                        list?.focus_first_item ();
                 });
             } else {
+                var playing_from_playlist = _app.player.playing
+                    && _playing_playlist_uri != null
+                    && ((!)_playing_playlist_uri).length > 0;
                 stack_view.visible_child = _main_list;
-                run_idle_once (() => _main_list.focus_first_item ());
+                run_idle_once (() => {
+                    if (playing_from_playlist)
+                        _main_list.focus_first_item ();
+                    else
+                        _main_list.focus_current_or_first ();
+                });
             }
         }
 

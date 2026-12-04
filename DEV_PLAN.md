@@ -678,6 +678,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Step 4:** Remove `Ctrl+F` (add type-to-search mention), remove `Ctrl+S` shortcut, Save List action and hamburger entry; add `Ctrl+Click` help; add `Ctrl+Tab` Home ↔ last Playlists view; add `Alt+Up` playlist → playlist list.
 - [x] **Step 5:** Documentation, manual test checklist, full regression run.
 - [x] **Step 6:** After Ctrl+Tab/Alt+Up, focus Home first track, playlist current track (or first), playlist list first card, or the playlist card left via Alt+Up.
+- [x] **Step 7:** Home focus follows playback source; Esc hides the focus ring and remembers the position per view; arrow keys restore it.
 
 **Verification:**
 - `./build.sh test`.

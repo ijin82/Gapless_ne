@@ -38,6 +38,8 @@ namespace G4 {
         private bool _music_lost_connected = false;
         private Graphene.Size _cell_size = Graphene.Size ();
         private int _scrolling_item = -1;
+        private bool _focus_hidden = false;
+        private int _remembered_focus = 0;
 
         public signal void item_activated (uint position, Object? obj);
         public signal void item_binded (Gtk.ListItem item);
@@ -65,6 +67,10 @@ namespace G4 {
             _grid_view.margin_start = 6;
             _grid_view.margin_end = 6;
             _grid_view.model = _selection = new Gtk.MultiSelection (_filter_model);
+            var click = new Gtk.GestureClick ();
+            click.button = Gdk.BUTTON_PRIMARY;
+            click.pressed.connect (() => _focus_hidden = false);
+            _grid_view.add_controller (click);
             _grid_view.activate.connect ((position) => item_activated (position, _filter_model.get_item (position)));
             _grid_view.add_css_class ("navigation-sidebar");
             _selection.selection_changed.connect (on_selection_changed);
@@ -511,6 +517,8 @@ namespace G4 {
             if (visible_count == 0)
                 return;
             var position = (uint) index.clamp (0, (int) visible_count - 1);
+            _remembered_focus = (int) position;
+            _focus_hidden = false;
 #if GTK_4_12
             _grid_view.scroll_to (position, Gtk.ListScrollFlags.FOCUS, null);
             _grid_view.grab_focus ();
@@ -522,6 +530,34 @@ namespace G4 {
 
         public void focus_first_item () {
             focus_item (0);
+        }
+
+        public bool restore_focus () {
+            if (!_focus_hidden || visible_count == 0)
+                return false;
+            focus_item (_remembered_focus);
+            return true;
+        }
+
+        public void hide_focus () {
+            if (visible_count == 0)
+                return;
+            _remembered_focus = get_focused_index ();
+            _focus_hidden = true;
+            Window.get_default ()?.set_focus (null);
+        }
+
+        private int get_focused_index () {
+            var child = _grid_view.get_focus_child ();
+            while (child != null) {
+                if (child is Gtk.ListItem)
+                    return (int) ((Gtk.ListItem) child).position;
+                child = ((! )child).get_parent ();
+            }
+            var bits = _selection.get_selection ();
+            if (bits.get_size () > 0)
+                return (int) bits.get_minimum ();
+            return _remembered_focus;
         }
 
         public bool focus_by_uri (string uri) {

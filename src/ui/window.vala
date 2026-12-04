@@ -341,7 +341,15 @@ namespace G4 {
                         list.cancel_multi_selection ();
                         return true;
                     }
+                    list.hide_focus ();
+                    return true;
                 }
+                if (mods == 0 && (keyval == Gdk.Key.Up || keyval == Gdk.Key.Down
+                        || keyval == Gdk.Key.Left || keyval == Gdk.Key.Right)) {
+                    if (_store_panel.current_list.restore_focus ())
+                        return true;
+                }
+
                 if (mods == 0 && (keyval == Gdk.Key.space || keyval == Gdk.Key.KP_Space)) {
                     if (focus_widget is Gtk.Editable)
                         return false;
