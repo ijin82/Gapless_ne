@@ -532,32 +532,52 @@ namespace G4 {
             focus_item (0);
         }
 
-        public bool restore_focus () {
-            if (!_focus_hidden || visible_count == 0)
-                return false;
-            focus_item (_remembered_focus);
-            return true;
+        public void remember_focus (int index) {
+            _remembered_focus = index;
+            _focus_hidden = false;
         }
 
         public void hide_focus () {
             if (visible_count == 0)
                 return;
-            _remembered_focus = get_focused_index ();
             _focus_hidden = true;
             Window.get_default ()?.set_focus (null);
         }
 
-        private int get_focused_index () {
-            var child = _grid_view.get_focus_child ();
-            while (child != null) {
-                if (child is Gtk.ListItem)
-                    return (int) ((Gtk.ListItem) child).position;
-                child = ((! )child).get_parent ();
+        public bool handle_focus_arrow (uint keyval) {
+            if (_focus_hidden) {
+                focus_item (_remembered_focus);
+                return true;
             }
-            var bits = _selection.get_selection ();
-            if (bits.get_size () > 0)
-                return (int) bits.get_minimum ();
-            return _remembered_focus;
+            if (!_grid_view.has_focus || visible_count == 0)
+                return false;
+
+            var count = (int) visible_count;
+            var index = _remembered_focus.clamp (0, count - 1);
+            var item_size = Graphene.Size ();
+            var cell_size = Graphene.Size ();
+            var columns = (int) get_grid_view_item_size (_grid_view, ref item_size, ref cell_size);
+            if (columns < 1)
+                columns = 1;
+
+            switch (keyval) {
+                case Gdk.Key.Left:
+                    index = int.max (index - 1, 0);
+                    break;
+                case Gdk.Key.Right:
+                    index = int.min (index + 1, count - 1);
+                    break;
+                case Gdk.Key.Up:
+                    index = int.max (index - columns, 0);
+                    break;
+                case Gdk.Key.Down:
+                    index = int.min (index + columns, count - 1);
+                    break;
+                default:
+                    return false;
+            }
+            focus_item (index);
+            return true;
         }
 
         public bool focus_by_uri (string uri) {
@@ -908,9 +928,11 @@ namespace G4 {
                 var state = gesture.get_current_event_state ();
                 var ctrl = (state & Gdk.ModifierType.CONTROL_MASK) != 0;
                 var shift = (state & Gdk.ModifierType.SHIFT_MASK) != 0;
+                var list = find_ancestry_with_type (widget, typeof (MusicList)) as MusicList;
+                if (list != null)
+                    ((! )list).remember_focus ((int) item.position);
                 if (ctrl || shift) {
-                    var list = find_ancestry_with_type (widget, typeof (MusicList)) as MusicList;
-                    if (list != null && ((!)list).handle_modifier_click (item.position, ctrl, shift)) {
+                    if (list != null && ((! )list).handle_modifier_click (item.position, ctrl, shift)) {
                         gesture.set_state (Gtk.EventSequenceState.CLAIMED);
                     }
                 }

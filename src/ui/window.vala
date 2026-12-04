@@ -346,7 +346,7 @@ namespace G4 {
                 }
                 if (mods == 0 && (keyval == Gdk.Key.Up || keyval == Gdk.Key.Down
                         || keyval == Gdk.Key.Left || keyval == Gdk.Key.Right)) {
-                    if (_store_panel.current_list.restore_focus ())
+                    if (_store_panel.current_list.handle_focus_arrow (keyval))
                         return true;
                 }
 
