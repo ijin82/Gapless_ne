@@ -1229,7 +1229,7 @@ namespace G4 {
         private void setup_empty_area_menu (string label, string action, string? label2 = null, string? action2 = null, bool add_unique = false) {
             var gesture = new Gtk.GestureClick ();
             gesture.button = Gdk.BUTTON_SECONDARY;
-            gesture.pressed.connect ((n_press, x, y) => {
+            gesture.released.connect ((n_press, x, y) => {
                 var picked = _scroll_view.pick (x, y, Gtk.PickFlags.DEFAULT);
                 if (picked != null && (picked is MusicWidget || find_ancestry_with_type ((!)picked, typeof (MusicWidget)) != null))
                     return;

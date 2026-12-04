@@ -289,7 +289,9 @@ namespace G4 {
     public Gtk.GestureClick make_right_clickable (Gtk.Widget widget, Pressed pressed) {
         var gesture = new Gtk.GestureClick ();
         gesture.button = Gdk.BUTTON_SECONDARY;
-        gesture.pressed.connect ((n, x, y) => pressed (widget, x, y));
+        // Open on release: opening on press can deliver the same release to
+        // the first menu item and activate it immediately.
+        gesture.released.connect ((n, x, y) => pressed (widget, x, y));
         widget.add_controller (gesture);
         return gesture;
     }
