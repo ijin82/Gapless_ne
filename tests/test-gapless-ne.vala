@@ -1806,6 +1806,13 @@ namespace G4 {
         var query = build_scrobbler_query (pairs);
         assert_false (query.contains ("cover="));
         assert_true (query.contains ("title=A%20%22B%22%0AC"));
+
+        var unicode_variables = new HashTable<string, string> (str_hash, str_equal);
+        unicode_variables["artist_title"] = "Faygx — 3AM";
+        string[] unicode_names = { "song_title" };
+        string[] unicode_values = { "var:artist_title" };
+        var unicode_json = build_scrobbler_json (build_scrobbler_pairs (unicode_names, unicode_values, unicode_variables));
+        assert_cmpstr (unicode_json, CompareOperator.EQ, "{\"song_title\":\"Faygx — 3AM\"}");
     }
 
     private void test_scrobbler_tracker () {

@@ -46,7 +46,7 @@ namespace G4 {
     private static string json_escape (string value) {
         var sb = new StringBuilder ();
         for (var i = 0; i < value.length; i++) {
-            var ch = value[i];
+            var ch = (uint8) value[i];
             switch (ch) {
                 case '"': sb.append ("\\\""); break;
                 case '\\': sb.append ("\\\\"); break;
@@ -59,7 +59,7 @@ namespace G4 {
                     if (ch < 0x20)
                         sb.append_printf ("\\u%04x", (uint) ch);
                     else
-                        sb.append_c (ch);
+                        sb.append_c ((char) ch);
                     break;
             }
         }
