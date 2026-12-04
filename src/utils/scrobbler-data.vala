@@ -9,7 +9,8 @@ namespace G4 {
         variables[ScrobblerSource.DURATION] = duration == Gst.CLOCK_TIME_NONE
             ? "0" : (duration / Gst.SECOND).to_string ();
         variables[ScrobblerSource.PLAYER] = @"Gapless Neuro $(Config.VERSION)";
-        variables[ScrobblerSource.ARTIST_TITLE] = music.get_artist_and_title ();
+        variables[ScrobblerSource.ARTIST_TITLE] = strcmp (music.artist, UNKNOWN_ARTIST) == 0
+            ? music.title : @"$(music.artist) — $(music.title)";
         variables[ScrobblerSource.BITRATE] = "";
         variables[ScrobblerSource.SAMPLE_RATE] = "";
         variables[ScrobblerSource.COVER] = "";
