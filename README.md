@@ -23,7 +23,7 @@ Gapless_ne (Gapless Neuro) is a lightweight GTK4/Libadwaita music player focused
   - Playlists are managed entirely on the Playlists tab; playlists stored inside the music folder stay playlists and their tracks are never mixed into Home. Remembered playlist files that no longer exist are dropped silently.
   - Reorder playlists on the Playlists tab by dragging cards; the order is persisted across restarts.
   - Unsaved `NEW PLAYLIST` workflow: create via right-click on empty space in the Playlists overview, add audio files via right-click `Add Files…`, and save on exit or discard cleanly.
-  - Rename a new playlist directly in the title bar — pressing Enter opens the Save dialog prefilled with the typed name; `Ctrl+S` opens it at any time, including for an empty playlist.
+  - Rename a new playlist directly in the title bar — pressing Enter opens the Save dialog prefilled with the typed name; existing playlists save automatically.
   - Externally opened audio files (file manager, CLI, or drag-and-drop) always open and append in an unsaved `NEW PLAYLIST` and start playing immediately without polluting Home; opening a `.m3u` / `.pls` playlist file remembers it, opens its playlist view, and starts playback.
   - Desktop multi-selection via `Ctrl+Click`, `Shift+Click` (range), `Ctrl+Shift+Click`, `Delete` to remove selected tracks from a playlist, and `Escape` to exit selection.
   - Create a new `.m3u` playlist from selected tracks (saved in `Music` or `$HOME`), append selected tracks to any playlist with deduplication, and reorder tracks inside playlists via directional drag-and-drop with target-block highlighting.

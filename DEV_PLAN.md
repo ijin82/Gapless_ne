@@ -46,7 +46,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 23** — Playlist Dedup and Reliable Auto-Save (+ unit test)
 - [x] **Iteration 24** — Duplicate-Friendly Playlists, Add Files Everywhere, Thumbnail Broadcast (+ tests)
 - [x] **Iteration 25** — Confirmation Before Moving Files to Trash
-- [ ] **Iteration 26** — Bulk Covers, Home-Only Sorting, Hotkey Cleanup (In Progress)
+- [x] **Iteration 26** — Bulk Covers, Home-Only Sorting, Hotkey Cleanup
 - [x] **Iteration 26** — Cover Search by Artist + Album or Artist + Title (+ unit test)
 - [x] **Iteration 27** — Bulk Change of Album / Artist Tags for Multi-Selection (+ unit test)
 - [x] **Iteration 28** — Title/Artist-Only Sorting and Uniform Track Rows (+ unit test)
@@ -668,7 +668,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 ---
 
-## Iteration 26 — Bulk Covers, Home-Only Sorting, Hotkey Cleanup (In Progress)
+## Iteration 26 — Bulk Covers, Home-Only Sorting, Hotkey Cleanup (Completed)
 **Goal:** Add bulk cover workflows, keep sorting exclusive to Home, and clean up shortcuts/help.
 
 **Steps:**
@@ -676,7 +676,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Step 2:** Random covers from a selected image folder; each selected MP3 gets an image, shuffled so images are reused only after exhaustion; unit + manual tests.
 - [x] **Step 3:** Remove the sort control from playlist pages and the playlists overview; keep it only in Home. Remove `Ctrl+M` and its help entry.
 - [x] **Step 4:** Remove `Ctrl+F` (add type-to-search mention), remove `Ctrl+S` shortcut, Save List action and hamburger entry; add `Ctrl+Click` help; add `Ctrl+Tab` Home ↔ last Playlists view; add `Alt+Up` playlist → playlist list.
-- [ ] **Step 5:** Documentation, manual test checklist, full regression run.
+- [x] **Step 5:** Documentation, manual test checklist, full regression run.
 
 **Verification:**
 - `./build.sh test`.

@@ -434,3 +434,11 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] Ctrl+Tab from a playlist page → Home; again → the same playlist.
 - [ ] Alt+Up inside a playlist → playlist list; Alt+Up on Home/list does nothing.
 - [ ] Keyboard Shortcuts lists Search by Typing, Multiple Selection (Ctrl+Click), Switch Home/Playlists, Leave Playlist, and no removed shortcuts.
+
+### Step 5 — Final regression
+
+- [ ] Bulk single cover and random-folder cover both still work after the shortcut changes.
+- [ ] Home sorting works; playlist order is unchanged.
+- [ ] Ctrl+Tab, Alt+Up, type-to-search, Ctrl+Click and Escape work together.
+- [ ] Trash confirmation still appears; playlist removal is immediate.
+- [ ] Start the app twice and open a playlist: covers and playlists remain correct.
