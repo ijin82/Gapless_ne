@@ -65,6 +65,13 @@
     </screenshots>
 
     <releases>
+        <release version="5.10.2" date="2026-12-04">
+            <description translate="no">
+                <ul>
+                <li>The keyboard focus highlight now fades out after five seconds of inactivity and returns to the remembered position on the next arrow key.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.10.1" date="2026-12-04">
             <description translate="no">
                 <ul>
