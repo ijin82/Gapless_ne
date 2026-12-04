@@ -1261,7 +1261,7 @@ namespace G4 {
                 var popover = create_popover_menu (menu, px, py);
                 popover.set_parent (this);
                 _empty_popover = popover;
-                popover.popup ();
+                popup_menu_popover (popover);
             });
             _scroll_view.add_controller (gesture);
         }

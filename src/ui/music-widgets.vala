@@ -84,13 +84,13 @@ namespace G4 {
                     if (widget.compute_point (root_widget, point, out root_point)) {
                         var popover = create_popover_menu ((!)menu, root_point.x, root_point.y);
                         popover.set_parent (root_widget);
-                        popover.popup ();
+                        popup_menu_popover (popover);
                         return;
                     }
                 }
                 var popover = create_popover_menu ((!)menu, x, y);
                 popover.set_parent (widget);
-                popover.popup ();
+                popup_menu_popover (popover);
             }
         }
     }
@@ -290,6 +290,19 @@ namespace G4 {
         popover.has_arrow = false;
         popover.pointing_to = rect;
         return popover;
+    }
+
+    // GtkPopoverMenu inserts the separators between menu sections from a
+    // deferred idle. Presenting the popover in the same event handler creates
+    // the popup surface before those separators exist, leaving it a few pixels
+    // shorter than the final menu; the menu's internal GtkScrolledWindow then
+    // shows scrollbars. Pop up after the pending idle so the content already
+    // has its final size.
+    public void popup_menu_popover (Gtk.Popover popover) {
+        run_idle_once (() => {
+            if (popover.get_parent () != null)
+                popover.popup ();
+        });
     }
 
     public delegate void Pressed (Gtk.Widget widget, double x, double y);

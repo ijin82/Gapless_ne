@@ -252,7 +252,7 @@ namespace G4 {
                 var menu = create_music_action_menu ();
                 var popover = create_popover_menu (menu, x, y);
                 popover.set_parent (widget);
-                popover.popup ();
+                popup_menu_popover (popover);
             }
         }
 

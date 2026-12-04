@@ -504,3 +504,13 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] `README.md` and `README_ru.md` both describe scrobbling and the new libsoup/GStreamer pbutils dependencies.
 - [ ] Scrobbler UI strings are translated in Russian; other locales fall back to English until translated.
 - [ ] `./build.sh test` passes all validation and unit tests.
+
+---
+
+## Bug Fix — Context Menu Internal Scrollbar
+
+- [ ] Right-click a track in an open playlist → the menu has no internal scrollbar; the wheel does not scroll menu items.
+- [ ] Right-click a playlist card in the Playlists view → no internal scrollbar.
+- [ ] Right-click the playback panel cover → no internal scrollbar.
+- [ ] Repeat in a maximized window and in a narrow (unmaximized) window, with rows near the top, middle and bottom of the list.
+- [ ] The menu still opens at the pointer, closes on an outside click, and its items work.

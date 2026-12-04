@@ -703,5 +703,21 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 ---
 
+## Bug Fix — Context Menu Internal Scrollbar (Completed)
+**Goal:** Remove the internal scrollbar that appeared inside right-click context menus.
+
+**Root cause:** `Gtk.PopoverMenu` builds the separators between menu sections from a deferred idle (`g_idle_add_full (G_PRIORITY_DEFAULT)`). The app created the popover and called `popup()` in the same button-release handler, so GTK presented the popup before those separators existed. The popup surface ended up 13 px shorter than the final menu, and `Gtk.PopoverMenu`'s internal `GtkScrolledWindow` became scrollable once the sections were added; the popup was not presented again afterwards.
+
+**Changes:**
+- [x] `src/ui/music-widgets.vala`: added `popup_menu_popover()` and use it for the track and playlist context menus.
+- [x] `src/ui/play-panel.vala` and `src/ui/music-list.vala`: use the same deferred popup for the remaining dynamically created menus.
+- [x] Verified on Wayland and X11 that the popup allocation equals its natural size and the internal adjustment stays non-scrollable.
+
+**Verification:**
+- `./build.sh test`.
+- Right-click a track, a playlist card and the playback panel in maximized and narrow windows → no internal scrollbar.
+
+---
+
 ## Future Improvements (Backlog)
-- Track context menu may still show an internal scrollbar in some window sizes/layouts; investigate after the scrobbler work.
+- None currently.
