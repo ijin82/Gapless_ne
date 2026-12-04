@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 02:20+0200\n"
+"POT-Creation-Date: 2026-12-04 17:22+0200\n"
 "PO-Revision-Date: 2026-03-25 21:32+0100\n"
 "Last-Translator: Марко М. Костић <marko.m.kostic@gmail.com>\n"
 "Language-Team: Serbian <Serbian>\n"
@@ -146,19 +146,19 @@ msgstr "Преглед пуштања"
 msgid "Playlist view"
 msgstr "Преглед списка песама"
 
-#: src/action-handles.vala:138 src/ui/dialogs.vala:316
+#: src/action-handles.vala:140 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr "Слике"
 
-#: src/action-handles.vala:145
+#: src/action-handles.vala:147
 msgid "Export cover successfully"
 msgstr "Извоз омота је успео"
 
-#: src/action-handles.vala:145
+#: src/action-handles.vala:147
 msgid "Export cover failed"
 msgstr "Извоз омота није успео"
 
-#: src/action-handles.vala:160
+#: src/action-handles.vala:162
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -167,20 +167,20 @@ msgstr ""
 "Преместити датотеку листе „%s“ у смеће?\n"
 "Аудио датотеке у овој листи неће бити обрисане."
 
-#: src/action-handles.vala:165
+#: src/action-handles.vala:167
 msgid "Playlist deleted"
 msgstr "Листа нумера је обрисана"
 
-#: src/action-handles.vala:186
+#: src/action-handles.vala:188
 #, fuzzy
 msgid "Exporting playlist…"
 msgstr "Направи листу…"
 
-#: src/action-handles.vala:194
+#: src/action-handles.vala:196
 msgid "No files were exported"
 msgstr ""
 
-#: src/action-handles.vala:198
+#: src/action-handles.vala:200
 #, fuzzy, c-format
 msgid "Exported %u track"
 msgid_plural "Exported %u tracks"
@@ -189,42 +189,42 @@ msgstr[1] "Додате %u нумере у „%s“"
 msgstr[2] "Додато %u нумера у „%s“"
 msgstr[3] "Додата %u нумера у „%s“"
 
-#: src/action-handles.vala:200
+#: src/action-handles.vala:202
 #, c-format
 msgid "%u skipped"
 msgstr ""
 
-#: src/action-handles.vala:207
+#: src/action-handles.vala:209
 msgid "Removed from known playlists"
 msgstr "Уклоњено са познатих листа"
 
-#: src/action-handles.vala:286
+#: src/action-handles.vala:288
 msgid "Cover saved"
 msgstr "Омот је сачуван"
 
-#: src/action-handles.vala:384
+#: src/action-handles.vala:390
 msgid "Move to Trash?"
 msgstr "Премести у корпу?"
 
-#: src/action-handles.vala:385
+#: src/action-handles.vala:391
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Премести „%s” у корпу?"
 
-#: src/action-handles.vala:386
+#: src/action-handles.vala:392
 msgid "Move to Trash"
 msgstr "У корпу"
 
-#: src/application.vala:371 src/application.vala:755
+#: src/application.vala:371 src/application.vala:795
 msgid "Save playlist failed"
 msgstr "Чување списка песама није успело"
 
-#: src/application.vala:523 src/application.vala:531
+#: src/application.vala:547 src/application.vala:552 src/application.vala:571
 #: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "Промена омота није успела"
 
-#: src/application.vala:589
+#: src/application.vala:629
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
@@ -233,21 +233,21 @@ msgstr[1] "Отворено %u листа (%u нумере)"
 msgstr[2] "Отворено %u листа (%u нумера)"
 msgstr[3] "Отворено %u листа (%u нумера)"
 
-#: src/application.vala:664 src/gtk/preferences.ui:116
+#: src/application.vala:704 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Настави репродукцију након затварања прозора"
 
-#: src/application.vala:696
+#: src/application.vala:736
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Датотека листе нумера „%s“ већ постоји. Да је препишем?"
 
-#: src/application.vala:709
+#: src/application.vala:749
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Направљена листа „%s“"
 
-#: src/application.vala:749
+#: src/application.vala:789
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -256,7 +256,7 @@ msgstr[1] "Додате %u нумере у „%s“"
 msgstr[2] "Додато %u нумера у „%s“"
 msgstr[3] "Додата %u нумера у „%s“"
 
-#: src/application.vala:905
+#: src/application.vala:945
 msgid "Keep playing"
 msgstr "Настави пуштање"
 
@@ -265,82 +265,82 @@ msgctxt "shortcut window"
 msgid "General"
 msgstr "Опште"
 
-#: src/gtk/help-overlay.ui:14
+#: src/gtk/help-overlay.ui:14 src/gtk/help-overlay.ui:18
 msgctxt "shortcut window"
 msgid "Show Shortcuts"
 msgstr "Прикажи пречице"
 
-#: src/gtk/help-overlay.ui:20
+#: src/gtk/help-overlay.ui:24
 msgctxt "shortcut window"
 msgid "Preferences"
 msgstr "Преференце"
 
-#: src/gtk/help-overlay.ui:26
+#: src/gtk/help-overlay.ui:30
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Изађи"
 
-#: src/gtk/help-overlay.ui:32
+#: src/gtk/help-overlay.ui:36
 msgctxt "shortcut window"
 msgid "Show Tags"
 msgstr "Прикажи ознаке"
 
-#: src/gtk/help-overlay.ui:40
+#: src/gtk/help-overlay.ui:44
 msgctxt "shortcut window"
 msgid "Playback"
 msgstr "Пуштање"
 
-#: src/gtk/help-overlay.ui:43
+#: src/gtk/help-overlay.ui:47 src/gtk/help-overlay.ui:51
 msgctxt "shortcut window"
 msgid "Play/Pause"
 msgstr "Пушта/паузира"
 
-#: src/gtk/help-overlay.ui:49
+#: src/gtk/help-overlay.ui:57
 msgctxt "shortcut window"
 msgid "Play Next"
 msgstr "Пусти следеће"
 
-#: src/gtk/help-overlay.ui:55
+#: src/gtk/help-overlay.ui:63
 msgctxt "shortcut window"
 msgid "Play Previous"
 msgstr "Пусти претходно"
 
-#: src/gtk/help-overlay.ui:63
+#: src/gtk/help-overlay.ui:71
 msgctxt "shortcut window"
 msgid "Playlist"
 msgstr "Списак песама"
 
-#: src/gtk/help-overlay.ui:66
+#: src/gtk/help-overlay.ui:74
 msgctxt "shortcut window"
 msgid "Search"
 msgstr "Претрага"
 
-#: src/gtk/help-overlay.ui:72
+#: src/gtk/help-overlay.ui:80
 msgctxt "shortcut window"
 msgid "Toggle Sort"
 msgstr "Промени поредак"
 
-#: src/gtk/help-overlay.ui:78
+#: src/gtk/help-overlay.ui:86
 msgctxt "shortcut window"
 msgid "Reload Library"
 msgstr "Поново учитај библиотеку"
 
-#: src/gtk/help-overlay.ui:84
+#: src/gtk/help-overlay.ui:92
 msgctxt "shortcut window"
 msgid "Save List"
 msgstr "Сачувај списак"
 
-#: src/gtk/help-overlay.ui:90
+#: src/gtk/help-overlay.ui:98
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
 msgstr "Уклони изабране нумере"
 
-#: src/gtk/help-overlay.ui:96
+#: src/gtk/help-overlay.ui:104
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Изађи из вишеструког избора"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1036
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1056
 #: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Назад"
@@ -542,8 +542,8 @@ msgstr "Пушта/паузира"
 msgid "Play Next"
 msgstr "Пусти следеће"
 
-#: src/ui/music-list.vala:83 src/ui/music-list.vala:590
-#: src/ui/music-list.vala:604
+#: src/ui/music-list.vala:83 src/ui/music-list.vala:610
+#: src/ui/music-list.vala:624
 msgid "Add _Files…"
 msgstr "Додај _датотеке…"
 
@@ -555,62 +555,70 @@ msgstr "_Нова листа нумера"
 msgid "_Open Playlist File…"
 msgstr "_Отвори датотеку листе…"
 
-#: src/ui/music-list.vala:334
+#: src/ui/music-list.vala:310
+msgid "Covers updated"
+msgstr "Омоти су ажурирани"
+
+#: src/ui/music-list.vala:353
 msgid "Removed duplicate tracks"
 msgstr "Дубликати су уклоњени"
 
-#: src/ui/music-list.vala:385
+#: src/ui/music-list.vala:404
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Нова листа нумера није сачувана. Желите ли да је сачувате?"
 
-#: src/ui/music-list.vala:413
+#: src/ui/music-list.vala:432
 msgid "Save playlist successfully"
 msgstr "Списак песама је успешно сачуван"
 
-#: src/ui/music-list.vala:581
+#: src/ui/music-list.vala:600
 msgid "_Create Playlist…"
 msgstr "_Направи листу…"
 
-#: src/ui/music-list.vala:582
+#: src/ui/music-list.vala:601
 msgid "Add to _Playlist…"
 msgstr "Додај на _списак песама…"
 
-#: src/ui/music-list.vala:585
+#: src/ui/music-list.vala:604
 #, fuzzy
 msgid "Change Album…"
 msgstr "Промени омот…"
 
-#: src/ui/music-list.vala:586
+#: src/ui/music-list.vala:605
 #, fuzzy
 msgid "Change Artist…"
 msgstr "Промени омот…"
 
-#: src/ui/music-list.vala:591 src/ui/music-list.vala:605
-#: src/ui/music-list.vala:1017
+#: src/ui/music-list.vala:606 src/ui/music-widgets.vala:243
+msgid "Change Cover…"
+msgstr "Промени омот…"
+
+#: src/ui/music-list.vala:611 src/ui/music-list.vala:625
+#: src/ui/music-list.vala:1037
 msgid "Only Unique Tracks"
 msgstr "Само јединствене нумере"
 
-#: src/ui/music-list.vala:592 src/ui/music-list.vala:606
+#: src/ui/music-list.vala:612 src/ui/music-list.vala:626
 msgid "_Remove from Playlist"
 msgstr "_Уклони са листе"
 
-#: src/ui/music-list.vala:608
+#: src/ui/music-list.vala:628
 msgid "Remove File to _Trash"
 msgstr "Премести датотеку у _смеће"
 
-#: src/ui/music-list.vala:1040
+#: src/ui/music-list.vala:1060
 msgid "Select All"
 msgstr "Изабери све"
 
-#: src/ui/music-list.vala:1057
+#: src/ui/music-list.vala:1077
 msgid "Create Playlist…"
 msgstr "Направи листу…"
 
-#: src/ui/music-list.vala:1063 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1083 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "Додај на списак нумера"
 
-#: src/ui/music-list.vala:1070
+#: src/ui/music-list.vala:1090
 msgid "Remove from Playlist"
 msgstr "Уклони са листе"
 
@@ -647,10 +655,6 @@ msgstr "_Извези омот"
 #: src/ui/music-widgets.vala:242 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Уреди ознаке"
-
-#: src/ui/music-widgets.vala:243
-msgid "Change Cover…"
-msgstr "Промени омот…"
 
 #: src/ui/music-widgets.vala:251
 msgid "Artist + Album"
@@ -812,7 +816,7 @@ msgstr "Копирај"
 msgid "Volume %d%%"
 msgstr "Јачина звука %d%%"
 
-#: src/ui/window.vala:150
+#: src/ui/window.vala:152
 msgid "Show"
 msgstr "Прикажи"
 
@@ -836,6 +840,14 @@ msgstr "Непознат албум"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Непознат извођач"
+
+#, fuzzy, c-format
+#~ msgid "Updated %u cover"
+#~ msgid_plural "Updated %u covers"
+#~ msgstr[0] "Додата %u нумера у „%s“"
+#~ msgstr[1] "Додате %u нумере у „%s“"
+#~ msgstr[2] "Додато %u нумера у „%s“"
+#~ msgstr[3] "Додата %u нумера у „%s“"
 
 #~ msgid ""
 #~ "Group and sorts by album/artist/title, shuffle list, full-text searching."

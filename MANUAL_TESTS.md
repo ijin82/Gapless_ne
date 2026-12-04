@@ -394,3 +394,16 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **Playlist title edit:** Rename a playlist and press `Space` → space is typed, playback unchanged.
 - [ ] **Ctrl+P:** Press `Ctrl+P` → playback toggles as before.
 - [ ] **Shortcut list:** The Keyboard Shortcuts window shows both `Space` and `Ctrl+P` for Play/Pause.
+
+---
+
+## Iteration 26 — Bulk Covers, Sorting, Hotkeys
+
+### Step 1 — Bulk cover from one image
+
+- [ ] Select several MP3 tracks → context menu has Change Cover… next to Change Album/Artist.
+- [ ] Choose one image → all selected MP3s get the same cover, one completion toast appears.
+- [ ] Select a mix of MP3 and FLAC/M4A/OGG → only MP3 files change; no warning/toast about skipped formats.
+- [ ] Select the same MP3 twice via a duplicated playlist → it is written once and does not fail.
+- [ ] Existing covers are replaced without an extra confirmation.
+- [ ] Covers update immediately in all open lists and after restart.

@@ -299,6 +299,20 @@ namespace G4 {
             auto_save_if_existing_playlist ();
         }
 
+        private async void _change_covers_async (GenericArray<Music> musics) {
+            var image = yield show_open_file_dialog (Window.get_default (), null, { create_image_file_filter () });
+            if (image == null)
+                return;
+
+            try {
+                var updated = yield _app.change_covers_bulk_async (musics, (! )image);
+                if (updated > 0)
+                    Window.get_default ()?.show_toast (_("Covers updated"));
+            } catch (Error e) {
+                Window.get_default ()?.show_toast (e.message);
+            }
+        }
+
         public void button_command (string name) {
             var playlist = create_playlist_for_selection ();
             switch (name) {
@@ -320,6 +334,11 @@ namespace G4 {
                         var dialog = new BulkTagEditorDialog (_app, playlist.items, field);
                         dialog.present (Window.get_default ());
                     }
+                    break;
+
+                case Button.COVER:
+                    if (playlist.length > 0)
+                        _change_covers_async.begin (playlist.items, (obj, res) => _change_covers_async.end (res));
                     break;
 
                 case Button.UNIQUE:
@@ -584,6 +603,7 @@ namespace G4 {
                     var tag_menu = new Menu ();
                     tag_menu.append_item (create_menu_item_for_button (Button.ALBUM, _("Change Album…"), action));
                     tag_menu.append_item (create_menu_item_for_button (Button.ARTIST, _("Change Artist…"), action));
+                    tag_menu.append_item (create_menu_item_for_button (Button.COVER, _("Change Cover…"), action));
                     menu.append_section (null, tag_menu);
                 }
                 if (_editable && _music_node is Playlist) {
@@ -1112,6 +1132,7 @@ namespace G4 {
         public const string ADDTO = "add";
         public const string ALBUM = "album";
         public const string ARTIST = "artist";
+        public const string COVER = "cover";
         public const string CREATE = "create";
         public const string REMOVE = "remove";
         public const string UNIQUE = "unique";

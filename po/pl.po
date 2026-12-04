@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 02:20+0200\n"
+"POT-Creation-Date: 2026-12-04 17:22+0200\n"
 "PO-Revision-Date: 2026-06-18 00:09+0200\n"
 "Last-Translator: Victoria Niedzielska <victorian@gnome.org>\n"
 "Language-Team: Polish <https://l10n.gnome.org/teams/pl/>\n"
@@ -149,19 +149,19 @@ msgstr "Widok odtwarzania"
 msgid "Playlist view"
 msgstr "Widok playlisty"
 
-#: src/action-handles.vala:138 src/ui/dialogs.vala:316
+#: src/action-handles.vala:140 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr "Pliki obrazów"
 
-#: src/action-handles.vala:145
+#: src/action-handles.vala:147
 msgid "Export cover successfully"
 msgstr "Pomyślnie eksportowano okładkę"
 
-#: src/action-handles.vala:145
+#: src/action-handles.vala:147
 msgid "Export cover failed"
 msgstr "eksportować okładki nie powiodło się"
 
-#: src/action-handles.vala:160
+#: src/action-handles.vala:162
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -170,20 +170,20 @@ msgstr ""
 "Przenieść plik listy „%s” do kosza?\n"
 "Pliki dźwiękowe na tej liście nie zostaną usunięte."
 
-#: src/action-handles.vala:165
+#: src/action-handles.vala:167
 msgid "Playlist deleted"
 msgstr "Usunięto listę odtwarzania"
 
-#: src/action-handles.vala:186
+#: src/action-handles.vala:188
 #, fuzzy
 msgid "Exporting playlist…"
 msgstr "Utwórz listę odtwarzania…"
 
-#: src/action-handles.vala:194
+#: src/action-handles.vala:196
 msgid "No files were exported"
 msgstr ""
 
-#: src/action-handles.vala:198
+#: src/action-handles.vala:200
 #, fuzzy, c-format
 msgid "Exported %u track"
 msgid_plural "Exported %u tracks"
@@ -191,42 +191,42 @@ msgstr[0] "Dodano %u utwór do „%s”"
 msgstr[1] "Dodano %u utwory do „%s”"
 msgstr[2] "Dodano %u utworów do „%s”"
 
-#: src/action-handles.vala:200
+#: src/action-handles.vala:202
 #, c-format
 msgid "%u skipped"
 msgstr ""
 
-#: src/action-handles.vala:207
+#: src/action-handles.vala:209
 msgid "Removed from known playlists"
 msgstr "Usunięto ze znanych list odtwarzania"
 
-#: src/action-handles.vala:286
+#: src/action-handles.vala:288
 msgid "Cover saved"
 msgstr "Okładka zapisana"
 
-#: src/action-handles.vala:384
+#: src/action-handles.vala:390
 msgid "Move to Trash?"
 msgstr "Przenieść do kosza?"
 
-#: src/action-handles.vala:385
+#: src/action-handles.vala:391
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Przenieść „%s” do kosza?"
 
-#: src/action-handles.vala:386
+#: src/action-handles.vala:392
 msgid "Move to Trash"
 msgstr "Do kosza"
 
-#: src/application.vala:371 src/application.vala:755
+#: src/application.vala:371 src/application.vala:795
 msgid "Save playlist failed"
 msgstr "Nie udało się zapisać playlisty"
 
-#: src/application.vala:523 src/application.vala:531
+#: src/application.vala:547 src/application.vala:552 src/application.vala:571
 #: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "Nie udało się zmienić okładki"
 
-#: src/application.vala:589
+#: src/application.vala:629
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
@@ -234,21 +234,21 @@ msgstr[0] "Otwarto %u listy (%u utwór)"
 msgstr[1] "Otwarto %u listy (%u utwory)"
 msgstr[2] "Otwarto %u list (%u utworów)"
 
-#: src/application.vala:664 src/gtk/preferences.ui:116
+#: src/application.vala:704 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Kontynuowanie odtwarzania po zamknięciu okna"
 
-#: src/application.vala:696
+#: src/application.vala:736
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Plik listy odtwarzania „%s” już istnieje. Zastąpić go?"
 
-#: src/application.vala:709
+#: src/application.vala:749
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Utworzono listę „%s”"
 
-#: src/application.vala:749
+#: src/application.vala:789
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -256,7 +256,7 @@ msgstr[0] "Dodano %u utwór do „%s”"
 msgstr[1] "Dodano %u utwory do „%s”"
 msgstr[2] "Dodano %u utworów do „%s”"
 
-#: src/application.vala:905
+#: src/application.vala:945
 msgid "Keep playing"
 msgstr "Kontynuuj odtwarzanie"
 
@@ -265,82 +265,82 @@ msgctxt "shortcut window"
 msgid "General"
 msgstr "Ogólne"
 
-#: src/gtk/help-overlay.ui:14
+#: src/gtk/help-overlay.ui:14 src/gtk/help-overlay.ui:18
 msgctxt "shortcut window"
 msgid "Show Shortcuts"
 msgstr "Wyświetlanie skrótów klawiszowych"
 
-#: src/gtk/help-overlay.ui:20
+#: src/gtk/help-overlay.ui:24
 msgctxt "shortcut window"
 msgid "Preferences"
 msgstr "Preferencje"
 
-#: src/gtk/help-overlay.ui:26
+#: src/gtk/help-overlay.ui:30
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Zakończenie działania"
 
-#: src/gtk/help-overlay.ui:32
+#: src/gtk/help-overlay.ui:36
 msgctxt "shortcut window"
 msgid "Show Tags"
 msgstr "Pokazanie tagów"
 
-#: src/gtk/help-overlay.ui:40
+#: src/gtk/help-overlay.ui:44
 msgctxt "shortcut window"
 msgid "Playback"
 msgstr "Odtwarzanie"
 
-#: src/gtk/help-overlay.ui:43
+#: src/gtk/help-overlay.ui:47 src/gtk/help-overlay.ui:51
 msgctxt "shortcut window"
 msgid "Play/Pause"
 msgstr "Odtworzenie/wstrzymanie"
 
-#: src/gtk/help-overlay.ui:49
+#: src/gtk/help-overlay.ui:57
 msgctxt "shortcut window"
 msgid "Play Next"
 msgstr "Odtworzenie następnego"
 
-#: src/gtk/help-overlay.ui:55
+#: src/gtk/help-overlay.ui:63
 msgctxt "shortcut window"
 msgid "Play Previous"
 msgstr "Odtworzenie poprzedniego"
 
-#: src/gtk/help-overlay.ui:63
+#: src/gtk/help-overlay.ui:71
 msgctxt "shortcut window"
 msgid "Playlist"
 msgstr "Playlista"
 
-#: src/gtk/help-overlay.ui:66
+#: src/gtk/help-overlay.ui:74
 msgctxt "shortcut window"
 msgid "Search"
 msgstr "Wyszukiwanie"
 
-#: src/gtk/help-overlay.ui:72
+#: src/gtk/help-overlay.ui:80
 msgctxt "shortcut window"
 msgid "Toggle Sort"
 msgstr "Przełączenie sortowania"
 
-#: src/gtk/help-overlay.ui:78
+#: src/gtk/help-overlay.ui:86
 msgctxt "shortcut window"
 msgid "Reload Library"
 msgstr "Przeładowanie biblioteki"
 
-#: src/gtk/help-overlay.ui:84
+#: src/gtk/help-overlay.ui:92
 msgctxt "shortcut window"
 msgid "Save List"
 msgstr "Zapisanie listy"
 
-#: src/gtk/help-overlay.ui:90
+#: src/gtk/help-overlay.ui:98
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
 msgstr "Usuń wybrane utwory"
 
-#: src/gtk/help-overlay.ui:96
+#: src/gtk/help-overlay.ui:104
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Wyjdź z wielokrotnego wyboru"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1036
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1056
 #: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Wstecz"
@@ -542,8 +542,8 @@ msgstr "Odtwórz/wstrzymaj"
 msgid "Play Next"
 msgstr "Odtwórz następny"
 
-#: src/ui/music-list.vala:83 src/ui/music-list.vala:590
-#: src/ui/music-list.vala:604
+#: src/ui/music-list.vala:83 src/ui/music-list.vala:610
+#: src/ui/music-list.vala:624
 msgid "Add _Files…"
 msgstr "Dodaj _pliki…"
 
@@ -555,62 +555,70 @@ msgstr "_Nowa lista odtwarzania"
 msgid "_Open Playlist File…"
 msgstr "_Otwórz plik listy odtwarzania…"
 
-#: src/ui/music-list.vala:334
+#: src/ui/music-list.vala:310
+msgid "Covers updated"
+msgstr "Okładki zaktualizowane"
+
+#: src/ui/music-list.vala:353
 msgid "Removed duplicate tracks"
 msgstr "Usunięto zduplikowane utwory"
 
-#: src/ui/music-list.vala:385
+#: src/ui/music-list.vala:404
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Nowa lista odtwarzania nie została zapisana. Czy chcesz ją zapisać?"
 
-#: src/ui/music-list.vala:413
+#: src/ui/music-list.vala:432
 msgid "Save playlist successfully"
 msgstr "Pomyślnie zapisano playlistę"
 
-#: src/ui/music-list.vala:581
+#: src/ui/music-list.vala:600
 msgid "_Create Playlist…"
 msgstr "_Utwórz listę odtwarzania…"
 
-#: src/ui/music-list.vala:582
+#: src/ui/music-list.vala:601
 msgid "Add to _Playlist…"
 msgstr "Dodaj do _playlisty…"
 
-#: src/ui/music-list.vala:585
+#: src/ui/music-list.vala:604
 #, fuzzy
 msgid "Change Album…"
 msgstr "Zmień okładkę…"
 
-#: src/ui/music-list.vala:586
+#: src/ui/music-list.vala:605
 #, fuzzy
 msgid "Change Artist…"
 msgstr "Zmień okładkę…"
 
-#: src/ui/music-list.vala:591 src/ui/music-list.vala:605
-#: src/ui/music-list.vala:1017
+#: src/ui/music-list.vala:606 src/ui/music-widgets.vala:243
+msgid "Change Cover…"
+msgstr "Zmień okładkę…"
+
+#: src/ui/music-list.vala:611 src/ui/music-list.vala:625
+#: src/ui/music-list.vala:1037
 msgid "Only Unique Tracks"
 msgstr "Tylko unikalne utwory"
 
-#: src/ui/music-list.vala:592 src/ui/music-list.vala:606
+#: src/ui/music-list.vala:612 src/ui/music-list.vala:626
 msgid "_Remove from Playlist"
 msgstr "_Usuń z listy odtwarzania"
 
-#: src/ui/music-list.vala:608
+#: src/ui/music-list.vala:628
 msgid "Remove File to _Trash"
 msgstr "Przenieś plik do _kosza"
 
-#: src/ui/music-list.vala:1040
+#: src/ui/music-list.vala:1060
 msgid "Select All"
 msgstr "Zaznacz wszystko"
 
-#: src/ui/music-list.vala:1057
+#: src/ui/music-list.vala:1077
 msgid "Create Playlist…"
 msgstr "Utwórz listę odtwarzania…"
 
-#: src/ui/music-list.vala:1063 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1083 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "Dodaj do playlisty"
 
-#: src/ui/music-list.vala:1070
+#: src/ui/music-list.vala:1090
 msgid "Remove from Playlist"
 msgstr "Usuń z listy odtwarzania"
 
@@ -647,10 +655,6 @@ msgstr "_Eksportuj okładkę"
 #: src/ui/music-widgets.vala:242 src/ui/tag-editor-dialog.vala:23
 msgid "Edit Tags"
 msgstr "Edytuj tagi"
-
-#: src/ui/music-widgets.vala:243
-msgid "Change Cover…"
-msgstr "Zmień okładkę…"
 
 #: src/ui/music-widgets.vala:251
 msgid "Artist + Album"
@@ -810,7 +814,7 @@ msgstr "Skopiuj"
 msgid "Volume %d%%"
 msgstr "Głośność %d%%"
 
-#: src/ui/window.vala:150
+#: src/ui/window.vala:152
 msgid "Show"
 msgstr "Wyświetlanie"
 
@@ -834,6 +838,13 @@ msgstr "Nieznany album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Nieznany wykonawca"
+
+#, fuzzy, c-format
+#~ msgid "Updated %u cover"
+#~ msgid_plural "Updated %u covers"
+#~ msgstr[0] "Dodano %u utwór do „%s”"
+#~ msgstr[1] "Dodano %u utwory do „%s”"
+#~ msgstr[2] "Dodano %u utworów do „%s”"
 
 #~ msgid ""
 #~ "Group and sorts by album/artist/title, shuffle list, full-text searching."

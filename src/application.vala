@@ -504,6 +504,30 @@ namespace G4 {
             return saved_count;
         }
 
+        private async bool apply_cover_payload_async (Music music, string path, CoverPayload payload) throws Error {
+            var data = payload.data;
+            var mime = payload.mime;
+            var saved = yield run_async<bool> (() => TagCover.write_mp3_cover (path, data, data.length, mime), false, true);
+            if (!saved)
+                return false;
+
+            var file = File.new_for_uri (music.uri);
+            try {
+                var info = file.query_info (FileAttribute.TIME_MODIFIED, FileQueryInfoFlags.NONE);
+                music.modified_time = info.get_modification_date_time ()?.to_unix () ?? music.modified_time;
+            } catch (Error e) {
+            }
+
+            music.has_cover = true;
+            music.cover_uri = null;
+            music.cover_key = @"$(music.uri)#cover-$(music.modified_time)";
+            _loader.add_to_cache (music);
+            Window.get_default ()?.refresh_music (music);
+            if (music == _current_music)
+                music_changed (music);
+            return true;
+        }
+
         public async bool change_cover_async (Music music, File image) throws Error {
             var file = File.new_for_uri (music.uri);
             var path = file.get_path ();
@@ -524,26 +548,42 @@ namespace G4 {
                 throw new IOError.FAILED (message);
             }
 
-            var data = ((! )payload).data;
-            var mime = ((! )payload).mime;
-            var saved = yield run_async<bool> (() => TagCover.write_mp3_cover ((! )path, data, data.length, mime), false, true);
-            if (!saved)
+            if (!yield apply_cover_payload_async (music, (!)path, (!)payload))
                 throw new IOError.FAILED (_("Failed to change cover"));
+            return true;
+        }
 
-            try {
-                var info = file.query_info (FileAttribute.TIME_MODIFIED, FileQueryInfoFlags.NONE);
-                music.modified_time = info.get_modification_date_time ()?.to_unix () ?? music.modified_time;
-            } catch (Error e) {
+        public async uint change_covers_bulk_async (GenericArray<Music> musics, File image) throws Error {
+            var targets = collect_unique_mp3_musics (musics);
+            if (targets.length == 0)
+                return 0;
+
+            string? error_message = null;
+            var payload = yield run_async<CoverPayload?> (() => {
+                try {
+                    return create_cover_payload (image);
+                } catch (Error e) {
+                    error_message = e.message;
+                    return null;
+                }
+            }, false, true);
+            if (payload == null) {
+                var message = error_message != null ? (!)error_message : _("Failed to change cover");
+                throw new IOError.FAILED (message);
             }
 
-            music.has_cover = true;
-            music.cover_uri = null;
-            music.cover_key = @"$(music.uri)#cover-$(music.modified_time)";
-            _loader.add_to_cache (music);
-            Window.get_default ()?.refresh_music (music);
-            if (music == _current_music)
-                music_changed (music);
-            return true;
+            uint updated = 0;
+            foreach (var music in targets) {
+                var path = File.new_for_uri (music.uri).get_path ();
+                if (path == null || ((! )path).length == 0)
+                    continue;
+                try {
+                    if (yield apply_cover_payload_async (music, (!)path, (!)payload))
+                        updated++;
+                } catch (Error e) {
+                }
+            }
+            return updated;
         }
 
         public async void load_music_folder_async () {

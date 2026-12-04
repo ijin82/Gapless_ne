@@ -1727,6 +1727,23 @@ namespace G4 {
         remove_dir_recursive (root);
     }
 
+    private void test_iter26_unique_mp3_selection () {
+        var a = new Music.titled ("A", "file:///tmp/a.mp3");
+        var a_dup = new Music.titled ("A again", "file:///tmp/a.mp3");
+        var flac = new Music.titled ("B", "file:///tmp/b.flac");
+        var b = new Music.titled ("C", "file:///tmp/c.MP3");
+        var musics = new GenericArray<Music> ();
+        musics.add (a);
+        musics.add (a_dup);
+        musics.add (flac);
+        musics.add (b);
+
+        var result = collect_unique_mp3_musics (musics);
+        assert_cmpuint (result.length, CompareOperator.EQ, 2);
+        assert_cmpstr (result[0].uri, CompareOperator.EQ, "file:///tmp/a.mp3");
+        assert_cmpstr (result[1].uri, CompareOperator.EQ, "file:///tmp/c.MP3");
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1772,6 +1789,7 @@ namespace G4 {
         Test.add_func ("/iter21/cover_fixtures", test_iter21_cover_fixtures);
         Test.add_func ("/iter22/deduplicate_playlist", test_iter22_deduplicate_playlist);
         Test.add_func ("/iter23/allow_duplicate_playlist_items", test_iter23_allow_duplicate_playlist_items);
+        Test.add_func ("/iter26/unique_mp3_selection", test_iter26_unique_mp3_selection);
         Test.add_func ("/iter26/cover_search_modes", test_iter26_cover_search_modes);
         Test.add_func ("/iter27/bulk_tag_fields", test_iter27_bulk_tag_fields);
         Test.add_func ("/iter28/sort_modes", test_iter28_sort_modes);

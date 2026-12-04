@@ -7,6 +7,24 @@ namespace G4 {
         ALBUM,
     }
 
+    // Returns selected MP3 tracks in order, deduplicated by canonical path.
+    // Non-MP3 and duplicate entries are skipped silently.
+    public GenericArray<Music> collect_unique_mp3_musics (GenericArray<Music> musics) {
+        var result = new GenericArray<Music> (musics.length);
+        var seen = new GenericSet<string> (str_hash, str_equal);
+        foreach (var music in musics) {
+            var file = File.new_for_uri (music.uri);
+            if (!file.is_native () || !is_mp3_file (file))
+                continue;
+            var key = canonicalize_playlist_uri (music.uri);
+            if (seen.contains (key))
+                continue;
+            seen.add (key);
+            result.add (music);
+        }
+        return result;
+    }
+
     public bool is_mp3_file (File file) {
         var name = file.get_basename () ?? "";
         return name.down ().has_suffix (".mp3");
