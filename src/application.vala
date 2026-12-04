@@ -586,6 +586,62 @@ namespace G4 {
             return updated;
         }
 
+        public async uint change_covers_random_folder_async (GenericArray<Music> musics, File folder) throws Error {
+            var targets = collect_unique_mp3_musics (musics);
+            if (targets.length == 0)
+                return 0;
+
+            GenericArray<File>? images = null;
+            try {
+                images = yield run_async<GenericArray<File>> (() => find_image_files (folder), false, true);
+            } catch (Error e) {
+                throw new IOError.FAILED (_("No images found in the selected folder"));
+            }
+            if (images == null || ((! )images).length == 0)
+                throw new IOError.FAILED (_("No images found in the selected folder"));
+
+            var image_list = (!)images;
+            var order = shuffled_indices ((int) image_list.length);
+            var next = 0;
+            var payloads = new HashTable<string, CoverPayload> (str_hash, str_equal);
+            uint updated = 0;
+
+            foreach (var music in targets) {
+                var path = File.new_for_uri (music.uri).get_path ();
+                if (path == null || ((! )path).length == 0)
+                    continue;
+
+                var applied = false;
+                for (uint attempt = 0; attempt < image_list.length; attempt++) {
+                    if (next >= order.length) {
+                        order = shuffled_indices ((int) image_list.length);
+                        next = 0;
+                    }
+                    var image = image_list[order[next++]];
+                    var key = image.get_path () ?? image.get_uri ();
+                    CoverPayload? payload = payloads.lookup (key);
+                    if (payload == null) {
+                        try {
+                            payload = create_cover_payload (image);
+                            payloads[key] = (!)payload;
+                        } catch (Error e) {
+                            continue;
+                        }
+                    }
+                    try {
+                        if (yield apply_cover_payload_async (music, (!)path, (!)payload)) {
+                            updated++;
+                            applied = true;
+                        }
+                    } catch (Error e) {
+                    }
+                    if (applied)
+                        break;
+                }
+            }
+            return updated;
+        }
+
         public async void load_music_folder_async () {
             var files = new File[] { File.new_for_uri (music_folder) };
             var musics = new GenericArray<Music> (4096);

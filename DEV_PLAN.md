@@ -673,7 +673,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 **Steps:**
 - [x] **Step 1:** Bulk cover from one image in the multi-selection tag menu; skip non-MP3 silently; one completion toast; deduplicate repeated files; unit + manual tests.
-- [ ] **Step 2:** Random covers from a selected image folder; each selected MP3 gets an image, shuffled so images are reused only after exhaustion; unit + manual tests.
+- [x] **Step 2:** Random covers from a selected image folder; each selected MP3 gets an image, shuffled so images are reused only after exhaustion; unit + manual tests.
 - [ ] **Step 3:** Remove the sort control from playlist pages and the playlists overview; keep it only in Home. Remove `Ctrl+M` and its help entry.
 - [ ] **Step 4:** Remove `Ctrl+F` (add type-to-search mention), remove `Ctrl+S` shortcut, Save List action and hamburger entry; add `Ctrl+Click` help; add `Ctrl+Tab` Home ↔ last Playlists view; add `Alt+Up` playlist → playlist list.
 - [ ] **Step 5:** Documentation, manual test checklist, full regression run.

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:22+0200\n"
+"POT-Creation-Date: 2026-12-04 17:24+0200\n"
 "PO-Revision-Date: 2024-10-11 13:49+0300\n"
 "Last-Translator: Artur So <arturios2005@mail.ru>\n"
 "Language-Team: \n"
@@ -15,8 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.5\n"
 
 #: data/app.desktop.in:3
@@ -34,8 +33,7 @@ msgstr "Воспроизводите музыку элегантно"
 #: data/app.desktop.in:12
 msgid "music;sound;player;media;audio;playlist;"
 msgstr ""
-"music;sound;player;media;audio;playlist;музыка;звук;проигрыватель;медиа;"
-"аудио;список;воспроизведения;"
+"music;sound;player;media;audio;playlist;музыка;звук;проигрыватель;медиа;аудио;список;воспроизведения;"
 
 #: data/app.metainfo.xml.in:4 src/application.vala:275 src/main.vala:24
 msgid "Gapless Neuro"
@@ -215,7 +213,7 @@ msgstr "Переместить «%s» в корзину?"
 msgid "Move to Trash"
 msgstr "В корзину"
 
-#: src/application.vala:371 src/application.vala:795
+#: src/application.vala:371 src/application.vala:851
 msgid "Save playlist failed"
 msgstr "Сохранить список воспроизведения не удалось"
 
@@ -224,7 +222,11 @@ msgstr "Сохранить список воспроизведения не уд
 msgid "Failed to change cover"
 msgstr "Не удалось изменить обложку"
 
-#: src/application.vala:629
+#: src/application.vala:598 src/application.vala:601
+msgid "No images found in the selected folder"
+msgstr "В выбранной папке не найдены изображения"
+
+#: src/application.vala:685
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
@@ -232,21 +234,21 @@ msgstr[0] "Открыто плейлистов: %u (%u трек)"
 msgstr[1] "Открыто плейлистов: %u (%u трека)"
 msgstr[2] "Открыто плейлистов: %u (%u треков)"
 
-#: src/application.vala:704 src/gtk/preferences.ui:116
+#: src/application.vala:760 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Продолжать воспроизведение после закрытия окна"
 
-#: src/application.vala:736
+#: src/application.vala:792
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Файл плейлиста «%s» уже существует. Перезаписать его?"
 
-#: src/application.vala:749
+#: src/application.vala:805
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Создан плейлист «%s»"
 
-#: src/application.vala:789
+#: src/application.vala:845
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -254,7 +256,7 @@ msgstr[0] "Добавлен %u трек в «%s»"
 msgstr[1] "Добавлено %u трека в «%s»"
 msgstr[2] "Добавлено %u треков в «%s»"
 
-#: src/application.vala:945
+#: src/application.vala:1001
 msgid "Keep playing"
 msgstr "Продолжать воспроизведение"
 
@@ -338,7 +340,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Выйти из множественного выбора"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1056
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1076
 #: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Назад"
@@ -476,7 +478,8 @@ msgstr "Исполнитель"
 msgid "Title"
 msgstr "Название"
 
-#. Translators: Replace "translator-credits" with your names, one name per line
+#. Translators: Replace "translator-credits" with your names, one name per
+#. line
 #: src/ui/dialogs.vala:65
 msgid "translator-credits"
 msgstr "Давид Лапшин <ddaudix@gmail.com>, 2022"
@@ -538,8 +541,8 @@ msgstr "Воспроизведение/Пауза"
 msgid "Play Next"
 msgstr "Воспроизвести следующую"
 
-#: src/ui/music-list.vala:83 src/ui/music-list.vala:610
-#: src/ui/music-list.vala:624
+#: src/ui/music-list.vala:83 src/ui/music-list.vala:630
+#: src/ui/music-list.vala:644
 msgid "Add _Files…"
 msgstr "Добавить _файлы…"
 
@@ -551,68 +554,72 @@ msgstr "_Новый плейлист"
 msgid "_Open Playlist File…"
 msgstr "_Открыть файл плейлиста…"
 
-#: src/ui/music-list.vala:310
+#: src/ui/music-list.vala:310 src/ui/music-list.vala:324
 msgid "Covers updated"
 msgstr "Обложки обновлены"
 
-#: src/ui/music-list.vala:353
+#: src/ui/music-list.vala:372
 msgid "Removed duplicate tracks"
 msgstr "Дубликаты удалены"
 
-#: src/ui/music-list.vala:404
+#: src/ui/music-list.vala:423
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Новый плейлист не сохранён. Сохранить его?"
 
-#: src/ui/music-list.vala:432
+#: src/ui/music-list.vala:451
 msgid "Save playlist successfully"
 msgstr "Список воспроизведения успешно сохранен"
 
-#: src/ui/music-list.vala:600
+#: src/ui/music-list.vala:619
 msgid "_Create Playlist…"
 msgstr "_Создать плейлист…"
 
-#: src/ui/music-list.vala:601
+#: src/ui/music-list.vala:620
 msgid "Add to _Playlist…"
 msgstr "Добавить в список _воспроизведения…"
 
-#: src/ui/music-list.vala:604
+#: src/ui/music-list.vala:623
 msgid "Change Album…"
 msgstr "Сменить альбом…"
 
-#: src/ui/music-list.vala:605
+#: src/ui/music-list.vala:624
 msgid "Change Artist…"
 msgstr "Сменить исполнителя…"
 
-#: src/ui/music-list.vala:606 src/ui/music-widgets.vala:243
+#: src/ui/music-list.vala:625 src/ui/music-widgets.vala:243
 msgid "Change Cover…"
 msgstr "Сменить обложку…"
 
-#: src/ui/music-list.vala:611 src/ui/music-list.vala:625
-#: src/ui/music-list.vala:1037
+#: src/ui/music-list.vala:626
+msgid "Random Covers from Folder…"
+msgstr "Случайные обложки из папки…"
+
+#: src/ui/music-list.vala:631 src/ui/music-list.vala:645
+#: src/ui/music-list.vala:1057
 msgid "Only Unique Tracks"
 msgstr "Только уникальные треки"
 
-#: src/ui/music-list.vala:612 src/ui/music-list.vala:626
+#: src/ui/music-list.vala:632 src/ui/music-list.vala:646
 msgid "_Remove from Playlist"
 msgstr "_Убрать из плейлиста"
 
-#: src/ui/music-list.vala:628
+#: src/ui/music-list.vala:648
 msgid "Remove File to _Trash"
 msgstr "Удалить файл в _корзину"
 
-#: src/ui/music-list.vala:1060
+#: src/ui/music-list.vala:1080
 msgid "Select All"
 msgstr "Выбрать все"
 
-#: src/ui/music-list.vala:1077
+#: src/ui/music-list.vala:1097
 msgid "Create Playlist…"
 msgstr "Создать плейлист…"
 
-#: src/ui/music-list.vala:1083 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1103 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "Добавить в список воспроизведения"
 
-#: src/ui/music-list.vala:1090
+#: src/ui/music-list.vala:1110
 msgid "Remove from Playlist"
 msgstr "Убрать из плейлиста"
 
@@ -810,7 +817,7 @@ msgstr "Громкость %d%%"
 msgid "Show"
 msgstr "Показать"
 
-#: src/utils/image-utils.vala:62
+#: src/utils/image-utils.vala:93
 msgid "Cover image must be at least 200×200"
 msgstr "Обложка должна быть не меньше 200×200"
 
@@ -937,8 +944,8 @@ msgstr "Неизвестный исполнитель"
 #~ "Gapless (AKA: G4Music) is a light weight music player written in GTK4, "
 #~ "focuses on large music collection."
 #~ msgstr ""
-#~ "Gapless (AKA: G4Music) - это легкий музыкальный проигрыватель, написанный "
-#~ "на GTK4, ориентированный на работу с большими музыкальными коллекциями."
+#~ "Gapless (AKA: G4Music) - это легкий музыкальный проигрыватель, написанный на"
+#~ " GTK4, ориентированный на работу с большими музыкальными коллекциями."
 
 #~ msgid "A fast, fluent, light weight music player written in GTK4."
 #~ msgstr ""

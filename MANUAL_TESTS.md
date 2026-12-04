@@ -407,3 +407,12 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] Select the same MP3 twice via a duplicated playlist → it is written once and does not fail.
 - [ ] Existing covers are replaced without an extra confirmation.
 - [ ] Covers update immediately in all open lists and after restart.
+
+### Step 2 — Random covers from a folder
+
+- [ ] Select several MP3 tracks → context menu has Random Covers from Folder….
+- [ ] Choose a folder with images → every selected MP3 receives a cover; one completion toast appears.
+- [ ] Images are used in random order and are reused only after all images have been used once.
+- [ ] Non-MP3 selections and invalid image files are skipped silently.
+- [ ] An empty/non-image folder shows an error and changes nothing.
+- [ ] Covers update immediately in all open lists and after restart.

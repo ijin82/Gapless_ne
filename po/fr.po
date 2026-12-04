@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: unnamed project\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:22+0200\n"
+"POT-Creation-Date: 2026-12-04 17:24+0200\n"
 "PO-Revision-Date: 2024-12-27 18:48+0100\n"
 "Last-Translator: Irénée THIRION <irenee.thirion@e.email>\n"
 "Language-Team: French\n"
@@ -17,12 +17,12 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-DL-Lang: fr\n"
-"X-DL-Module: g4music\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-DL-Branch: master\n"
 "X-DL-Domain: po\n"
+"X-DL-Lang: fr\n"
+"X-DL-Module: g4music\n"
 "X-DL-State: Translating\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Gtranslator 47.1\n"
 
 #: data/app.desktop.in:3
@@ -72,8 +72,8 @@ msgid ""
 "Fast loading and parsing thousands of music files in very few seconds, "
 "monitor local changes."
 msgstr ""
-"Chargement rapide et analyse de milliers de fichiers de musiques en quelques "
-"secondes, tout en surveillant les changements locaux"
+"Chargement rapide et analyse de milliers de fichiers de musiques en quelques"
+" secondes, tout en surveillant les changements locaux"
 
 #: data/app.metainfo.xml.in:29
 msgid ""
@@ -81,8 +81,8 @@ msgid ""
 "external), no thumbnail caches to store."
 msgstr ""
 "Faible utilisation de la mémoire pour de grandes collections de musiques "
-"avec pochettes d’album (intégrées et externes), pas de caches de vignettes à "
-"stocker."
+"avec pochettes d’album (intégrées et externes), pas de caches de vignettes à"
+" stocker."
 
 #: data/app.metainfo.xml.in:30
 msgid ""
@@ -115,7 +115,8 @@ msgstr ""
 #: data/app.metainfo.xml.in:34
 msgid "Supports drag and drop with other apps."
 msgstr ""
-"Prend en charge le glisser-déposer pour interagir avec d’autres applications."
+"Prend en charge le glisser-déposer pour interagir avec d’autres "
+"applications."
 
 #: data/app.metainfo.xml.in:35
 msgid "Supports audio peaks visualizer."
@@ -220,7 +221,7 @@ msgstr "Déplacer « %s » vers la corbeille ?"
 msgid "Move to Trash"
 msgstr "Vers la corbeille"
 
-#: src/application.vala:371 src/application.vala:795
+#: src/application.vala:371 src/application.vala:851
 msgid "Save playlist failed"
 msgstr "Échec lors de l’enregistrement de la liste de lecture"
 
@@ -229,35 +230,39 @@ msgstr "Échec lors de l’enregistrement de la liste de lecture"
 msgid "Failed to change cover"
 msgstr "Échec du changement de pochette"
 
-#: src/application.vala:629
+#: src/application.vala:598 src/application.vala:601
+msgid "No images found in the selected folder"
+msgstr "Aucune image trouvée dans le dossier sélectionné"
+
+#: src/application.vala:685
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u listes ouvertes (%u piste)"
 msgstr[1] "%u listes ouvertes (%u pistes)"
 
-#: src/application.vala:704 src/gtk/preferences.ui:116
+#: src/application.vala:760 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Continuer la lecture après la fermeture de la fenêtre"
 
-#: src/application.vala:736
+#: src/application.vala:792
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Le fichier de liste de lecture « %s » existe déjà. L’écraser ?"
 
-#: src/application.vala:749
+#: src/application.vala:805
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Liste « %s » créée"
 
-#: src/application.vala:789
+#: src/application.vala:845
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "%u piste ajoutée à « %s »"
 msgstr[1] "%u pistes ajoutées à « %s »"
 
-#: src/application.vala:945
+#: src/application.vala:1001
 msgid "Keep playing"
 msgstr "Continuer à jouer"
 
@@ -341,7 +346,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Quitter la sélection multiple"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1056
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1076
 #: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Précédent"
@@ -392,7 +397,8 @@ msgstr "Charger les miniatures des fichier externes"
 
 #: src/gtk/preferences.ui:158
 msgid "May cause slowdowns and excess network usage"
-msgstr "Peut causer des ralentissements et une utilisation excessive du réseau"
+msgstr ""
+"Peut causer des ralentissements et une utilisation excessive du réseau"
 
 #: src/gtk/preferences.ui:171
 msgid "Playback"
@@ -479,7 +485,8 @@ msgstr "Artiste"
 msgid "Title"
 msgstr "Titre"
 
-#. Translators: Replace "translator-credits" with your names, one name per line
+#. Translators: Replace "translator-credits" with your names, one name per
+#. line
 #: src/ui/dialogs.vala:65
 msgid "translator-credits"
 msgstr ""
@@ -545,8 +552,8 @@ msgstr "Lire/Suspendre"
 msgid "Play Next"
 msgstr "Lire le titre suivant"
 
-#: src/ui/music-list.vala:83 src/ui/music-list.vala:610
-#: src/ui/music-list.vala:624
+#: src/ui/music-list.vala:83 src/ui/music-list.vala:630
+#: src/ui/music-list.vala:644
 msgid "Add _Files…"
 msgstr "Ajouter des _fichiers…"
 
@@ -558,72 +565,76 @@ msgstr "_Nouvelle liste de lecture"
 msgid "_Open Playlist File…"
 msgstr "_Ouvrir un fichier de liste…"
 
-#: src/ui/music-list.vala:310
+#: src/ui/music-list.vala:310 src/ui/music-list.vala:324
 msgid "Covers updated"
 msgstr "Pochettes mises à jour"
 
-#: src/ui/music-list.vala:353
+#: src/ui/music-list.vala:372
 msgid "Removed duplicate tracks"
 msgstr "Pistes en double supprimées"
 
-#: src/ui/music-list.vala:404
+#: src/ui/music-list.vala:423
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr ""
 "La nouvelle liste de lecture n’est pas enregistrée. Voulez-vous "
 "l’enregistrer ?"
 
-#: src/ui/music-list.vala:432
+#: src/ui/music-list.vala:451
 msgid "Save playlist successfully"
 msgstr "Liste de lecture enregistrée avec succès"
 
-#: src/ui/music-list.vala:600
+#: src/ui/music-list.vala:619
 msgid "_Create Playlist…"
 msgstr "_Créer une liste…"
 
-#: src/ui/music-list.vala:601
+#: src/ui/music-list.vala:620
 msgid "Add to _Playlist…"
 msgstr "Ajouter à la _liste de lecture"
 
-#: src/ui/music-list.vala:604
+#: src/ui/music-list.vala:623
 #, fuzzy
 msgid "Change Album…"
 msgstr "Changer la pochette…"
 
-#: src/ui/music-list.vala:605
+#: src/ui/music-list.vala:624
 #, fuzzy
 msgid "Change Artist…"
 msgstr "Changer la pochette…"
 
-#: src/ui/music-list.vala:606 src/ui/music-widgets.vala:243
+#: src/ui/music-list.vala:625 src/ui/music-widgets.vala:243
 msgid "Change Cover…"
 msgstr "Changer la pochette…"
 
-#: src/ui/music-list.vala:611 src/ui/music-list.vala:625
-#: src/ui/music-list.vala:1037
+#: src/ui/music-list.vala:626
+msgid "Random Covers from Folder…"
+msgstr "Pochettes aléatoires depuis un dossier…"
+
+#: src/ui/music-list.vala:631 src/ui/music-list.vala:645
+#: src/ui/music-list.vala:1057
 msgid "Only Unique Tracks"
 msgstr "Uniquement les pistes uniques"
 
-#: src/ui/music-list.vala:612 src/ui/music-list.vala:626
+#: src/ui/music-list.vala:632 src/ui/music-list.vala:646
 msgid "_Remove from Playlist"
 msgstr "_Retirer de la liste"
 
-#: src/ui/music-list.vala:628
+#: src/ui/music-list.vala:648
 msgid "Remove File to _Trash"
 msgstr "Mettre le fichier à la _corbeille"
 
-#: src/ui/music-list.vala:1060
+#: src/ui/music-list.vala:1080
 msgid "Select All"
 msgstr "Tout sélectionner"
 
-#: src/ui/music-list.vala:1077
+#: src/ui/music-list.vala:1097
 msgid "Create Playlist…"
 msgstr "Créer une liste…"
 
-#: src/ui/music-list.vala:1083 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1103 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "Ajouter à la liste de lecture"
 
-#: src/ui/music-list.vala:1090
+#: src/ui/music-list.vala:1110
 msgid "Remove from Playlist"
 msgstr "Retirer de la liste"
 
@@ -821,7 +832,7 @@ msgstr "Volume :%d%%"
 msgid "Show"
 msgstr "Afficher"
 
-#: src/utils/image-utils.vala:62
+#: src/utils/image-utils.vala:93
 msgid "Cover image must be at least 200×200"
 msgstr "La pochette doit faire au moins 200×200"
 

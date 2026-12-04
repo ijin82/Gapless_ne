@@ -1744,6 +1744,23 @@ namespace G4 {
         assert_cmpstr (result[1].uri, CompareOperator.EQ, "file:///tmp/c.MP3");
     }
 
+    private void test_iter26_shuffled_indices () {
+        var empty = shuffled_indices (0);
+        assert_cmpuint (empty.length, CompareOperator.EQ, 0);
+        var one = shuffled_indices (1);
+        assert_cmpuint (one.length, CompareOperator.EQ, 1);
+        assert_cmpint (one[0], CompareOperator.EQ, 0);
+        var many = shuffled_indices (20);
+        assert_cmpuint (many.length, CompareOperator.EQ, 20);
+        var seen = new bool[20];
+        foreach (var index in many) {
+            assert_cmpint (index, CompareOperator.GE, 0);
+            assert_cmpint (index, CompareOperator.LT, 20);
+            assert_false (seen[index]);
+            seen[index] = true;
+        }
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1790,6 +1807,7 @@ namespace G4 {
         Test.add_func ("/iter22/deduplicate_playlist", test_iter22_deduplicate_playlist);
         Test.add_func ("/iter23/allow_duplicate_playlist_items", test_iter23_allow_duplicate_playlist_items);
         Test.add_func ("/iter26/unique_mp3_selection", test_iter26_unique_mp3_selection);
+        Test.add_func ("/iter26/shuffled_indices", test_iter26_shuffled_indices);
         Test.add_func ("/iter26/cover_search_modes", test_iter26_cover_search_modes);
         Test.add_func ("/iter27/bulk_tag_fields", test_iter27_bulk_tag_fields);
         Test.add_func ("/iter28/sort_modes", test_iter28_sort_modes);

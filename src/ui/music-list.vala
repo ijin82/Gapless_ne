@@ -313,6 +313,20 @@ namespace G4 {
             }
         }
 
+        private async void _random_covers_async (GenericArray<Music> musics) {
+            var folder = yield show_select_folder_dialog (Window.get_default (), null);
+            if (folder == null)
+                return;
+
+            try {
+                var updated = yield _app.change_covers_random_folder_async (musics, (! )folder);
+                if (updated > 0)
+                    Window.get_default ()?.show_toast (_("Covers updated"));
+            } catch (Error e) {
+                Window.get_default ()?.show_toast (e.message);
+            }
+        }
+
         public void button_command (string name) {
             var playlist = create_playlist_for_selection ();
             switch (name) {
@@ -339,6 +353,11 @@ namespace G4 {
                 case Button.COVER:
                     if (playlist.length > 0)
                         _change_covers_async.begin (playlist.items, (obj, res) => _change_covers_async.end (res));
+                    break;
+
+                case Button.RANDOM_COVERS:
+                    if (playlist.length > 0)
+                        _random_covers_async.begin (playlist.items, (obj, res) => _random_covers_async.end (res));
                     break;
 
                 case Button.UNIQUE:
@@ -604,6 +623,7 @@ namespace G4 {
                     tag_menu.append_item (create_menu_item_for_button (Button.ALBUM, _("Change Album…"), action));
                     tag_menu.append_item (create_menu_item_for_button (Button.ARTIST, _("Change Artist…"), action));
                     tag_menu.append_item (create_menu_item_for_button (Button.COVER, _("Change Cover…"), action));
+                    tag_menu.append_item (create_menu_item_for_button (Button.RANDOM_COVERS, _("Random Covers from Folder…"), action));
                     menu.append_section (null, tag_menu);
                 }
                 if (_editable && _music_node is Playlist) {
@@ -1134,6 +1154,7 @@ namespace G4 {
         public const string ARTIST = "artist";
         public const string COVER = "cover";
         public const string CREATE = "create";
+        public const string RANDOM_COVERS = "random-covers";
         public const string REMOVE = "remove";
         public const string UNIQUE = "unique";
     }

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:22+0200\n"
+"POT-Creation-Date: 2026-12-04 17:24+0200\n"
 "PO-Revision-Date: 2024-09-30 13:20+0200\n"
 "Last-Translator: Daniel Rusek <mail@asciiwolf.com>\n"
 "Language-Team: Czech <gnome-cs-list@gnome.org>\n"
@@ -87,8 +87,8 @@ msgid ""
 "Fluent adaptive user interface for different screen (Desktop, Tablet, "
 "Mobile)."
 msgstr ""
-"Plynule adaptivní uživatelské rozhraní pro různé obrazovky (desktop, tablet, "
-"telefon)."
+"Plynule adaptivní uživatelské rozhraní pro různé obrazovky (desktop, tablet,"
+" telefon)."
 
 #: data/app.metainfo.xml.in:32
 msgid "Gaussian blurred cover as background, follows GNOME light/dark mode."
@@ -213,7 +213,7 @@ msgstr "Přesunout „%s“ do koše?"
 msgid "Move to Trash"
 msgstr "Do koše"
 
-#: src/application.vala:371 src/application.vala:795
+#: src/application.vala:371 src/application.vala:851
 msgid "Save playlist failed"
 msgstr "Uložení seznamu skladeb se nezdařilo"
 
@@ -222,7 +222,11 @@ msgstr "Uložení seznamu skladeb se nezdařilo"
 msgid "Failed to change cover"
 msgstr "Nepodařilo se změnit obal"
 
-#: src/application.vala:629
+#: src/application.vala:598 src/application.vala:601
+msgid "No images found in the selected folder"
+msgstr "Ve vybrané složce nebyly nalezeny žádné obrázky"
+
+#: src/application.vala:685
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
@@ -230,21 +234,21 @@ msgstr[0] "Otevřeno %u seznamů (%u skladba)"
 msgstr[1] "Otevřeno %u seznamů (%u skladby)"
 msgstr[2] "Otevřeno %u seznamů (%u skladeb)"
 
-#: src/application.vala:704 src/gtk/preferences.ui:116
+#: src/application.vala:760 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Nechat přehrávat po zavření okna"
 
-#: src/application.vala:736
+#: src/application.vala:792
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Soubor seznamu skladeb „%s“ již existuje. Přepsat jej?"
 
-#: src/application.vala:749
+#: src/application.vala:805
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Vytvořen seznam skladeb „%s“"
 
-#: src/application.vala:789
+#: src/application.vala:845
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -252,7 +256,7 @@ msgstr[0] "Přidána %u skladba do „%s“"
 msgstr[1] "Přidány %u skladby do „%s“"
 msgstr[2] "Přidáno %u skladeb do „%s“"
 
-#: src/application.vala:945
+#: src/application.vala:1001
 msgid "Keep playing"
 msgstr "Nechat přehrávat"
 
@@ -336,7 +340,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Ukončit vícenásobný výběr"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1056
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1076
 #: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Zpět"
@@ -476,8 +480,10 @@ msgstr "Umělec"
 msgid "Title"
 msgstr "Název"
 
-# Pozn.: V šabloně pro překlad chybí některé klíče (např. pro tlačítko smazání ve vyhledávání)
-#. Translators: Replace "translator-credits" with your names, one name per line
+#. Translators: Replace "translator-credits" with your names, one name per
+#. line
+# Pozn.: V šabloně pro překlad chybí některé klíče (např. pro tlačítko smazání
+# ve vyhledávání)
 #: src/ui/dialogs.vala:65
 msgid "translator-credits"
 msgstr "Peri123214 <codegemjava@gmail.com>"
@@ -539,8 +545,8 @@ msgstr "Přehrát / pozastavit"
 msgid "Play Next"
 msgstr "Přehrát další"
 
-#: src/ui/music-list.vala:83 src/ui/music-list.vala:610
-#: src/ui/music-list.vala:624
+#: src/ui/music-list.vala:83 src/ui/music-list.vala:630
+#: src/ui/music-list.vala:644
 msgid "Add _Files…"
 msgstr "Přidat _soubory…"
 
@@ -552,70 +558,74 @@ msgstr "_Nový seznam skladeb"
 msgid "_Open Playlist File…"
 msgstr "_Otevřít soubor seznamu skladeb…"
 
-#: src/ui/music-list.vala:310
+#: src/ui/music-list.vala:310 src/ui/music-list.vala:324
 msgid "Covers updated"
 msgstr "Obály aktualizovány"
 
-#: src/ui/music-list.vala:353
+#: src/ui/music-list.vala:372
 msgid "Removed duplicate tracks"
 msgstr "Duplicitní skladby odebrány"
 
-#: src/ui/music-list.vala:404
+#: src/ui/music-list.vala:423
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Nový seznam skladeb není uložen. Chcete jej uložit?"
 
-#: src/ui/music-list.vala:432
+#: src/ui/music-list.vala:451
 msgid "Save playlist successfully"
 msgstr "Seznam skladeb byl úspěšně uložen"
 
-#: src/ui/music-list.vala:600
+#: src/ui/music-list.vala:619
 msgid "_Create Playlist…"
 msgstr "_Vytvořit seznam skladeb…"
 
-#: src/ui/music-list.vala:601
+#: src/ui/music-list.vala:620
 msgid "Add to _Playlist…"
 msgstr "Přidat do _seznamu skladeb…"
 
-#: src/ui/music-list.vala:604
+#: src/ui/music-list.vala:623
 #, fuzzy
 msgid "Change Album…"
 msgstr "Změnit obal…"
 
-#: src/ui/music-list.vala:605
+#: src/ui/music-list.vala:624
 #, fuzzy
 msgid "Change Artist…"
 msgstr "Změnit obal…"
 
-#: src/ui/music-list.vala:606 src/ui/music-widgets.vala:243
+#: src/ui/music-list.vala:625 src/ui/music-widgets.vala:243
 msgid "Change Cover…"
 msgstr "Změnit obal…"
 
-#: src/ui/music-list.vala:611 src/ui/music-list.vala:625
-#: src/ui/music-list.vala:1037
+#: src/ui/music-list.vala:626
+msgid "Random Covers from Folder…"
+msgstr "Náhodné obaly ze složky…"
+
+#: src/ui/music-list.vala:631 src/ui/music-list.vala:645
+#: src/ui/music-list.vala:1057
 msgid "Only Unique Tracks"
 msgstr "Pouze jedinečné skladby"
 
-#: src/ui/music-list.vala:612 src/ui/music-list.vala:626
+#: src/ui/music-list.vala:632 src/ui/music-list.vala:646
 msgid "_Remove from Playlist"
 msgstr "_Odebrat ze seznamu skladeb"
 
-#: src/ui/music-list.vala:628
+#: src/ui/music-list.vala:648
 msgid "Remove File to _Trash"
 msgstr "Přesunout soubor do _koše"
 
-#: src/ui/music-list.vala:1060
+#: src/ui/music-list.vala:1080
 msgid "Select All"
 msgstr "Vybrat vše"
 
-#: src/ui/music-list.vala:1077
+#: src/ui/music-list.vala:1097
 msgid "Create Playlist…"
 msgstr "Vytvořit seznam skladeb…"
 
-#: src/ui/music-list.vala:1083 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1103 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "Přidat do seznamu skladeb"
 
-#: src/ui/music-list.vala:1090
+#: src/ui/music-list.vala:1110
 msgid "Remove from Playlist"
 msgstr "Odebrat ze seznamu skladeb"
 
@@ -815,7 +825,7 @@ msgstr "Hlasitost %d%%"
 msgid "Show"
 msgstr "Zobrazit"
 
-#: src/utils/image-utils.vala:62
+#: src/utils/image-utils.vala:93
 msgid "Cover image must be at least 200×200"
 msgstr "Obal musí mít alespoň 200×200"
 
@@ -951,8 +961,8 @@ msgstr "Neznámý umělec"
 #~ "Gapless (AKA: G4Music) is a light weight music player written in GTK4, "
 #~ "focuses on large music collection."
 #~ msgstr ""
-#~ "Gapless (také známý jako G4Music) je lehký hudební přehrávač napsaný v "
-#~ "GTK4, zaměřuje se na velkou hudební sbírku."
+#~ "Gapless (také známý jako G4Music) je lehký hudební přehrávač napsaný v GTK4,"
+#~ " zaměřuje se na velkou hudební sbírku."
 
 #~ msgid "Drag-drop from GNOME Files, showing music in Files."
 #~ msgstr "Přetažení ze Souborů GNOME, zobrazení hudby v Souborech."

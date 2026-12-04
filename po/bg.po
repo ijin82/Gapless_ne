@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:22+0200\n"
+"POT-Creation-Date: 2026-12-04 17:24+0200\n"
 "PO-Revision-Date: 2024-12-25 18:49+0100\n"
 "Last-Translator: twlvnn kraftwerk <kraft_werk@tutanota.com>\n"
 "Language-Team: Bulgarian <dict-notifications@fsa-bg.org>\n"
@@ -33,8 +33,8 @@ msgstr "Елегантно си слушайте музика"
 #: data/app.desktop.in:12
 msgid "music;sound;player;media;audio;playlist;"
 msgstr ""
-"музика;музикално устройство;медия;звук;аудио;списък с песни;music;sound;"
-"player;media;audio;playlist;"
+"музика;музикално устройство;медия;звук;аудио;списък с "
+"песни;music;sound;player;media;audio;playlist;"
 
 #: data/app.metainfo.xml.in:4 src/application.vala:275 src/main.vala:24
 msgid "Gapless Neuro"
@@ -67,8 +67,8 @@ msgid ""
 "Fast loading and parsing thousands of music files in very few seconds, "
 "monitor local changes."
 msgstr ""
-"Бързо зареждане и анализ на хиляди музикални файлове за секунди и наблюдение "
-"на локалните промени."
+"Бързо зареждане и анализ на хиляди музикални файлове за секунди и наблюдение"
+" на локалните промени."
 
 #: data/app.metainfo.xml.in:29
 msgid ""
@@ -213,7 +213,7 @@ msgstr "Преместване на „%s“ в кошчето?"
 msgid "Move to Trash"
 msgstr "В кошчето"
 
-#: src/application.vala:371 src/application.vala:795
+#: src/application.vala:371 src/application.vala:851
 msgid "Save playlist failed"
 msgstr "Списъкът не може да бъде запазен"
 
@@ -222,36 +222,40 @@ msgstr "Списъкът не може да бъде запазен"
 msgid "Failed to change cover"
 msgstr "Неуспешна смяна на обложката"
 
-#: src/application.vala:629
+#: src/application.vala:598 src/application.vala:601
+msgid "No images found in the selected folder"
+msgstr "В избраната папка не са намерени изображения"
+
+#: src/application.vala:685
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "Отворени %u плейлиста (%u песен)"
 msgstr[1] "Отворени %u плейлиста (%u песни)"
 
-#: src/application.vala:704 src/gtk/preferences.ui:116
+#: src/application.vala:760 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Продължаване на изпълняването след затваряне"
 
-#: src/application.vala:736
+#: src/application.vala:792
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr ""
 "Файлът за списък за изпълнение „%s“ вече съществува. Да се презапише ли?"
 
-#: src/application.vala:749
+#: src/application.vala:805
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Създаден плейлист „%s“"
 
-#: src/application.vala:789
+#: src/application.vala:845
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "Добавена %u песен в „%s“"
 msgstr[1] "Добавени %u песни в „%s“"
 
-#: src/application.vala:945
+#: src/application.vala:1001
 msgid "Keep playing"
 msgstr "Продължаване"
 
@@ -335,7 +339,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Изход от множественото избиране"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1056
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1076
 #: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Назад"
@@ -473,19 +477,17 @@ msgstr "Автор"
 msgid "Title"
 msgstr "Заглавие"
 
-#. Translators: Replace "translator-credits" with your names, one name per line
+#. Translators: Replace "translator-credits" with your names, one name per
+#. line
 #: src/ui/dialogs.vala:65
 msgid "translator-credits"
 msgstr ""
-"Twlvnn Kraftwerk &lt;<a href='mailto:kraft_werk@tutanota."
-"com'>kraft_werk@tutanota.com</a>&gt;\n"
+"Twlvnn Kraftwerk &lt;<a href='mailto:kraft_werk@tutanota.com'>kraft_werk@tutanota.com</a>&gt;\n"
 "\n"
 "\n"
 "Проектът за превод на GNOME има нужда от подкрепа.\n"
-"Научете повече за нас на <a href='https://fsa-bg.org/project/gtp'>уеб сайта</"
-"a> ни.\n"
-"Докладвайте за грешки в превода в <a href='https://fsa-bg.org/project/gtp/"
-"newticket'>съответния раздел</a>."
+"Научете повече за нас на <a href='https://fsa-bg.org/project/gtp'>уеб сайта</a> ни.\n"
+"Докладвайте за грешки в превода в <a href='https://fsa-bg.org/project/gtp/newticket'>съответния раздел</a>."
 
 #: src/ui/dialogs.vala:109
 #, c-format
@@ -544,8 +546,8 @@ msgstr "Изпълнение/Пауза"
 msgid "Play Next"
 msgstr "Следваща"
 
-#: src/ui/music-list.vala:83 src/ui/music-list.vala:610
-#: src/ui/music-list.vala:624
+#: src/ui/music-list.vala:83 src/ui/music-list.vala:630
+#: src/ui/music-list.vala:644
 msgid "Add _Files…"
 msgstr "Добавяне на _файлове…"
 
@@ -557,70 +559,74 @@ msgstr "_Нов списък за изпълнение"
 msgid "_Open Playlist File…"
 msgstr "_Отваряне на файл с плейлист…"
 
-#: src/ui/music-list.vala:310
+#: src/ui/music-list.vala:310 src/ui/music-list.vala:324
 msgid "Covers updated"
 msgstr "Обложките са обновени"
 
-#: src/ui/music-list.vala:353
+#: src/ui/music-list.vala:372
 msgid "Removed duplicate tracks"
 msgstr "Дублиращите песни са премахнати"
 
-#: src/ui/music-list.vala:404
+#: src/ui/music-list.vala:423
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Новият списък за изпълнение не е запазен. Искате ли да го запазите?"
 
-#: src/ui/music-list.vala:432
+#: src/ui/music-list.vala:451
 msgid "Save playlist successfully"
 msgstr "Списъкът е успешно запазен"
 
-#: src/ui/music-list.vala:600
+#: src/ui/music-list.vala:619
 msgid "_Create Playlist…"
 msgstr "_Създаване на плейлист…"
 
-#: src/ui/music-list.vala:601
+#: src/ui/music-list.vala:620
 msgid "Add to _Playlist…"
 msgstr "Добавяне в _списък…"
 
-#: src/ui/music-list.vala:604
+#: src/ui/music-list.vala:623
 #, fuzzy
 msgid "Change Album…"
 msgstr "Смяна на обложка…"
 
-#: src/ui/music-list.vala:605
+#: src/ui/music-list.vala:624
 #, fuzzy
 msgid "Change Artist…"
 msgstr "Смяна на обложка…"
 
-#: src/ui/music-list.vala:606 src/ui/music-widgets.vala:243
+#: src/ui/music-list.vala:625 src/ui/music-widgets.vala:243
 msgid "Change Cover…"
 msgstr "Смяна на обложка…"
 
-#: src/ui/music-list.vala:611 src/ui/music-list.vala:625
-#: src/ui/music-list.vala:1037
+#: src/ui/music-list.vala:626
+msgid "Random Covers from Folder…"
+msgstr "Случайни обложки от папка…"
+
+#: src/ui/music-list.vala:631 src/ui/music-list.vala:645
+#: src/ui/music-list.vala:1057
 msgid "Only Unique Tracks"
 msgstr "Само уникални песни"
 
-#: src/ui/music-list.vala:612 src/ui/music-list.vala:626
+#: src/ui/music-list.vala:632 src/ui/music-list.vala:646
 msgid "_Remove from Playlist"
 msgstr "_Премахване от плейлиста"
 
-#: src/ui/music-list.vala:628
+#: src/ui/music-list.vala:648
 msgid "Remove File to _Trash"
 msgstr "Премахване на файла в _кошчето"
 
-#: src/ui/music-list.vala:1060
+#: src/ui/music-list.vala:1080
 msgid "Select All"
 msgstr "Избор на всички"
 
-#: src/ui/music-list.vala:1077
+#: src/ui/music-list.vala:1097
 msgid "Create Playlist…"
 msgstr "Създаване на плейлист…"
 
-#: src/ui/music-list.vala:1083 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1103 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "Добавяне в списък"
 
-#: src/ui/music-list.vala:1090
+#: src/ui/music-list.vala:1110
 msgid "Remove from Playlist"
 msgstr "Премахване от плейлиста"
 
@@ -818,7 +824,7 @@ msgstr "Сила на звука %d%%"
 msgid "Show"
 msgstr "Показване"
 
-#: src/utils/image-utils.vala:62
+#: src/utils/image-utils.vala:93
 msgid "Cover image must be at least 200×200"
 msgstr "Обложката трябва да е поне 200×200"
 
@@ -848,8 +854,8 @@ msgstr "Неизвестен автор"
 #~ msgid ""
 #~ "Group and sorts by album/artist/title, shuffle list, full-text searching."
 #~ msgstr ""
-#~ "Групиране и подреждане по албум/изпълнител/заглавие, списък за "
-#~ "разбъркване, пълнотекстово търсене."
+#~ "Групиране и подреждане по албум/изпълнител/заглавие, списък за разбъркване, "
+#~ "пълнотекстово търсене."
 
 #~ msgid "Artist/Album"
 #~ msgstr "Изпълнител/Албум"
@@ -947,8 +953,8 @@ msgstr "Неизвестен автор"
 #~ "Gapless (AKA: G4Music) is a light weight music player written in GTK4, "
 #~ "focuses on large music collection."
 #~ msgstr ""
-#~ "„Gapless“ (известен още като: G4Music) е лек музикален плеър за GTK4, "
-#~ "който се фокусира върху големи музикални колекции."
+#~ "„Gapless“ (известен още като: G4Music) е лек музикален плеър за GTK4, който "
+#~ "се фокусира върху големи музикални колекции."
 
 #~ msgid "A fast, fluent, light weight music player written in GTK4."
 #~ msgstr "Бърза, адаптивна и лека програма за музика, написана на GTK4."

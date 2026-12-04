@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:22+0200\n"
+"POT-Creation-Date: 2026-12-04 17:24+0200\n"
 "PO-Revision-Date: 2024-10-28 10:35+0100\n"
 "Last-Translator: Jürgen Benvenuti <gastornis@posteo.org>\n"
 "Language-Team: German <gnome-de@gnome.org>\n"
@@ -33,8 +33,7 @@ msgstr "Geben Sie Ihre Musik auf elegante Weise wieder"
 #: data/app.desktop.in:12
 msgid "music;sound;player;media;audio;playlist;"
 msgstr ""
-"music;sound;player;media;audio;playlist;Musik;Klang;Wiedergabe;Medien;Audio;"
-"Wiedergabeliste;"
+"music;sound;player;media;audio;playlist;Musik;Klang;Wiedergabe;Medien;Audio;Wiedergabeliste;"
 
 #: data/app.metainfo.xml.in:4 src/application.vala:275 src/main.vala:24
 msgid "Gapless Neuro"
@@ -214,7 +213,7 @@ msgstr "„%s“ in den Papierkorb verschieben?"
 msgid "Move to Trash"
 msgstr "In den Papierkorb"
 
-#: src/application.vala:371 src/application.vala:795
+#: src/application.vala:371 src/application.vala:851
 msgid "Save playlist failed"
 msgstr "Speichern der Wiedergabeliste fehlgeschlagen"
 
@@ -223,35 +222,39 @@ msgstr "Speichern der Wiedergabeliste fehlgeschlagen"
 msgid "Failed to change cover"
 msgstr "Cover konnte nicht geändert werden"
 
-#: src/application.vala:629
+#: src/application.vala:598 src/application.vala:601
+msgid "No images found in the selected folder"
+msgstr "Im ausgewählten Ordner wurden keine Bilder gefunden"
+
+#: src/application.vala:685
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u Wiedergabelisten geöffnet (%u Titel)"
 msgstr[1] "%u Wiedergabelisten geöffnet (%u Titel)"
 
-#: src/application.vala:704 src/gtk/preferences.ui:116
+#: src/application.vala:760 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Musik weiterspielen nach dem Schließen des Fensters"
 
-#: src/application.vala:736
+#: src/application.vala:792
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Die Wiedergabelistendatei „%s“ existiert bereits. Überschreiben?"
 
-#: src/application.vala:749
+#: src/application.vala:805
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Wiedergabeliste „%s“ erstellt"
 
-#: src/application.vala:789
+#: src/application.vala:845
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "%u Titel zu „%s“ hinzugefügt"
 msgstr[1] "%u Titel zu „%s“ hinzugefügt"
 
-#: src/application.vala:945
+#: src/application.vala:1001
 msgid "Keep playing"
 msgstr "Musik weiterspielen"
 
@@ -335,7 +338,7 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Mehrfachauswahl beenden"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1056
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1076
 #: src/ui/store-panel.vala:440
 msgid "Back"
 msgstr "Zurück"
@@ -473,7 +476,8 @@ msgstr "Interpret"
 msgid "Title"
 msgstr "Titel"
 
-#. Translators: Replace "translator-credits" with your names, one name per line
+#. Translators: Replace "translator-credits" with your names, one name per
+#. line
 #: src/ui/dialogs.vala:65
 msgid "translator-credits"
 msgstr "Jürgen Benvenuti <gastornis@posteo.org>, 2022-2024"
@@ -535,8 +539,8 @@ msgstr "Wiedergabe/Pause"
 msgid "Play Next"
 msgstr "Den nächsten Titel wiedergeben"
 
-#: src/ui/music-list.vala:83 src/ui/music-list.vala:610
-#: src/ui/music-list.vala:624
+#: src/ui/music-list.vala:83 src/ui/music-list.vala:630
+#: src/ui/music-list.vala:644
 msgid "Add _Files…"
 msgstr "_Dateien hinzufügen…"
 
@@ -548,71 +552,75 @@ msgstr "_Neue Wiedergabeliste"
 msgid "_Open Playlist File…"
 msgstr "Wiedergabelistendatei _öffnen…"
 
-#: src/ui/music-list.vala:310
+#: src/ui/music-list.vala:310 src/ui/music-list.vala:324
 msgid "Covers updated"
 msgstr "Cover aktualisiert"
 
-#: src/ui/music-list.vala:353
+#: src/ui/music-list.vala:372
 msgid "Removed duplicate tracks"
 msgstr "Doppelte Titel entfernt"
 
-#: src/ui/music-list.vala:404
+#: src/ui/music-list.vala:423
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr ""
 "Die neue Wiedergabeliste ist nicht gespeichert. Möchten Sie sie speichern?"
 
-#: src/ui/music-list.vala:432
+#: src/ui/music-list.vala:451
 msgid "Save playlist successfully"
 msgstr "Speichern der Wiedergabeliste erfolgreich"
 
-#: src/ui/music-list.vala:600
+#: src/ui/music-list.vala:619
 msgid "_Create Playlist…"
 msgstr "Wiedergabeliste _erstellen…"
 
-#: src/ui/music-list.vala:601
+#: src/ui/music-list.vala:620
 msgid "Add to _Playlist…"
 msgstr "Zur Wieder_gabeliste hinzufügen …"
 
-#: src/ui/music-list.vala:604
+#: src/ui/music-list.vala:623
 #, fuzzy
 msgid "Change Album…"
 msgstr "Cover ändern…"
 
-#: src/ui/music-list.vala:605
+#: src/ui/music-list.vala:624
 #, fuzzy
 msgid "Change Artist…"
 msgstr "Cover ändern…"
 
-#: src/ui/music-list.vala:606 src/ui/music-widgets.vala:243
+#: src/ui/music-list.vala:625 src/ui/music-widgets.vala:243
 msgid "Change Cover…"
 msgstr "Cover ändern…"
 
-#: src/ui/music-list.vala:611 src/ui/music-list.vala:625
-#: src/ui/music-list.vala:1037
+#: src/ui/music-list.vala:626
+msgid "Random Covers from Folder…"
+msgstr "Zufällige Cover aus Ordner…"
+
+#: src/ui/music-list.vala:631 src/ui/music-list.vala:645
+#: src/ui/music-list.vala:1057
 msgid "Only Unique Tracks"
 msgstr "Nur eindeutige Titel"
 
-#: src/ui/music-list.vala:612 src/ui/music-list.vala:626
+#: src/ui/music-list.vala:632 src/ui/music-list.vala:646
 msgid "_Remove from Playlist"
 msgstr "Aus Wiedergabeliste _entfernen"
 
-#: src/ui/music-list.vala:628
+#: src/ui/music-list.vala:648
 msgid "Remove File to _Trash"
 msgstr "Datei in den _Papierkorb verschieben"
 
-#: src/ui/music-list.vala:1060
+#: src/ui/music-list.vala:1080
 msgid "Select All"
 msgstr "Alle auswählen"
 
-#: src/ui/music-list.vala:1077
+#: src/ui/music-list.vala:1097
 msgid "Create Playlist…"
 msgstr "Wiedergabeliste erstellen…"
 
-#: src/ui/music-list.vala:1083 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1103 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "Zur Wiedergabeliste hinzufügen"
 
-#: src/ui/music-list.vala:1090
+#: src/ui/music-list.vala:1110
 msgid "Remove from Playlist"
 msgstr "Aus Wiedergabeliste entfernen"
 
@@ -811,7 +819,7 @@ msgstr "Lautstärke %d%%"
 msgid "Show"
 msgstr "Anzeigen"
 
-#: src/utils/image-utils.vala:62
+#: src/utils/image-utils.vala:93
 msgid "Cover image must be at least 200×200"
 msgstr "Cover muss mindestens 200×200 groß sein"
 
@@ -945,8 +953,8 @@ msgstr "Unbekannter Interpret"
 
 #~ msgid "A fast, fluent, light weight music player written in GTK4."
 #~ msgstr ""
-#~ "Eine schnelle, geschmeidige, leichtgewichtige Musikwiedergabe, "
-#~ "geschrieben in GTK4."
+#~ "Eine schnelle, geschmeidige, leichtgewichtige Musikwiedergabe, geschrieben "
+#~ "in GTK4."
 
 #~ msgid "Remove"
 #~ msgstr "Entfernen"
@@ -961,8 +969,7 @@ msgstr "Unbekannter Interpret"
 #~ msgstr "Schließen"
 
 #~ msgid "Drag-drop from GNOME Files, showing music in Files."
-#~ msgstr ""
-#~ "Ziehen und ablegen aus GNOME-»Dateien«, zeigt Musik in »Dateien« an."
+#~ msgstr "Ziehen und ablegen aus GNOME-»Dateien«, zeigt Musik in »Dateien« an."
 
 #~ msgid "Prefer dark theme"
 #~ msgstr "Dunkles Thema verwenden"

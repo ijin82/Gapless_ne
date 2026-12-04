@@ -52,6 +52,37 @@ namespace G4 {
         return buffer;
     }
 
+    public GenericArray<File> find_image_files (File folder) throws Error {
+        var images = new GenericArray<File> (32);
+        var enumerator = folder.enumerate_children (
+            FileAttribute.STANDARD_NAME + "," + FileAttribute.STANDARD_CONTENT_TYPE,
+            FileQueryInfoFlags.NONE);
+        FileInfo? info = null;
+        while ((info = enumerator.next_file ()) != null) {
+            unowned var file_info = (!)info;
+            unowned var ctype = file_info.get_content_type () ?? "";
+            if (!ContentType.is_mime_type (ctype, "image/*"))
+                continue;
+            var name = file_info.get_name ();
+            if (name.length > 0)
+                images.add (folder.get_child (name));
+        }
+        return images;
+    }
+
+    public int[] shuffled_indices (int count) {
+        var result = new int[count];
+        for (var i = 0; i < count; i++)
+            result[i] = i;
+        for (var i = count - 1; i > 0; i--) {
+            var j = GLib.Random.int_range (0, i + 1);
+            var tmp = result[i];
+            result[i] = result[j];
+            result[j] = tmp;
+        }
+        return result;
+    }
+
     public CoverPayload create_cover_payload (File image) throws Error {
         var path = image.get_path ();
         if (path == null || ((! )path).length == 0)
