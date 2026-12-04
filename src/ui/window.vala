@@ -306,14 +306,25 @@ namespace G4 {
                 return keyval;
             var display = Gdk.Display.get_default ();
             if (display != null) {
-                uint latin_keyval = 0;
-                int effective_group = 0;
-                int level = 0;
-                Gdk.ModifierType consumed;
-                if (((!)display).translate_key (keycode, 0, 0, out latin_keyval, out effective_group, out level, out consumed)
-                        && latin_keyval > 0) {
-                    return Gdk.keyval_to_lower (latin_keyval);
+                uint fallback = Gdk.keyval_to_lower (keyval);
+                // The active group may be Cyrillic or another non-Latin layout.
+                // Search all configured groups for an ASCII mapping so shortcuts
+                // keep working regardless of the current keyboard layout.
+                for (var group = 0; group < 4; group++) {
+                    uint translated = 0;
+                    int effective_group = 0;
+                    int level = 0;
+                    Gdk.ModifierType consumed;
+                    if (!((! )display).translate_key (keycode, 0, group,
+                            out translated, out effective_group, out level, out consumed))
+                        continue;
+                    var lower = Gdk.keyval_to_lower (translated);
+                    if (lower >= 0x20 && lower < 0x80)
+                        return lower;
+                    if (group == 0)
+                        fallback = lower;
                 }
+                return fallback;
             }
             return Gdk.keyval_to_lower (keyval);
         }
@@ -340,7 +351,8 @@ namespace G4 {
                 var shift = (mods & Gdk.ModifierType.SHIFT_MASK) != 0;
                 var latin = to_latin_keyval (keyval, keycode);
 
-                if (keyval == Gdk.Key.question || latin == Gdk.Key.question || latin == Gdk.Key.slash) {
+                if (keyval == Gdk.Key.question || latin == Gdk.Key.question || latin == Gdk.Key.slash
+                        || keyval == Gdk.Key.KP_Divide || latin == Gdk.Key.KP_Divide) {
                     this.activate_action (ACTION_WIN + ACTION_SHOW_SHORTCUTS, null);
                     return true;
                 }

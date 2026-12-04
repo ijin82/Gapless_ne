@@ -632,10 +632,13 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] `src/action-handles.vala`: registered `Ctrl+?` / `Ctrl+/` accelerators for the new action.
 - [x] Updated the keyboard-shortcuts menu item and the shortcut-window self-reference to `win.show-shortcuts`.
 - [x] Removed reliance on the GTK 4.18-deprecated `set_help_overlay()` API.
+- [x] `to_latin_keyval()` now searches all configured keyboard groups for an ASCII mapping, so shortcuts work when a Cyrillic layout is active.
+- [x] `Ctrl+/` also accepts the keypad divide key (`KP_Divide`).
 
 **Verification:**
 - `./build.sh test`.
 - Press `Ctrl+/` or `Ctrl+?` → the Keyboard Shortcuts window opens.
+- Repeat with the Russian layout active and with the keypad `/` key.
 - Menu → **Keyboard Shortcuts** → the same window opens.
 - Close it and open it again from either entry point.
 
