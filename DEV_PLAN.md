@@ -687,5 +687,21 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 ---
 
+## Iteration 27 — Configurable Scrobbler (In Progress)
+**Goal:** Add a configurable HTTP scrobbler with user-defined headers/fields.
+
+**Steps:**
+- [ ] **Step 1:** Scrobbler GSettings model and dialog: enable, URL, request mode (`GET`, `POST form`, `POST JSON`), dynamic headers and fields with literal/tag-variable values, validation and inline error. Add unit coverage for value encoding.
+- [ ] **Step 2:** Payload builder: title/artist/album/year/duration/bitrate/sample rate/cover/player/artist_title variables, numeric JSON values, URL-encoded GET/query and form bodies, cover as 320×320 JPEG base64.
+- [ ] **Step 3:** HTTP client with 7 s timeout, 20 s continuous-play trigger, 3 attempts 5 s apart, per-track success and repeat detection; testable transport/state machine.
+- [ ] **Step 4:** Application integration, per-session failure stop, in-memory error surface, settings-change reset and manual local-server verification.
+- [ ] **Step 5:** Bilingual README, DEV_PLAN, MANUAL_TESTS and regression run.
+
+**Verification:**
+- `./build.sh test`.
+- Manual checks per step in `MANUAL_TESTS.md`.
+
+---
+
 ## Future Improvements (Backlog)
-No open items.
+- Track context menu may still show an internal scrollbar in some window sizes/layouts; investigate after the scrobbler work.
