@@ -43,10 +43,16 @@ searchbar revealer box {
     background-color: transparent;
 }
 
-gridview.focus-hidden:focus,
-gridview.focus-hidden:focus-within,
-gridview.focus-hidden > child:focus,
-gridview.focus-hidden > child:focus-within {
+gridview:focus,
+gridview:focus-within,
+gridview *:focus,
+gridview *:focus-within {
     outline: none;
     box-shadow: none;
+}
+
+gridview .focus-item {
+    outline: 2px solid #ff7800;
+    outline-offset: -2px;
+    border-radius: 8px;
 }

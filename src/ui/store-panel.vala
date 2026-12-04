@@ -143,25 +143,33 @@ namespace G4 {
             }
         }
 
+        private void reset_playlist_focus_memory () {
+            foreach (var child in _playlist_stack.get_children ()) {
+                if (child is MusicList && child != _playlist_list)
+                    ((MusicList) child).reset_focus_for_next_open ();
+            }
+        }
+
         public void toggle_home_playlists () {
             var showing_home = stack_view.visible_child == _main_list;
             if (showing_home) {
                 stack_view.visible_child = _playlist_stack.widget;
                 run_idle_once (() => {
                     var list = _playlist_stack.visible_child as MusicList;
-                    if (list == _playlist_list) {
-                        list?.focus_first_item ();
+                    if (list == null)
+                        return;
+                    var active_list = (! )list;
+                    if (active_list == _playlist_list) {
+                        reset_playlist_focus_memory ();
+                        active_list.focus_remembered ();
                         return;
                     }
-                    var target = list?.music_node as Playlist;
+                    var target = active_list.music_node as Playlist;
                     var playing_this = _app.player.playing
                         && target != null
                         && _playing_playlist_uri != null
                         && strcmp (((! )target).list_uri, (!)_playing_playlist_uri) == 0;
-                    if (playing_this && list != null)
-                        ((! )list).focus_current_or_first ();
-                    else
-                        list?.focus_first_item ();
+                    active_list.focus_on_open (playing_this);
                 });
             } else {
                 var playing_from_playlist = _app.player.playing
@@ -169,12 +177,18 @@ namespace G4 {
                     && ((!)_playing_playlist_uri).length > 0;
                 stack_view.visible_child = _main_list;
                 run_idle_once (() => {
-                    if (playing_from_playlist)
-                        _main_list.focus_first_item ();
-                    else
-                        _main_list.focus_current_or_first ();
+                    if (!playing_from_playlist && _main_list.focus_current ())
+                        return;
+                    _main_list.focus_remembered ();
                 });
             }
+        }
+
+        public bool activate_focused () {
+            if (stack_view.visible_child == _main_list)
+                return _main_list.activate_focused ();
+            var list = _playlist_stack.visible_child as MusicList;
+            return list?.activate_focused () ?? false;
         }
 
         public bool handle_focus_arrow (uint keyval) {
@@ -187,16 +201,10 @@ namespace G4 {
         public void leave_playlist_page () {
             if (stack_view.visible_child != _playlist_stack.widget)
                 return;
-            if (_playlist_stack.visible_child != _playlist_list) {
-                var current = _playlist_stack.visible_child as MusicList;
-                var playlist = current?.music_node as Playlist;
-                if (playlist != null)
-                    _pending_playlist_focus = ((! )playlist).list_uri;
+            if (_playlist_stack.visible_child != _playlist_list)
                 open_playlists_list ();
-            }
         }
 
-        private string? _pending_playlist_focus = null;
 
         public bool modified {
             get {
@@ -241,11 +249,6 @@ namespace G4 {
 
                     var scroll = !_overlayed_lists.remove (list);
                     set_to_current_music (scroll);
-                    if (list == _playlist_list && _pending_playlist_focus != null) {
-                        var uri = (!)_pending_playlist_focus;
-                        _pending_playlist_focus = null;
-                        run_idle_once (() => _playlist_list.focus_playlist_uri (uri));
-                    }
                 }
                 save_current_page ();
             }
@@ -488,14 +491,7 @@ namespace G4 {
 
             var back_btn = new Gtk.Button.from_icon_name ("go-previous-symbolic");
             back_btn.tooltip_text = _("Back");
-            back_btn.clicked.connect (() => {
-                mlist.reset_focus_for_next_open ();
-                if (mlist.is_new_playlist || mlist.modified) {
-                    save_if_modified (true, _playlist_stack.pop);
-                } else {
-                    _playlist_stack.pop ();
-                }
-            });
+            back_btn.clicked.connect (() => open_playlists_list ());
             header.prepend (back_btn);
 
             if (playlist.list_uri.length > 0) {
@@ -596,7 +592,13 @@ namespace G4 {
                             this.visible_child = (!)target_list;
                         }
                         if (target_list != null) {
-                            run_idle_once (() => ((! )target_list).focus_current_or_first ());
+                            var target = (! )target_list;
+                            var target_playlist = target.music_node as Playlist;
+                            var playing_this = _app.player.playing
+                                && target_playlist != null
+                                && _playing_playlist_uri != null
+                                && strcmp (((! )target_playlist).list_uri, (!)_playing_playlist_uri) == 0;
+                            run_idle_once (() => target.focus_on_open (playing_this));
                         }
                         if (!created && _current_list.data_store.get_n_items () == 0) {
                             ((!)playlist).overwrite_to (_current_list.data_store);
@@ -706,9 +708,7 @@ namespace G4 {
         }
 
         public void open_playlists_list () {
-            var open_page = _playlist_stack.visible_child as MusicList;
-            if (open_page != null && open_page != _playlist_list)
-                ((! )open_page).reset_focus_for_next_open ();
+            reset_playlist_focus_memory ();
             if (_current_list.is_new_playlist || _current_list.modified) {
                 save_if_modified (true, () => {
                     while (_playlist_stack.visible_child != _playlist_list) {
@@ -717,6 +717,7 @@ namespace G4 {
                     if (stack_view.visible_child != _playlist_stack.widget) {
                         stack_view.visible_child = _playlist_stack.widget;
                     }
+                    run_idle_once (() => _playlist_list.focus_remembered ());
                 });
                 return;
             }
@@ -726,6 +727,7 @@ namespace G4 {
             if (stack_view.visible_child != _playlist_stack.widget) {
                 stack_view.visible_child = _playlist_stack.widget;
             }
+            run_idle_once (() => _playlist_list.focus_remembered ());
         }
 
         private void attach_switcher_clicks (Gtk.StackSwitcher switcher) {

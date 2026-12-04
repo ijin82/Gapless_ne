@@ -350,6 +350,11 @@ namespace G4 {
                     if (_store_panel.handle_focus_arrow (keyval))
                         return true;
                 }
+                if (mods == 0 && !(focus_widget is Gtk.Editable)
+                        && (keyval == Gdk.Key.Return || keyval == Gdk.Key.KP_Enter)) {
+                    if (_store_panel.activate_focused ())
+                        return true;
+                }
 
                 if (mods == 0 && (keyval == Gdk.Key.space || keyval == Gdk.Key.KP_Space)) {
                     if (focus_widget is Gtk.Editable)
