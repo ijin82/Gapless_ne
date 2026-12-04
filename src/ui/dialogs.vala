@@ -3,14 +3,17 @@ namespace G4 {
 #if ADW_1_5
     public class Dialog : Adw.Dialog {
 
-        // Optional minimum width for dialogs that need a wider grid.
+        // Optional minimum size for dialogs that need more room.
         public int min_width = 0;
+        public int min_height = 0;
 
         public new void present (Gtk.Widget? parent) {
             var width = compute_dialog_width (parent);
             if (min_width > width)
                 width = min_width;
             content_width = width;
+            if (min_height > 0)
+                content_height = min_height;
             base.present (parent);
         }
 #else
@@ -31,6 +34,8 @@ namespace G4 {
             if (min_width > width)
                 width = min_width;
             width_request = width;
+            if (min_height > 0)
+                height_request = min_height;
             base.present ();
         }
 
