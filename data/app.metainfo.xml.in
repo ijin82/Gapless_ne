@@ -65,6 +65,17 @@
     </screenshots>
 
     <releases>
+        <release version="5.9.0" date="2026-12-04">
+            <description translate="no">
+                <ul>
+                <li>Bulk cover editing: apply one image to all selected MP3s, or assign random images from a chosen folder.</li>
+                <li>Sorting is available only in Home; playlist pages and the playlists overview keep their manual order.</li>
+                <li>Removed the Ctrl+F, Ctrl+S and Ctrl+M shortcuts and the Save List menu entry; type-to-search remains available.</li>
+                <li>Added Ctrl+Tab to switch Home and the last playlists view, and Alt+Up to leave a playlist for the playlist list.</li>
+                <li>Keyboard Shortcuts now documents Ctrl+Click multi-selection and the new navigation shortcuts.</li>
+                </ul>
+            </description>
+        </release>
         <release version="5.8.1" date="2026-12-04">
             <description translate="no">
                 <ul>
