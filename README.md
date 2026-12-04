@@ -22,7 +22,7 @@ Gapless_ne separates two ideas that most players mix together: **Home** is a liv
 
 A useful way to picture it is a folder of **portable music** — the set you synchronize with your phone. Playlists can be assembled from files located anywhere, while Home represents the folder you actually sync; if you prefer, point Home at your entire collection instead. Home is therefore a real folder view, not a playback queue, and it always reflects what is on disk.
 
-This model makes it practical to keep a curated portable selection, a huge home library, and playlists that borrow from both. Gapless_ne also includes bulk artist/album tag editing, bulk and random cover assignment, full playlist import, quick cover search for selected tracks, duplicate-friendly playlists with optional **Only Unique Tracks** cleanup, and immediate auto-saving of playlist edits.
+This model makes it practical to keep a curated portable selection, a huge home library, and playlists that borrow from both. Gapless_ne also includes bulk artist/album tag editing, bulk and random cover assignment, full playlist import, quick cover search for selected tracks, duplicate-friendly playlists with optional **Only Unique Tracks** cleanup, immediate auto-saving of playlist edits, and a deliberately keyboard-first navigation model.
 
 Enjoy your music!
 
@@ -50,6 +50,7 @@ Enjoy your music!
   - **Random Covers from Folder…** assigns shuffled images from a chosen folder to selected MP3 tracks, reusing images only after exhausting the folder.
   - Live track title (`110%`) and artist (`100%`) font size settings in Preferences with one-click reset.
   - Layout-independent keyboard shortcuts, type-to-search, `Ctrl+Tab` to switch Home/Playlists and `Alt+Up` to leave a playlist; `Ctrl+?` / `Ctrl+/` opens Keyboard Shortcuts.
+  - Keyboard-first focus: arrows move an explicit focus highlight, `Esc` hides it and remembers the exact position, the next arrow restores that position, and `Enter` activates the highlighted track or playlist.
   - Single-click the Playing counter (e.g. `6/10`) in the header bar to jump to the active playing playlist and scroll to the current track; double-click to toggle compact mode.
   - Symlink-safe canonical URI deduplication and automatic parent-folder disambiguation for duplicate playlist names.
 - Supports most music file types, Samba and any other remote protocols (depends on GIO and GStreamer).
