@@ -39,7 +39,7 @@ Gapless_ne (Gapless Neuro) is a lightweight GTK4/Libadwaita music player focused
   - **Bulk Change Cover…** applies one selected image to all selected MP3 tracks; other formats are skipped.
   - **Random Covers from Folder…** assigns shuffled images from a chosen folder to selected MP3 tracks, reusing images only after exhausting the folder.
   - Live track title (`110%`) and artist (`100%`) font size settings in Preferences with one-click reset.
-  - Layout-independent keyboard shortcuts (working on any keyboard layout, including `Ctrl+?` / `Ctrl+/` for Keyboard Shortcuts).
+  - Layout-independent keyboard shortcuts, type-to-search, `Ctrl+Tab` to switch Home/Playlists and `Alt+Up` to leave a playlist; `Ctrl+?` / `Ctrl+/` opens Keyboard Shortcuts.
   - Single-click the Playing counter (e.g. `6/10`) in the header bar to jump to the active playing playlist and scroll to the current track; double-click to toggle compact mode.
   - Symlink-safe canonical URI deduplication and automatic parent-folder disambiguation for duplicate playlist names.
 - Supports most music file types, Samba and any other remote protocols (depends on GIO and GStreamer).

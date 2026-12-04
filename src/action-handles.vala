@@ -17,7 +17,6 @@ namespace G4 {
     public const string ACTION_NEXT = "next";
     public const string ACTION_RELOAD = "reload";
     public const string ACTION_REMOVE = "remove";
-    public const string ACTION_SAVE_LIST = "save-list";
     public const string ACTION_SCHEME = "scheme";
     public const string ACTION_SHOW_FILE = "show-file";
     public const string ACTION_SHOW_TAGS = "show-tags";
@@ -40,7 +39,6 @@ namespace G4 {
     public const string ACTION_BUTTON = "button";
     public const string ACTION_SEARCH = "search";
     public const string ACTION_SELECT = "select";
-    public const string ACTION_TOGGLE_SEARCH = "toggle-search";
 
     struct ActionShortKey {
         public unowned string name;
@@ -103,8 +101,6 @@ namespace G4 {
             }
 
             ActionShortKey[] win_keys = {
-                { ACTION_SAVE_LIST, "<primary>s" },
-                { ACTION_TOGGLE_SEARCH, "<primary>f" },
             };
             foreach (var item in win_keys) {
                 app.set_accels_for_action (ACTION_WIN + item.name, {item.key});

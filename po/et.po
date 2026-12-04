@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:24+0200\n"
+"POT-Creation-Date: 2026-12-04 17:26+0200\n"
 "PO-Revision-Date: 2022-08-01 18:49+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -140,20 +140,20 @@ msgstr "Esitusloend"
 msgid "Playlist view"
 msgstr "Esitusloend"
 
-#: src/action-handles.vala:140 src/ui/dialogs.vala:316
+#: src/action-handles.vala:133 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr ""
 
-#: src/action-handles.vala:147
+#: src/action-handles.vala:140
 msgid "Export cover successfully"
 msgstr ""
 
-#: src/action-handles.vala:147
+#: src/action-handles.vala:140
 #, fuzzy
 msgid "Export cover failed"
 msgstr "_Ekspordi loo pilt"
 
-#: src/action-handles.vala:162
+#: src/action-handles.vala:155
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -162,49 +162,49 @@ msgstr ""
 "Teisaldada esitusloendi fail „%s“ prügikasti?\n"
 "Selles esitusloendis olevaid helifaile ei kustutata."
 
-#: src/action-handles.vala:167
+#: src/action-handles.vala:160
 msgid "Playlist deleted"
 msgstr "Esitusloend kustutatud"
 
-#: src/action-handles.vala:188
+#: src/action-handles.vala:181
 #, fuzzy
 msgid "Exporting playlist…"
 msgstr "Loo esitusloend…"
 
-#: src/action-handles.vala:196
+#: src/action-handles.vala:189
 msgid "No files were exported"
 msgstr ""
 
-#: src/action-handles.vala:200
+#: src/action-handles.vala:193
 #, fuzzy, c-format
 msgid "Exported %u track"
 msgid_plural "Exported %u tracks"
 msgstr[0] "Lisati %u lugu loendisse „%s“"
 msgstr[1] "Lisati %u lugu loendisse „%s“"
 
-#: src/action-handles.vala:202
+#: src/action-handles.vala:195
 #, c-format
 msgid "%u skipped"
 msgstr ""
 
-#: src/action-handles.vala:209
+#: src/action-handles.vala:202
 msgid "Removed from known playlists"
 msgstr "Eemaldatud teadaolevatest esitusloenditest"
 
-#: src/action-handles.vala:288
+#: src/action-handles.vala:281
 msgid "Cover saved"
 msgstr "Kaanepilt salvestatud"
 
-#: src/action-handles.vala:390
+#: src/action-handles.vala:380
 msgid "Move to Trash?"
 msgstr "Kas prügikasti?"
 
-#: src/action-handles.vala:391
+#: src/action-handles.vala:381
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Kas prügikasti “%s”?"
 
-#: src/action-handles.vala:392
+#: src/action-handles.vala:382
 msgid "Move to Trash"
 msgstr "Prügikasti"
 
@@ -306,37 +306,42 @@ msgstr "Esitusloend"
 
 #: src/gtk/help-overlay.ui:74
 msgctxt "shortcut window"
-msgid "Search"
-msgstr "Otsi"
+msgid "Search by Typing"
+msgstr "Otsi tippides"
 
-#: src/gtk/help-overlay.ui:80
+#: src/gtk/help-overlay.ui:79
 msgctxt "shortcut window"
-msgid "Toggle Sort"
-msgstr ""
+msgid "Multiple Selection (Ctrl+Click)"
+msgstr "Mitmikvalik (Ctrl+Click)"
 
-#: src/gtk/help-overlay.ui:86
+#: src/gtk/help-overlay.ui:84
+msgctxt "shortcut window"
+msgid "Switch Home/Playlists"
+msgstr "Vaheta Home/Playlists"
+
+#: src/gtk/help-overlay.ui:90
+msgctxt "shortcut window"
+msgid "Leave Playlist"
+msgstr "Välju esitusloendist"
+
+#: src/gtk/help-overlay.ui:96
 #, fuzzy
 msgctxt "shortcut window"
 msgid "Reload Library"
 msgstr "_Loetelu värskendamine"
 
-#: src/gtk/help-overlay.ui:92
-msgctxt "shortcut window"
-msgid "Save List"
-msgstr ""
-
-#: src/gtk/help-overlay.ui:98
+#: src/gtk/help-overlay.ui:102
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
 msgstr "Eemalda valitud lood"
 
-#: src/gtk/help-overlay.ui:104
+#: src/gtk/help-overlay.ui:108
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Välju mitmikvalikust"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1076
-#: src/ui/store-panel.vala:440
+#: src/ui/store-panel.vala:444
 msgid "Back"
 msgstr "Tagasi"
 
@@ -452,29 +457,25 @@ msgstr ""
 msgid "_Reload Library"
 msgstr "_Loetelu värskendamine"
 
-#: src/gtk/store-panel.ui:97
-msgid "_Save List"
-msgstr ""
-
-#: src/gtk/store-panel.ui:103
+#: src/gtk/store-panel.ui:99
 msgid "_Preferences"
 msgstr "_Eelistused"
 
-#: src/gtk/store-panel.ui:107
+#: src/gtk/store-panel.ui:103
 msgid "_Keyboard Shortcuts"
 msgstr "_Kiirklahvid"
 
-#: src/gtk/store-panel.ui:111
+#: src/gtk/store-panel.ui:107
 msgid "_About"
 msgstr "_Teave"
 
-#: src/gtk/store-panel.ui:120 src/ui/tag-editor-dialog.vala:40
+#: src/gtk/store-panel.ui:116 src/ui/tag-editor-dialog.vala:40
 #: src/ui/tag-editor-dialog.vala:134
 #, fuzzy
 msgid "Artist"
 msgstr "Esitaja"
 
-#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:38
+#: src/gtk/store-panel.ui:121 src/ui/tag-editor-dialog.vala:38
 #, fuzzy
 msgid "Title"
 msgstr "Pealkiri"
@@ -629,8 +630,8 @@ msgstr "Esitusloend"
 msgid "Remove from Playlist"
 msgstr "Eemalda esitusloendist"
 
-#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:456
-#: src/ui/store-panel.vala:462
+#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:460
+#: src/ui/store-panel.vala:466
 #, fuzzy
 msgid "Play"
 msgstr "Esitamine"
@@ -704,7 +705,7 @@ msgstr "Korda ühte lugu"
 msgid "Normal Playback"
 msgstr "Tavaline esitus"
 
-#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:720
+#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:724
 #, c-format
 msgid "No playlist found in %s"
 msgstr ""
@@ -829,7 +830,7 @@ msgstr ""
 msgid "Volume %d%%"
 msgstr ""
 
-#: src/ui/window.vala:152
+#: src/ui/window.vala:150
 msgid "Show"
 msgstr ""
 
@@ -854,6 +855,10 @@ msgstr "Tundmatu album"
 msgid "Unknown Artist"
 msgstr "Tundmatu esitaja"
 
+#~ msgctxt "shortcut window"
+#~ msgid "Search"
+#~ msgstr "Otsi"
+
 #, fuzzy, c-format
 #~ msgid "Updated %u cover"
 #~ msgid_plural "Updated %u covers"
@@ -875,9 +880,6 @@ msgstr "Tundmatu esitaja"
 
 #~ msgid "No known playlists yet"
 #~ msgstr "Teadaolevaid esitusloendeid veel pole"
-
-#~ msgid "Known Playlists"
-#~ msgstr "Teadaolevad esitusloendid"
 
 #~ msgid "Open Playlist File…"
 #~ msgstr "Ava esitusloendi fail…"

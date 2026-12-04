@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:24+0200\n"
+"POT-Creation-Date: 2026-12-04 17:26+0200\n"
 "PO-Revision-Date: 2024-10-22 16:13+0300\n"
 "Last-Translator: Yuras Shumovich <shumovichy@gmail.com>\n"
 "Language-Team: Belarusian <i18n-bel-gnome@googlegroups.com>\n"
@@ -146,19 +146,19 @@ msgstr "Акно «Прайграванне»"
 msgid "Playlist view"
 msgstr "Акно «Спіс прайгравання»"
 
-#: src/action-handles.vala:140 src/ui/dialogs.vala:316
+#: src/action-handles.vala:133 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr "Файлы выяў"
 
-#: src/action-handles.vala:147
+#: src/action-handles.vala:140
 msgid "Export cover successfully"
 msgstr "Вокладка экспартавана"
 
-#: src/action-handles.vala:147
+#: src/action-handles.vala:140
 msgid "Export cover failed"
 msgstr "Не ўдалося экспартаваць вокладку"
 
-#: src/action-handles.vala:162
+#: src/action-handles.vala:155
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -167,20 +167,20 @@ msgstr ""
 "Перамясціць файл плэйліста «%s» у сметніцу?\n"
 "Аўдыяфайлы ў гэтым плэйлісце не будуць выдаленыя."
 
-#: src/action-handles.vala:167
+#: src/action-handles.vala:160
 msgid "Playlist deleted"
 msgstr "Плэйліст выдалены"
 
-#: src/action-handles.vala:188
+#: src/action-handles.vala:181
 #, fuzzy
 msgid "Exporting playlist…"
 msgstr "Стварыць плэйліст…"
 
-#: src/action-handles.vala:196
+#: src/action-handles.vala:189
 msgid "No files were exported"
 msgstr ""
 
-#: src/action-handles.vala:200
+#: src/action-handles.vala:193
 #, fuzzy, c-format
 msgid "Exported %u track"
 msgid_plural "Exported %u tracks"
@@ -188,29 +188,29 @@ msgstr[0] "Дададзены %u трэк у «%s»"
 msgstr[1] "Дададзена %u трэкі ў «%s»"
 msgstr[2] "Дададзена %u трэкаў у «%s»"
 
-#: src/action-handles.vala:202
+#: src/action-handles.vala:195
 #, c-format
 msgid "%u skipped"
 msgstr ""
 
-#: src/action-handles.vala:209
+#: src/action-handles.vala:202
 msgid "Removed from known playlists"
 msgstr "Выдалена з вядомых плэйлістоў"
 
-#: src/action-handles.vala:288
+#: src/action-handles.vala:281
 msgid "Cover saved"
 msgstr "Вокладка захавана"
 
-#: src/action-handles.vala:390
+#: src/action-handles.vala:380
 msgid "Move to Trash?"
 msgstr "Перамясціць у кошык?"
 
-#: src/action-handles.vala:391
+#: src/action-handles.vala:381
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Перамясціць «%s» у кошык?"
 
-#: src/action-handles.vala:392
+#: src/action-handles.vala:382
 msgid "Move to Trash"
 msgstr "У кошык"
 
@@ -313,36 +313,41 @@ msgstr "Спіс прайгравання"
 
 #: src/gtk/help-overlay.ui:74
 msgctxt "shortcut window"
-msgid "Search"
-msgstr "Пошук"
+msgid "Search by Typing"
+msgstr "Пошук падчас набору"
 
-#: src/gtk/help-overlay.ui:80
+#: src/gtk/help-overlay.ui:79
 msgctxt "shortcut window"
-msgid "Toggle Sort"
-msgstr "Пераключыць сартаванне"
+msgid "Multiple Selection (Ctrl+Click)"
+msgstr "Множны выбар (Ctrl+Click)"
 
-#: src/gtk/help-overlay.ui:86
+#: src/gtk/help-overlay.ui:84
+msgctxt "shortcut window"
+msgid "Switch Home/Playlists"
+msgstr "Пераключыць Home/Playlists"
+
+#: src/gtk/help-overlay.ui:90
+msgctxt "shortcut window"
+msgid "Leave Playlist"
+msgstr "Выйсці з плэйліста"
+
+#: src/gtk/help-overlay.ui:96
 msgctxt "shortcut window"
 msgid "Reload Library"
 msgstr "Абнавіць бібліятэку"
 
-#: src/gtk/help-overlay.ui:92
-msgctxt "shortcut window"
-msgid "Save List"
-msgstr "Захаваць спіс"
-
-#: src/gtk/help-overlay.ui:98
+#: src/gtk/help-overlay.ui:102
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
 msgstr "Выдаліць выбраныя трэкі"
 
-#: src/gtk/help-overlay.ui:104
+#: src/gtk/help-overlay.ui:108
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Выйсці з рэжыму множнага выбару"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1076
-#: src/ui/store-panel.vala:440
+#: src/ui/store-panel.vala:444
 msgid "Back"
 msgstr "Назад"
 
@@ -454,28 +459,24 @@ msgstr "_Цёмная"
 msgid "_Reload Library"
 msgstr "_Абнавіць бібліятэку"
 
-#: src/gtk/store-panel.ui:97
-msgid "_Save List"
-msgstr "_Захаваць спіс"
-
-#: src/gtk/store-panel.ui:103
+#: src/gtk/store-panel.ui:99
 msgid "_Preferences"
 msgstr "_Налады"
 
-#: src/gtk/store-panel.ui:107
+#: src/gtk/store-panel.ui:103
 msgid "_Keyboard Shortcuts"
 msgstr "_Спалучэнні клавіш"
 
-#: src/gtk/store-panel.ui:111
+#: src/gtk/store-panel.ui:107
 msgid "_About"
 msgstr "_Аб праграме"
 
-#: src/gtk/store-panel.ui:120 src/ui/tag-editor-dialog.vala:40
+#: src/gtk/store-panel.ui:116 src/ui/tag-editor-dialog.vala:40
 #: src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "Выканаўца"
 
-#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:38
+#: src/gtk/store-panel.ui:121 src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Назва"
 
@@ -626,8 +627,8 @@ msgstr "Дадаць у спіс прайгравання"
 msgid "Remove from Playlist"
 msgstr "Прыбраць з плэйліста"
 
-#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:456
-#: src/ui/store-panel.vala:462
+#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:460
+#: src/ui/store-panel.vala:466
 msgid "Play"
 msgstr "Прайграць"
 
@@ -697,7 +698,7 @@ msgstr "Паўтор адной кампазіцыі"
 msgid "Normal Playback"
 msgstr "Звычайнае прайграванне"
 
-#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:720
+#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:724
 #, c-format
 msgid "No playlist found in %s"
 msgstr "У «%s» спісы прайгравання не знойдзены"
@@ -818,7 +819,7 @@ msgstr "Капіяваць"
 msgid "Volume %d%%"
 msgstr "Гучнасць %d%%"
 
-#: src/ui/window.vala:152
+#: src/ui/window.vala:150
 msgid "Show"
 msgstr "Паказаць"
 
@@ -842,6 +843,21 @@ msgstr "Невядомы альбом"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Невядомы выканаўца"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Search"
+#~ msgstr "Пошук"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Toggle Sort"
+#~ msgstr "Пераключыць сартаванне"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Save List"
+#~ msgstr "Захаваць спіс"
+
+#~ msgid "_Save List"
+#~ msgstr "_Захаваць спіс"
 
 #, fuzzy, c-format
 #~ msgid "Updated %u cover"
@@ -881,9 +897,6 @@ msgstr "Невядомы выканаўца"
 
 #~ msgid "No known playlists yet"
 #~ msgstr "Пакуль няма вядомых плэйлістоў"
-
-#~ msgid "Known Playlists"
-#~ msgstr "Вядомыя плэйлісты"
 
 #~ msgid "Open Playlist File…"
 #~ msgstr "Адкрыць файл плэйліста…"

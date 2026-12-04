@@ -93,10 +93,6 @@
       <item>
         <attribute name="custom">multiple_select</attribute>
       </item>
-      <item>
-        <attribute name="label" translatable="yes">_Save List</attribute>
-        <attribute name="action">win.save-list</attribute>
-      </item>
     </section>
     <section>
       <item>

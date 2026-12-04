@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:24+0200\n"
+"POT-Creation-Date: 2026-12-04 17:26+0200\n"
 "PO-Revision-Date: 2023-08-17 17:18+0700\n"
 "Last-Translator: Andika Triwidada <andika@gmail.com>\n"
 "Language-Team: Indonesian <gnome-l10n-id@googlegroups.com>\n"
@@ -139,20 +139,20 @@ msgstr "Memutar"
 msgid "Playlist view"
 msgstr "Daftar Putar"
 
-#: src/action-handles.vala:140 src/ui/dialogs.vala:316
+#: src/action-handles.vala:133 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr ""
 
-#: src/action-handles.vala:147
+#: src/action-handles.vala:140
 msgid "Export cover successfully"
 msgstr ""
 
-#: src/action-handles.vala:147
+#: src/action-handles.vala:140
 #, fuzzy
 msgid "Export cover failed"
 msgstr "_Ekspor Sampul"
 
-#: src/action-handles.vala:162
+#: src/action-handles.vala:155
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -161,48 +161,48 @@ msgstr ""
 "Pindahkan berkas daftar putar \"%s\" ke Tong Sampah?\n"
 "Berkas audio di dalam daftar putar ini tidak akan dihapus."
 
-#: src/action-handles.vala:167
+#: src/action-handles.vala:160
 msgid "Playlist deleted"
 msgstr "Daftar putar dihapus"
 
-#: src/action-handles.vala:188
+#: src/action-handles.vala:181
 #, fuzzy
 msgid "Exporting playlist…"
 msgstr "Buat Daftar Putar…"
 
-#: src/action-handles.vala:196
+#: src/action-handles.vala:189
 msgid "No files were exported"
 msgstr ""
 
-#: src/action-handles.vala:200
+#: src/action-handles.vala:193
 #, fuzzy, c-format
 msgid "Exported %u track"
 msgid_plural "Exported %u tracks"
 msgstr[0] "Menambahkan %u trek ke \"%s\""
 
-#: src/action-handles.vala:202
+#: src/action-handles.vala:195
 #, c-format
 msgid "%u skipped"
 msgstr ""
 
-#: src/action-handles.vala:209
+#: src/action-handles.vala:202
 msgid "Removed from known playlists"
 msgstr "Dihapus dari daftar putar dikenal"
 
-#: src/action-handles.vala:288
+#: src/action-handles.vala:281
 msgid "Cover saved"
 msgstr "Sampul disimpan"
 
-#: src/action-handles.vala:390
+#: src/action-handles.vala:380
 msgid "Move to Trash?"
 msgstr "Pindahkan ke sampah?"
 
-#: src/action-handles.vala:391
+#: src/action-handles.vala:381
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Pindahkan “%s” ke sampah?"
 
-#: src/action-handles.vala:392
+#: src/action-handles.vala:382
 msgid "Move to Trash"
 msgstr "Ke sampah"
 
@@ -302,36 +302,41 @@ msgstr "Daftar Putar"
 
 #: src/gtk/help-overlay.ui:74
 msgctxt "shortcut window"
-msgid "Search"
-msgstr "Pencarian"
+msgid "Search by Typing"
+msgstr "Cari dengan mengetik"
 
-#: src/gtk/help-overlay.ui:80
+#: src/gtk/help-overlay.ui:79
 msgctxt "shortcut window"
-msgid "Toggle Sort"
-msgstr "Jungkitkan Urutan"
+msgid "Multiple Selection (Ctrl+Click)"
+msgstr "Pilihan ganda (Ctrl+Click)"
 
-#: src/gtk/help-overlay.ui:86
+#: src/gtk/help-overlay.ui:84
+msgctxt "shortcut window"
+msgid "Switch Home/Playlists"
+msgstr "Ganti Home/Playlists"
+
+#: src/gtk/help-overlay.ui:90
+msgctxt "shortcut window"
+msgid "Leave Playlist"
+msgstr "Keluar dari daftar putar"
+
+#: src/gtk/help-overlay.ui:96
 msgctxt "shortcut window"
 msgid "Reload Library"
 msgstr "Muat Ulang Pustaka"
 
-#: src/gtk/help-overlay.ui:92
-msgctxt "shortcut window"
-msgid "Save List"
-msgstr ""
-
-#: src/gtk/help-overlay.ui:98
+#: src/gtk/help-overlay.ui:102
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
 msgstr "Hapus trek yang dipilih"
 
-#: src/gtk/help-overlay.ui:104
+#: src/gtk/help-overlay.ui:108
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Keluar dari pilihan ganda"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1076
-#: src/ui/store-panel.vala:440
+#: src/ui/store-panel.vala:444
 msgid "Back"
 msgstr "Kembali"
 
@@ -443,28 +448,24 @@ msgstr ""
 msgid "_Reload Library"
 msgstr "Muat U_lang Pustaka"
 
-#: src/gtk/store-panel.ui:97
-msgid "_Save List"
-msgstr ""
-
-#: src/gtk/store-panel.ui:103
+#: src/gtk/store-panel.ui:99
 msgid "_Preferences"
 msgstr "_Preferensi"
 
-#: src/gtk/store-panel.ui:107
+#: src/gtk/store-panel.ui:103
 msgid "_Keyboard Shortcuts"
 msgstr "_Tombol Pintas"
 
-#: src/gtk/store-panel.ui:111
+#: src/gtk/store-panel.ui:107
 msgid "_About"
 msgstr "Tent_ang"
 
-#: src/gtk/store-panel.ui:120 src/ui/tag-editor-dialog.vala:40
+#: src/gtk/store-panel.ui:116 src/ui/tag-editor-dialog.vala:40
 #: src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "Artis"
 
-#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:38
+#: src/gtk/store-panel.ui:121 src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Judul"
 
@@ -618,8 +619,8 @@ msgstr "Daftar Putar"
 msgid "Remove from Playlist"
 msgstr "Hapus dari Daftar Putar"
 
-#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:456
-#: src/ui/store-panel.vala:462
+#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:460
+#: src/ui/store-panel.vala:466
 msgid "Play"
 msgstr "Putar"
 
@@ -692,7 +693,7 @@ msgstr "Ulangi Satu Trek"
 msgid "Normal Playback"
 msgstr "Pemutaran Normal"
 
-#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:720
+#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:724
 #, c-format
 msgid "No playlist found in %s"
 msgstr ""
@@ -809,7 +810,7 @@ msgstr ""
 msgid "Volume %d%%"
 msgstr "Volume %d"
 
-#: src/ui/window.vala:152
+#: src/ui/window.vala:150
 msgid "Show"
 msgstr ""
 
@@ -833,6 +834,14 @@ msgstr "Album Tak Dikenal"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Artis Tak Dikenal"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Search"
+#~ msgstr "Pencarian"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Toggle Sort"
+#~ msgstr "Jungkitkan Urutan"
 
 #, fuzzy, c-format
 #~ msgid "Updated %u cover"
@@ -860,9 +869,6 @@ msgstr "Artis Tak Dikenal"
 
 #~ msgid "No known playlists yet"
 #~ msgstr "Belum ada daftar putar dikenal"
-
-#~ msgid "Known Playlists"
-#~ msgstr "Daftar Putar Dikenal"
 
 #~ msgid "Open Playlist File…"
 #~ msgstr "Buka Berkas Daftar Putar…"

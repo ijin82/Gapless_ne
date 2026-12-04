@@ -71,20 +71,30 @@
             <property name="title" translatable="yes" context="shortcut window">Playlist</property>
             <child>
               <object class="GtkShortcutsShortcut">
-                <property name="title" translatable="yes" context="shortcut window">Search</property>
-                <property name="accelerator">&lt;Primary&gt;f</property>
+                <property name="title" translatable="yes" context="shortcut window">Search by Typing</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
+                <property name="title" translatable="yes" context="shortcut window">Multiple Selection (Ctrl+Click)</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
+                <property name="title" translatable="yes" context="shortcut window">Switch Home/Playlists</property>
+                <property name="accelerator">&lt;Primary&gt;Tab</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkShortcutsShortcut">
+                <property name="title" translatable="yes" context="shortcut window">Leave Playlist</property>
+                <property name="accelerator">&lt;Alt&gt;Up</property>
               </object>
             </child>
             <child>
               <object class="GtkShortcutsShortcut">
                 <property name="title" translatable="yes" context="shortcut window">Reload Library</property>
                 <property name="accelerator">&lt;Primary&gt;r</property>
-              </object>
-            </child>
-            <child>
-              <object class="GtkShortcutsShortcut">
-                <property name="title" translatable="yes" context="shortcut window">Save List</property>
-                <property name="accelerator">&lt;Primary&gt;s</property>
               </object>
             </child>
             <child>

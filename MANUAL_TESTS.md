@@ -424,3 +424,13 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] Open playlist has no sort button.
 - [ ] Changing Home sort order does not reorder an open playlist or its saved file.
 - [ ] Ctrl+M no longer changes sorting or appears in Keyboard Shortcuts.
+
+### Step 4 — Hotkeys and help
+
+- [ ] Start typing anywhere in the library → search opens and receives the text (type-to-search).
+- [ ] Ctrl+F no longer opens search; Ctrl+S no longer saves; Ctrl+M no longer exists.
+- [ ] Hamburger menu has no Save List entry and no Ctrl+S hint.
+- [ ] Ctrl+Tab from Home → last Playlists view (playlist page or playlist list); Ctrl+Tab again → Home.
+- [ ] Ctrl+Tab from a playlist page → Home; again → the same playlist.
+- [ ] Alt+Up inside a playlist → playlist list; Alt+Up on Home/list does nothing.
+- [ ] Keyboard Shortcuts lists Search by Typing, Multiple Selection (Ctrl+Click), Switch Home/Playlists, Leave Playlist, and no removed shortcuts.

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:24+0200\n"
+"POT-Creation-Date: 2026-12-04 17:26+0200\n"
 "PO-Revision-Date: 2025-02-18 15:06+0100\n"
 "Last-Translator: Alan Mortensen <alanmortensen.am@gmail.com>\n"
 "Language-Team: Danish <dansk@dansk-gruppen.dk>\n"
@@ -144,19 +144,19 @@ msgstr "Afspilningsvisning"
 msgid "Playlist view"
 msgstr "Afspilningslistevisning"
 
-#: src/action-handles.vala:140 src/ui/dialogs.vala:316
+#: src/action-handles.vala:133 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr "Billedfiler"
 
-#: src/action-handles.vala:147
+#: src/action-handles.vala:140
 msgid "Export cover successfully"
 msgstr "Eksport af cover gennemført"
 
-#: src/action-handles.vala:147
+#: src/action-handles.vala:140
 msgid "Export cover failed"
 msgstr "Eksport af cover mislykkedes"
 
-#: src/action-handles.vala:162
+#: src/action-handles.vala:155
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -165,49 +165,49 @@ msgstr ""
 "Flyt spillelistefilen \"%s\" til papirkurven?\n"
 "Lydfiler i denne spilleliste slettes ikke."
 
-#: src/action-handles.vala:167
+#: src/action-handles.vala:160
 msgid "Playlist deleted"
 msgstr "Spilleliste slettet"
 
-#: src/action-handles.vala:188
+#: src/action-handles.vala:181
 #, fuzzy
 msgid "Exporting playlist…"
 msgstr "Opret spilleliste…"
 
-#: src/action-handles.vala:196
+#: src/action-handles.vala:189
 msgid "No files were exported"
 msgstr ""
 
-#: src/action-handles.vala:200
+#: src/action-handles.vala:193
 #, fuzzy, c-format
 msgid "Exported %u track"
 msgid_plural "Exported %u tracks"
 msgstr[0] "Tilføjede %u nummer til \"%s\""
 msgstr[1] "Tilføjede %u numre til \"%s\""
 
-#: src/action-handles.vala:202
+#: src/action-handles.vala:195
 #, c-format
 msgid "%u skipped"
 msgstr ""
 
-#: src/action-handles.vala:209
+#: src/action-handles.vala:202
 msgid "Removed from known playlists"
 msgstr "Fjernet fra kendte spillelister"
 
-#: src/action-handles.vala:288
+#: src/action-handles.vala:281
 msgid "Cover saved"
 msgstr "Cover gemt"
 
-#: src/action-handles.vala:390
+#: src/action-handles.vala:380
 msgid "Move to Trash?"
 msgstr "Flyt til papirkurv?"
 
-#: src/action-handles.vala:391
+#: src/action-handles.vala:381
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Flyt “%s” til papirkurv?"
 
-#: src/action-handles.vala:392
+#: src/action-handles.vala:382
 msgid "Move to Trash"
 msgstr "Til papirkurv"
 
@@ -308,36 +308,41 @@ msgstr "Afspilningsliste"
 
 #: src/gtk/help-overlay.ui:74
 msgctxt "shortcut window"
-msgid "Search"
-msgstr "Søgning"
+msgid "Search by Typing"
+msgstr "Søg ved at skrive"
 
-#: src/gtk/help-overlay.ui:80
+#: src/gtk/help-overlay.ui:79
 msgctxt "shortcut window"
-msgid "Toggle Sort"
-msgstr "Skift sortering"
+msgid "Multiple Selection (Ctrl+Click)"
+msgstr "Flere valg (Ctrl+Click)"
 
-#: src/gtk/help-overlay.ui:86
+#: src/gtk/help-overlay.ui:84
+msgctxt "shortcut window"
+msgid "Switch Home/Playlists"
+msgstr "Skift Home/Playlists"
+
+#: src/gtk/help-overlay.ui:90
+msgctxt "shortcut window"
+msgid "Leave Playlist"
+msgstr "Forlad spilleliste"
+
+#: src/gtk/help-overlay.ui:96
 msgctxt "shortcut window"
 msgid "Reload Library"
 msgstr "Genindlæs bibliotek"
 
-#: src/gtk/help-overlay.ui:92
-msgctxt "shortcut window"
-msgid "Save List"
-msgstr "Gem liste"
-
-#: src/gtk/help-overlay.ui:98
+#: src/gtk/help-overlay.ui:102
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
 msgstr "Fjern valgte numre"
 
-#: src/gtk/help-overlay.ui:104
+#: src/gtk/help-overlay.ui:108
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Afslut flervalg"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1076
-#: src/ui/store-panel.vala:440
+#: src/ui/store-panel.vala:444
 msgid "Back"
 msgstr "Tilbage"
 
@@ -449,28 +454,24 @@ msgstr "_Mørk"
 msgid "_Reload Library"
 msgstr "_Genindlæs bibliotek"
 
-#: src/gtk/store-panel.ui:97
-msgid "_Save List"
-msgstr "G_em liste"
-
-#: src/gtk/store-panel.ui:103
+#: src/gtk/store-panel.ui:99
 msgid "_Preferences"
 msgstr "_Indstillinger"
 
-#: src/gtk/store-panel.ui:107
+#: src/gtk/store-panel.ui:103
 msgid "_Keyboard Shortcuts"
 msgstr "_Tastaturgenveje"
 
-#: src/gtk/store-panel.ui:111
+#: src/gtk/store-panel.ui:107
 msgid "_About"
 msgstr "_Om"
 
-#: src/gtk/store-panel.ui:120 src/ui/tag-editor-dialog.vala:40
+#: src/gtk/store-panel.ui:116 src/ui/tag-editor-dialog.vala:40
 #: src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "Kunstner"
 
-#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:38
+#: src/gtk/store-panel.ui:121 src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Titel"
 
@@ -626,8 +627,8 @@ msgstr "Føj til afspilningsliste"
 msgid "Remove from Playlist"
 msgstr "Fjern fra spilleliste"
 
-#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:456
-#: src/ui/store-panel.vala:462
+#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:460
+#: src/ui/store-panel.vala:466
 msgid "Play"
 msgstr "Afspil"
 
@@ -697,7 +698,7 @@ msgstr "Gentag enkelt spor"
 msgid "Normal Playback"
 msgstr "Normal afspilning"
 
-#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:720
+#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:724
 #, c-format
 msgid "No playlist found in %s"
 msgstr "Fandt ingen afspilningsliste i %s"
@@ -816,7 +817,7 @@ msgstr "Kopiér"
 msgid "Volume %d%%"
 msgstr "Lydstyrke %d %%"
 
-#: src/ui/window.vala:152
+#: src/ui/window.vala:150
 msgid "Show"
 msgstr "Vis"
 
@@ -840,6 +841,21 @@ msgstr "Ukendt album"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Ukendt kunstner"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Search"
+#~ msgstr "Søgning"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Toggle Sort"
+#~ msgstr "Skift sortering"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Save List"
+#~ msgstr "Gem liste"
+
+#~ msgid "_Save List"
+#~ msgstr "G_em liste"
 
 #, fuzzy, c-format
 #~ msgid "Updated %u cover"
@@ -878,9 +894,6 @@ msgstr "Ukendt kunstner"
 
 #~ msgid "No known playlists yet"
 #~ msgstr "Ingen kendte spillelister endnu"
-
-#~ msgid "Known Playlists"
-#~ msgstr "Kendte spillelister"
 
 #~ msgid "Open Playlist File…"
 #~ msgstr "Åbn spillelistefil…"

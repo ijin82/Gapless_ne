@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:24+0200\n"
+"POT-Creation-Date: 2026-12-04 17:26+0200\n"
 "PO-Revision-Date: 2025-09-23 16:19-0300\n"
 "Last-Translator: Emilio Sepúlveda <emism.translations@gmail.com>\n"
 "Language-Team: Interlingua <softinterlingua@gmail.com>\n"
@@ -138,19 +138,19 @@ msgstr "Vista de reproduction"
 msgid "Playlist view"
 msgstr "Vista de lista de reproduction"
 
-#: src/action-handles.vala:140 src/ui/dialogs.vala:316
+#: src/action-handles.vala:133 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr "Files de imagine"
 
-#: src/action-handles.vala:147
+#: src/action-handles.vala:140
 msgid "Export cover successfully"
 msgstr ""
 
-#: src/action-handles.vala:147
+#: src/action-handles.vala:140
 msgid "Export cover failed"
 msgstr ""
 
-#: src/action-handles.vala:162
+#: src/action-handles.vala:155
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -159,49 +159,49 @@ msgstr ""
 "Displaciar le file de lista \"%s\" al corbe?\n"
 "Le files audio in iste lista non essera delite."
 
-#: src/action-handles.vala:167
+#: src/action-handles.vala:160
 msgid "Playlist deleted"
 msgstr "Lista de reproduction delite"
 
-#: src/action-handles.vala:188
+#: src/action-handles.vala:181
 #, fuzzy
 msgid "Exporting playlist…"
 msgstr "Crear lista…"
 
-#: src/action-handles.vala:196
+#: src/action-handles.vala:189
 msgid "No files were exported"
 msgstr ""
 
-#: src/action-handles.vala:200
+#: src/action-handles.vala:193
 #, fuzzy, c-format
 msgid "Exported %u track"
 msgid_plural "Exported %u tracks"
 msgstr[0] "%u pista addite a \"%s\""
 msgstr[1] "%u pistas addite a \"%s\""
 
-#: src/action-handles.vala:202
+#: src/action-handles.vala:195
 #, c-format
 msgid "%u skipped"
 msgstr ""
 
-#: src/action-handles.vala:209
+#: src/action-handles.vala:202
 msgid "Removed from known playlists"
 msgstr "Removite del listas cognoscite"
 
-#: src/action-handles.vala:288
+#: src/action-handles.vala:281
 msgid "Cover saved"
 msgstr "Coperta salvate"
 
-#: src/action-handles.vala:390
+#: src/action-handles.vala:380
 msgid "Move to Trash?"
 msgstr "Mover al corbe?"
 
-#: src/action-handles.vala:391
+#: src/action-handles.vala:381
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "Mover “%s” al corbe?"
 
-#: src/action-handles.vala:392
+#: src/action-handles.vala:382
 msgid "Move to Trash"
 msgstr "Al corbe"
 
@@ -302,36 +302,41 @@ msgstr "Lista de reproduction"
 
 #: src/gtk/help-overlay.ui:74
 msgctxt "shortcut window"
-msgid "Search"
-msgstr "Cercar"
+msgid "Search by Typing"
+msgstr "Cercar scribente"
 
-#: src/gtk/help-overlay.ui:80
+#: src/gtk/help-overlay.ui:79
 msgctxt "shortcut window"
-msgid "Toggle Sort"
-msgstr "Commutar ordinamento"
+msgid "Multiple Selection (Ctrl+Click)"
+msgstr "Selection multiple (Ctrl+Click)"
 
-#: src/gtk/help-overlay.ui:86
+#: src/gtk/help-overlay.ui:84
+msgctxt "shortcut window"
+msgid "Switch Home/Playlists"
+msgstr "Cambiar Home/Playlists"
+
+#: src/gtk/help-overlay.ui:90
+msgctxt "shortcut window"
+msgid "Leave Playlist"
+msgstr "Quitar le lista"
+
+#: src/gtk/help-overlay.ui:96
 msgctxt "shortcut window"
 msgid "Reload Library"
 msgstr "Recargar bibliotheca"
 
-#: src/gtk/help-overlay.ui:92
-msgctxt "shortcut window"
-msgid "Save List"
-msgstr "Salvar lista"
-
-#: src/gtk/help-overlay.ui:98
+#: src/gtk/help-overlay.ui:102
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
 msgstr "Remover le pistas seligite"
 
-#: src/gtk/help-overlay.ui:104
+#: src/gtk/help-overlay.ui:108
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Exir del selection multiple"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1076
-#: src/ui/store-panel.vala:440
+#: src/ui/store-panel.vala:444
 msgid "Back"
 msgstr "Retro"
 
@@ -443,28 +448,24 @@ msgstr "_Obscur"
 msgid "_Reload Library"
 msgstr "_Recargar bibliotheca"
 
-#: src/gtk/store-panel.ui:97
-msgid "_Save List"
-msgstr "_Salvar lista"
-
-#: src/gtk/store-panel.ui:103
+#: src/gtk/store-panel.ui:99
 msgid "_Preferences"
 msgstr "_Preferentias"
 
-#: src/gtk/store-panel.ui:107
+#: src/gtk/store-panel.ui:103
 msgid "_Keyboard Shortcuts"
 msgstr "Vias breve de _claviero"
 
-#: src/gtk/store-panel.ui:111
+#: src/gtk/store-panel.ui:107
 msgid "_About"
 msgstr "_A proposito"
 
-#: src/gtk/store-panel.ui:120 src/ui/tag-editor-dialog.vala:40
+#: src/gtk/store-panel.ui:116 src/ui/tag-editor-dialog.vala:40
 #: src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "Artista"
 
-#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:38
+#: src/gtk/store-panel.ui:121 src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Titulo"
 
@@ -615,8 +616,8 @@ msgstr "Adder al lista de reproduction"
 msgid "Remove from Playlist"
 msgstr "Remover del lista"
 
-#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:456
-#: src/ui/store-panel.vala:462
+#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:460
+#: src/ui/store-panel.vala:466
 msgid "Play"
 msgstr "Reproducer"
 
@@ -686,7 +687,7 @@ msgstr "Repeter un sol tracia"
 msgid "Normal Playback"
 msgstr "Reproduction normal"
 
-#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:720
+#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:724
 #, c-format
 msgid "No playlist found in %s"
 msgstr ""
@@ -803,7 +804,7 @@ msgstr "Copiar"
 msgid "Volume %d%%"
 msgstr "Volumine %d%%"
 
-#: src/ui/window.vala:152
+#: src/ui/window.vala:150
 msgid "Show"
 msgstr "Monstrar"
 
@@ -827,6 +828,21 @@ msgstr "Album incognite"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "Artista incognite"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Search"
+#~ msgstr "Cercar"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Toggle Sort"
+#~ msgstr "Commutar ordinamento"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Save List"
+#~ msgstr "Salvar lista"
+
+#~ msgid "_Save List"
+#~ msgstr "_Salvar lista"
 
 #, fuzzy, c-format
 #~ msgid "Updated %u cover"
@@ -855,9 +871,6 @@ msgstr "Artista incognite"
 
 #~ msgid "No known playlists yet"
 #~ msgstr "Nulle lista cognoscite ancora"
-
-#~ msgid "Known Playlists"
-#~ msgstr "Listas cognoscite"
 
 #~ msgid "Open Playlist File…"
 #~ msgstr "Aperir file de lista…"

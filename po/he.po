@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 17:24+0200\n"
+"POT-Creation-Date: 2026-12-04 17:26+0200\n"
 "PO-Revision-Date: 2025-01-09 09:25+0200\n"
 "Last-Translator: Yosef Or Boczko <yoseforb@gmail.com>\n"
 "Language-Team: Hebrew <yoseforb@gmail.com>\n"
@@ -142,19 +142,19 @@ msgstr "תצוגת נגינה"
 msgid "Playlist view"
 msgstr "תצוגת רשימת נגינה"
 
-#: src/action-handles.vala:140 src/ui/dialogs.vala:316
+#: src/action-handles.vala:133 src/ui/dialogs.vala:316
 msgid "Image Files"
 msgstr "קובצי תמונה"
 
-#: src/action-handles.vala:147
+#: src/action-handles.vala:140
 msgid "Export cover successfully"
 msgstr "העטיפה יוצאה בהצלחה"
 
-#: src/action-handles.vala:147
+#: src/action-handles.vala:140
 msgid "Export cover failed"
 msgstr "ייצוא עטיפה נכשל"
 
-#: src/action-handles.vala:162
+#: src/action-handles.vala:155
 #, c-format
 msgid ""
 "Move playlist file \"%s\" to Trash?\n"
@@ -164,21 +164,21 @@ msgstr ""
 "קובצי השמע שברשימה זו לא יימחקו."
 
 # msgctxt "shortcut window"
-#: src/action-handles.vala:167
+#: src/action-handles.vala:160
 msgid "Playlist deleted"
 msgstr "רשימת ההשמעה נמחקה"
 
 # msgctxt "shortcut window"
-#: src/action-handles.vala:188
+#: src/action-handles.vala:181
 #, fuzzy
 msgid "Exporting playlist…"
 msgstr "יצירת רשימת השמעה…"
 
-#: src/action-handles.vala:196
+#: src/action-handles.vala:189
 msgid "No files were exported"
 msgstr ""
 
-#: src/action-handles.vala:200
+#: src/action-handles.vala:193
 #, fuzzy, c-format
 msgid "Exported %u track"
 msgid_plural "Exported %u tracks"
@@ -187,29 +187,29 @@ msgstr[1] "נוספו %u רצועות אל \"%s\""
 msgstr[2] "נוספו %u רצועות אל \"%s\""
 msgstr[3] "נוספו %u רצועות אל \"%s\""
 
-#: src/action-handles.vala:202
+#: src/action-handles.vala:195
 #, c-format
 msgid "%u skipped"
 msgstr ""
 
-#: src/action-handles.vala:209
+#: src/action-handles.vala:202
 msgid "Removed from known playlists"
 msgstr "הוסר מרשימות ההשמעה המוכרות"
 
-#: src/action-handles.vala:288
+#: src/action-handles.vala:281
 msgid "Cover saved"
 msgstr "העטיפה נשמרה"
 
-#: src/action-handles.vala:390
+#: src/action-handles.vala:380
 msgid "Move to Trash?"
 msgstr "להעביר לסל האשפה?"
 
-#: src/action-handles.vala:391
+#: src/action-handles.vala:381
 #, c-format
 msgid "Move “%s” to Trash?"
 msgstr "להעביר את „%s” לסל האשפה?"
 
-#: src/action-handles.vala:392
+#: src/action-handles.vala:382
 msgid "Move to Trash"
 msgstr "לסל האשפה"
 
@@ -314,36 +314,42 @@ msgstr "רשימת נגינה"
 
 #: src/gtk/help-overlay.ui:74
 msgctxt "shortcut window"
-msgid "Search"
-msgstr "חיפוש"
+msgid "Search by Typing"
+msgstr "חיפוש בהקלדה"
 
-#: src/gtk/help-overlay.ui:80
+#: src/gtk/help-overlay.ui:79
 msgctxt "shortcut window"
-msgid "Toggle Sort"
-msgstr "שינוי סדר נגינה"
+msgid "Multiple Selection (Ctrl+Click)"
+msgstr "בחירה מרובה (Ctrl+Click)"
 
-#: src/gtk/help-overlay.ui:86
+#: src/gtk/help-overlay.ui:84
+msgctxt "shortcut window"
+msgid "Switch Home/Playlists"
+msgstr "החלפת Home/Playlists"
+
+# msgctxt "shortcut window"
+#: src/gtk/help-overlay.ui:90
+msgctxt "shortcut window"
+msgid "Leave Playlist"
+msgstr "יציאה מהפלייליסט"
+
+#: src/gtk/help-overlay.ui:96
 msgctxt "shortcut window"
 msgid "Reload Library"
 msgstr "טעינה הספרייה מחדש"
 
-#: src/gtk/help-overlay.ui:92
-msgctxt "shortcut window"
-msgid "Save List"
-msgstr "שמירת הרשימה"
-
-#: src/gtk/help-overlay.ui:98
+#: src/gtk/help-overlay.ui:102
 msgctxt "shortcut window"
 msgid "Remove Selected Tracks"
 msgstr "הסרת הרצועות שנבחרו"
 
-#: src/gtk/help-overlay.ui:104
+#: src/gtk/help-overlay.ui:108
 msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "יציאה מבחירה מרובה"
 
 #: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1076
-#: src/ui/store-panel.vala:440
+#: src/ui/store-panel.vala:444
 msgid "Back"
 msgstr "אחורה"
 
@@ -455,28 +461,24 @@ msgstr "_כהה"
 msgid "_Reload Library"
 msgstr "_טעינה מחדש של הספרייה"
 
-#: src/gtk/store-panel.ui:97
-msgid "_Save List"
-msgstr "_שמירת הרשימה"
-
-#: src/gtk/store-panel.ui:103
+#: src/gtk/store-panel.ui:99
 msgid "_Preferences"
 msgstr "_העדפות"
 
-#: src/gtk/store-panel.ui:107
+#: src/gtk/store-panel.ui:103
 msgid "_Keyboard Shortcuts"
 msgstr "_צירופי מקשים"
 
-#: src/gtk/store-panel.ui:111
+#: src/gtk/store-panel.ui:107
 msgid "_About"
 msgstr "על _אודות"
 
-#: src/gtk/store-panel.ui:120 src/ui/tag-editor-dialog.vala:40
+#: src/gtk/store-panel.ui:116 src/ui/tag-editor-dialog.vala:40
 #: src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "אומן"
 
-#: src/gtk/store-panel.ui:125 src/ui/tag-editor-dialog.vala:38
+#: src/gtk/store-panel.ui:121 src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "כותרת"
 
@@ -639,8 +641,8 @@ msgstr "הוספה לרשימת נגינה"
 msgid "Remove from Playlist"
 msgstr "הסרה מהרשימה"
 
-#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:456
-#: src/ui/store-panel.vala:462
+#: src/ui/music-widgets.vala:220 src/ui/store-panel.vala:460
+#: src/ui/store-panel.vala:466
 msgid "Play"
 msgstr "ניגון"
 
@@ -712,7 +714,7 @@ msgstr "חזרה על רצועה בודדת"
 msgid "Normal Playback"
 msgstr "ניגון רגיל"
 
-#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:720
+#: src/ui/playlist-dialog.vala:106 src/ui/store-panel.vala:724
 #, c-format
 msgid "No playlist found in %s"
 msgstr "לא נמצאו רשימות נגינה ב־%s"
@@ -835,7 +837,7 @@ msgstr "העתקה"
 msgid "Volume %d%%"
 msgstr "עצמת שמע ‎%d%%"
 
-#: src/ui/window.vala:152
+#: src/ui/window.vala:150
 msgid "Show"
 msgstr "הצגה"
 
@@ -859,6 +861,21 @@ msgstr "אלבום לא ידוע"
 #: src/utils/music.vala:3
 msgid "Unknown Artist"
 msgstr "אומן לא ידוע"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Search"
+#~ msgstr "חיפוש"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Toggle Sort"
+#~ msgstr "שינוי סדר נגינה"
+
+#~ msgctxt "shortcut window"
+#~ msgid "Save List"
+#~ msgstr "שמירת הרשימה"
+
+#~ msgid "_Save List"
+#~ msgstr "_שמירת הרשימה"
 
 #, fuzzy, c-format
 #~ msgid "Updated %u cover"
@@ -898,9 +915,6 @@ msgstr "אומן לא ידוע"
 
 #~ msgid "No known playlists yet"
 #~ msgstr "אין עדיין רשימות השמעה מוכרות"
-
-#~ msgid "Known Playlists"
-#~ msgstr "רשימות השמעה מוכרות"
 
 # msgctxt "shortcut window"
 #~ msgid "Open Playlist File…"

@@ -143,14 +143,26 @@ namespace G4 {
             }
         }
 
+        public void toggle_home_playlists () {
+            if (stack_view.visible_child == _main_list)
+                stack_view.visible_child = _playlist_stack.widget;
+            else
+                stack_view.visible_child = _main_list;
+        }
+
+        public void leave_playlist_page () {
+            if (stack_view.visible_child != _playlist_stack.widget)
+                return;
+            if (_playlist_stack.visible_child != _playlist_list)
+                open_playlists_list ();
+        }
+
         public bool modified {
             get {
                 return _current_list.modified;
             }
             set {
                 indicator.visible = _current_list.modified;
-                root.action_set_enabled (ACTION_WIN + ACTION_SAVE_LIST,
-                    _current_list.modified || _current_list.is_new_playlist);
             }
         }
 
@@ -182,8 +194,6 @@ namespace G4 {
                 if (value is MusicList) {
                     var list = _current_list = (MusicList) value;
                     indicator.visible = _current_list.modified;
-                    root.action_set_enabled (ACTION_WIN + ACTION_SAVE_LIST,
-                        _current_list.modified || _current_list.is_new_playlist);
                     sort_btn.visible = _current_list == _main_list;
                     _search_mode = SearchMode.ANY;
                     on_search_btn_toggled ();
@@ -267,10 +277,6 @@ namespace G4 {
             _search_mode = mode;
         }
 
-        public bool toggle_search () {
-            search_btn.active = ! search_btn.active;
-            return search_btn.active;
-        }
 
         private void bind_music_list_properties (MusicList list, bool editable = false) {
             _app.settings.bind ("compact-playlist", list, "compact-list", SettingsBindFlags.DEFAULT);

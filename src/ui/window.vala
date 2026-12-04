@@ -30,10 +30,8 @@ namespace G4 {
                 { ACTION_ADD_FILES, add_files_to_list },
                 { ACTION_BUTTON, button_command, "s" },
                 { ACTION_REMOVE, remove_from_list, "s" },
-                { ACTION_SAVE_LIST, save_list },
                 { ACTION_SEARCH, search_by, "as" },
                 { ACTION_SELECT, start_select },
-                { ACTION_TOGGLE_SEARCH, toggle_search },
             };
             add_action_entries (action_entries, this);
 
@@ -351,6 +349,15 @@ namespace G4 {
                     return true;
                 }
 
+                if (ctrl && !alt && (state & Gdk.ModifierType.SHIFT_MASK) == 0 && keyval == Gdk.Key.Tab) {
+                    _store_panel.toggle_home_playlists ();
+                    return true;
+                }
+                if (alt && !ctrl && keyval == Gdk.Key.Up) {
+                    _store_panel.leave_playlist_page ();
+                    return true;
+                }
+
                 if (!ctrl || alt)
                     return false;
 
@@ -379,12 +386,6 @@ namespace G4 {
                         return true;
                     case Gdk.Key.q:
                         application.activate_action (ACTION_QUIT, null);
-                        return true;
-                    case Gdk.Key.s:
-                        this.activate_action (ACTION_WIN + ACTION_SAVE_LIST, null);
-                        return true;
-                    case Gdk.Key.f:
-                        this.activate_action (ACTION_WIN + ACTION_TOGGLE_SEARCH, null);
                         return true;
                     case Gdk.Key.Left:
                         if (!(focus_widget is Gtk.Editable)) {
@@ -424,10 +425,6 @@ namespace G4 {
             }
         }
 
-        private void save_list () {
-            _store_panel.save_if_modified (false);
-        }
-
         private void search_by (SimpleAction action, Variant? parameter) {
             var strv = parameter?.get_strv ();
             if (strv != null && ((!)strv).length > 1) {
@@ -442,12 +439,6 @@ namespace G4 {
         private void start_select () {
             _store_panel.current_list.multi_selection = true;
             if (_leaflet.folded) {
-                _leaflet.pop ();
-            }
-        }
-
-        private void toggle_search () {
-            if (_store_panel.toggle_search () && _leaflet.folded) {
                 _leaflet.pop ();
             }
         }
