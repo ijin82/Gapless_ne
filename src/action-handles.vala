@@ -31,7 +31,6 @@ namespace G4 {
     public const string ACTION_SEARCH_COVER_TITLE_YANDEX = "search-cover-title-yandex";
     public const string ACTION_SEARCH_COVER_TITLE_DUCKDUCKGO = "search-cover-title-duckduckgo";
     public const string ACTION_SEARCH_COVER_TITLE_BING = "search-cover-title-bing";
-    public const string ACTION_TOGGLE_SORT = "toggle-sort";
     public const string ACTION_TRASH_FILE = "trash-file";
     public const string ACTION_QUIT = "quit";
     public const string ACTION_SHOW_SHORTCUTS = "show-shortcuts";
@@ -85,7 +84,6 @@ namespace G4 {
                 { ACTION_SHOW_TAGS, show_tags, "s" },
                 { ACTION_SHOW_TAGS_CURRENT, show_tags },
                 { ACTION_SORT, sort_by, "s", "'2'" },
-                { ACTION_TOGGLE_SORT, toggle_sort },
                 { ACTION_TRASH_FILE, trash_file, "s" },
                 { ACTION_QUIT, () => _app.quit () }
             };
@@ -98,7 +96,6 @@ namespace G4 {
                 { ACTION_NEXT, "<primary>Right" },
                 { ACTION_RELOAD, "<primary>r" },
                 { ACTION_SHOW_TAGS_CURRENT, "<primary>t" },
-                { ACTION_TOGGLE_SORT, "<primary>m" },
                 { ACTION_QUIT, "<primary>q" }
             };
             foreach (var item in app_keys) {
@@ -371,9 +368,6 @@ namespace G4 {
                 _app.sort_mode = mode;
         }
 
-        private void toggle_sort () {
-            _app.sort_mode = _app.sort_mode == SortMode.TITLE ? SortMode.ARTIST : SortMode.TITLE;
-        }
 
         private void trash_file (SimpleAction action, Variant? parameter) {
             var uri = parameter?.get_string ();

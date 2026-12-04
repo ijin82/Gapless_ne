@@ -377,9 +377,6 @@ namespace G4 {
                     case Gdk.Key.t:
                         application.activate_action (ACTION_SHOW_TAGS_CURRENT, null);
                         return true;
-                    case Gdk.Key.m:
-                        application.activate_action (ACTION_TOGGLE_SORT, null);
-                        return true;
                     case Gdk.Key.q:
                         application.activate_action (ACTION_QUIT, null);
                         return true;

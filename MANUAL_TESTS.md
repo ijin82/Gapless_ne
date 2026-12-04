@@ -416,3 +416,11 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] Non-MP3 selections and invalid image files are skipped silently.
 - [ ] An empty/non-image folder shows an error and changes nothing.
 - [ ] Covers update immediately in all open lists and after restart.
+
+### Step 3 — Sorting only in Home
+
+- [ ] Home shows the sort button and sorting still changes Home order.
+- [ ] Playlists overview has no sort button.
+- [ ] Open playlist has no sort button.
+- [ ] Changing Home sort order does not reorder an open playlist or its saved file.
+- [ ] Ctrl+M no longer changes sorting or appears in Keyboard Shortcuts.

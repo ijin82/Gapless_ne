@@ -164,8 +164,6 @@ namespace G4 {
                 sort_btn.set_icon_name (mode == SortMode.ARTIST
                     ? "system-users-symbolic"
                     : "folder-music-symbolic");
-                if (_current_list != _main_list && _current_list.playable)
-                    sort_music_store (_current_list.data_store, mode);
             }
         }
 
@@ -186,7 +184,7 @@ namespace G4 {
                     indicator.visible = _current_list.modified;
                     root.action_set_enabled (ACTION_WIN + ACTION_SAVE_LIST,
                         _current_list.modified || _current_list.is_new_playlist);
-                    sort_btn.visible = _current_list.playable;
+                    sort_btn.visible = _current_list == _main_list;
                     _search_mode = SearchMode.ANY;
                     on_search_btn_toggled ();
 

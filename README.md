@@ -45,7 +45,7 @@ Gapless_ne (Gapless Neuro) is a lightweight GTK4/Libadwaita music player focused
 - Supports most music file types, Samba and any other remote protocols (depends on GIO and GStreamer).
 - Fast loading and parsing thousands of music files in very few seconds, monitor local changes.
 - Low memory usage for large music collection with album covers (embedded and external), no thumbnail caches to store.
-- Sorts tracks by title or artist only; every track row consistently shows the title on top and the artist underneath. Full-text searching is still available (including `artist:`, `album:`, `title:` filters).
+- Sorts tracks by title or artist in Home only; playlist pages keep their file/manual order. Every track row consistently shows the title on top and the artist underneath. Full-text searching is still available (including `artist:`, `album:`, `title:` filters).
 - Fluent adaptive user interface for different screens (Desktop, Tablet, Mobile).
 - Gaussian blurred cover as background, follows GNOME light/dark mode.
 - Supports audio peaks visualizer.
