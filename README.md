@@ -59,7 +59,7 @@ Enjoy your music!
   - Optional scrobbling to a custom HTTP endpoint: choose `GET`, `POST (form)` or `POST (JSON)`, define arbitrary headers and fields, map them to track metadata, player name/version or a 320×320 JPEG cover, and see server errors directly in Preferences.
   - Live track title (`110%`) and artist (`100%`) font size settings in Preferences with one-click reset.
   - Layout-independent keyboard shortcuts, type-to-search, `Ctrl+Tab` to switch Home/Playlists and `Alt+Up` to leave a playlist; `Ctrl+?` / `Ctrl+/` opens Keyboard Shortcuts.
-  - Keyboard-first focus: arrows move an explicit focus highlight, `Esc` hides it and remembers the exact position, the next arrow restores that position, and `Enter` activates the highlighted track or playlist.
+  - Keyboard-first focus: arrows move an explicit focus highlight, `Esc` hides it and remembers the exact position, the next arrow restores that position, and `Enter` activates the highlighted track or playlist. The highlight also fades automatically after 5 seconds of inactivity.
   - Single-click the Playing counter (e.g. `6/10`) in the header bar to jump to the active playing playlist and scroll to the current track; double-click to toggle compact mode.
   - Symlink-safe canonical URI deduplication and automatic parent-folder disambiguation for duplicate playlist names.
 - Supports most music file types, Samba and any other remote protocols (depends on GIO and GStreamer).
@@ -167,8 +167,11 @@ In addition to the runtime libraries above, building from source requires `meson
     ./build.sh run         # Build and run locally with local GSettings schemas
     ./build.sh install     # Release build and install into ~/.local
     ./package-release.sh   # Build release tarball + SHA-256 checksum in dist/
+    ./release.py           # Publish the release to GitHub, Gitea and Forgejo
     ./install.sh local     # Install from source or extracted release archive
     ```
+
+   See [RELEASING.md](RELEASING.md) for release automation and token setup.
 
    Or run Meson directly:
 

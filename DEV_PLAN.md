@@ -719,5 +719,17 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 ---
 
+## Iteration 28 — Auto-hide Focus Ring (Completed)
+**Goal:** Fade the custom focus highlight after a short idle period without losing the remembered position.
+
+**Steps:**
+- [x] **Step 1:** Hide the `focus-item` highlight after 5 seconds of inactivity; reset the timer on focus movement/click; keep arrow restoration and `Esc` behavior intact.
+
+**Verification:**
+- `./build.sh test`.
+- Manual checks in `MANUAL_TESTS.md`.
+
+---
+
 ## Future Improvements (Backlog)
 - None currently.

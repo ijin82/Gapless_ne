@@ -514,3 +514,12 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] Right-click the playback panel cover → no internal scrollbar.
 - [ ] Repeat in a maximized window and in a narrow (unmaximized) window, with rows near the top, middle and bottom of the list.
 - [ ] The menu still opens at the pointer, closes on an outside click, and its items work.
+
+---
+
+## Iteration 28 — Auto-hide Focus Ring
+
+- [ ] Focus a track with the keyboard; the orange ring disappears after 5 seconds.
+- [ ] While navigating with arrows, the ring stays visible and the timer restarts.
+- [ ] After the ring disappears, `Esc`/an arrow restores the same remembered position.
+- [ ] `Enter` after auto-hide activates the remembered track.

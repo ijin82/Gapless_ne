@@ -42,6 +42,7 @@ namespace G4 {
         private int _remembered_focus = 0;
         private bool _reset_focus_on_open = false;
         private Gtk.Widget? _focus_widget = null;
+        private uint _focus_hide_timeout = 0;
 
         public signal void item_activated (uint position, Object? obj);
         public signal void item_binded (Gtk.ListItem item);
@@ -567,7 +568,18 @@ namespace G4 {
                 var widget = ((Gtk.ListItem) item).child;
                 _focus_widget = widget;
                 widget.add_css_class ("focus-item");
+                schedule_focus_hide ();
             }
+        }
+
+        private void schedule_focus_hide () {
+            if (_focus_hide_timeout != 0)
+                Source.remove (_focus_hide_timeout);
+            _focus_hide_timeout = Timeout.add_seconds (5, () => {
+                _focus_hide_timeout = 0;
+                hide_focus ();
+                return false;
+            });
         }
 
         private void clear_focus_highlight () {
@@ -602,6 +614,10 @@ namespace G4 {
         }
 
         public void hide_focus () {
+            if (_focus_hide_timeout != 0) {
+                Source.remove (_focus_hide_timeout);
+                _focus_hide_timeout = 0;
+            }
             if (visible_count == 0)
                 return;
             _focus_hidden = true;
@@ -692,6 +708,10 @@ namespace G4 {
         }
 
         public void reset_focus_for_next_open () {
+            if (_focus_hide_timeout != 0) {
+                Source.remove (_focus_hide_timeout);
+                _focus_hide_timeout = 0;
+            }
             _remembered_focus = 0;
             _reset_focus_on_open = true;
             _focus_hidden = false;
