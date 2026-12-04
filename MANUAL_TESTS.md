@@ -382,3 +382,15 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] **No duplicate windows:** Pressing the shortcut twice does not stack multiple shortcut windows.
 - [ ] **Russian layout:** Switch to the Russian layout and press `Ctrl+/` → the window still opens.
 - [ ] **Keypad slash:** Press `Ctrl` + the keypad `/` key → the window opens.
+
+---
+
+## Iteration 33 — Space Play/Pause
+
+- [ ] **Home:** Click a track to start playback, click empty space, press `Space` → pause; press again → resume.
+- [ ] **Playlist page:** Repeat inside a playlist; `Space` works regardless of selection.
+- [ ] **Focused button:** Click the Play/Pause button, press `Space` → toggles exactly once.
+- [ ] **Search field:** Focus the search box and press `Space` → a space character is typed and playback does not change.
+- [ ] **Playlist title edit:** Rename a playlist and press `Space` → space is typed, playback unchanged.
+- [ ] **Ctrl+P:** Press `Ctrl+P` → playback toggles as before.
+- [ ] **Shortcut list:** The Keyboard Shortcuts window shows both `Space` and `Ctrl+P` for Play/Pause.

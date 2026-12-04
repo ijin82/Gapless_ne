@@ -53,6 +53,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Iteration 30** — Dead-Code Cleanup after Sort-Mode Removal (no UI change)
 - [x] **Iteration 31** — Export Playlist Files to a Chosen Folder (+ unit test)
 - [x] **Iteration 32** — Fix Ctrl+/ Keyboard Shortcuts Dialog (+ manual check)
+- [x] **Iteration 33** — Reliable Space Play/Pause Toggle (+ manual check)
 
 ---
 
@@ -642,6 +643,25 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - Repeat with the Russian layout active and with the keypad `/` key.
 - Menu → **Keyboard Shortcuts** → the same window opens.
 - Close it and open it again from either entry point.
+
+---
+
+---
+
+## Iteration 33 — Reliable Space Play/Pause Toggle (Completed)
+**Goal:** Make `Space` toggle playback regardless of which widget currently has focus, while keeping it usable for typing.
+
+**Root cause:** `Space` only worked when focus happened to be on a `Gtk.Button` (GTK activates the focused button with Space). After focus moved to a list or another widget, the key did nothing.
+
+**Changes:**
+- [x] `src/ui/window.vala`: capture plain `Space` / keypad `Space` at the window level and activate `app.play-pause`, unless the focused widget is a `Gtk.Editable` (search box, title editor, etc.).
+- [x] `src/gtk/help-overlay.ui`: listed both `Space` and `Ctrl+P` for Play/Pause.
+
+**Verification:**
+- `./build.sh test`.
+- Press `Space` with focus in Home, a playlist, the header bar or a card → playback toggles.
+- Focus the search field or a playlist title entry and press `Space` → a space character is typed instead.
+- `Ctrl+P` still toggles playback.
 
 ---
 

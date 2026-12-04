@@ -45,6 +45,10 @@
             <child>
               <object class="GtkShortcutsShortcut">
                 <property name="title" translatable="yes" context="shortcut window">Play/Pause</property>
+                <property name="accelerator">Space</property>
+              </object>
+              <object class="GtkShortcutsShortcut">
+                <property name="title" translatable="yes" context="shortcut window">Play/Pause</property>
                 <property name="accelerator">&lt;Primary&gt;p</property>
               </object>
             </child>

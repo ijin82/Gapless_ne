@@ -344,6 +344,13 @@ namespace G4 {
                         return true;
                     }
                 }
+                if (mods == 0 && (keyval == Gdk.Key.space || keyval == Gdk.Key.KP_Space)) {
+                    if (focus_widget is Gtk.Editable)
+                        return false;
+                    application.activate_action (ACTION_PLAY_PAUSE, null);
+                    return true;
+                }
+
                 if (!ctrl || alt)
                     return false;
 
