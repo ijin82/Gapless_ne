@@ -75,6 +75,19 @@ namespace G4 {
         public void show_popover_menu (Gtk.Widget widget, double x, double y) {
             var menu = create_music_menu (music);
             if (menu != null) {
+                var root = widget.get_root ();
+                if (root is Gtk.Widget) {
+                    var root_widget = (Gtk.Widget) root;
+                    var point = Graphene.Point ();
+                    point.init ((float) x, (float) y);
+                    Graphene.Point root_point;
+                    if (widget.compute_point (root_widget, point, out root_point)) {
+                        var popover = create_popover_menu ((!)menu, root_point.x, root_point.y);
+                        popover.set_parent (root_widget);
+                        popover.popup ();
+                        return;
+                    }
+                }
                 var popover = create_popover_menu ((!)menu, x, y);
                 popover.set_parent (widget);
                 popover.popup ();
