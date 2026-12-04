@@ -144,10 +144,17 @@ namespace G4 {
         }
 
         public void toggle_home_playlists () {
-            if (stack_view.visible_child == _main_list)
+            var showing_home = stack_view.visible_child == _main_list;
+            if (showing_home) {
                 stack_view.visible_child = _playlist_stack.widget;
-            else
+                run_idle_once (() => {
+                    var list = _playlist_stack.visible_child as MusicList;
+                    list?.focus_first_item ();
+                });
+            } else {
                 stack_view.visible_child = _main_list;
+                run_idle_once (() => _main_list.focus_first_item ());
+            }
         }
 
         public void leave_playlist_page () {

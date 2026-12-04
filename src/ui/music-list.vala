@@ -507,6 +507,17 @@ namespace G4 {
             _scrolling_item = index;
         }
 
+        public void focus_first_item () {
+            if (visible_count == 0)
+                return;
+#if GTK_4_12
+            _grid_view.scroll_to (0, Gtk.ListScrollFlags.FOCUS, null);
+#else
+            scroll_to_directly (0);
+            _grid_view.grab_focus ();
+#endif
+        }
+
         public void scroll_to_directly (uint index) {
 #if GTK_4_12
             _grid_view.scroll_to (index, Gtk.ListScrollFlags.NONE, null);

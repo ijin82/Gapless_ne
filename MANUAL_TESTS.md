@@ -442,3 +442,9 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] Ctrl+Tab, Alt+Up, type-to-search, Ctrl+Click and Escape work together.
 - [ ] Trash confirmation still appears; playlist removal is immediate.
 - [ ] Start the app twice and open a playlist: covers and playlists remain correct.
+
+### Step 6 — Focus after Ctrl+Tab
+
+- [ ] Ctrl+Tab from Home to a playlist → focus ring is on the first track.
+- [ ] Ctrl+Tab from a playlist to Home → focus ring is on the first Home track.
+- [ ] Ctrl+Tab from Home to the playlists overview → focus ring is on the first playlist card.
