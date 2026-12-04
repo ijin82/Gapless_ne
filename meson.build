@@ -69,6 +69,7 @@ add_project_arguments('--vapidir=' + meson.current_source_dir() + '/src/vapi', l
 dependencies = [
   dependency('gstreamer-1.0'),
   dependency('gstreamer-tag-1.0'),
+  dependency('gstreamer-pbutils-1.0'),
   taglib_dep,
   taglib_cxx_dep,
   adw_dep,

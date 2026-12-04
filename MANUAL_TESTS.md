@@ -481,3 +481,9 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] Duplicate or empty header/field names show a validation error.
 - [ ] An invalid URL shows an error and the dialog stays open.
 - [ ] Save, reopen the dialog, and verify all values are restored.
+
+### Step 2 — Payload variables
+
+- [ ] `./build.sh test` covers JSON escaping, numeric values, form/query encoding and GET cover omission.
+- [ ] The cover variable is a 320×320 JPEG, base64-encoded without a data URI prefix.
+- [ ] `player` reports `Gapless Neuro 5.9.1`, and `artist_title` is available for compatibility.

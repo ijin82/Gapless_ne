@@ -1787,6 +1787,27 @@ namespace G4 {
         assert_true (field_has_player);
     }
 
+    private void test_scrobbler_payload () {
+        var variables = new HashTable<string, string> (str_hash, str_equal);
+        variables["title"] = "A \"B\"\nC";
+        variables["duration"] = "123";
+        variables["year"] = "2024";
+        variables["cover"] = "QUJD";
+        string[] names = { "title", "duration", "year", "literal", "cover" };
+        string[] values = { "var:title", "var:duration", "var:year", "lit:123", "var:cover" };
+        var pairs = build_scrobbler_pairs (names, values, variables);
+        var json = build_scrobbler_json (pairs);
+        assert_cmpstr (json, CompareOperator.EQ,
+            "{\"title\":\"A \\\"B\\\"\\nC\",\"duration\":123,\"year\":2024,\"literal\":\"123\",\"cover\":\"QUJD\"}");
+        var form = build_scrobbler_form (pairs);
+        assert_true (form.contains ("title=A%20%22B%22%0AC"));
+        assert_true (form.contains ("duration=123"));
+        assert_true (form.contains ("literal=123"));
+        var query = build_scrobbler_query (pairs);
+        assert_false (query.contains ("cover="));
+        assert_true (query.contains ("title=A%20%22B%22%0AC"));
+    }
+
     public static int main (string[] args) {
         Test.init (ref args);
         Gst.init (ref args);
@@ -1834,6 +1855,7 @@ namespace G4 {
         Test.add_func ("/iter23/allow_duplicate_playlist_items", test_iter23_allow_duplicate_playlist_items);
         Test.add_func ("/iter26/unique_mp3_selection", test_iter26_unique_mp3_selection);
         Test.add_func ("/iter27/scrobbler_value_encoding", test_scrobbler_value_encoding);
+        Test.add_func ("/iter27/scrobbler_payload", test_scrobbler_payload);
         Test.add_func ("/iter26/shuffled_indices", test_iter26_shuffled_indices);
         Test.add_func ("/iter26/cover_search_modes", test_iter26_cover_search_modes);
         Test.add_func ("/iter27/bulk_tag_fields", test_iter27_bulk_tag_fields);
