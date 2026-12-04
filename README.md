@@ -27,7 +27,7 @@ Gapless_ne (Gapless Neuro) is a lightweight GTK4/Libadwaita music player focused
 
 Gapless_ne separates two ideas that most players mix together: **Home** is a live, recursive view of the music folder selected in *Load music from folder* — the whole library or just the part you keep there. **Playlists** are independent: they can reference files from any disk, in any number and configuration, and they are saved as ordinary `.m3u` / `.pls` files.
 
-A useful way to picture it is a folder of **portable music** — the set you synchronize with your phone. Playlists can be assembled from files located anywhere, while Home represents the folder you actually sync; if you prefer, point Home at your entire collection instead. Home is therefore a real folder view, not a playback queue, and it always reflects what is on disk.
+A useful way to picture it is a folder of **portable music** — the set you [synchronize with your phone](https://github.com/ijin82/apsu) (or even [synchronize with a USB flash drive](https://github.com/ijin82/walky)). Playlists can be assembled from files located anywhere, while Home represents the folder you actually sync; if you prefer, point Home at your entire collection instead. Home is therefore a real folder view, not a playback queue, and it always reflects what is on disk.
 
 This model makes it practical to keep a curated portable selection, a huge home library, and playlists that borrow from both. Gapless_ne also includes bulk artist/album tag editing, bulk and random cover assignment, full playlist import, quick cover search for selected tracks, duplicate-friendly playlists with optional **Only Unique Tracks** cleanup, immediate auto-saving of playlist edits, and a deliberately keyboard-first navigation model.
 
