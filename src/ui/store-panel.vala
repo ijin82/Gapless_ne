@@ -489,6 +489,7 @@ namespace G4 {
             var back_btn = new Gtk.Button.from_icon_name ("go-previous-symbolic");
             back_btn.tooltip_text = _("Back");
             back_btn.clicked.connect (() => {
+                mlist.reset_focus_for_next_open ();
                 if (mlist.is_new_playlist || mlist.modified) {
                     save_if_modified (true, _playlist_stack.pop);
                 } else {
@@ -593,6 +594,9 @@ namespace G4 {
                         var target_list = stack.get_child_by_name (((!)playlist).list_uri) as MusicList;
                         if (target_list != null && _current_list != target_list) {
                             this.visible_child = (!)target_list;
+                        }
+                        if (target_list != null) {
+                            run_idle_once (() => ((! )target_list).focus_current_or_first ());
                         }
                         if (!created && _current_list.data_store.get_n_items () == 0) {
                             ((!)playlist).overwrite_to (_current_list.data_store);
@@ -702,6 +706,9 @@ namespace G4 {
         }
 
         public void open_playlists_list () {
+            var open_page = _playlist_stack.visible_child as MusicList;
+            if (open_page != null && open_page != _playlist_list)
+                ((! )open_page).reset_focus_for_next_open ();
             if (_current_list.is_new_playlist || _current_list.modified) {
                 save_if_modified (true, () => {
                     while (_playlist_stack.visible_child != _playlist_list) {

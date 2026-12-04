@@ -40,6 +40,7 @@ namespace G4 {
         private int _scrolling_item = -1;
         private bool _focus_hidden = false;
         private int _remembered_focus = 0;
+        private bool _reset_focus_on_open = false;
 
         public signal void item_activated (uint position, Object? obj);
         public signal void item_binded (Gtk.ListItem item);
@@ -612,10 +613,21 @@ namespace G4 {
         }
 
         public void focus_current_or_first () {
+            if (_reset_focus_on_open) {
+                _reset_focus_on_open = false;
+                focus_first_item ();
+                return;
+            }
             var current = _app.current_music;
             if (_app.player.playing && current != null && focus_by_uri (((! )current).uri))
                 return;
             focus_first_item ();
+        }
+
+        public void reset_focus_for_next_open () {
+            _remembered_focus = 0;
+            _reset_focus_on_open = true;
+            set_focus_hidden (false);
         }
 
         public void scroll_to_directly (uint index) {

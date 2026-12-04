@@ -679,6 +679,7 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 - [x] **Step 5:** Documentation, manual test checklist, full regression run.
 - [x] **Step 6:** After Ctrl+Tab/Alt+Up, focus Home first track, playlist current track (or first), playlist list first card, or the playlist card left via Alt+Up.
 - [x] **Step 7:** Home focus follows playback source; Esc hides the focus ring and remembers the position per view; arrow keys restore it.
+- [x] **Step 8:** Leaving a playlist for the playlist list resets that playlist’s saved focus, so the next open starts at the first track even if it is playing.
 
 **Verification:**
 - `./build.sh test`.

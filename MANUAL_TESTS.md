@@ -460,3 +460,10 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] After Esc, subsequent arrows move from the restored position in the visible view (Home, open playlist, or playlist list).
 - [ ] Ctrl+Tab to a playlist playing from that playlist → focus ring on the current track; otherwise on its first track.
 - [ ] Alt+Up from a playlist → focus ring on the playlist card that was left.
+
+### Step 8 — Reset playlist focus on exit
+
+- [ ] Open a playlist, move focus to a later track, then Alt+Up/back/menu → playlist list.
+- [ ] Reopen the same playlist (even if it is playing) → focus is on the first track.
+- [ ] The playlist list keeps its own focus position.
+- [ ] Ctrl+Tab directly between Home and an open playlist (without visiting the list) still applies the playback-aware focus rules.
