@@ -10,9 +10,14 @@ Play your music elegantly — with extended playlist management.
 >
 > Special thanks to the original author [neithern](https://github.com/neithern) and all contributors of the original Gapless project for their tremendous work and for creating such an extraordinarily refined and aesthetically pleasing application.
 
-<img src="data/images/window.png" width="1134"/>
-<img src="data/images/playing.png" width="462"/>
-<img src="data/images/playlist.png" width="466"/>
+<img src="data/images/home.png" width="1134" alt="Home: the configured music folder"/>
+<img src="data/images/playlist.png" width="1134" alt="An opened playlist with two-column tracks"/>
+<img src="data/images/playlists.png" width="1134" alt="Playlists overview with cover cards"/>
+
+<p>
+  <img src="data/images/home-narrow.png" width="392" alt="Narrow Home layout with keyboard focus"/>
+  <img src="data/images/playback-narrow.png" width="392" alt="Narrow playback panel"/>
+</p>
 
 Gapless_ne (Gapless Neuro) is a lightweight GTK4/Libadwaita music player focused on large music collections and fast, effortless playlist management.
 
