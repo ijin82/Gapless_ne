@@ -14,6 +14,7 @@
 
 <img src="data/images/home.png" width="1134" alt="Home: папка с музыкой из настроек"/>
 <img src="data/images/playlist.png" width="1134" alt="Открытый плейлист с треками в две колонки"/>
+<img src="data/images/playlist2.png" width="1134" alt="Открытый плейлист с треками в две колонки"/>
 <img src="data/images/playlists.png" width="1134" alt="Обзор плейлистов с карточками обложек"/>
 
 <p>

@@ -14,6 +14,7 @@ Play your music elegantly — with extended playlist management.
 
 <img src="data/images/home.png" width="1134" alt="Home: the configured music folder"/>
 <img src="data/images/playlist.png" width="1134" alt="An opened playlist with two-column tracks"/>
+<img src="data/images/playlist2.png" width="1134" alt="An opened playlist with two-column tracks"/>
 <img src="data/images/playlists.png" width="1134" alt="Playlists overview with cover cards"/>
 
 <p>
