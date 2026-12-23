@@ -122,7 +122,7 @@ namespace G4 {
             }
         }
 
-        public async void load_files_async (owned File[] files, GenericArray<Music> musics, bool ignore_exists = false, bool merge_lists = true, uint sort_mode = -1, GenericArray<Playlist>? loaded_playlists = null) {
+        public async void load_files_async (owned File[] files, GenericArray<Music> musics, bool ignore_exists = false, bool merge_lists = true, uint sort_mode = -1, GenericArray<Playlist>? loaded_playlists = null, bool include_subfolder_music = true) {
             var dirs = new GenericArray<File> (128);
 
             _progress.reset ();
@@ -131,7 +131,7 @@ namespace G4 {
                 var list_files = new GenericArray<File> (128);
                 var stop_watch = new StopWatch ();
                 foreach (var file in files) {
-                    add_file (file, musics, dirs, list_files);
+                    add_file (file, musics, dirs, list_files, include_subfolder_music);
                 }
                 print ("Find %u files in %d folders in %lld ms\n", musics.length, dirs.length,
                     stop_watch.lap () / 1000);
@@ -184,15 +184,16 @@ namespace G4 {
                                         + FileAttribute.STANDARD_TYPE + ","
                                         + FileAttribute.TIME_MODIFIED;
 
-        private void add_file (File file, GenericArray<Music> musics, GenericArray<File> dirs, GenericArray<File> playlists) {
+        private void add_file (File file, GenericArray<Music> musics, GenericArray<File> dirs, GenericArray<File> playlists, bool include_subfolder_music) {
             try {
                 var info = file.query_info (ATTRIBUTES, FileQueryInfoFlags.NONE);
                 if (info.get_file_type () == FileType.DIRECTORY) {
                     var stack = new Queue<DirCache> ();
-                    stack.push_head (new DirCache (file, info));
+                    stack.push_head (new DirCache (file, info, true, include_subfolder_music));
                     while (stack.length > 0) {
                         var cache = stack.pop_head ();
-                        dirs.add (cache.dir);
+                        if (cache.include_music)
+                            dirs.add (cache.dir);
                         add_directory (cache, stack, musics, playlists);
                     }
                 } else {
@@ -233,16 +234,18 @@ namespace G4 {
                         continue;
                     } else if (info.get_file_type () == FileType.DIRECTORY) {
                         var child = dir.get_child (info.get_name ());
-                        stack.push_head (new DirCache (child, info));
+                        stack.push_head (new DirCache (child, info, cache.include_child_music, cache.include_child_music));
                         cache.add_child (info, ChildType.FOLDER);
                     } else {
                         unowned var ctype = info.get_content_type () ?? "";
                         unowned var name = info.get_name ();
                         if (is_music_type (ctype)) {
-                            var time = info.get_modification_date_time ()?.to_unix () ?? 0;
-                            var file = dir.get_child (name);
-                            var music = new Music (file.get_uri (), name, time);
-                            musics.add (music);
+                            if (cache.include_music) {
+                                var time = info.get_modification_date_time ()?.to_unix () ?? 0;
+                                var file = dir.get_child (name);
+                                var music = new Music (file.get_uri (), name, time);
+                                musics.add (music);
+                            }
                             cache.add_child (info, ChildType.MUSIC);
                         } else if (is_playlist_file (ctype)) {
                             var child = dir.get_child (info.get_name ());

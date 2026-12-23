@@ -25,6 +25,7 @@ namespace G4 {
         private Gtk.CssProvider _font_css_provider = new Gtk.CssProvider ();
         private Scrobbler? _scrobbler = null;
         private bool _window_inited = false;
+        private bool _music_subfolders = true;
 
         public signal void index_changed (int index, uint size);
         public signal void known_playlists_changed ();
@@ -82,6 +83,7 @@ namespace G4 {
             var settings = _settings = new Settings (application_id); 
             settings.bind ("color-scheme", this, "color-scheme", SettingsBindFlags.DEFAULT);
             settings.bind ("music-dir", this, "music-folder", SettingsBindFlags.DEFAULT);
+            settings.bind ("music-subfolders", this, "music-subfolders", SettingsBindFlags.DEFAULT);
             settings.bind ("sort-mode", this, "sort-mode", SettingsBindFlags.DEFAULT);
             settings.bind ("playback-mode", this, "playback-mode", SettingsBindFlags.DEFAULT);
             settings.bind ("monitor-changes", _loader, "monitor-changes", SettingsBindFlags.DEFAULT);
@@ -270,6 +272,19 @@ namespace G4 {
             set {
                 if (_music_folder != value) {
                     _music_folder = value;
+                    if (Window.get_default () != null)
+                        reload_library ();
+                }
+            }
+        }
+
+        public bool music_subfolders {
+            get {
+                return _music_subfolders;
+            }
+            set {
+                if (_music_subfolders != value) {
+                    _music_subfolders = value;
                     if (Window.get_default () != null)
                         reload_library ();
                 }
@@ -657,7 +672,7 @@ namespace G4 {
         public async void load_music_folder_async () {
             var files = new File[] { File.new_for_uri (music_folder) };
             var musics = new GenericArray<Music> (4096);
-            yield _loader.load_files_async (files, musics, false, false, _sort_mode);
+            yield _loader.load_files_async (files, musics, false, false, _sort_mode, null, _music_subfolders);
             yield _loader.load_known_playlists_async (get_known_playlists ());
             known_playlists_changed ();
             _store_external_changed = true;

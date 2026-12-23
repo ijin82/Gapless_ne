@@ -28,8 +28,16 @@ namespace G4 {
         private int64 _time;
         private GenericArray<ChildInfo> _children = new GenericArray<ChildInfo> (128);
 
-        public DirCache (File dir, FileInfo? info = null) {
+        // Music from this directory is included only when include_music is set.
+        // include_child_music controls whether music from nested directories is
+        // included; playlists are always discovered in subdirectories.
+        public bool include_music = true;
+        public bool include_child_music = true;
+
+        public DirCache (File dir, FileInfo? info = null, bool include_music = true, bool include_child_music = true) {
             _dir = dir;
+            this.include_music = include_music;
+            this.include_child_music = include_child_music;
             var cache_dir = Environment.get_user_cache_dir ();
             var name = Checksum.compute_for_string (ChecksumType.MD5, dir.get_uri ());
             _file = File.new_build_filename (cache_dir, Config.APP_ID, "dir-cache", name);
@@ -91,9 +99,10 @@ namespace G4 {
                     var time = (int64) dis.read_uint64 ();
                     var child = _dir.get_child (name);
                     if (type == ChildType.MUSIC) {
-                        musics.add (new Music (child.get_uri (), name, time));
+                        if (include_music)
+                            musics.add (new Music (child.get_uri (), name, time));
                     } else if (type == ChildType.FOLDER) {
-                        stack.push_head (new DirCache (child));
+                        stack.push_head (new DirCache (child, null, include_child_music, include_child_music));
                     } else if (type == ChildType.PLAYLIST) {
                         playlists?.add (child);
                     } else if (type == ChildType.COVER) {

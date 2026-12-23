@@ -750,5 +750,25 @@ This plan tracks the iterative development of **Gapless_ne (Gapless Neuro)**, fo
 
 ---
 
+---
+
+## Feature — Optional Direct-Only Music Folder (Completed)
+**Goal:** Let Home include only files directly in the selected music folder while keeping nested playlists available on the Playlists tab.
+
+**Changes:**
+- [x] `data/app.gschema.xml`: added boolean `music-subfolders` (default `true`) and persisted it.
+- [x] `src/application.vala`: library reloads when the option changes and passes it to the folder scan.
+- [x] `src/gtk/preferences.ui` / `src/ui/preferences.vala`: added **Include tracks from subfolders** with a note that nested folders are still scanned for playlists.
+- [x] `src/utils/music-loader.vala` / `src/utils/dir-cache.vala`: propagate inclusion flags through the directory scan; nested music is skipped when disabled, nested playlists are still discovered, and only applicable directories are monitored.
+- [x] Added `/iter2/loader_subfolder_flag` covering recursive and direct-only scans with a nested playlist.
+- [x] Updated `README.md`, `README_ru.md` and AppStream metadata.
+
+**Verification:**
+- `./build.sh test`.
+- Disable **Include tracks from subfolders** → Home shows only direct audio files; nested playlists remain on the Playlists tab.
+- Re-enable it → nested audio returns to Home after the automatic reload.
+
+---
+
 ## Future Improvements (Backlog)
 - None currently.

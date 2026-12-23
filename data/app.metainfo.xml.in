@@ -28,6 +28,7 @@
         <li>Fast loading and parsing thousands of music files in very few seconds, monitor local changes.</li>
         <li>Low memory usage for large music collection with album covers (embedded and external), no thumbnail caches to store.</li>
         <li>Sorts tracks by title or artist, with every row showing the title above the artist; full-text searching.</li>
+        <li>Optional direct-only music folder scanning; nested folders are still scanned for playlist files.</li>
         <li>Fluent adaptive user interface for different screen (Desktop, Tablet, Mobile).</li>
         <li>Gaussian blurred cover as background, follows GNOME light/dark mode.</li>
         <li>Supports creating and editing playlists, drag cover to change order or add to another playlist.</li>

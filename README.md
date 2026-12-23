@@ -26,7 +26,7 @@ Gapless_ne (Gapless Neuro) is a lightweight GTK4/Libadwaita music player focused
 
 ## A Different Way to Think About Your Music
 
-Gapless_ne separates two ideas that most players mix together: **Home** is a live, recursive view of the music folder selected in *Load music from folder* — the whole library or just the part you keep there. **Playlists** are independent: they can reference files from any disk, in any number and configuration, and they are saved as ordinary `.m3u` / `.pls` files.
+Gapless_ne separates two ideas that most players mix together: **Home** is a live view of the music folder selected in *Load music from folder* — recursive by default, or limited to the files directly in that folder via **Include tracks from subfolders** — the whole library or just the part you keep there. **Playlists** are independent: they can reference files from any disk, in any number and configuration, and they are saved as ordinary `.m3u` / `.pls` files.
 
 A useful way to picture it is a folder of **portable music** — the set you [synchronize with your phone](https://github.com/ijin82/apsu) (or even [synchronize with a USB flash drive](https://github.com/ijin82/walky)). Playlists can be assembled from files located anywhere, while Home represents the folder you actually sync; if you prefer, point Home at your entire collection instead. Home is therefore a real folder view, not a playback queue, and it always reflects what is on disk.
 
@@ -38,7 +38,7 @@ Enjoy your music!
 
 - **Gapless_ne extensions & improvements:**
   - Streamlined two-tab sidebar: **Home** (a live view of the folder selected in *Load music from folder*) and **Playlists** with a card-grid overview.
-  - Home is a real folder view, not a queue: files dropped into the folder appear immediately, `Ctrl+R` rescans it, and startup always shows the current folder contents without restoring a previous queue.
+  - Home is a real folder view, not a queue: files dropped into the folder appear immediately, `Ctrl+R` rescans it, and startup always shows the current folder contents without restoring a previous queue. **Include tracks from subfolders** controls whether audio from nested folders is shown; nested folders are still scanned for playlist files.
   - Playlists are managed entirely on the Playlists tab; playlists stored inside the music folder stay playlists and their tracks are never mixed into Home. Remembered playlist files that no longer exist are dropped silently.
   - Reorder playlists on the Playlists tab by dragging cards; the order is persisted across restarts.
   - Unsaved `NEW PLAYLIST` workflow: create via right-click on empty space in the Playlists overview, add audio files via right-click `Add Files…`, and save on exit or discard cleanly.

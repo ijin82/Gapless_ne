@@ -141,6 +141,19 @@
             </child>
             <child>
               <object class="AdwActionRow">
+                <property name="icon-name">folder-symbolic</property>
+                <property name="title" translatable="yes">Include tracks from subfolders</property>
+                <property name="subtitle" translatable="yes">Subfolders are still scanned for playlist files</property>
+                <property name="activatable_widget">subfolders_btn</property>
+                <child>
+                  <object class="GtkSwitch" id="subfolders_btn">
+                    <property name="valign">center</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwActionRow">
                 <property name="icon-name">software-update-available-symbolic</property>
                 <property name="title" translatable="yes">Monitor local file changes</property>
                 <property name="activatable_widget">monitor_btn</property>

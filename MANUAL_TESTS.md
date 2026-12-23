@@ -537,3 +537,15 @@ Use this checklist to verify UI/UX behavior that cannot be fully covered by head
 - [ ] `Esc` in the search entry closes the search instead of leaving it open.
 - [ ] Play a track from the current Home/playlist, open search, then press `Esc` → the view scrolls to the playing track and restores the orange focus ring.
 - [ ] Open search in a view where the playing track is not present, then `Esc` → no unrelated track is focused; the view stays usable.
+
+---
+
+## Feature — Optional Direct-Only Music Folder
+
+- [ ] Preferences → Library shows **Include tracks from subfolders**, enabled by default.
+- [ ] With it enabled, Home includes audio from nested folders.
+- [ ] Disable it → Home immediately reloads and contains only audio files directly in the selected folder.
+- [ ] A playlist file in a nested folder is still available on the Playlists tab after disabling the option.
+- [ ] Re-enable it → nested audio returns to Home after reload.
+- [ ] Adding/removing a direct audio file in the music folder still updates Home when monitor-changes is enabled.
+- [ ] Open a playlist that references nested audio → its tracks still load and play normally.

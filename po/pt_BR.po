@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 20:58+0200\n"
+"POT-Creation-Date: 2026-12-24 01:15+0200\n"
 "PO-Revision-Date: 2024-10-13 00:14-0300\n"
 "Last-Translator: Rafael Fontenelle <rafaelff@gnome.org>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao>\n"
@@ -36,7 +36,7 @@ msgstr "Reproduza suas músicas de forma elegante"
 msgid "music;sound;player;media;audio;playlist;"
 msgstr "música;som;player;reprodutor;mídia;audio;playlist;lista de reprodução;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:287 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:302 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -86,19 +86,25 @@ msgstr ""
 
 #: data/app.metainfo.xml.in:31
 msgid ""
+"Optional direct-only music folder scanning; nested folders are still scanned "
+"for playlist files."
+msgstr ""
+
+#: data/app.metainfo.xml.in:32
+msgid ""
 "Fluent adaptive user interface for different screen (Desktop, Tablet, "
 "Mobile)."
 msgstr ""
 "Interface de usuário adaptável e fluida para diferentes telas (desktop, "
 "tablet, celular)."
 
-#: data/app.metainfo.xml.in:32
+#: data/app.metainfo.xml.in:33
 msgid "Gaussian blurred cover as background, follows GNOME light/dark mode."
 msgstr ""
 "Capa desfocada gaussiana como plano de fundo, segue o modo claro/escuro do "
 "GNOME."
 
-#: data/app.metainfo.xml.in:33
+#: data/app.metainfo.xml.in:34
 msgid ""
 "Supports creating and editing playlists, drag cover to change order or add "
 "to another playlist."
@@ -106,43 +112,43 @@ msgstr ""
 "Suporta criação e edição de listas de reprodução, arraste a capa para "
 "alterar a ordem ou adicionar a outra lista de reprodução."
 
-#: data/app.metainfo.xml.in:34
+#: data/app.metainfo.xml.in:35
 msgid "Supports drag and drop with other apps."
 msgstr "Suporte a arrastar e soltar com outros aplicativos."
 
-#: data/app.metainfo.xml.in:35
+#: data/app.metainfo.xml.in:36
 msgid "Supports audio peaks visualizer."
 msgstr "Suporte a um visualizador de picos de áudio."
 
-#: data/app.metainfo.xml.in:36
+#: data/app.metainfo.xml.in:37
 msgid "Supports gapless playback."
 msgstr "Suporte à reprodução sem intervalos."
 
-#: data/app.metainfo.xml.in:37
+#: data/app.metainfo.xml.in:38
 msgid "Supports normalizing volume with ReplayGain."
 msgstr "Suporte a normalização de volume com ReplayGain."
 
-#: data/app.metainfo.xml.in:38
+#: data/app.metainfo.xml.in:39
 msgid "Supports specified audio sink."
 msgstr "Suporte a sink de áudio especificado."
 
-#: data/app.metainfo.xml.in:39
+#: data/app.metainfo.xml.in:40
 msgid "Supports MPRIS control."
 msgstr "Suporte a controle MPRIS."
 
-#: data/app.metainfo.xml.in:50
+#: data/app.metainfo.xml.in:51
 msgid "Main window"
 msgstr "Menu principal"
 
-#: data/app.metainfo.xml.in:54
+#: data/app.metainfo.xml.in:55
 msgid "Albums view"
 msgstr "Visão dos álbuns"
 
-#: data/app.metainfo.xml.in:58
+#: data/app.metainfo.xml.in:59
 msgid "Playing view"
 msgstr "Visão da reprodução"
 
-#: data/app.metainfo.xml.in:62
+#: data/app.metainfo.xml.in:63
 msgid "Playlist view"
 msgstr "Visão da lista de Reprodução"
 
@@ -213,48 +219,48 @@ msgstr "Mover “%s” para a lixeira?"
 msgid "Move to Trash"
 msgstr "Para a lixeira"
 
-#: src/application.vala:383 src/application.vala:863
+#: src/application.vala:398 src/application.vala:878
 msgid "Save playlist failed"
 msgstr "Falha ao salvar a lista de reprodução"
 
-#: src/application.vala:559 src/application.vala:564 src/application.vala:583
+#: src/application.vala:574 src/application.vala:579 src/application.vala:598
 #: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "Falha ao alterar a capa"
 
-#: src/application.vala:610 src/application.vala:613
+#: src/application.vala:625 src/application.vala:628
 msgid "No images found in the selected folder"
 msgstr "Nenhuma imagem encontrada na pasta selecionada"
 
-#: src/application.vala:697
+#: src/application.vala:712
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "%u playlists abertas (%u faixa)"
 msgstr[1] "%u playlists abertas (%u faixas)"
 
-#: src/application.vala:772 src/gtk/preferences.ui:116
+#: src/application.vala:787 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Continuar reproduzindo após fechar a janela"
 
-#: src/application.vala:804
+#: src/application.vala:819
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "O arquivo de lista de reprodução \"%s\" já existe. Sobrescrevê-lo?"
 
-#: src/application.vala:817
+#: src/application.vala:832
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Playlist \"%s\" criada"
 
-#: src/application.vala:857
+#: src/application.vala:872
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "Adicionada %u faixa a \"%s\""
 msgstr[1] "Adicionadas %u faixas a \"%s\""
 
-#: src/application.vala:1033
+#: src/application.vala:1048
 msgid "Keep playing"
 msgstr "Continuar tocando"
 
@@ -343,12 +349,12 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Sair da seleção múltipla"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1276
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1298
 #: src/ui/store-panel.vala:493
 msgid "Back"
 msgstr "Voltar"
 
-#: src/gtk/preferences.ui:10 src/ui/scrobbler-dialog.vala:109
+#: src/gtk/preferences.ui:10 src/ui/scrobbler-dialog.vala:111
 msgid "General"
 msgstr "Geral"
 
@@ -385,59 +391,67 @@ msgid "Load music from folder"
 msgstr "Carregar músicas da pasta"
 
 #: src/gtk/preferences.ui:145
+msgid "Include tracks from subfolders"
+msgstr ""
+
+#: src/gtk/preferences.ui:146
+msgid "Subfolders are still scanned for playlist files"
+msgstr ""
+
+#: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"
 msgstr "Monitorar mudanças nos arquivos locais"
 
-#: src/gtk/preferences.ui:157
+#: src/gtk/preferences.ui:170
 msgid "Load thumbnails for non-local files"
 msgstr "Carregar miniaturas para arquivos não-locais"
 
-#: src/gtk/preferences.ui:158
+#: src/gtk/preferences.ui:171
 msgid "May cause slowdowns and excess network usage"
 msgstr "Pode causar lentidão e uso excessivo da rede"
 
-#: src/gtk/preferences.ui:171
+#: src/gtk/preferences.ui:184
 msgid "Playback"
 msgstr "Reprodução"
 
-#: src/gtk/preferences.ui:175
+#: src/gtk/preferences.ui:188
 msgid "Show audio peak level"
 msgstr "Mostrar níveis de pico do áudio"
 
-#: src/gtk/preferences.ui:179
+#: src/gtk/preferences.ui:192
 msgid "Display characters"
 msgstr "Exibir caracteres"
 
-#: src/gtk/preferences.ui:194
+#: src/gtk/preferences.ui:207
 msgid "Rotate album cover"
 msgstr "Girar capa do álbum"
 
-#: src/gtk/preferences.ui:206
+#: src/gtk/preferences.ui:219
 msgid "Enable gapless playback"
 msgstr "Permitir reprodução sem intervalos"
 
-#: src/gtk/preferences.ui:218
+#: src/gtk/preferences.ui:231
 msgid "Normalize volume with ReplayGain"
 msgstr "Normalizar voluma com ReplayGain"
 
-#: src/gtk/preferences.ui:224
+#: src/gtk/preferences.ui:237
 msgid "Prefer audio sink of GStreamer"
 msgstr "Preferência de receptor de áudio do GStreamer"
 
-#: src/gtk/preferences.ui:231 src/ui/scrobbler-dialog.vala:93
+#: src/gtk/preferences.ui:244 src/ui/scrobbler-dialog.vala:95
 msgid "Scrobbling"
 msgstr ""
 
-#: src/gtk/preferences.ui:235
+#: src/gtk/preferences.ui:248
 #, fuzzy
 msgid "Scrobble played tracks"
 msgstr "Faixas duplicadas removidas"
 
-#: src/gtk/preferences.ui:236
+#: src/gtk/preferences.ui:249
 msgid "Send track data to a custom HTTP endpoint"
 msgstr ""
 
-#: src/gtk/preferences.ui:240
+#: src/gtk/preferences.ui:253
 msgid "Configure…"
 msgstr ""
 
@@ -485,12 +499,12 @@ msgstr "_Atalhos de teclado"
 msgid "_About"
 msgstr "_Sobre"
 
-#: src/gtk/store-panel.ui:116 src/ui/scrobbler-dialog.vala:201
+#: src/gtk/store-panel.ui:116 src/ui/scrobbler-dialog.vala:203
 #: src/ui/tag-editor-dialog.vala:40 src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "Artista"
 
-#: src/gtk/store-panel.ui:121 src/ui/scrobbler-dialog.vala:200
+#: src/gtk/store-panel.ui:121 src/ui/scrobbler-dialog.vala:202
 #: src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Título"
@@ -519,7 +533,7 @@ msgstr "Nova lista de reprodução"
 
 #: src/ui/dialogs.vala:124 src/ui/dialogs.vala:170 src/ui/dialogs.vala:249
 #: src/ui/dialogs.vala:264 src/ui/dialogs.vala:279
-#: src/ui/scrobbler-dialog.vala:96 src/ui/tag-editor-dialog.vala:26
+#: src/ui/scrobbler-dialog.vala:98 src/ui/tag-editor-dialog.vala:26
 #: src/ui/tag-editor-dialog.vala:122
 msgid "Cancel"
 msgstr "Cancelar"
@@ -561,92 +575,92 @@ msgstr "Reproduzir/Pausar"
 msgid "Play Next"
 msgstr "Reproduzir próxima"
 
-#: src/ui/music-list.vala:91 src/ui/music-list.vala:821
-#: src/ui/music-list.vala:837
+#: src/ui/music-list.vala:92 src/ui/music-list.vala:843
+#: src/ui/music-list.vala:859
 msgid "Add _Files…"
 msgstr "Adicionar _arquivos…"
 
-#: src/ui/music-list.vala:96
+#: src/ui/music-list.vala:97
 msgid "_New Playlist"
 msgstr "_Nova lista de reprodução"
 
-#: src/ui/music-list.vala:97
+#: src/ui/music-list.vala:98
 msgid "_Open Playlist File…"
 msgstr "_Abrir arquivo de playlist…"
 
-#: src/ui/music-list.vala:318 src/ui/music-list.vala:332
+#: src/ui/music-list.vala:319 src/ui/music-list.vala:333
 msgid "Covers updated"
 msgstr "Capas atualizadas"
 
-#: src/ui/music-list.vala:380
+#: src/ui/music-list.vala:381
 msgid "Removed duplicate tracks"
 msgstr "Faixas duplicadas removidas"
 
-#: src/ui/music-list.vala:431
+#: src/ui/music-list.vala:432
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "A nova lista de reprodução não foi salva. Deseja salvá-la?"
 
-#: src/ui/music-list.vala:459
+#: src/ui/music-list.vala:460
 msgid "Save playlist successfully"
 msgstr "Lista de reprodução salvada com sucesso"
 
-#: src/ui/music-list.vala:810
+#: src/ui/music-list.vala:832
 msgid "_Create Playlist…"
 msgstr "_Criar playlist…"
 
-#: src/ui/music-list.vala:811
+#: src/ui/music-list.vala:833
 msgid "Add to _Playlist…"
 msgstr "Adicionar à _lista de reprodução…"
 
-#: src/ui/music-list.vala:814
+#: src/ui/music-list.vala:836
 #, fuzzy
 msgid "Change Album…"
 msgstr "Alterar capa…"
 
-#: src/ui/music-list.vala:815
+#: src/ui/music-list.vala:837
 #, fuzzy
 msgid "Change Artist…"
 msgstr "Alterar capa…"
 
-#: src/ui/music-list.vala:816 src/ui/music-widgets.vala:256
+#: src/ui/music-list.vala:838 src/ui/music-widgets.vala:256
 msgid "Change Cover…"
 msgstr "Alterar capa…"
 
-#: src/ui/music-list.vala:817
+#: src/ui/music-list.vala:839
 msgid "Random Covers from Folder…"
 msgstr "Capas aleatórias da pasta…"
 
-#: src/ui/music-list.vala:823 src/ui/music-list.vala:839
-#: src/ui/music-list.vala:1257
+#: src/ui/music-list.vala:845 src/ui/music-list.vala:861
+#: src/ui/music-list.vala:1279
 msgid "Only Unique Tracks"
 msgstr "Apenas faixas únicas"
 
-#: src/ui/music-list.vala:824 src/ui/music-list.vala:840
+#: src/ui/music-list.vala:846 src/ui/music-list.vala:862
 msgid "_Remove from Playlist"
 msgstr "_Remover da playlist"
 
-#: src/ui/music-list.vala:825 src/ui/music-list.vala:841
+#: src/ui/music-list.vala:847 src/ui/music-list.vala:863
 #, fuzzy
 msgid "Playlist"
 msgstr "Lista de reprodução"
 
-#: src/ui/music-list.vala:843
+#: src/ui/music-list.vala:865
 msgid "Remove File to _Trash"
 msgstr "Mover arquivo para a _lixeira"
 
-#: src/ui/music-list.vala:1280
+#: src/ui/music-list.vala:1302
 msgid "Select All"
 msgstr "Selecionar tudo"
 
-#: src/ui/music-list.vala:1297
+#: src/ui/music-list.vala:1319
 msgid "Create Playlist…"
 msgstr "Criar playlist…"
 
-#: src/ui/music-list.vala:1303 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1325 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "Adicionar à lista de Reprodução"
 
-#: src/ui/music-list.vala:1310
+#: src/ui/music-list.vala:1332
 msgid "Remove from Playlist"
 msgstr "Remover da playlist"
 
@@ -688,7 +702,7 @@ msgstr "Editar tags"
 msgid "Artist + Album"
 msgstr "Artista + Álbum"
 
-#: src/ui/music-widgets.vala:270 src/ui/scrobbler-dialog.vala:209
+#: src/ui/music-widgets.vala:270 src/ui/scrobbler-dialog.vala:211
 msgid "Artist + Title"
 msgstr "Artista + Título"
 
@@ -754,141 +768,141 @@ msgstr ""
 "Arraste e solte arquivos de música aqui,\n"
 "ou mude o local das músicas: "
 
-#: src/ui/preferences.vala:52 src/ui/preferences.vala:94
+#: src/ui/preferences.vala:54 src/ui/preferences.vala:98
 msgid "Never"
 msgstr "Nunca"
 
-#: src/ui/preferences.vala:52
+#: src/ui/preferences.vala:54
 msgid "Always"
 msgstr "Sempre"
 
-#: src/ui/preferences.vala:52
+#: src/ui/preferences.vala:54
 msgid "Art Only"
 msgstr "Apenas arte"
 
-#: src/ui/preferences.vala:94
+#: src/ui/preferences.vala:98
 msgid "Track"
 msgstr "Faixa"
 
-#: src/ui/preferences.vala:94 src/ui/scrobbler-dialog.vala:202
+#: src/ui/preferences.vala:98 src/ui/scrobbler-dialog.vala:204
 #: src/ui/tag-editor-dialog.vala:42 src/ui/tag-editor-dialog.vala:134
 msgid "Album"
 msgstr "Álbum"
 
-#: src/ui/scrobbler-dialog.vala:17
+#: src/ui/scrobbler-dialog.vala:18
 msgid "Target name"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:26
-msgid "Value"
-msgstr ""
-
-#: src/ui/scrobbler-dialog.vala:31
+#: src/ui/scrobbler-dialog.vala:28
 msgid "Remove"
 msgstr "Remover"
 
-#: src/ui/scrobbler-dialog.vala:100 src/ui/tag-editor-dialog.vala:11
+#: src/ui/scrobbler-dialog.vala:33
+msgid "Value"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:102 src/ui/tag-editor-dialog.vala:11
 #: src/ui/tag-editor-dialog.vala:104
 msgid "Save"
 msgstr "Salvar"
 
-#: src/ui/scrobbler-dialog.vala:110
+#: src/ui/scrobbler-dialog.vala:112
 msgid "Enable scrobbling"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:114
+#: src/ui/scrobbler-dialog.vala:116
 msgid "Endpoint URL"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:118
+#: src/ui/scrobbler-dialog.vala:120
 msgid "Request mode"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:119
+#: src/ui/scrobbler-dialog.vala:121
 msgid "GET"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:119
+#: src/ui/scrobbler-dialog.vala:121
 msgid "POST (form)"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:119
+#: src/ui/scrobbler-dialog.vala:121
 msgid "POST (JSON)"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:135
+#: src/ui/scrobbler-dialog.vala:137
 msgid "Headers"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:136
+#: src/ui/scrobbler-dialog.vala:138
 msgid ""
 "Name and value pairs sent as HTTP headers. Use a literal value or a track "
 "variable."
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:138
+#: src/ui/scrobbler-dialog.vala:140
 msgid "Add Header"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:146
+#: src/ui/scrobbler-dialog.vala:148
 msgid "Fields"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:147
+#: src/ui/scrobbler-dialog.vala:149
 msgid ""
 "Name and value pairs sent in the request. Every field can be a literal or a "
 "track variable."
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:149
+#: src/ui/scrobbler-dialog.vala:151
 #, fuzzy
 msgid "Add Field"
 msgstr "Adicionar _arquivos…"
 
-#: src/ui/scrobbler-dialog.vala:203 src/ui/tag-editor-dialog.vala:44
+#: src/ui/scrobbler-dialog.vala:205 src/ui/tag-editor-dialog.vala:44
 msgid "Year"
 msgstr "Ano"
 
-#: src/ui/scrobbler-dialog.vala:204
+#: src/ui/scrobbler-dialog.vala:206
 msgid "Duration"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:205
+#: src/ui/scrobbler-dialog.vala:207
 msgid "Bitrate"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:206
+#: src/ui/scrobbler-dialog.vala:208
 msgid "Sample rate"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:207
+#: src/ui/scrobbler-dialog.vala:209
 #, fuzzy
 msgid "Cover"
 msgstr "Capa salva"
 
-#: src/ui/scrobbler-dialog.vala:208
+#: src/ui/scrobbler-dialog.vala:210
 #, fuzzy
 msgid "Player"
 msgstr "Reproduzir"
 
-#: src/ui/scrobbler-dialog.vala:216
+#: src/ui/scrobbler-dialog.vala:218
 msgid "Literal"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:251
+#: src/ui/scrobbler-dialog.vala:253
 msgid "GET requests cannot include the cover image; a mapped cover is omitted."
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:264
+#: src/ui/scrobbler-dialog.vala:266
 msgid "Every header and field needs a name."
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:268
+#: src/ui/scrobbler-dialog.vala:270
 #, c-format
 msgid "Names must be unique: %s"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:283
+#: src/ui/scrobbler-dialog.vala:285
 msgid "Enter a valid endpoint URL."
 msgstr ""
 
@@ -978,7 +992,7 @@ msgstr "Álbum desconhecido"
 msgid "Unknown Artist"
 msgstr "Artista desconhecido"
 
-#: src/utils/scrobbler.vala:67
+#: src/utils/scrobbler.vala:74
 #, fuzzy
 msgid "Invalid scrobbler URL"
 msgstr "Ano inválido"

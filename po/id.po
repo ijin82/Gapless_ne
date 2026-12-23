@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 20:58+0200\n"
+"POT-Creation-Date: 2026-12-24 01:15+0200\n"
 "PO-Revision-Date: 2023-08-17 17:18+0700\n"
 "Last-Translator: Andika Triwidada <andika@gmail.com>\n"
 "Language-Team: Indonesian <gnome-l10n-id@googlegroups.com>\n"
@@ -34,7 +34,7 @@ msgstr ""
 msgid "music;sound;player;media;audio;playlist;"
 msgstr "musik;suara;pemutar;media;audio;daftar putar;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:287 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:302 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -78,63 +78,69 @@ msgstr ""
 
 #: data/app.metainfo.xml.in:31
 msgid ""
+"Optional direct-only music folder scanning; nested folders are still scanned "
+"for playlist files."
+msgstr ""
+
+#: data/app.metainfo.xml.in:32
+msgid ""
 "Fluent adaptive user interface for different screen (Desktop, Tablet, "
 "Mobile)."
 msgstr ""
 
-#: data/app.metainfo.xml.in:32
+#: data/app.metainfo.xml.in:33
 msgid "Gaussian blurred cover as background, follows GNOME light/dark mode."
 msgstr ""
 
-#: data/app.metainfo.xml.in:33
+#: data/app.metainfo.xml.in:34
 msgid ""
 "Supports creating and editing playlists, drag cover to change order or add "
 "to another playlist."
 msgstr ""
 
-#: data/app.metainfo.xml.in:34
+#: data/app.metainfo.xml.in:35
 msgid "Supports drag and drop with other apps."
 msgstr ""
 
-#: data/app.metainfo.xml.in:35
+#: data/app.metainfo.xml.in:36
 #, fuzzy
 msgid "Supports audio peaks visualizer."
 msgstr "Tampilkan tingkat puncak audio"
 
-#: data/app.metainfo.xml.in:36
+#: data/app.metainfo.xml.in:37
 #, fuzzy
 msgid "Supports gapless playback."
 msgstr "Aktifkan putar balik tanpa jeda"
 
-#: data/app.metainfo.xml.in:37
+#: data/app.metainfo.xml.in:38
 #, fuzzy
 msgid "Supports normalizing volume with ReplayGain."
 msgstr "Normalkan volume dengan ReplayGain"
 
-#: data/app.metainfo.xml.in:38
+#: data/app.metainfo.xml.in:39
 msgid "Supports specified audio sink."
 msgstr ""
 
-#: data/app.metainfo.xml.in:39
+#: data/app.metainfo.xml.in:40
 msgid "Supports MPRIS control."
 msgstr ""
 
-#: data/app.metainfo.xml.in:50
+#: data/app.metainfo.xml.in:51
 #, fuzzy
 msgid "Main window"
 msgstr "Menu Utama"
 
-#: data/app.metainfo.xml.in:54
+#: data/app.metainfo.xml.in:55
 #, fuzzy
 msgid "Albums view"
 msgstr "Album"
 
-#: data/app.metainfo.xml.in:58
+#: data/app.metainfo.xml.in:59
 #, fuzzy
 msgid "Playing view"
 msgstr "Memutar"
 
-#: data/app.metainfo.xml.in:62
+#: data/app.metainfo.xml.in:63
 #, fuzzy
 msgid "Playlist view"
 msgstr "Daftar Putar"
@@ -206,47 +212,47 @@ msgstr "Pindahkan “%s” ke sampah?"
 msgid "Move to Trash"
 msgstr "Ke sampah"
 
-#: src/application.vala:383 src/application.vala:863
+#: src/application.vala:398 src/application.vala:878
 #, fuzzy
 msgid "Save playlist failed"
 msgstr "Tampilan daftar putar ringkas"
 
-#: src/application.vala:559 src/application.vala:564 src/application.vala:583
+#: src/application.vala:574 src/application.vala:579 src/application.vala:598
 #: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "Gagal mengganti sampul"
 
-#: src/application.vala:610 src/application.vala:613
+#: src/application.vala:625 src/application.vala:628
 msgid "No images found in the selected folder"
 msgstr "Tidak ada gambar ditemukan di folder yang dipilih"
 
-#: src/application.vala:697
+#: src/application.vala:712
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
 msgstr[0] "Membuka %u daftar putar (%u trek)"
 
-#: src/application.vala:772 src/gtk/preferences.ui:116
+#: src/application.vala:787 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Tetap memutar setelah jendela ditutup"
 
-#: src/application.vala:804
+#: src/application.vala:819
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Berkas daftar putar \"%s\" sudah ada. Timpa?"
 
-#: src/application.vala:817
+#: src/application.vala:832
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Daftar putar \"%s\" dibuat"
 
-#: src/application.vala:857
+#: src/application.vala:872
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
 msgstr[0] "Menambahkan %u trek ke \"%s\""
 
-#: src/application.vala:1033
+#: src/application.vala:1048
 msgid "Keep playing"
 msgstr "Tetap memutar"
 
@@ -335,12 +341,12 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Keluar dari pilihan ganda"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1276
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1298
 #: src/ui/store-panel.vala:493
 msgid "Back"
 msgstr "Kembali"
 
-#: src/gtk/preferences.ui:10 src/ui/scrobbler-dialog.vala:109
+#: src/gtk/preferences.ui:10 src/ui/scrobbler-dialog.vala:111
 msgid "General"
 msgstr "Umum"
 
@@ -377,59 +383,67 @@ msgid "Load music from folder"
 msgstr "Muat musik dari folder"
 
 #: src/gtk/preferences.ui:145
+msgid "Include tracks from subfolders"
+msgstr ""
+
+#: src/gtk/preferences.ui:146
+msgid "Subfolders are still scanned for playlist files"
+msgstr ""
+
+#: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"
 msgstr "Pantau perubahan berkas lokal"
 
-#: src/gtk/preferences.ui:157
+#: src/gtk/preferences.ui:170
 msgid "Load thumbnails for non-local files"
 msgstr "Muat gambar mini bagi berkas bukan lokal"
 
-#: src/gtk/preferences.ui:158
+#: src/gtk/preferences.ui:171
 msgid "May cause slowdowns and excess network usage"
 msgstr "Bisa menyebabkan melambat dan penggunaan jaringan berlebihan"
 
-#: src/gtk/preferences.ui:171
+#: src/gtk/preferences.ui:184
 msgid "Playback"
 msgstr "Putar"
 
-#: src/gtk/preferences.ui:175
+#: src/gtk/preferences.ui:188
 msgid "Show audio peak level"
 msgstr "Tampilkan tingkat puncak audio"
 
-#: src/gtk/preferences.ui:179
+#: src/gtk/preferences.ui:192
 msgid "Display characters"
 msgstr "Tampilkan karakter"
 
-#: src/gtk/preferences.ui:194
+#: src/gtk/preferences.ui:207
 msgid "Rotate album cover"
 msgstr "Putar sampul album"
 
-#: src/gtk/preferences.ui:206
+#: src/gtk/preferences.ui:219
 msgid "Enable gapless playback"
 msgstr "Aktifkan putar balik tanpa jeda"
 
-#: src/gtk/preferences.ui:218
+#: src/gtk/preferences.ui:231
 msgid "Normalize volume with ReplayGain"
 msgstr "Normalkan volume dengan ReplayGain"
 
-#: src/gtk/preferences.ui:224
+#: src/gtk/preferences.ui:237
 msgid "Prefer audio sink of GStreamer"
 msgstr "Lebih suka muara audio dari GStreamer"
 
-#: src/gtk/preferences.ui:231 src/ui/scrobbler-dialog.vala:93
+#: src/gtk/preferences.ui:244 src/ui/scrobbler-dialog.vala:95
 msgid "Scrobbling"
 msgstr ""
 
-#: src/gtk/preferences.ui:235
+#: src/gtk/preferences.ui:248
 #, fuzzy
 msgid "Scrobble played tracks"
 msgstr "Lagu duplikat dihapus"
 
-#: src/gtk/preferences.ui:236
+#: src/gtk/preferences.ui:249
 msgid "Send track data to a custom HTTP endpoint"
 msgstr ""
 
-#: src/gtk/preferences.ui:240
+#: src/gtk/preferences.ui:253
 msgid "Configure…"
 msgstr ""
 
@@ -477,12 +491,12 @@ msgstr "_Tombol Pintas"
 msgid "_About"
 msgstr "Tent_ang"
 
-#: src/gtk/store-panel.ui:116 src/ui/scrobbler-dialog.vala:201
+#: src/gtk/store-panel.ui:116 src/ui/scrobbler-dialog.vala:203
 #: src/ui/tag-editor-dialog.vala:40 src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "Artis"
 
-#: src/gtk/store-panel.ui:121 src/ui/scrobbler-dialog.vala:200
+#: src/gtk/store-panel.ui:121 src/ui/scrobbler-dialog.vala:202
 #: src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Judul"
@@ -509,7 +523,7 @@ msgstr "Daftar Putar"
 
 #: src/ui/dialogs.vala:124 src/ui/dialogs.vala:170 src/ui/dialogs.vala:249
 #: src/ui/dialogs.vala:264 src/ui/dialogs.vala:279
-#: src/ui/scrobbler-dialog.vala:96 src/ui/tag-editor-dialog.vala:26
+#: src/ui/scrobbler-dialog.vala:98 src/ui/tag-editor-dialog.vala:26
 #: src/ui/tag-editor-dialog.vala:122
 msgid "Cancel"
 msgstr "Batal"
@@ -552,93 +566,93 @@ msgstr "Putar/Jeda"
 msgid "Play Next"
 msgstr "Putar Berikutnya"
 
-#: src/ui/music-list.vala:91 src/ui/music-list.vala:821
-#: src/ui/music-list.vala:837
+#: src/ui/music-list.vala:92 src/ui/music-list.vala:843
+#: src/ui/music-list.vala:859
 msgid "Add _Files…"
 msgstr "Tambah _Berkas…"
 
-#: src/ui/music-list.vala:96
+#: src/ui/music-list.vala:97
 msgid "_New Playlist"
 msgstr "Daftar Putar _Baru"
 
-#: src/ui/music-list.vala:97
+#: src/ui/music-list.vala:98
 msgid "_Open Playlist File…"
 msgstr "_Buka Berkas Daftar Putar…"
 
-#: src/ui/music-list.vala:318 src/ui/music-list.vala:332
+#: src/ui/music-list.vala:319 src/ui/music-list.vala:333
 msgid "Covers updated"
 msgstr "Sampul diperbarui"
 
-#: src/ui/music-list.vala:380
+#: src/ui/music-list.vala:381
 msgid "Removed duplicate tracks"
 msgstr "Lagu duplikat dihapus"
 
-#: src/ui/music-list.vala:431
+#: src/ui/music-list.vala:432
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Daftar putar baru belum disimpan. Apakah Anda ingin menyimpannya?"
 
-#: src/ui/music-list.vala:459
+#: src/ui/music-list.vala:460
 msgid "Save playlist successfully"
 msgstr ""
 
-#: src/ui/music-list.vala:810
+#: src/ui/music-list.vala:832
 msgid "_Create Playlist…"
 msgstr "_Buat Daftar Putar…"
 
-#: src/ui/music-list.vala:811
+#: src/ui/music-list.vala:833
 msgid "Add to _Playlist…"
 msgstr ""
 
-#: src/ui/music-list.vala:814
+#: src/ui/music-list.vala:836
 #, fuzzy
 msgid "Change Album…"
 msgstr "Ganti sampul…"
 
-#: src/ui/music-list.vala:815
+#: src/ui/music-list.vala:837
 #, fuzzy
 msgid "Change Artist…"
 msgstr "Ganti sampul…"
 
-#: src/ui/music-list.vala:816 src/ui/music-widgets.vala:256
+#: src/ui/music-list.vala:838 src/ui/music-widgets.vala:256
 msgid "Change Cover…"
 msgstr "Ganti sampul…"
 
-#: src/ui/music-list.vala:817
+#: src/ui/music-list.vala:839
 msgid "Random Covers from Folder…"
 msgstr "Sampul acak dari folder…"
 
-#: src/ui/music-list.vala:823 src/ui/music-list.vala:839
-#: src/ui/music-list.vala:1257
+#: src/ui/music-list.vala:845 src/ui/music-list.vala:861
+#: src/ui/music-list.vala:1279
 msgid "Only Unique Tracks"
 msgstr "Hanya lagu unik"
 
-#: src/ui/music-list.vala:824 src/ui/music-list.vala:840
+#: src/ui/music-list.vala:846 src/ui/music-list.vala:862
 msgid "_Remove from Playlist"
 msgstr "_Hapus dari Daftar Putar"
 
-#: src/ui/music-list.vala:825 src/ui/music-list.vala:841
+#: src/ui/music-list.vala:847 src/ui/music-list.vala:863
 #, fuzzy
 msgid "Playlist"
 msgstr "Daftar Putar"
 
-#: src/ui/music-list.vala:843
+#: src/ui/music-list.vala:865
 msgid "Remove File to _Trash"
 msgstr "Pindahkan Berkas ke _Tong Sampah"
 
-#: src/ui/music-list.vala:1280
+#: src/ui/music-list.vala:1302
 msgid "Select All"
 msgstr ""
 
-#: src/ui/music-list.vala:1297
+#: src/ui/music-list.vala:1319
 msgid "Create Playlist…"
 msgstr "Buat Daftar Putar…"
 
-#: src/ui/music-list.vala:1303 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1325 src/ui/playlist-dialog.vala:21
 #, fuzzy
 msgid "Add to Playlist"
 msgstr "Daftar Putar"
 
-#: src/ui/music-list.vala:1310
+#: src/ui/music-list.vala:1332
 msgid "Remove from Playlist"
 msgstr "Hapus dari Daftar Putar"
 
@@ -682,7 +696,7 @@ msgstr "Edit tag"
 msgid "Artist + Album"
 msgstr "Artis + Album"
 
-#: src/ui/music-widgets.vala:270 src/ui/scrobbler-dialog.vala:209
+#: src/ui/music-widgets.vala:270 src/ui/scrobbler-dialog.vala:211
 msgid "Artist + Title"
 msgstr "Artis + Judul"
 
@@ -749,141 +763,141 @@ msgstr ""
 "Seret dan jatuhkan berkas musik di sini,\n"
 "atau ubah lokasi musik: "
 
-#: src/ui/preferences.vala:52 src/ui/preferences.vala:94
+#: src/ui/preferences.vala:54 src/ui/preferences.vala:98
 msgid "Never"
 msgstr "Tidak pernah"
 
-#: src/ui/preferences.vala:52
+#: src/ui/preferences.vala:54
 msgid "Always"
 msgstr "Selalu"
 
-#: src/ui/preferences.vala:52
+#: src/ui/preferences.vala:54
 msgid "Art Only"
 msgstr "Hanya Seni"
 
-#: src/ui/preferences.vala:94
+#: src/ui/preferences.vala:98
 msgid "Track"
 msgstr "Lacak"
 
-#: src/ui/preferences.vala:94 src/ui/scrobbler-dialog.vala:202
+#: src/ui/preferences.vala:98 src/ui/scrobbler-dialog.vala:204
 #: src/ui/tag-editor-dialog.vala:42 src/ui/tag-editor-dialog.vala:134
 msgid "Album"
 msgstr "Album"
 
-#: src/ui/scrobbler-dialog.vala:17
+#: src/ui/scrobbler-dialog.vala:18
 msgid "Target name"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:26
-msgid "Value"
-msgstr ""
-
-#: src/ui/scrobbler-dialog.vala:31
+#: src/ui/scrobbler-dialog.vala:28
 msgid "Remove"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:100 src/ui/tag-editor-dialog.vala:11
+#: src/ui/scrobbler-dialog.vala:33
+msgid "Value"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:102 src/ui/tag-editor-dialog.vala:11
 #: src/ui/tag-editor-dialog.vala:104
 msgid "Save"
 msgstr "Simpan"
 
-#: src/ui/scrobbler-dialog.vala:110
+#: src/ui/scrobbler-dialog.vala:112
 msgid "Enable scrobbling"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:114
+#: src/ui/scrobbler-dialog.vala:116
 msgid "Endpoint URL"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:118
+#: src/ui/scrobbler-dialog.vala:120
 msgid "Request mode"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:119
+#: src/ui/scrobbler-dialog.vala:121
 msgid "GET"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:119
+#: src/ui/scrobbler-dialog.vala:121
 msgid "POST (form)"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:119
+#: src/ui/scrobbler-dialog.vala:121
 msgid "POST (JSON)"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:135
+#: src/ui/scrobbler-dialog.vala:137
 msgid "Headers"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:136
+#: src/ui/scrobbler-dialog.vala:138
 msgid ""
 "Name and value pairs sent as HTTP headers. Use a literal value or a track "
 "variable."
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:138
+#: src/ui/scrobbler-dialog.vala:140
 msgid "Add Header"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:146
+#: src/ui/scrobbler-dialog.vala:148
 msgid "Fields"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:147
+#: src/ui/scrobbler-dialog.vala:149
 msgid ""
 "Name and value pairs sent in the request. Every field can be a literal or a "
 "track variable."
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:149
+#: src/ui/scrobbler-dialog.vala:151
 #, fuzzy
 msgid "Add Field"
 msgstr "Tambah _Berkas…"
 
-#: src/ui/scrobbler-dialog.vala:203 src/ui/tag-editor-dialog.vala:44
+#: src/ui/scrobbler-dialog.vala:205 src/ui/tag-editor-dialog.vala:44
 msgid "Year"
 msgstr "Tahun"
 
-#: src/ui/scrobbler-dialog.vala:204
+#: src/ui/scrobbler-dialog.vala:206
 msgid "Duration"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:205
+#: src/ui/scrobbler-dialog.vala:207
 msgid "Bitrate"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:206
+#: src/ui/scrobbler-dialog.vala:208
 msgid "Sample rate"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:207
+#: src/ui/scrobbler-dialog.vala:209
 #, fuzzy
 msgid "Cover"
 msgstr "Sampul disimpan"
 
-#: src/ui/scrobbler-dialog.vala:208
+#: src/ui/scrobbler-dialog.vala:210
 #, fuzzy
 msgid "Player"
 msgstr "Putar"
 
-#: src/ui/scrobbler-dialog.vala:216
+#: src/ui/scrobbler-dialog.vala:218
 msgid "Literal"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:251
+#: src/ui/scrobbler-dialog.vala:253
 msgid "GET requests cannot include the cover image; a mapped cover is omitted."
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:264
+#: src/ui/scrobbler-dialog.vala:266
 msgid "Every header and field needs a name."
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:268
+#: src/ui/scrobbler-dialog.vala:270
 #, c-format
 msgid "Names must be unique: %s"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:283
+#: src/ui/scrobbler-dialog.vala:285
 msgid "Enter a valid endpoint URL."
 msgstr ""
 
@@ -971,7 +985,7 @@ msgstr "Album Tak Dikenal"
 msgid "Unknown Artist"
 msgstr "Artis Tak Dikenal"
 
-#: src/utils/scrobbler.vala:67
+#: src/utils/scrobbler.vala:74
 #, fuzzy
 msgid "Invalid scrobbler URL"
 msgstr "Tahun tidak valid"

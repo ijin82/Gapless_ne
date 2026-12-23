@@ -59,6 +59,7 @@ namespace G4 {
         var known = get_known_playlist_uris (settings);
         assert_cmpuint (known.length, CompareOperator.EQ, 0);
         assert_cmpuint (settings.get_uint ("playback-mode"), CompareOperator.EQ, PlaybackMode.NORMAL);
+        assert_true (settings.get_boolean ("music-subfolders"));
     }
 
     private void test_iter1_icon_badge () {
@@ -185,6 +186,55 @@ namespace G4 {
         assert_true (default_dir.query_exists ());
     }
 
+    private void test_iter2_loader_subfolder_flag () {
+        var tmp = make_temp_dir ("gapless-ne-subfolders");
+        var root = File.new_for_path (tmp);
+        var sub = root.get_child ("nested");
+        try {
+            sub.make_directory ();
+        } catch (Error e) {
+            error ("Failed to create nested dir: %s", e.message);
+        }
+        var root_song = root.get_child ("root.mp3");
+        var nested_song = sub.get_child ("nested.mp3");
+        write_dummy_file (root_song);
+        write_dummy_file (nested_song);
+        var playlist_file = sub.get_child ("inside.m3u");
+        var uris = new GenericArray<string> (1);
+        uris.add (nested_song.get_uri ());
+        assert_true (save_playlist_file (playlist_file, uris, "Inside"));
+
+        // Recursive scan (default) includes both levels.
+        var recursive_loader = new MusicLoader ();
+        recursive_loader.load_tag_cache ();
+        var recursive_musics = new GenericArray<Music> (4);
+        var loop = new MainLoop ();
+        recursive_loader.load_files_async.begin (new File[] { root }, recursive_musics, false, false, -1, null, true, (obj, res) => {
+            recursive_loader.load_files_async.end (res);
+            loop.quit ();
+        });
+        loop.run ();
+        assert_cmpuint (recursive_musics.length, CompareOperator.EQ, 2);
+
+        // Direct-only scan keeps root tracks but still discovers nested playlists.
+        var direct_loader = new MusicLoader ();
+        direct_loader.load_tag_cache ();
+        var direct_musics = new GenericArray<Music> (4);
+        loop = new MainLoop ();
+        direct_loader.load_files_async.begin (new File[] { root }, direct_musics, false, false, -1, null, false, (obj, res) => {
+            direct_loader.load_files_async.end (res);
+            loop.quit ();
+        });
+        loop.run ();
+        assert_cmpuint (direct_musics.length, CompareOperator.EQ, 1);
+        assert_cmpstr (direct_musics[0].uri, CompareOperator.EQ, root_song.get_uri ());
+        var loaded_playlist = direct_loader.library.get_playlist (canonicalize_playlist_uri (playlist_file.get_uri ()));
+        assert_nonnull (loaded_playlist);
+        assert_cmpuint (((! )loaded_playlist).length, CompareOperator.EQ, 1);
+
+        remove_dir_recursive (root);
+    }
+
     private void test_iter2_loader_empty_and_external () {
         var tmp_music = make_temp_dir ("gapless-ne-music");
         var tmp_ext = make_temp_dir ("gapless-ne-ext");
@@ -207,7 +257,7 @@ namespace G4 {
         uint loaded_known = 0;
 
         var musics = new GenericArray<Music> (16);
-        loader.load_files_async.begin ({ music_dir }, musics, false, false, -1, null, (obj, res) => {
+        loader.load_files_async.begin ({ music_dir }, musics, false, false, -1, null, true, (obj, res) => {
             loader.load_files_async.end (res);
             loader.load_known_playlists_async.begin ({ ext_m3u.get_uri (), missing_uri }, (obj2, res2) => {
                 loaded_known = loader.load_known_playlists_async.end (res2);
@@ -596,7 +646,7 @@ namespace G4 {
         var loop1 = new MainLoop ();
         var mixed_musics = new GenericArray<Music> (8);
         var mixed_playlists = new GenericArray<Playlist> (4);
-        loader1.load_files_async.begin ({ s1, p2_file }, mixed_musics, false, true, -1, mixed_playlists, (obj, res) => {
+        loader1.load_files_async.begin ({ s1, p2_file }, mixed_musics, false, true, -1, mixed_playlists, true, (obj, res) => {
             loader1.load_files_async.end (res);
             loop1.quit ();
         });
@@ -613,7 +663,7 @@ namespace G4 {
         var loop2 = new MainLoop ();
         var merged_musics = new GenericArray<Music> (8);
         var opened_playlists = new GenericArray<Playlist> (4);
-        loader2.load_files_async.begin ({ p1_file, p2_file }, merged_musics, false, true, -1, opened_playlists, (obj, res) => {
+        loader2.load_files_async.begin ({ p1_file, p2_file }, merged_musics, false, true, -1, opened_playlists, true, (obj, res) => {
             loader2.load_files_async.end (res);
             loop2.quit ();
         });
@@ -852,7 +902,7 @@ namespace G4 {
             var musics = new GenericArray<Music> (8);
             var loop = new MainLoop ();
             var loaded = false;
-            loader.load_files_async.begin (new File[] { root_dir }, musics, false, false, -1, null, (obj, res) => {
+            loader.load_files_async.begin (new File[] { root_dir }, musics, false, false, -1, null, true, (obj, res) => {
                 loader.load_files_async.end (res);
                 // merge_lists == false: the playlist is registered in the library
                 // without its items being merged into `musics`.
@@ -897,7 +947,7 @@ namespace G4 {
         loader.playlist_removed.connect ((uri) => removed_uri = uri);
 
         var musics = new GenericArray<Music> (8);
-        loader.load_files_async.begin ({ dir }, musics, false, false, -1, null, (obj, res) => {
+        loader.load_files_async.begin ({ dir }, musics, false, false, -1, null, true, (obj, res) => {
             loader.load_files_async.end (res);
             assert_nonnull (loader.library.get_playlist (canonicalize_playlist_uri (pls.get_uri ())));
             try {
@@ -1867,6 +1917,7 @@ namespace G4 {
         Test.add_func ("/iter2/playlist_io_pls_and_empty", test_iter2_playlist_io_pls_and_empty);
         Test.add_func ("/iter2/known_playlists_settings", test_iter2_known_playlists_settings);
         Test.add_func ("/iter2/loader_empty_and_external", test_iter2_loader_empty_and_external);
+        Test.add_func ("/iter2/loader_subfolder_flag", test_iter2_loader_subfolder_flag);
 
         Test.add_func ("/iter3/forget_and_delete_safety", test_iter3_forget_and_delete_safety);
         Test.add_func ("/iter3/library_playlist_sync", test_iter3_library_playlist_sync);

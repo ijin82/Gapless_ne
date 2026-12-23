@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: g4music master\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 20:58+0200\n"
+"POT-Creation-Date: 2026-12-24 01:15+0200\n"
 "PO-Revision-Date: 2024-10-11 23:39+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -37,7 +37,7 @@ msgstr ""
 "music;sound;player;media;audio;playlist;музика;звук;програвач;мультимедіа;"
 "звук;список відтворення;відтворення;"
 
-#: data/app.metainfo.xml.in:4 src/application.vala:287 src/main.vala:24
+#: data/app.metainfo.xml.in:4 src/application.vala:302 src/main.vala:24
 msgid "Gapless Neuro"
 msgstr "Gapless Neuro"
 
@@ -88,19 +88,25 @@ msgstr ""
 
 #: data/app.metainfo.xml.in:31
 msgid ""
+"Optional direct-only music folder scanning; nested folders are still scanned "
+"for playlist files."
+msgstr ""
+
+#: data/app.metainfo.xml.in:32
+msgid ""
 "Fluent adaptive user interface for different screen (Desktop, Tablet, "
 "Mobile)."
 msgstr ""
 "Гнучкий інтерфейс для різних розмірів екрана (робоча станція, планшет, "
 "мобільний телефон)."
 
-#: data/app.metainfo.xml.in:32
+#: data/app.metainfo.xml.in:33
 msgid "Gaussian blurred cover as background, follows GNOME light/dark mode."
 msgstr ""
 "Тло у вигляді обкладинки із гаусовим розмиванням, використання світлого або "
 "темного режиму GNOME."
 
-#: data/app.metainfo.xml.in:33
+#: data/app.metainfo.xml.in:34
 msgid ""
 "Supports creating and editing playlists, drag cover to change order or add "
 "to another playlist."
@@ -109,43 +115,43 @@ msgstr ""
 "перетягування за обкладинку для зміни порядку або додавання до іншого списку "
 "відтворення."
 
-#: data/app.metainfo.xml.in:34
+#: data/app.metainfo.xml.in:35
 msgid "Supports drag and drop with other apps."
 msgstr "Підтримка перетягування зі скиданням з інших програм."
 
-#: data/app.metainfo.xml.in:35
+#: data/app.metainfo.xml.in:36
 msgid "Supports audio peaks visualizer."
 msgstr "Підтримка візуалізації піків звукового сигналу."
 
-#: data/app.metainfo.xml.in:36
+#: data/app.metainfo.xml.in:37
 msgid "Supports gapless playback."
 msgstr "Підтримка неперервного відтворення."
 
-#: data/app.metainfo.xml.in:37
+#: data/app.metainfo.xml.in:38
 msgid "Supports normalizing volume with ReplayGain."
 msgstr "Підтримка нормалізації гучності за допомогою ReplayGain."
 
-#: data/app.metainfo.xml.in:38
+#: data/app.metainfo.xml.in:39
 msgid "Supports specified audio sink."
 msgstr "Підтримка вказаного приймача звукових даних."
 
-#: data/app.metainfo.xml.in:39
+#: data/app.metainfo.xml.in:40
 msgid "Supports MPRIS control."
 msgstr "Підтримка керування за допомогою MPRIS."
 
-#: data/app.metainfo.xml.in:50
+#: data/app.metainfo.xml.in:51
 msgid "Main window"
 msgstr "Головне вікно"
 
-#: data/app.metainfo.xml.in:54
+#: data/app.metainfo.xml.in:55
 msgid "Albums view"
 msgstr "Перегляд «Альбоми»"
 
-#: data/app.metainfo.xml.in:58
+#: data/app.metainfo.xml.in:59
 msgid "Playing view"
 msgstr "Перегляд «Відтворення»"
 
-#: data/app.metainfo.xml.in:62
+#: data/app.metainfo.xml.in:63
 msgid "Playlist view"
 msgstr "Перегляд «Список відтворення»"
 
@@ -218,20 +224,20 @@ msgstr "Перемістити «%s» до кошика?"
 msgid "Move to Trash"
 msgstr "До кошика"
 
-#: src/application.vala:383 src/application.vala:863
+#: src/application.vala:398 src/application.vala:878
 msgid "Save playlist failed"
 msgstr "Не вдалося зберегти список відтворення"
 
-#: src/application.vala:559 src/application.vala:564 src/application.vala:583
+#: src/application.vala:574 src/application.vala:579 src/application.vala:598
 #: src/utils/image-utils.vala:50
 msgid "Failed to change cover"
 msgstr "Не вдалося змінити обкладинку"
 
-#: src/application.vala:610 src/application.vala:613
+#: src/application.vala:625 src/application.vala:628
 msgid "No images found in the selected folder"
 msgstr "У вибраній папці не знайдено зображень"
 
-#: src/application.vala:697
+#: src/application.vala:712
 #, c-format
 msgid "Opened %u playlists (%u track)"
 msgid_plural "Opened %u playlists (%u tracks)"
@@ -240,21 +246,21 @@ msgstr[1] "Відкрито списків: %u (%u треки)"
 msgstr[2] "Відкрито списків: %u (%u треків)"
 msgstr[3] "Відкрито списків: %u (%u трек)"
 
-#: src/application.vala:772 src/gtk/preferences.ui:116
+#: src/application.vala:787 src/gtk/preferences.ui:116
 msgid "Keep playing after window closed"
 msgstr "Продовжити відтворення після закриття вікна"
 
-#: src/application.vala:804
+#: src/application.vala:819
 #, c-format
 msgid "Playlist file \"%s\" already exists. Overwrite it?"
 msgstr "Файл списку відтворення «%s» вже існує. Перезаписати його?"
 
-#: src/application.vala:817
+#: src/application.vala:832
 #, c-format
 msgid "Created playlist \"%s\""
 msgstr "Створено список відтворення «%s»"
 
-#: src/application.vala:857
+#: src/application.vala:872
 #, c-format
 msgid "Added %u track to \"%s\""
 msgid_plural "Added %u tracks to \"%s\""
@@ -263,7 +269,7 @@ msgstr[1] "Додано %u треки до «%s»"
 msgstr[2] "Додано %u треків до «%s»"
 msgstr[3] "Додано %u трек до «%s»"
 
-#: src/application.vala:1033
+#: src/application.vala:1048
 msgid "Keep playing"
 msgstr "Продовжувати відтворення"
 
@@ -352,12 +358,12 @@ msgctxt "shortcut window"
 msgid "Exit Multiple Select"
 msgstr "Вийти з множинного вибору"
 
-#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1276
+#: src/gtk/play-panel.ui:16 src/ui/music-list.vala:1298
 #: src/ui/store-panel.vala:493
 msgid "Back"
 msgstr "Назад"
 
-#: src/gtk/preferences.ui:10 src/ui/scrobbler-dialog.vala:109
+#: src/gtk/preferences.ui:10 src/ui/scrobbler-dialog.vala:111
 msgid "General"
 msgstr "Загальне"
 
@@ -394,59 +400,67 @@ msgid "Load music from folder"
 msgstr "Завантажити музику з теки"
 
 #: src/gtk/preferences.ui:145
+msgid "Include tracks from subfolders"
+msgstr ""
+
+#: src/gtk/preferences.ui:146
+msgid "Subfolders are still scanned for playlist files"
+msgstr ""
+
+#: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"
 msgstr "Стежити за змінами у локальних файлах"
 
-#: src/gtk/preferences.ui:157
+#: src/gtk/preferences.ui:170
 msgid "Load thumbnails for non-local files"
 msgstr "Завантажувати мініатюри для нелокальних файлів"
 
-#: src/gtk/preferences.ui:158
+#: src/gtk/preferences.ui:171
 msgid "May cause slowdowns and excess network usage"
 msgstr "Може спричинити уповільнення роботи та зайве використання мережі"
 
-#: src/gtk/preferences.ui:171
+#: src/gtk/preferences.ui:184
 msgid "Playback"
 msgstr "Відтворення"
 
-#: src/gtk/preferences.ui:175
+#: src/gtk/preferences.ui:188
 msgid "Show audio peak level"
 msgstr "Показувати піковий рівень звуку"
 
-#: src/gtk/preferences.ui:179
+#: src/gtk/preferences.ui:192
 msgid "Display characters"
 msgstr "Показати символи"
 
-#: src/gtk/preferences.ui:194
+#: src/gtk/preferences.ui:207
 msgid "Rotate album cover"
 msgstr "Обертати обкладинку альбому"
 
-#: src/gtk/preferences.ui:206
+#: src/gtk/preferences.ui:219
 msgid "Enable gapless playback"
 msgstr "Увімкнути неперервне відтворення"
 
-#: src/gtk/preferences.ui:218
+#: src/gtk/preferences.ui:231
 msgid "Normalize volume with ReplayGain"
 msgstr "Нормалізувати гучність за допомогою ReplayGain"
 
-#: src/gtk/preferences.ui:224
+#: src/gtk/preferences.ui:237
 msgid "Prefer audio sink of GStreamer"
 msgstr "Перевага приймача звуку GStreamer"
 
-#: src/gtk/preferences.ui:231 src/ui/scrobbler-dialog.vala:93
+#: src/gtk/preferences.ui:244 src/ui/scrobbler-dialog.vala:95
 msgid "Scrobbling"
 msgstr ""
 
-#: src/gtk/preferences.ui:235
+#: src/gtk/preferences.ui:248
 #, fuzzy
 msgid "Scrobble played tracks"
 msgstr "Дублікати видалено"
 
-#: src/gtk/preferences.ui:236
+#: src/gtk/preferences.ui:249
 msgid "Send track data to a custom HTTP endpoint"
 msgstr ""
 
-#: src/gtk/preferences.ui:240
+#: src/gtk/preferences.ui:253
 msgid "Configure…"
 msgstr ""
 
@@ -494,12 +508,12 @@ msgstr "_Клавіатурні скорочення"
 msgid "_About"
 msgstr "_Про програму"
 
-#: src/gtk/store-panel.ui:116 src/ui/scrobbler-dialog.vala:201
+#: src/gtk/store-panel.ui:116 src/ui/scrobbler-dialog.vala:203
 #: src/ui/tag-editor-dialog.vala:40 src/ui/tag-editor-dialog.vala:134
 msgid "Artist"
 msgstr "Виконавець"
 
-#: src/gtk/store-panel.ui:121 src/ui/scrobbler-dialog.vala:200
+#: src/gtk/store-panel.ui:121 src/ui/scrobbler-dialog.vala:202
 #: src/ui/tag-editor-dialog.vala:38
 msgid "Title"
 msgstr "Назва"
@@ -525,7 +539,7 @@ msgstr "Новий список"
 
 #: src/ui/dialogs.vala:124 src/ui/dialogs.vala:170 src/ui/dialogs.vala:249
 #: src/ui/dialogs.vala:264 src/ui/dialogs.vala:279
-#: src/ui/scrobbler-dialog.vala:96 src/ui/tag-editor-dialog.vala:26
+#: src/ui/scrobbler-dialog.vala:98 src/ui/tag-editor-dialog.vala:26
 #: src/ui/tag-editor-dialog.vala:122
 msgid "Cancel"
 msgstr "Скасувати"
@@ -567,92 +581,92 @@ msgstr "Пуск/Пауза"
 msgid "Play Next"
 msgstr "Відтворити наступну"
 
-#: src/ui/music-list.vala:91 src/ui/music-list.vala:821
-#: src/ui/music-list.vala:837
+#: src/ui/music-list.vala:92 src/ui/music-list.vala:843
+#: src/ui/music-list.vala:859
 msgid "Add _Files…"
 msgstr "Додати _файли…"
 
-#: src/ui/music-list.vala:96
+#: src/ui/music-list.vala:97
 msgid "_New Playlist"
 msgstr "_Новий список відтворення"
 
-#: src/ui/music-list.vala:97
+#: src/ui/music-list.vala:98
 msgid "_Open Playlist File…"
 msgstr "_Відкрити файл списку відтворення…"
 
-#: src/ui/music-list.vala:318 src/ui/music-list.vala:332
+#: src/ui/music-list.vala:319 src/ui/music-list.vala:333
 msgid "Covers updated"
 msgstr "Обкладинки оновлено"
 
-#: src/ui/music-list.vala:380
+#: src/ui/music-list.vala:381
 msgid "Removed duplicate tracks"
 msgstr "Дублікати видалено"
 
-#: src/ui/music-list.vala:431
+#: src/ui/music-list.vala:432
 msgid "New playlist is not saved. Do you want to save it?"
 msgstr "Новий список відтворення не збережено. Зберегти його?"
 
-#: src/ui/music-list.vala:459
+#: src/ui/music-list.vala:460
 msgid "Save playlist successfully"
 msgstr "Список відтворення успішно збережено"
 
-#: src/ui/music-list.vala:810
+#: src/ui/music-list.vala:832
 msgid "_Create Playlist…"
 msgstr "_Створити список відтворення…"
 
-#: src/ui/music-list.vala:811
+#: src/ui/music-list.vala:833
 msgid "Add to _Playlist…"
 msgstr "Додати до с_писку відтворення…"
 
-#: src/ui/music-list.vala:814
+#: src/ui/music-list.vala:836
 #, fuzzy
 msgid "Change Album…"
 msgstr "Змінити обкладинку…"
 
-#: src/ui/music-list.vala:815
+#: src/ui/music-list.vala:837
 #, fuzzy
 msgid "Change Artist…"
 msgstr "Змінити обкладинку…"
 
-#: src/ui/music-list.vala:816 src/ui/music-widgets.vala:256
+#: src/ui/music-list.vala:838 src/ui/music-widgets.vala:256
 msgid "Change Cover…"
 msgstr "Змінити обкладинку…"
 
-#: src/ui/music-list.vala:817
+#: src/ui/music-list.vala:839
 msgid "Random Covers from Folder…"
 msgstr "Випадкові обкладинки з папки…"
 
-#: src/ui/music-list.vala:823 src/ui/music-list.vala:839
-#: src/ui/music-list.vala:1257
+#: src/ui/music-list.vala:845 src/ui/music-list.vala:861
+#: src/ui/music-list.vala:1279
 msgid "Only Unique Tracks"
 msgstr "Лише унікальні треки"
 
-#: src/ui/music-list.vala:824 src/ui/music-list.vala:840
+#: src/ui/music-list.vala:846 src/ui/music-list.vala:862
 msgid "_Remove from Playlist"
 msgstr "_Вилучити зі списку"
 
-#: src/ui/music-list.vala:825 src/ui/music-list.vala:841
+#: src/ui/music-list.vala:847 src/ui/music-list.vala:863
 #, fuzzy
 msgid "Playlist"
 msgstr "Список відтворення"
 
-#: src/ui/music-list.vala:843
+#: src/ui/music-list.vala:865
 msgid "Remove File to _Trash"
 msgstr "Видалити файл у _смітник"
 
-#: src/ui/music-list.vala:1280
+#: src/ui/music-list.vala:1302
 msgid "Select All"
 msgstr "Позначити все"
 
-#: src/ui/music-list.vala:1297
+#: src/ui/music-list.vala:1319
 msgid "Create Playlist…"
 msgstr "Створити список відтворення…"
 
-#: src/ui/music-list.vala:1303 src/ui/playlist-dialog.vala:21
+#: src/ui/music-list.vala:1325 src/ui/playlist-dialog.vala:21
 msgid "Add to Playlist"
 msgstr "Додати до списку відтворення"
 
-#: src/ui/music-list.vala:1310
+#: src/ui/music-list.vala:1332
 msgid "Remove from Playlist"
 msgstr "Вилучити зі списку"
 
@@ -694,7 +708,7 @@ msgstr "Редагувати теги"
 msgid "Artist + Album"
 msgstr "Виконавець + Альбом"
 
-#: src/ui/music-widgets.vala:270 src/ui/scrobbler-dialog.vala:209
+#: src/ui/music-widgets.vala:270 src/ui/scrobbler-dialog.vala:211
 msgid "Artist + Title"
 msgstr "Виконавець + Назва"
 
@@ -760,141 +774,141 @@ msgstr ""
 "Перетягніть і скиньте музику сюди\n"
 "або змініть розташування музики: "
 
-#: src/ui/preferences.vala:52 src/ui/preferences.vala:94
+#: src/ui/preferences.vala:54 src/ui/preferences.vala:98
 msgid "Never"
 msgstr "Ніколи"
 
-#: src/ui/preferences.vala:52
+#: src/ui/preferences.vala:54
 msgid "Always"
 msgstr "Завжди"
 
-#: src/ui/preferences.vala:52
+#: src/ui/preferences.vala:54
 msgid "Art Only"
 msgstr "Лише оформлення"
 
-#: src/ui/preferences.vala:94
+#: src/ui/preferences.vala:98
 msgid "Track"
 msgstr "Композиція"
 
-#: src/ui/preferences.vala:94 src/ui/scrobbler-dialog.vala:202
+#: src/ui/preferences.vala:98 src/ui/scrobbler-dialog.vala:204
 #: src/ui/tag-editor-dialog.vala:42 src/ui/tag-editor-dialog.vala:134
 msgid "Album"
 msgstr "Альбом"
 
-#: src/ui/scrobbler-dialog.vala:17
+#: src/ui/scrobbler-dialog.vala:18
 msgid "Target name"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:26
-msgid "Value"
-msgstr ""
-
-#: src/ui/scrobbler-dialog.vala:31
+#: src/ui/scrobbler-dialog.vala:28
 msgid "Remove"
 msgstr "Вилучити"
 
-#: src/ui/scrobbler-dialog.vala:100 src/ui/tag-editor-dialog.vala:11
+#: src/ui/scrobbler-dialog.vala:33
+msgid "Value"
+msgstr ""
+
+#: src/ui/scrobbler-dialog.vala:102 src/ui/tag-editor-dialog.vala:11
 #: src/ui/tag-editor-dialog.vala:104
 msgid "Save"
 msgstr "Зберегти"
 
-#: src/ui/scrobbler-dialog.vala:110
+#: src/ui/scrobbler-dialog.vala:112
 msgid "Enable scrobbling"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:114
+#: src/ui/scrobbler-dialog.vala:116
 msgid "Endpoint URL"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:118
+#: src/ui/scrobbler-dialog.vala:120
 msgid "Request mode"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:119
+#: src/ui/scrobbler-dialog.vala:121
 msgid "GET"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:119
+#: src/ui/scrobbler-dialog.vala:121
 msgid "POST (form)"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:119
+#: src/ui/scrobbler-dialog.vala:121
 msgid "POST (JSON)"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:135
+#: src/ui/scrobbler-dialog.vala:137
 msgid "Headers"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:136
+#: src/ui/scrobbler-dialog.vala:138
 msgid ""
 "Name and value pairs sent as HTTP headers. Use a literal value or a track "
 "variable."
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:138
+#: src/ui/scrobbler-dialog.vala:140
 msgid "Add Header"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:146
+#: src/ui/scrobbler-dialog.vala:148
 msgid "Fields"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:147
+#: src/ui/scrobbler-dialog.vala:149
 msgid ""
 "Name and value pairs sent in the request. Every field can be a literal or a "
 "track variable."
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:149
+#: src/ui/scrobbler-dialog.vala:151
 #, fuzzy
 msgid "Add Field"
 msgstr "Додати _файли…"
 
-#: src/ui/scrobbler-dialog.vala:203 src/ui/tag-editor-dialog.vala:44
+#: src/ui/scrobbler-dialog.vala:205 src/ui/tag-editor-dialog.vala:44
 msgid "Year"
 msgstr "Рік"
 
-#: src/ui/scrobbler-dialog.vala:204
+#: src/ui/scrobbler-dialog.vala:206
 msgid "Duration"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:205
+#: src/ui/scrobbler-dialog.vala:207
 msgid "Bitrate"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:206
+#: src/ui/scrobbler-dialog.vala:208
 msgid "Sample rate"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:207
+#: src/ui/scrobbler-dialog.vala:209
 #, fuzzy
 msgid "Cover"
 msgstr "Обкладинку збережено"
 
-#: src/ui/scrobbler-dialog.vala:208
+#: src/ui/scrobbler-dialog.vala:210
 #, fuzzy
 msgid "Player"
 msgstr "Відтворити"
 
-#: src/ui/scrobbler-dialog.vala:216
+#: src/ui/scrobbler-dialog.vala:218
 msgid "Literal"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:251
+#: src/ui/scrobbler-dialog.vala:253
 msgid "GET requests cannot include the cover image; a mapped cover is omitted."
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:264
+#: src/ui/scrobbler-dialog.vala:266
 msgid "Every header and field needs a name."
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:268
+#: src/ui/scrobbler-dialog.vala:270
 #, c-format
 msgid "Names must be unique: %s"
 msgstr ""
 
-#: src/ui/scrobbler-dialog.vala:283
+#: src/ui/scrobbler-dialog.vala:285
 msgid "Enter a valid endpoint URL."
 msgstr ""
 
@@ -988,7 +1002,7 @@ msgstr "Невідомий альбом"
 msgid "Unknown Artist"
 msgstr "Невідомий виконавець"
 
-#: src/utils/scrobbler.vala:67
+#: src/utils/scrobbler.vala:74
 #, fuzzy
 msgid "Invalid scrobbler URL"
 msgstr "Невірний рік"

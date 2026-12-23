@@ -33,6 +33,10 @@
       <default>''</default>
       <summary>Load music from folder</summary>
     </key>
+    <key name="music-subfolders" type="b">
+      <default>true</default>
+      <summary>Include tracks from subfolders</summary>
+    </key>
     <key name="remote-thumbnail" type="b">
       <default>false</default>
       <summary>Load thumbnails for non-local files</summary>

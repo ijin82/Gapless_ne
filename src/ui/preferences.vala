@@ -24,6 +24,8 @@ namespace G4 {
         [GtkChild]
         unowned Gtk.Button music_dir_btn;
         [GtkChild]
+        unowned Gtk.Switch subfolders_btn;
+        [GtkChild]
         unowned Gtk.Switch monitor_btn;
         [GtkChild]
         unowned Gtk.Switch thumbnail_btn;
@@ -82,6 +84,8 @@ namespace G4 {
                     music_dir_btn.label = get_display_name (app.music_folder);
                 });
             });
+
+            settings.bind ("music-subfolders", subfolders_btn, "active", SettingsBindFlags.DEFAULT);
 
             settings.bind ("monitor-changes", monitor_btn, "active", SettingsBindFlags.DEFAULT);
 
