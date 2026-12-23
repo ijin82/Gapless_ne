@@ -401,11 +401,11 @@ msgstr "Завантажити музику з теки"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Включати треки з підпапок"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Підпапки все ще скануються на файли плейлистів"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

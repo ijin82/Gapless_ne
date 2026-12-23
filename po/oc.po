@@ -390,11 +390,11 @@ msgstr "Cargar la musica a partir del dossièr"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Inclure las pistas dels sosdirectòris"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Los sosdirectòris son encara analisats per de fichièrs de lista de lectura"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

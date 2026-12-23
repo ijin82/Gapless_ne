@@ -382,11 +382,11 @@ msgstr "從資料夾載入音樂"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "包含子資料夾中的曲目"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "仍會掃描子資料夾中的播放清單檔案"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

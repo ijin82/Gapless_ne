@@ -384,11 +384,11 @@ msgstr "Cargar musica ab dossier"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Includer pistas de subdirectorios"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Subdirectorios ancora es scrutinate pro files de lista de reproduction"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

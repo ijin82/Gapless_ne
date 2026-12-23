@@ -399,11 +399,11 @@ msgstr "Charger la musique depuis le dossier"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Inclure les pistes des sous-dossiers"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Les sous-dossiers sont toujours analysés à la recherche de fichiers de liste de lecture"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

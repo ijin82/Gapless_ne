@@ -392,11 +392,11 @@ msgstr "Carregar músicas da pasta"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Incluir faixas de subpastas"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "As subpastas ainda são verificadas em busca de arquivos de playlist"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

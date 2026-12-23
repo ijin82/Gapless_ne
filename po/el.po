@@ -394,11 +394,11 @@ msgstr "Φόρτωση μουσικής από φάκελο"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Συμπερίληψη κομματιών από υποφακέλους"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Οι υποφάκελοι εξακολουθούν να σαρώνονται για αρχεία playlist"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

@@ -388,11 +388,11 @@ msgstr "Indlæs musik fra mappe"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Medtag numre fra undermapper"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Undermapper gennemsøges stadig for playlistefiler"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

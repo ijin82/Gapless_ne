@@ -393,11 +393,11 @@ msgstr "Musik aus Ordner laden"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Titel aus Unterordnern einbeziehen"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Unterordner werden weiterhin nach Playlist-Dateien durchsucht"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

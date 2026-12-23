@@ -398,11 +398,11 @@ msgstr "Naloži glasbo iz mape"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Vključi skladbe iz podmap"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Podmape se še vedno pregledujejo za datoteke seznamov predvajanja"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

@@ -398,11 +398,11 @@ msgstr "Wczytywanie muzyki z folderu"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Uwzględnij utwory z podkatalogów"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Podkatalogi są nadal skanowane w poszukiwaniu plików list odtwarzania"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

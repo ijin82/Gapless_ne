@@ -391,11 +391,11 @@ msgstr "Lae muusikat kaustast"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Kaasa lugusid alamkaustadest"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Alamkaustu skannitakse endiselt esitusloendifailide otsimiseks"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

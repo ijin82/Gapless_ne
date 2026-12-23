@@ -388,11 +388,11 @@ msgstr "მუსიკის ჩატვირთვა საქაღალ�
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "ქვეფოლდერებიდან ტრეკების ჩართვა"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "ქვეფოლდერები კვლავ სკანირდება პლეილისტის ფაილებზე"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

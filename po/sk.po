@@ -391,11 +391,11 @@ msgstr "Načítať hudbu z priečinka"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Zahrnúť skladby z podpriečinkov"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Podpriečinky sa stále prehľadávajú kvôli súborom playlistov"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

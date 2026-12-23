@@ -398,11 +398,11 @@ msgstr "Учитај музику из фасцикле"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Укључи нумере из подфолдера"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Подфолдери се и даље скенирају због датотека плејлиста"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

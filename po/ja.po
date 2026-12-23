@@ -388,11 +388,11 @@ msgstr "フォルダーから音源を読み込み"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "サブフォルダー内の曲を含める"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "サブフォルダーはプレイリストファイル用に引き続きスキャンされます"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

@@ -394,11 +394,11 @@ msgstr "Načíst hudbu ze složky"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Zahrnout skladby z podadresářů"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Podadresáře se stále prohledávají na soubory playlistů"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

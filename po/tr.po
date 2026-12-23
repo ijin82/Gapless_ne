@@ -389,11 +389,11 @@ msgstr "Müziği klasörden yükle"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Alt klasörlerdeki parçaları dahil et"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Alt klasörler çalma listesi dosyaları için taranmaya devam eder"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

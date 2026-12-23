@@ -387,11 +387,11 @@ msgstr "Lataa musiikki kansiosta"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Sisällytä kappaleet alikansioista"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Alikansiot skannataan yhä soittolistatiedostojen varalta"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

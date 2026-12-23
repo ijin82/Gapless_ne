@@ -393,11 +393,11 @@ msgstr "Зареждане на музика от папка"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Включване на песни от подпапки"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Подпапките все още се сканират за файлове на плейлисти"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

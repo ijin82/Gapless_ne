@@ -398,11 +398,11 @@ msgstr "טעינת מוזיקה מתיקייה"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "כלול רצועות מתיקיות משנה"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "תיקיות משנה עדיין נסרקות לאיתור קובצי פלייליסט"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

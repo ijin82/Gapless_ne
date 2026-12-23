@@ -391,11 +391,11 @@ msgstr "Hämta musik från mapp"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Inkludera spår från undermappar"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Undermappar genomsöks fortfarande efter spellistefiler"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

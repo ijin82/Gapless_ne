@@ -391,11 +391,11 @@ msgstr "फोल्डर से संगीत लोड करें"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "सबफ़ोल्डरों से ट्रैक शामिल करें"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "प्लेलिस्ट फ़ाइलों के लिए सबफ़ोल्डर अभी भी स्कैन किए जाते हैं"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

@@ -384,11 +384,11 @@ msgstr "Muat musik dari folder"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Sertakan trek dari subfolder"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Subfolder tetap dipindai untuk file daftar putar"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

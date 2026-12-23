@@ -388,11 +388,11 @@ msgstr "Kargatu musika karpetatik"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Barne hartu azpikarpetetako pistak"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Azpikarpetak oraindik eskanatzen dira zerrenda-fitxategien bila"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

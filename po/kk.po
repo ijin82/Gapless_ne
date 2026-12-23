@@ -388,11 +388,11 @@ msgstr "Қалтадан музыка жүктеу"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Ішкі қалталардағы тректерді қосу"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Ішкі қалталар плейлист файлдары үшін әлі де сканерленеді"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"

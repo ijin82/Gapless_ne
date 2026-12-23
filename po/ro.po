@@ -396,11 +396,11 @@ msgstr "Încarcă muzică din dosar"
 
 #: src/gtk/preferences.ui:145
 msgid "Include tracks from subfolders"
-msgstr ""
+msgstr "Include piese din subdosare"
 
 #: src/gtk/preferences.ui:146
 msgid "Subfolders are still scanned for playlist files"
-msgstr ""
+msgstr "Subdosarele sunt în continuare scanate pentru fișiere de playlist"
 
 #: src/gtk/preferences.ui:158
 msgid "Monitor local file changes"
